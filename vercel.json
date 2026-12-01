@@ -21,6 +21,16 @@
       "permanent": true
     },
     {
+      "source": "/blog/2026-04-20-stop-wasting-vercel-credits-deploy-every-branch-to-github-page",
+      "destination": "/blog/2026-04-18-github-actions",
+      "permanent": true
+    },
+    {
+      "source": "/events/jack-and-jill-orama",
+      "destination": "/events",
+      "permanent": true
+    },
+    {
       "source": "/phd",
       "destination": "https://arii.github.io/research/conformant-planning-manipulation/",
       "permanent": true
