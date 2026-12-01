@@ -85,7 +85,6 @@ If you encounter a schema error or a missing argument in an MCP tool, you must *
 | **Repository** | List Changed Files | `repo.get_changed_files` | - | `git diff --name-only` |
 | **Repository** | Read CI Logs | `repo.read_ci_logs` | `td repo ci-logs <PR>` | `gh run view` |
 | **Repository** | Runtime Check | `repo.doctor` | `td doctor` | - |
-| **Testing** | Run Vitest | `repo.run_tests` | - | `pnpm test` |
 | **Testing** | Run Playwright | `repo.run_playwright` | `td repo run-playwright` | `npx playwright test` |
 | **Testing** | Run Lighthouse | `repo.run_lighthouse` | - | `npx lhci autorun` |
 | **Repository** | Create Branch | `repo.create_branch` | - | `git checkout -b` |

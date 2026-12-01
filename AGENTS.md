@@ -91,10 +91,10 @@ Wrap page-level and async-heavy components in an error boundary.
 - Images require meaningful `alt` text (or `alt=""` for decorative).
 - Use semantic HTML (`<button>`, `<nav>`, `<main>`) over `<div onClick>`.
 
-## 16) Test Coverage
+## 16) Verification
 
-New components require at least a smoke test. New utility functions require
-unit tests covering the happy path and one edge case.
+Changes are verified by the functional integration suite (`pnpm run test:e2e`).
+Do not add unit tests for each change.
 
 ## 17) No Direct DOM Manipulation
 

@@ -30,7 +30,6 @@ Important optional settings:
 ```bash
 pnpm build
 pnpm preview
-pnpm test
 pnpm type-check
 pnpm lint
 ```
@@ -46,7 +45,7 @@ pnpm setup:playwright
 pnpm test:e2e
 ```
 
-Use `pnpm test:e2e:targeted` when you need the unfiltered Playwright suite. See `package.json` for the exact commands and default exclusions. CI configuration lives in `.github/workflows/`; it adds security, audit and workflow checks beyond the local unit tests.
+Use `pnpm test:e2e:targeted` when you need the unfiltered Playwright suite. See `package.json` for the exact commands and default exclusions. CI configuration lives in `.github/workflows/`; it adds security, audit and workflow checks beyond the functional integration suite.
 
 ## Optional developer automation
 

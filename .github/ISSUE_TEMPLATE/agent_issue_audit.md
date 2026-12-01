@@ -76,7 +76,7 @@ For every issue recommended as **Completed, close**, an evidence block is requir
   - [ ] Code exists in current branch or main
   - [ ] Behavior matches the issue
   - [ ] Relevant route/component/content was inspected
-  - [ ] Build/lint/typecheck/test pass where relevant
+  - [ ] Build/lint/typecheck/integration suite pass where relevant
   - [ ] Screenshot or manual route check completed where relevant
 
 If this evidence is missing or incomplete, the issue **must** stay open.
@@ -130,7 +130,7 @@ Explain the recommendation.
 - Files checked:
 - PRs checked:
 - Routes checked:
-- Tests or validation:
+- Integration suite or validation:
 
 **Remaining work:**
 List anything still needed before this issue can close.

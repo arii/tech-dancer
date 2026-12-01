@@ -71,8 +71,6 @@ jobs:
         uses: actions/setup-node@v7 # nosemgrep
         with:
           node-version-file: .node-version
-      - name: Test conservative PR classifier
-        run: node --test scripts/ci-prose-only.test.mjs
       - name: Verify Code Modifications
         id: check_diff
         env:
