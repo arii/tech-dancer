@@ -37,15 +37,23 @@ ROUTE_CONFIGS.forEach(r => {
   if (r.path && !r.path.includes(':') && r.path !== '*') {
     const isRoot = r.path === '/';
     const isServices = r.path === '/services';
+    const isAbout = r.path === '/about';
     staticRouteMetaMap.set(r.path, {
       title: isRoot
         ? 'BoomTick.blog - West Coast Swing & AI Engineering'
         : (isServices
           ? 'Web Design & Digital Systems for San Francisco Creatives | BoomTick'
-          : (r.label ? `${r.label} | BoomTick.blog` : 'BoomTick.blog - West Coast Swing & AI Engineering')),
+          : (isAbout
+            ? 'About Ariel Anders | Roboticist & WCS Dancer'
+            : (r.label ? `${r.label} | BoomTick.blog` : 'BoomTick.blog - West Coast Swing & AI Engineering'))),
+      // Keep /about's served meta identical to the runtime SEO component in
+      // src/features/profile/ArielProfile.tsx so crawlers see the real title
+      // and description, not the generic site-wide fallback.
       description: isServices
         ? 'Digital business systems and web design for San Francisco creatives, artists, and independent studios. Fast websites, booking systems, ecommerce, and workflow automation.'
-        : 'West Coast Swing dance resources, custom apparel, gear guides, WCS Navigator event scheduling, and creator digital operations.',
+        : (isAbout
+          ? 'Learn about Ariel Anders, PhD: West Coast Swing dancer, roboticist, and creator of BoomTick. Discover dance lifestyle insights and robotics projects.'
+          : 'West Coast Swing dance resources, custom apparel, gear guides, WCS Navigator event scheduling, and creator digital operations.'),
       image: `${BASE_URL}/assets/home/wcs-travel-pack.webp`
     });
   }
