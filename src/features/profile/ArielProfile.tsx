@@ -7,6 +7,7 @@ import { Box, Stack } from '@/layouts/Primitives';
 import { STATIC_SCHEMAS } from '@/config/constants';
 import { generateProfileGallerySchema } from '@/utils/schema';
 import { useProfile } from './useProfile';
+import { ABOUT_TITLE, ABOUT_DESCRIPTION } from './aboutMeta';
 import ProfileStoryRow from './components/ProfileStoryRow';
 import ProfileLegalAndSocial from './components/ProfileLegalAndSocial';
 
@@ -46,8 +47,8 @@ const ArielProfile = () => {
   return (
     <Box as="section" height="full" paddingBottom={{ base: 32, lg: 48 }}>
       <SEO
-        title="About Ariel Anders | Roboticist & WCS Dancer"
-        description="Learn about Ariel Anders, PhD: West Coast Swing dancer, roboticist, and creator of BoomTick. Discover dance lifestyle insights and robotics projects."
+        title={ABOUT_TITLE}
+        description={ABOUT_DESCRIPTION}
         type="profile"
         schema={profileSchema}
       />
