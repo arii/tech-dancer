@@ -139,4 +139,59 @@ describe('SPA Stubs & Root Meta Tag Generation', () => {
       }
     }
   }, 30000);
+
+  it('prerenders real visible article body text into post stubs', () => {
+    const POST_SLUG = '2026-04-18-halloween-costumes';
+    const postPath = path.join(DIST_DIR, 'blog', POST_SLUG, 'index.html');
+    expect(fs.existsSync(postPath)).toBe(true);
+    const postHtml = fs.readFileSync(postPath, 'utf-8');
+
+    const source = fs.readFileSync(
+      path.resolve(process.cwd(), 'content', 'posts', `${POST_SLUG}.md`),
+      'utf-8'
+    );
+    // A section heading from deep in the markdown body must appear as visible text
+    const body = source.slice(source.indexOf('---', 4) + 3);
+    const headingLine = body.split('\n').map((l) => l.trim()).find((l) => l.startsWith('## '));
+    expect(headingLine, 'test premise: post has a ## section heading').toBeDefined();
+
+    const dom = new JSDOM(postHtml);
+    const article = dom.window.document.querySelector('main#main-content .prerender article');
+    expect(article, 'post stub must carry a visible prerendered article').not.toBeNull();
+    expect(article!.textContent).toContain(headingLine!.replace(/^## /, ''));
+    expect((article!.textContent || '').length).toBeGreaterThan(500);
+
+    // The article h1 is visible, not sr-only clipped
+    const h1 = article!.querySelector('h1');
+    expect(h1).not.toBeNull();
+    expect(h1!.getAttribute('class') || '').not.toContain('sr-only');
+  });
+
+  it('prerenders a visible post list with links on the /blog stub', () => {
+    const blogHtml = fs.readFileSync(path.join(DIST_DIR, 'blog', 'index.html'), 'utf-8');
+    const dom = new JSDOM(blogHtml);
+    const links = dom.window.document.querySelectorAll(
+      'main#main-content .prerender ul.prerender-list a[href^="/blog/"]'
+    );
+    expect(links.length).toBeGreaterThan(10);
+  });
+
+  it('excludes unlisted posts from the sitemap and from generated stubs', () => {
+    const sitemap = fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf-8');
+    const UNLISTED = [
+      '2026-06-15-ultimate-wcs-event-survival-guide',
+      '2026-06-16-wsdc-points-tier-calculation',
+    ];
+    for (const slug of UNLISTED) {
+      // Test premise: the posts are still marked unlisted in frontmatter
+      const postSource = fs.readFileSync(
+        path.resolve(process.cwd(), 'content', 'posts', `${slug}.md`),
+        'utf-8'
+      );
+      expect(postSource).toContain('unlisted: true');
+
+      expect(sitemap, `sitemap must not advertise unlisted ${slug}`).not.toContain(slug);
+      expect(fs.existsSync(path.join(DIST_DIR, 'blog', slug, 'index.html'))).toBe(false);
+    }
+  });
 });
