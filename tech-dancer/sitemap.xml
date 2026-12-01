@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://arii.github.io/tech-dancer/</loc><lastmod>2026-11-25T03:06:54.885Z</lastmod>
+  <url><loc>https://arii.github.io/tech-dancer/</loc><lastmod>2026-12-01T03:37:48.560Z</lastmod>
   </url>
   <url><loc>https://arii.github.io/tech-dancer/gear</loc><lastmod>2026-11-04T00:00:00.000Z</lastmod>
   </url>
-  <url><loc>https://arii.github.io/tech-dancer/merch</loc><lastmod>2026-11-25T03:03:52.232Z</lastmod>
+  <url><loc>https://arii.github.io/tech-dancer/merch</loc><lastmod>2026-12-01T03:35:10.712Z</lastmod>
   </url>
-  <url><loc>https://arii.github.io/tech-dancer/services</loc><lastmod>2026-11-25T03:03:52.232Z</lastmod>
+  <url><loc>https://arii.github.io/tech-dancer/services</loc><lastmod>2026-12-01T03:35:10.712Z</lastmod>
   </url>
-  <url><loc>https://arii.github.io/tech-dancer/about</loc><lastmod>2026-11-25T03:03:52.232Z</lastmod>
+  <url><loc>https://arii.github.io/tech-dancer/about</loc><lastmod>2026-12-01T03:35:10.712Z</lastmod>
   </url>
-  <url><loc>https://arii.github.io/tech-dancer/shipping</loc><lastmod>2026-11-25T03:06:54.886Z</lastmod>
+  <url><loc>https://arii.github.io/tech-dancer/shipping</loc><lastmod>2026-12-01T03:37:48.560Z</lastmod>
   </url>
-  <url><loc>https://arii.github.io/tech-dancer/privacy</loc><lastmod>2026-11-25T03:03:52.232Z</lastmod>
+  <url><loc>https://arii.github.io/tech-dancer/privacy</loc><lastmod>2026-12-01T03:35:10.712Z</lastmod>
   </url>
-  <url><loc>https://arii.github.io/tech-dancer/terms</loc><lastmod>2026-11-25T03:03:52.232Z</lastmod>
+  <url><loc>https://arii.github.io/tech-dancer/terms</loc><lastmod>2026-12-01T03:35:10.712Z</lastmod>
   </url>
-  <url><loc>https://arii.github.io/tech-dancer/return-policy</loc><lastmod>2026-11-25T03:03:52.232Z</lastmod>
+  <url><loc>https://arii.github.io/tech-dancer/return-policy</loc><lastmod>2026-12-01T03:35:10.712Z</lastmod>
   </url>
   <url><loc>https://arii.github.io/tech-dancer/research</loc><lastmod>2026-08-28T00:00:00.000Z</lastmod>
   </url>
-  <url><loc>https://arii.github.io/tech-dancer/research/wcs-navigator</loc><lastmod>2026-11-25T03:06:54.886Z</lastmod>
+  <url><loc>https://arii.github.io/tech-dancer/research/wcs-navigator</loc><lastmod>2026-12-01T03:37:48.560Z</lastmod>
   </url>
-  <url><loc>https://arii.github.io/tech-dancer/research/deployment-impact-analyzer</loc><lastmod>2026-11-25T03:03:52.224Z</lastmod>
+  <url><loc>https://arii.github.io/tech-dancer/research/deployment-impact-analyzer</loc><lastmod>2026-12-01T03:35:10.707Z</lastmod>
   </url>
   <url><loc>https://arii.github.io/tech-dancer/blog/2026-04-18-halloween-costumes</loc><lastmod>2026-04-18T00:00:00.000Z</lastmod>
     <image:image>
@@ -262,22 +262,6 @@
       <image:loc>https://arii.github.io/tech-dancer/images/gear/sketches/zolee-large-rave-folding-hand-fan-with-bamboo-ribs-for-men-women-chine.webp</image:loc>
       <image:title>A hand-drawn sketch of a large holographic rave fan with black bamboo ribs, shown both folded and fully open with a vibrant rainbow pattern, alongside its blue carrying pouch.</image:title>
       <image:caption>High-priority essentials to bring to any West Coast Swing event, whether local or out-of-town.</image:caption>
-      <image:license>https://arii.github.io/tech-dancer/about#terms</image:license>
-    </image:image>
-  </url>
-  <url><loc>https://arii.github.io/tech-dancer/blog/2026-06-15-ultimate-wcs-event-survival-guide</loc><lastmod>2026-06-15T00:00:00.000Z</lastmod>
-    <image:image>
-      <image:loc>https://arii.github.io/tech-dancer/assets/home/wcs-travel-pack.webp</image:loc>
-      <image:title>The Ultimate West Coast Swing Event Survival Guide</image:title>
-      <image:caption>Your hub for mastering West Coast Swing conventions: from packing essentials and DIY dance shoes to recovery routines and understanding WSDC points calculation.</image:caption>
-      <image:license>https://arii.github.io/tech-dancer/about#terms</image:license>
-    </image:image>
-  </url>
-  <url><loc>https://arii.github.io/tech-dancer/blog/2026-06-16-wsdc-points-tier-calculation</loc><lastmod>2026-06-16T00:00:00.000Z</lastmod>
-    <image:image>
-      <image:loc>https://arii.github.io/tech-dancer/assets/home/wcs-travel-pack.webp</image:loc>
-      <image:title>WSDC Points Tier Calculation &amp; Scoring Explained</image:title>
-      <image:caption>Learn how WSDC scoring works, how WSDC points tier calculations are done, and strategies for making Novice WCS finals.</image:caption>
       <image:license>https://arii.github.io/tech-dancer/about#terms</image:license>
     </image:image>
   </url>
