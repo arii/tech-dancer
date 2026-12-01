@@ -34,7 +34,7 @@ function parse(html: string) {
 
 describe('SPA stub landmark skeleton', () => {
   it('emits skip link, main navigation, and main landmark inside #root', () => {
-    const doc = parse(buildStubRootHtml('Sample Heading'));
+    const doc = parse(buildStubRootHtml('<h1>Sample Heading</h1>'));
 
     const skipLink = doc.querySelector('#root > a[href="#main-content"]');
     expect(skipLink?.textContent).toBe('Skip to Content');
@@ -44,7 +44,8 @@ describe('SPA stub landmark skeleton', () => {
 
     const main = doc.querySelector('#root > main#main-content');
     expect(main).not.toBeNull();
-    expect(main?.querySelector('h1.sr-only')?.textContent).toBe('Sample Heading');
+    // Visible prerendered content (not sr-only) inside the main landmark
+    expect(main?.querySelector('.prerender > h1')?.textContent).toBe('Sample Heading');
   });
 
   it('nav skeleton mirrors the hydrated top-nav link set', () => {
@@ -125,8 +126,10 @@ describe('SPA stub landmark skeleton', () => {
     expect(doc.querySelector('#root > a[href="#main-content"]')).not.toBeNull();
     expect(doc.querySelector('#root > nav[aria-label="Main Navigation"]')).not.toBeNull();
     expect(doc.querySelector('#root > main#main-content')).not.toBeNull();
-    // The prerendered h1 must survive regeneration (the test that reads dist/
-    // stubs asserts it), not only appear on the first pass
-    expect(doc.querySelector('main#main-content > h1.sr-only')?.textContent).toBe('Blog Posts');
+    // The prerendered visible h1 must survive regeneration (the test that
+    // reads dist/ stubs asserts it), not only appear on the first pass
+    expect(doc.querySelector('main#main-content .prerender h1')?.textContent).toBe('Blog Posts');
+    // The prerender stylesheet is cleaned and re-injected exactly once per rerun
+    expect(doc.querySelectorAll('style[data-prerendered="true"]').length).toBe(1);
   });
 });
