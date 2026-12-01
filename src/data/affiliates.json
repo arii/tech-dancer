@@ -684,5 +684,14 @@
     "draft": false,
     "image": "/images/gear/amazon/glitter-freckles.jpg",
     "imageMode": "contain"
+  },
+  "drawer-organizer": {
+    "id": "drawer-organizer",
+    "name": "Drawer Organizer Clothes 8 Pack",
+    "url": "https://www.amazon.com/dp/B095HG3CVN?tag=onasafari0a-20",
+    "category": "gear",
+    "description": "If you buy too many things like me, you need to start folding clothes to keep better space.",
+    "image": "/images/gear/sketches/drawer-organizer.webp",
+    "imageMode": "wide"
   }
 }
