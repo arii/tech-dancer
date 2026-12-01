@@ -6,7 +6,7 @@ This document outlines the GitHub Actions workflows, their triggers, and the var
 
 | Workflow             | File                       | Triggers                  | Description                                                                                  |
 | -------------------- | -------------------------- | ------------------------- | -------------------------------------------------------------------------------------------- |
-| **CI**               | `ci.yml`                   | Push/PR to any branch     | Linting, type-checking, anti-pattern audit, unit tests, and E2E smoke tests.                 |
+| **CI**               | `ci.yml`                   | Push/PR to any branch     | Linting, type-checking, anti-pattern audit, and E2E integration tests.                       |
 | **Deploy**           | `deploy.yml`               | Push to any branch        | Builds and deploys to GitHub Pages (main and branch previews). Handles SEO assets on `main`. |
 | **Security**         | `security.yml`             | Push/PR to `main`, Weekly | Consolidated static analysis: Oxlint, Gitleaks, Semgrep, and CodeQL.                         |
 | **Conflict Check**   | `conflict-check.yml`       | PR synchronization        | Checks for merge conflicts with other open PRs.                                              |
