@@ -55,6 +55,14 @@ export function getContentSlugs(dir: string, prefix: string): ContentItem[] {
             return null;
           }
 
+          // Skip unlisted items: the runtime filters them out entirely
+          // (post page renders "not found"), so sitemap/IndexNow must not
+          // advertise their URLs.
+          const unlistedMatch = content.match(/^unlisted:\s*(true|false)/m);
+          if (unlistedMatch?.[1] === 'true') {
+            return null;
+          }
+
           const updatedMatch = content.match(/^updated:\s*["']?([^"'\n]+)["']?/m);
           const dateMatch = content.match(/^date:\s*["']?([^"'\n]+)["']?/m);
 

@@ -2,6 +2,12 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { JSDOM } from 'jsdom';
+import React from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import rehypeRaw from 'rehype-raw';
+import rehypeSanitize from 'rehype-sanitize';
 import { getAllRoutes } from '../src/lib/routes-discovery.ts';
 import { routes as ROUTE_CONFIGS, TOP_NAV_ROUTES } from '../src/config/routes.ts';
 import { RESEARCH_TOOLS } from '../src/config/research-tools.ts';
@@ -67,9 +73,12 @@ function loadMarkdownMeta(dirPath, routePrefix) {
     if (!file.endsWith('.md')) return;
     const filePath = path.join(fullPath, file);
     const content = fs.readFileSync(filePath, 'utf-8');
-    const { data } = parseFrontmatter(content);
+    const { data, content: body } = parseFrontmatter(content);
 
     if (data.draft === true) return;
+    // Unlisted posts are filtered out at runtime (the post page renders
+    // "not found"), so they get no stub and no sitemap entry either.
+    if (data.unlisted === true) return;
 
     const slug = file.replace(/\.md$/, '');
     const route = `${routePrefix}/${slug}`;
@@ -99,7 +108,9 @@ function loadMarkdownMeta(dirPath, routePrefix) {
       rawTitle: data.title || slug,
       rawExcerpt: data.excerpt || data.description || '',
       date: data.updated || data.date || '',
-      author: data.author || 'Ariel Anders'
+      author: data.author || 'Ariel Anders',
+      category: data.category || '',
+      body
     });
   });
 }
@@ -147,7 +158,7 @@ export function cleanInjectedHtml(html) {
   const doc = dom.window.document;
 
   const toRemove = doc.head.querySelectorAll(
-    'title, meta[name="description"], meta[name="robots"], link[rel="canonical"], meta[property^="og:"], meta[name^="twitter:"], script[type="application/ld+json"], link[rel="preload"][as="image"]'
+    'title, meta[name="description"], meta[name="robots"], link[rel="canonical"], meta[property^="og:"], meta[name^="twitter:"], script[type="application/ld+json"], link[rel="preload"][as="image"], style[data-prerendered="true"]'
   );
   toRemove.forEach(el => el.remove());
 
@@ -159,6 +170,80 @@ export function cleanInjectedHtml(html) {
   }
 
   return dom.serialize();
+}
+
+// Minimal readable styling for the pre-hydration render: crawlers and no-JS
+// visitors get a legible page, and JS visitors see a clean flash of real
+// content before React replaces #root (createRoot replaces, never hydrates).
+const PRERENDER_STYLE_TAG = `<style data-prerendered="true">
+.prerender{max-width:44rem;margin:0 auto;padding:2rem 1.25rem;color:#e5e7eb;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+.prerender h1{font-size:1.75rem;line-height:1.25;margin:0 0 .5rem;color:#f9fafb}
+.prerender h2{font-size:1.3rem;margin:1.5rem 0 .5rem;color:#f3f4f6}
+.prerender h3{font-size:1.1rem;margin:1.25rem 0 .5rem;color:#f3f4f6}
+.prerender p{margin:.75rem 0}
+.prerender ul,.prerender ol{padding-left:1.25rem;margin:.75rem 0}
+.prerender li{margin:.5rem 0}
+.prerender a{color:#7dd3fc}
+.prerender img{max-width:100%;height:auto;border-radius:.5rem}
+.prerender-byline{color:#9ca3af;font-size:.875rem;margin:0 0 1rem}
+.prerender-lead{font-size:1.1rem;color:#d1d5db}
+.prerender pre{background:#111827;padding:1rem;overflow-x:auto;border-radius:.5rem}
+.prerender code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:.875em}
+.prerender table{border-collapse:collapse}
+.prerender th,.prerender td{border:1px solid #374151;padding:.375rem .75rem}
+.prerender-list{list-style:none;padding:0}
+.prerender-list li{margin:0 0 1.25rem}
+.prerender-list h2{margin:0 0 .25rem;font-size:1.15rem}
+</style>`;
+
+// Render one markdown document to plain, sanitized, visible HTML. This uses
+// the same markdown engine and plugins as the app's MarkdownRenderer, without
+// its app-specific custom components (those add interactivity, not text).
+export function renderMarkdownBody(markdown) {
+  return renderToStaticMarkup(
+    React.createElement(
+      ReactMarkdown,
+      { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeRaw, rehypeSanitize] },
+      markdown
+    )
+  );
+}
+
+function formatByline(meta) {
+  const parts = [];
+  if (meta.date) parts.push(escapeHtml(String(meta.date).slice(0, 10)));
+  if (meta.author) parts.push(escapeHtml(meta.author));
+  if (meta.category) parts.push(escapeHtml(meta.category));
+  return parts.length ? `<p class="prerender-byline">${parts.join(' &middot; ')}</p>` : '';
+}
+
+// Full article body for a content route (/blog/*, /gear/*, /research/*).
+export function buildArticleHtml(meta) {
+  const hero = meta.image
+    ? `<p><img src="${escapeHtml(meta.image)}" alt="${escapeHtml(meta.rawTitle || meta.title || '')}" /></p>`
+    : '';
+  const lead = meta.rawExcerpt
+    ? `<p class="prerender-lead">${escapeHtml(meta.rawExcerpt)}</p>`
+    : '';
+  return `<article><h1>${escapeHtml(meta.rawTitle || meta.title || '')}</h1>`
+    + formatByline(meta)
+    + hero
+    + lead
+    + renderMarkdownBody(meta.body || '')
+    + `</article>`;
+}
+
+// Visible list of content entries for a listing route (/blog, /gear,
+// /research) or the home page.
+export function buildListingHtml(headingText, description, items) {
+  const lis = items.map(item => {
+    const date = item.date ? ` <span class="prerender-byline">${escapeHtml(String(item.date).slice(0, 10))}</span>` : '';
+    const excerpt = item.excerpt ? `<p>${escapeHtml(item.excerpt)}</p>` : '';
+    return `<li><h2><a href="${escapeHtml(item.route)}">${escapeHtml(item.title)}</a></h2>${date}${excerpt}</li>`;
+  }).join('\n');
+  return `<h1>${escapeHtml(headingText)}</h1>`
+    + (description ? `<p class="prerender-lead">${escapeHtml(description)}</p>` : '')
+    + `<ul class="prerender-list">${lis}</ul>`;
 }
 
 // Landmark skeleton mirroring the hydrated MainLayout shell so crawlers and
@@ -176,21 +261,48 @@ export function buildStubNavHtml() {
   return `<nav aria-label="Main Navigation" ${SR_ONLY_ATTRS}><ul>${links}</ul></nav>`;
 }
 
-export function buildStubRootHtml(headingText) {
+// Choose the visible pre-hydration content for a route: a full article for
+// content routes, a real listing for listing routes and the home page, or a
+// visible heading + description for other static pages.
+export function buildVisibleContentHtml(route, meta, listings = {}) {
+  if (meta.bodyHtml) {
+    return buildArticleHtml(meta);
+  }
+
+  const LISTING_HEADINGS = {
+    '/blog': 'Blog Posts',
+    '/gear': 'Gear',
+    '/research': 'Experiments'
+  };
+  if (LISTING_HEADINGS[route] && (listings[route] || []).length > 0) {
+    return buildListingHtml(LISTING_HEADINGS[route], meta.description, listings[route]);
+  }
+  if (route === '/' && (listings['/'] || []).length > 0) {
+    // buildListingHtml escapes the heading itself; pass the raw title so a
+    // pre-escaped heading is not double-escaped.
+    return buildListingHtml(meta.rawTitle || meta.title || '', meta.description, listings['/']);
+  }
+
+  const headingText = getPreRenderHeading(meta);
+  return `<h1>${headingText}</h1>`
+    + (meta.description ? `<p class="prerender-lead">${escapeHtml(meta.description)}</p>` : '');
+}
+
+export function buildStubRootHtml(contentHtml) {
   return `<div id="root">`
     + `<a href="#main-content" ${SR_ONLY_ATTRS}>Skip to Content</a>`
     + buildStubNavHtml()
-    + `<main id="main-content"><h1 ${SR_ONLY_ATTRS}>${headingText}</h1></main>`
+    + `<main id="main-content"><div class="prerender">${contentHtml}</div></main>`
     + `</div>`;
 }
 
-export function buildStubHtml(cleanedIndexContent, route, meta) {
+export function buildStubHtml(cleanedIndexContent, route, meta, listings = {}) {
   const metaTags = generateMetadataTags(route, meta);
-  const headingText = getPreRenderHeading(meta);
+  const contentHtml = buildVisibleContentHtml(route, meta, listings);
 
-  // Inject meta tags into <head> and the landmark skeleton into <div id="root">
-  let stubContent = cleanedIndexContent.replace('</head>', `    ${metaTags}\n  </head>`);
-  stubContent = stubContent.replace('<div id="root"></div>', buildStubRootHtml(headingText));
+  // Inject meta tags + prerender style into <head>, real content into <div id="root">
+  let stubContent = cleanedIndexContent.replace('</head>', `    ${PRERENDER_STYLE_TAG}\n    ${metaTags}\n  </head>`);
+  stubContent = stubContent.replace('<div id="root"></div>', buildStubRootHtml(contentHtml));
   return stubContent;
 }
 
@@ -352,6 +464,20 @@ async function generateStubs() {
   const rawIndexContent = fs.readFileSync(INDEX_HTML, 'utf-8');
   const indexContent = cleanInjectedHtml(rawIndexContent);
 
+  // Visible listings for listing routes and the home page, from the same
+  // markdown metadata (unlisted/draft posts are already excluded).
+  const byPrefix = (prefix) => [...markdownMetaMap.entries()]
+    .filter(([r]) => r.startsWith(prefix))
+    .map(([r, m]) => ({ route: r, title: m.rawTitle || m.title, date: m.date, excerpt: m.rawExcerpt }))
+    .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+  const blogItems = byPrefix('/blog/');
+  const listings = {
+    '/blog': blogItems,
+    '/gear': byPrefix('/gear/'),
+    '/research': byPrefix('/research/'),
+    '/': blogItems.slice(0, 5)
+  };
+
   for (const route of filteredRoutes) {
     const dirPath = path.join(DIST_DIR, route);
 
@@ -360,7 +486,10 @@ async function generateStubs() {
     }
 
     const meta = { ...getRouteMetadata(route), noindex: NOINDEX_ROUTE_SET.has(route) };
-    const stubContent = buildStubHtml(indexContent, route, meta);
+    if (meta.body) {
+      meta.bodyHtml = true;
+    }
+    const stubContent = buildStubHtml(indexContent, route, meta, listings);
 
     const targetFile = path.join(dirPath, 'index.html');
     fs.writeFileSync(targetFile, stubContent);
@@ -369,7 +498,7 @@ async function generateStubs() {
 
   // Inject metadata for root route ('/') into dist/index.html
   const rootMeta = getRouteMetadata('/');
-  fs.writeFileSync(INDEX_HTML, buildStubHtml(indexContent, '/', rootMeta));
+  fs.writeFileSync(INDEX_HTML, buildStubHtml(indexContent, '/', rootMeta, listings));
   console.log(`Injected root route metadata into ${INDEX_HTML}`);
 
   console.log('SPA stubs generated successfully.');
