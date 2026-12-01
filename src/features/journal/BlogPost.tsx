@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { Navigate, useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { getPostBySlug, readingTime } from '@/lib/content';
 import { Box, Stack, Text } from '@/layouts/Primitives';
@@ -17,11 +17,10 @@ import { BlogPostDetail } from './components/BlogPostDetail';
 export default function BlogPost() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const isConsolidated = slug === '2026-06-01-power-charging' || slug === '2026-06-01-practice-review-tech';
   const { data: post } = useQuery({
     queryKey: ['posts', slug],
     queryFn: () => slug ? getPostBySlug(slug) : undefined,
-    enabled: !!slug && !isConsolidated,
+    enabled: !!slug,
     initialData: () => slug ? getPostBySlug(slug) : undefined,
   });
 
@@ -114,10 +113,6 @@ export default function BlogPost() {
 
     return schemas;
   }, [post]);
-
-  if (isConsolidated) {
-    return <Navigate to="/blog/2026-04-19-practical-tools-essentials" replace />;
-  }
 
   if (!post) {
     return (
