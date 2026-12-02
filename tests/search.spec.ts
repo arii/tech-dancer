@@ -83,6 +83,7 @@ test.describe('Search and Filter URL Persistence', () => {
     await opener.click();
     const input = page.getByPlaceholder('Search BoomTick guides, gear, and posts');
     await expect(input).toBeFocused();
+
     await input.fill('pending-query');
     await page.keyboard.press('Escape');
     await expect(opener).toBeFocused();

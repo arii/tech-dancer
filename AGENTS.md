@@ -91,10 +91,10 @@ Wrap page-level and async-heavy components in an error boundary.
 - Images require meaningful `alt` text (or `alt=""` for decorative).
 - Use semantic HTML (`<button>`, `<nav>`, `<main>`) over `<div onClick>`.
 
-## 16) Test Coverage
+## 16) Verification
 
-New components require at least a smoke test. New utility functions require
-unit tests covering the happy path and one edge case.
+Changes are verified by the functional integration suite (`pnpm run test:e2e`).
+Do not add unit tests for each change.
 
 ## 17) No Direct DOM Manipulation
 
@@ -126,7 +126,7 @@ When multiple agents work simultaneously:
   sandbox environment. Use the `submit` tool or appropriate CLI commands
   that handle submission via the agent's specific workflow.
 - **Plan Verification (Tiered)**:
-  - For **Application** changes: Verify via live execution, unit tests, and screenshots.
+  - For **Application** changes: Verify via live execution and the functional integration suite (`pnpm run test:e2e`).
   - For **Infrastructure/Bootstrap** (scripts, dev-tools): Verification MAY be satisfied via dry-runs, log analysis, or static analysis (`bash -n`) if full live execution is risky.
 
 

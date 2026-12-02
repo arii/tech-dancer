@@ -3,7 +3,6 @@
   "note": "Ratchet baseline for scripts/check-types.mjs. Shrink-only: fix errors, then regenerate with node scripts/check-types.mjs --update-baseline. Do not add entries to absorb new errors.",
   "projects": {
     "tsconfig.app.json": [
-      "src/affiliate-tool.test.ts|TS6307|File 'scripts/affiliate/utils.ts' is not listed within the file list of project 'tsconfig.app.json'. Projects must list all files or use an 'include' pattern.",
       "src/components/ErrorBoundaryFallback.tsx|TS2322|Type '\"accent\"' is not assignable to type '\"default\" | \"success\" | \"danger\" | \"warning\" | null | undefined'.",
       "src/components/ReferralBanner.tsx|TS2322|Type '{ children: string; as: \"a\"; href: \"https://www.printful.com/give-5-get-5/GZB6C4\"; target: string; rel: string; variant: \"outline\"; className: string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
       "src/components/editorial/EditorialPostView.tsx|TS2339|Property 'authorImage' does not exist on type 'Post'.",
@@ -194,10 +193,6 @@
       "src/layouts/Text.tsx|TS2538|Type '{}' cannot be used as an index type.",
       "src/layouts/Text.tsx|TS2538|Type '{}' cannot be used as an index type.",
       "src/layouts/box-styles.ts|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'ClassValue'.",
-      "src/lib/__tests__/generate-assets.test.ts|TS6307|File 'scripts/generate-assets.ts' is not listed within the file list of project 'tsconfig.app.json'. Projects must list all files or use an 'include' pattern.",
-      "src/lib/__tests__/variants.test.ts|TS2345|Argument of type '{}' is not assignable to parameter of type 'undefined'.",
-      "src/lib/__tests__/variants.test.ts|TS2345|Argument of type '{}' is not assignable to parameter of type 'undefined'.",
-      "src/lib/__tests__/variants.test.ts|TS2578|Unused '@ts-expect-error' directive.",
       "src/lib/content/posts.ts|TS2339|Property 'status' does not exist on type 'T'.",
       "src/lib/content/posts.ts|TS2339|Property 'status' does not exist on type 'T'.",
       "src/lib/content/posts.ts|TS2339|Property 'type' does not exist on type 'T'.",

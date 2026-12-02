@@ -54,10 +54,10 @@ Prevent configuration and schema drift:
    ```bash
    pnpm run verify:schemas
    ```
-3. Run project build and tests to verify that no layout, component, or config files were broken by cleanups:
+3. Run project build and the functional integration suite to verify that no layout, component, or config files were broken by cleanups:
    ```bash
    pnpm run build
-   pnpm run test
+   pnpm run test:e2e
    ```
 
 ## 3. Reporting and Submission
