@@ -6,7 +6,7 @@ This document outlines the GitHub Actions workflows, their triggers, and the var
 
 | Workflow             | File                       | Triggers                  | Description                                                                                  |
 | -------------------- | -------------------------- | ------------------------- | -------------------------------------------------------------------------------------------- |
-| **CI**               | `ci.yml`                   | Push/PR to any branch     | Linting, type-checking, anti-pattern audit, and E2E integration tests.                       |
+| **CI**               | `ci.yml`                   | Push/PR to any branch     | Functional integration tests (E2E through real app entry points) and non-blocking signal checks. |
 | **Deploy**           | `deploy.yml`               | Push to any branch        | Builds and deploys to GitHub Pages (main and branch previews). Handles SEO assets on `main`. |
 | **Security**         | `security.yml`             | Push/PR to `main`, Weekly | Consolidated static analysis: Oxlint, Gitleaks, Semgrep, and CodeQL.                         |
 | **Conflict Check**   | `conflict-check.yml`       | PR synchronization        | Checks for merge conflicts with other open PRs.                                              |
@@ -72,6 +72,14 @@ If Playwright browser downloads fail in your environment (e.g., due to 403 Forbi
 
 ### CI (`ci.yml`)
 
-- **Code Change Gate (`verify-changes`)**: Runs on all pull requests to inspect the git diff against code paths. On content-only PRs (e.g., blog posts in `content/` and static assets in `public/`), code-only quality checks (`Build & E2E`, `Anti-Pattern Audit`, linting, and security scans) are conditionally skipped, reporting a successful skipped check status so that repository rulesets are satisfied while saving CI runner minutes. When code paths are changed, the full gate suite executes.
-- **Audit Gate**: Compares current anti-pattern violations against `origin/main`. It fails if violations _increase_.
-- **Ratchet**: Enforces that `any` count and bundle size do not exceed the baseline variables.
+- **Functional integration gate (`Build & E2E`)**: Exercises end-to-end behavior through the app's real entry points (`pnpm run build` + `pnpm run test:e2e`).
+- **Code Change Gate (`verify-changes`)**: Runs on all pull requests to inspect the git diff against code paths. On content-only PRs (e.g., blog posts in `content/` and static assets in `public/`), code-only quality checks are conditionally skipped, reporting a successful skipped check status so that repository rulesets are satisfied while saving CI runner minutes.
+- Other checks (linting, type-checking, audits, scans) may run to provide signal.
+
+Note: which checks are *required* / merge-blocking is configured in GitHub branch protection / rulesets (not in this repository).
+
+Verification evidence (captured outside this repo checkout):
+- PR-head run: `Build & E2E` succeeded on PR #4959 head (`bb31ee21`): https://github.com/arii/tech-dancer/actions/runs/46790715698/job/143152646685
+- Ruleset required context on `main`: only `Build & E2E` is required (ruleset #15284638).
+
+Default-branch note: the last captured successful `Build & E2E` run on `main` (commit `6cb1b95`) predates these workflow changes. After merging, confirm a green `Build & E2E` run on `main` to satisfy the “default-branch integration success” requirement.

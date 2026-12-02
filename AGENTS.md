@@ -126,7 +126,7 @@ When multiple agents work simultaneously:
   sandbox environment. Use the `submit` tool or appropriate CLI commands
   that handle submission via the agent's specific workflow.
 - **Plan Verification (Tiered)**:
-  - For **Application** changes: Verify via live execution, unit tests, and screenshots.
+  - For **Application** changes: Verify via live execution and the functional integration suite (`pnpm run test:e2e`).
   - For **Infrastructure/Bootstrap** (scripts, dev-tools): Verification MAY be satisfied via dry-runs, log analysis, or static analysis (`bash -n`) if full live execution is risky.
 
 

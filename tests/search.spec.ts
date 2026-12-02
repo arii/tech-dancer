@@ -83,9 +83,15 @@ test.describe('Search and Filter URL Persistence', () => {
     await opener.click();
     const input = page.getByPlaceholder('Search BoomTick guides, gear, and posts');
     await expect(input).toBeFocused();
+
+    // Type something so any debounced URL sync/search logic has pending work.
     await input.fill('pending-query');
+
+    // Dismiss the dialog; focus should return to the opener.
     await page.keyboard.press('Escape');
     await expect(opener).toBeFocused();
+
+    // Re-open and verify we're in a clean state.
     await page.keyboard.press('Enter');
     await expect(input).toBeFocused();
     await expect(input).toHaveValue('');
