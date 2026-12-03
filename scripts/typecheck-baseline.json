@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-20T23:01:54.685Z",
+  "updatedAt": "2026-12-03T04:16:40.619Z",
   "note": "Ratchet baseline for scripts/check-types.mjs. Shrink-only: fix errors, then regenerate with node scripts/check-types.mjs --update-baseline. Do not add entries to absorb new errors.",
   "projects": {
     "tsconfig.app.json": [
@@ -7,7 +7,6 @@
       "src/components/ReferralBanner.tsx|TS2322|Type '{ children: string; as: \"a\"; href: \"https://www.printful.com/give-5-get-5/GZB6C4\"; target: string; rel: string; variant: \"outline\"; className: string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
       "src/components/editorial/EditorialPostView.tsx|TS2339|Property 'authorImage' does not exist on type 'Post'.",
       "src/components/products/MerchCollectionCrossLinks.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
-      "src/components/products/MerchDetailComponents.test.tsx|TS2322|Type '{ title: string; images: { src: string; side: string; alt: string; }[]; badges: string[]; roles: string[]; }' is not assignable to type 'IntrinsicAttributes & MerchImageGalleryProps'.",
       "src/components/products/MerchImageDisplay.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
       "src/components/products/MerchImageGallery.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
       "src/components/products/ProductCard.tsx|TS2322|Type '{ children: (string | Element)[]; as: \"a\"; href: string; target: string; rel: string; variant: \"primary\"; fullWidth: true; minHeight: number; gap: number; \"aria-label\": string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
@@ -86,18 +85,10 @@
       "src/features/services/BookingModal.tsx|TS7016|Could not find a declaration file for module 'react-dom'. 'node_modules/react-dom/index.js' implicitly has an 'any' type.",
       "src/features/services/ClientSpotlight.tsx|TS2322|Type '{ children: Element[]; as: \"a\"; href: string; target: string; rel: string; variant: \"primary\"; size: \"md\"; className: string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
       "src/features/services/IntakeForm.tsx|TS2322|Type '{ children: Element; as: \"a\"; href: any; target: string; rel: string; variant: \"primary\"; size: \"lg\"; width: string; className: string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
-      "src/features/services/__tests__/IntakeForm.test.tsx|TS2322|Type 'Mock<Procedure | Constructable>' is not assignable to type '{ (input: URL | RequestInfo, init?: RequestInit | undefined): Promise<Response>; (input: string | URL | Request, init?: RequestInit | undefined): Promise<...>; }'.",
       "src/features/ux-auditor/useUXAuditor.ts|TS2339|Property 'find' does not exist on type '{}'.",
       "src/features/ux-auditor/useUXAuditor.ts|TS7006|Parameter 'r' implicitly has an 'any' type.",
       "src/features/wcs-navigator/WCSNavigatorPage.tsx|TS2322|Type '\"none\"' is not assignable to type 'boolean | \"t\" | \"b\" | \"l\" | \"r\" | \"x\" | \"y\" | undefined'.",
       "src/features/wcs-navigator/WCSNavigatorPage.tsx|TS2339|Property 'visualScheduleMarkdown' does not exist on type 'DiscoveryResponse'.",
-      "src/features/wcs-navigator/__tests__/DecisionDebugInspector.test.tsx|TS2322|Type '\"local_arrival\"' is not assignable to type '\"warmup\" | \"staging\" | \"hotel\" | \"transit\" | \"flight\"'.",
-      "src/features/wcs-navigator/__tests__/DecisionDebugInspector.test.tsx|TS2353|Object literal may only specify known properties, and 'category' does not exist in type 'AuditSession'.",
-      "src/features/wcs-navigator/__tests__/DecisionDebugInspector.test.tsx|TS2353|Object literal may only specify known properties, and 'category' does not exist in type 'AuditSession'.",
-      "src/features/wcs-navigator/__tests__/DecisionDebugInspector.test.tsx|TS2353|Object literal may only specify known properties, and 'category' does not exist in type 'AuditSession'.",
-      "src/features/wcs-navigator/__tests__/DecisionDebugInspector.test.tsx|TS2353|Object literal may only specify known properties, and 'category' does not exist in type 'AuditSession'.",
-      "src/features/wcs-navigator/__tests__/DecisionDebugInspector.test.tsx|TS2741|Property 'formulaSummary' is missing in type '{ earliestStagingTime: string; latestFlightArrivalDeadline: string; transitMinutes: number; hotelSettleMinutes: number; warmupMinutes: number; steps: never[]; }' but required in type 'FlightBuffer'.",
-      "src/features/wcs-navigator/__tests__/GoldenFixturesFrontend.test.tsx|TS2367|This comparison appears to be unintentional because the types '\"warmup\" | \"staging\" | \"hotel\"' and '\"local_arrival\"' have no overlap.",
       "src/features/wcs-navigator/components/AgentMindTrace.tsx|TS18048|'selectedRole' is possibly 'undefined'.",
       "src/features/wcs-navigator/components/DropzoneUpload.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
       "src/features/wcs-navigator/components/EventSearchHero.tsx|TS2739|Type '{ lateNight: true; }' is missing the following properties from type 'UserPreferences': division, role, focusTrack",
