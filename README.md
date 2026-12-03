@@ -61,6 +61,11 @@ See the [Boomtick onboarding guide](https://github.com/arii/boomtick/blob/main/d
 
 ## Documentation
 
+- Manual UX capture: `pnpm ux:capture <url> [mobile|tablet|desktop]` writes screenshots to `public/ux-audits/`.
+- Manual Navigator PDF export: `bash scripts/generate_all_code_and_docs_pdfs.sh` writes code and documentation PDFs to `pdf_docs/`. It requires Enscript, Ghostscript and the Python PDF tools.
+- Manual LinkedIn preview: after building the site, run `pnpm exec tsx scripts/record-linkedin-preview.ts` with Chromium and FFmpeg installed. It writes the video to `artifacts/video/`.
+- Manual gear image staging: `bash scripts/download-amazon-gear-images.sh` downloads missing images from `scripts/amazon-image-map.tsv`. See [affiliate tooling](docs/affiliate-tooling.md) for sourcing rules.
+
 - [CONTRIBUTING.md](CONTRIBUTING.md): contribution notes. References to the former `boomtick-pkg` layout belong to the standalone repository, not this checkout.
 - [AGENTS.md](AGENTS.md): project coding conventions and runtime notes.
 - [WCS Navigator API](wcs_navigator_api/README.md): actual routes, local API/frontend configuration and image-versus-deployment limits.
