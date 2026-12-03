@@ -54,36 +54,35 @@ describe('CI Workflow Gate and Required Status Checks', () => {
     expect(gateJob?.outputs?.has_code_changes).toBeDefined();
   });
 
-  it('should require verify-changes and check has_code_changes on Build & E2E and Anti-Pattern Audit', () => {
+  it('should gate Build & E2E and lint-typecheck on code changes', () => {
     const content = fs.readFileSync(ciWorkflowPath, 'utf8');
     const parsed = yaml.parse(content) as WorkflowConfig;
 
-    const auditJob = parsed.jobs?.audit;
     const testBuildJob = parsed.jobs?.['test-build'];
-
-    expect(auditJob).toBeDefined();
-    expect(auditJob?.name).toBe('Anti-Pattern Audit');
-    const auditNeeds = Array.isArray(auditJob?.needs) ? auditJob?.needs : [auditJob?.needs];
-    expect(auditNeeds).toContain('verify-changes');
-    expect(auditJob?.if).toContain('has_code_changes');
 
     expect(testBuildJob).toBeDefined();
     expect(testBuildJob?.name).toBe('Build & E2E');
     const testBuildNeeds = Array.isArray(testBuildJob?.needs) ? testBuildJob?.needs : [testBuildJob?.needs];
     expect(testBuildNeeds).toContain('verify-changes');
     expect(testBuildJob?.if).toContain('has_code_changes');
+    const lintJob = parsed.jobs?.['lint-typecheck'];
+    expect(lintJob).toBeDefined();
+    const lintNeeds = Array.isArray(lintJob?.needs) ? lintJob?.needs : [lintJob?.needs];
+    expect(lintNeeds).toContain('verify-changes');
+    expect(lintJob?.if).toContain('has_code_changes');
   });
 
-  it('should gate lint-typecheck, security-scan, and validate-workflows on code changes', () => {
+  it('should run audit, security and workflow validation even for prose-only changes', () => {
     const content = fs.readFileSync(ciWorkflowPath, 'utf8');
     const parsed = yaml.parse(content) as WorkflowConfig;
 
-    for (const jobKey of ['lint-typecheck', 'security-scan', 'validate-workflows']) {
+    expect(parsed.jobs?.audit?.name).toBe('Anti-Pattern Audit');
+    for (const jobKey of ['audit', 'security-scan', 'validate-workflows']) {
       const job = parsed.jobs?.[jobKey];
       expect(job).toBeDefined();
       const needs = Array.isArray(job?.needs) ? job?.needs : [job?.needs];
-      expect(needs).toContain('verify-changes');
-      expect(job?.if).toContain('has_code_changes');
+      expect(needs).not.toContain('verify-changes');
+      expect(job?.if ?? '').not.toContain('has_code_changes');
     }
   });
 });

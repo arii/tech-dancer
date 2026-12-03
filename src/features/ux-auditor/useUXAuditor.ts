@@ -304,7 +304,7 @@ Limit response to the top 3-5 highest-severity, actionable issues. Respond stric
       // Provide a populated prompt if API fails, as requested
       const imgContext = base64DataUri
         ? `Here is the base64 encoded snapshot:\n${base64DataUri}`
-        : `[Please attach the image from scripts/ux-capture.js here]`;
+        : `[Please attach the image from pnpm ux:capture here]`;
 
       return {
         summary: `Analysis failed: ${errorMessage}. Manual analysis required. Copy the prompt below.`,
