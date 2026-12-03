@@ -25,7 +25,7 @@ const ResearchAnalytics = () => {
   const baseUrl = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
-  const liveTools = tools.filter(t => ['versiontruth', 'ux-auditor', 'wcs-navigator'].includes(t.id));
+  const liveTools = tools.filter(t => ['wcs-navigator'].includes(t.id));
   const experimentTools = tools.filter(t => ['blog-drafter', 'wcs-scraper', 'ecommerce-automation'].includes(t.id));
 
   const collectionSchemas = generateCollectionPageSchema({
