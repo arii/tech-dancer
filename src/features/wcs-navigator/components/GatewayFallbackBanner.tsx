@@ -6,6 +6,7 @@ import { Icon } from '@/components/ui/Icon';
 export interface GatewayFallbackBannerProps {
   eventName: string;
   source: 'live_api' | 'client_heuristic';
+  phase?: 'discovery' | 'generation';
   errorReason?: string;
   onSelectPreset: (event: WCSCaliforniaEvent) => void;
   onRetryUpload: () => void;
@@ -15,6 +16,7 @@ export interface GatewayFallbackBannerProps {
 export const GatewayFallbackBanner = ({
   eventName,
   source,
+  phase = 'discovery',
   errorReason,
   onSelectPreset,
   onRetryUpload,
@@ -39,10 +41,12 @@ export const GatewayFallbackBanner = ({
             </Box>
             <Stack gap={0.5}>
               <Text weight="font-bold" size="sm" className="text-brand-amber">
-                Live parsing unavailable for &ldquo;{eventName}&rdquo;
+                Live {phase === 'generation' ? 'itinerary generation' : 'parsing'} unavailable for &ldquo;{eventName}&rdquo;
               </Text>
               <Text size="xs" className="text-brand-amber/80 leading-relaxed">
-                {errorReason || 'We could not reach the live cloud extraction gateway.'} The draft is synthesized from the file name or URL, not verified against your uploaded schedule. Times, sessions and event details may be wrong. Choose whether to use this unverified draft or switch to a California sample preset.
+                {phase === 'generation'
+                  ? 'This itinerary was generated locally, not verified against your uploaded schedule. Check times, sessions and event details before exporting.'
+                  : `${errorReason || 'We could not reach the live cloud extraction gateway.'} The draft is synthesized from the file name or URL, not verified against your uploaded schedule. Times, sessions and event details may be wrong. Choose whether to use this unverified draft or switch to a California sample preset.`}
               </Text>
             </Stack>
           </Box>

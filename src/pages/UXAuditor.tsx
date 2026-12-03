@@ -274,6 +274,18 @@ function CondensedReportMatrix({ report }: { report: UXReport }) {
 
   return (
     <Stack gap={6} width="full">
+      {availableViewports.map(vp => {
+        const data = report[`findings_${vp.name.toLowerCase()}`] as ViewportAnalysis | undefined;
+        if (!data || (activeTab !== 'All' && activeTab !== vp.name)) return null;
+        return (
+          <Stack key={vp.name} gap={1}>
+            <Text size="sm">
+              {vp.name}: {data.unavailable ?? 'Audit complete'}.{data.unavailable && ` ${data.summary}`}
+            </Text>
+            {data.unavailable && <CopyPromptButton suggestion={data.summary} />}
+          </Stack>
+        );
+      })}
       {/* Viewport Tabs */}
       <Stack direction="row" align="center" gap={2} overflow="auto" paddingBottom={1} border="b">
         <Box
@@ -548,7 +560,7 @@ export default function UXAuditor() {
                   height={9}
                   radius="full"
                   surface={report.status === 'completed' ? 'success' : 'warning'}
-                  className={report.status !== 'completed' ? 'animate-pulse' : ''}
+                  className={report.status === 'processing' ? 'animate-pulse' : ''}
                   display="flex"
                   align="center"
                   justify="center"
@@ -736,7 +748,7 @@ export default function UXAuditor() {
                   <Box
                     as="button"
                     onClick={exportToGithub}
-                    disabled={activeReport.status !== 'completed' || isExportingToGithub}
+                    disabled={activeReport.status === 'processing' || isExportingToGithub}
                     display="flex"
                     align="center"
                     justify="center"

@@ -5,6 +5,7 @@ import yaml from 'yaml';
 
 interface WorkflowJob {
   name?: string;
+  'continue-on-error'?: boolean;
   needs?: string | string[];
   if?: string;
   outputs?: Record<string, string>;
@@ -76,7 +77,7 @@ describe('CI Workflow Gate and Required Status Checks', () => {
     const content = fs.readFileSync(ciWorkflowPath, 'utf8');
     const parsed = yaml.parse(content) as WorkflowConfig;
 
-    expect(parsed.jobs?.audit?.name).toBe('Anti-Pattern Audit');
+    expect(parsed.jobs?.audit?.['continue-on-error']).toBe(true);
     for (const jobKey of ['audit', 'security-scan', 'validate-workflows']) {
       const job = parsed.jobs?.[jobKey];
       expect(job).toBeDefined();

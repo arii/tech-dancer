@@ -31,6 +31,11 @@ export interface DiscoverApiResult {
   telemetry?: ServiceTelemetry;
 }
 
+export interface GenerateApiResult extends GenerateResponse {
+  source: 'live_api' | 'local' | 'fallback';
+  telemetry?: ServiceTelemetry;
+}
+
 /**
  * Executes Stage 1 Schedule Discovery against the live FastAPI server,
  * falling back seamlessly to client-side heuristic extraction if the server is offline.
@@ -154,13 +159,14 @@ export async function generateSchedule(
   eventName: string,
   baseTrace?: AgentDecisionTrace,
   isMockMode: boolean = false
-): Promise<GenerateResponse & { telemetry?: ServiceTelemetry }> {
+): Promise<GenerateApiResult> {
   const startTime = Date.now();
 
   if (isMockMode || !target) {
     const extracted = await extractScheduleFromDocument(eventName);
     const durationMs = Date.now() - startTime;
     return {
+      source: 'local',
       decisionTrace: baseTrace || extracted.decisionTrace,
       icsContent: baseTrace?.icsContent || extracted.decisionTrace.icsContent,
       telemetry: {
@@ -213,6 +219,7 @@ export async function generateSchedule(
     const data: GenerateResponse = await response.json();
     return {
       ...data,
+      source: 'live_api',
       telemetry: {
         endpoint,
         method: 'POST',
@@ -230,6 +237,7 @@ export async function generateSchedule(
     console.warn('[WCS Navigator] Live generation gateway unreachable, using fallback state:', err);
     const extracted = await extractScheduleFromDocument(eventName);
     return {
+      source: 'fallback',
       decisionTrace: baseTrace || extracted.decisionTrace,
       icsContent: baseTrace?.icsContent || extracted.decisionTrace.icsContent,
       telemetry: {
