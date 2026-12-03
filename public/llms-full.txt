@@ -32,18 +32,9 @@
 
 ## 2. DevAI & AI Software Engineering Research Portfolio
 
-### VersionTruth (`/versiontruth`)
-- **Summary**: Ground-truth API and interactive dashboard for AI code generation agents.
-- **Problem Solved**: Prevents AI models from hallucinating non-existent npm package versions or deprecated Node.js/GitHub Actions API methods.
-- **Architecture**: In-memory caching layer querying official package registries with sub-millisecond responses.
-
 ### WCS Navigator (`/wcs-navigator` & `/research/wcs-navigator-architecture`)
 - **Summary**: AI-powered convention schedule parser and custom .ics calendar generator.
 - **Architecture**: Stateless FastAPI backend utilizing Gemini 3.5 Flash. Processes unformatted HTML/PDF event schedules and user preferences into RFC 5545 compliant `.ics` calendar subscriptions.
-
-### Deployment Impact Analyzer & UX Auditor (`/ux-auditor`)
-- **Summary**: Visual regression diffing platform using Playwright and pixelmatch.
-- **Features**: Automatic viewport rendering across desktop and mobile browsers, bounding-box delta calculation, and impact severity scoring for pull requests.
 
 ### High-Scale Telemetry Ingestion ETL (`/research/wcs-scraper`)
 - **Summary**: Data pipeline converting raw competitive dance records into compressed Parquet datasets (`public/data/wcs_prelims.parquet`).

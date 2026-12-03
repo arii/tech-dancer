@@ -36,38 +36,6 @@ export interface ResearchTool {
 
 export const RESEARCH_TOOLS: ResearchTool[] = [
   {
-    id: 'versiontruth',
-    taxonomyBucket: 'live-experiments',
-    title: 'VersionTruth',
-    subtitle: 'REAL-TIME GROUND-TRUTH INTELLIGENCE',
-    description: 'The antidote to version hallucinations: real-time ground-truth intelligence for npm, Node.js, and GitHub Actions to eliminate agent dependencies and hallucination errors.',
-    category: 'DevAI Tooling',
-    status: 'Live Tool',
-    tags: ['Ground Truth', 'npm', 'Node.js', 'GitHub Actions', 'Agents'],
-    canonicalPath: '/versiontruth',
-    deepDivePath: '/research/2026-07-10-latest-version-check-skill',
-    sourceUrl: 'https://github.com/arii/tech-dancer/tree/main/api',
-    isFeatured: true,
-    image: '/assets/research/versiontruth-preview.png',
-    imageAlt: 'Screenshot of the VersionTruth dependency and version verification dashboard'
-  },
-  {
-    id: 'ux-auditor',
-    taxonomyBucket: 'live-experiments',
-    title: 'Visual Regression & UX Auditor',
-    subtitle: 'PLAYWRIGHT VISUAL REGRESSION',
-    description: 'Automated visual regression testing using Playwright and pixelmatch. Captures full-page screenshots, computes pixel-level diffs, crops bounding boxes of changed regions, and scores severity by percentage of changed pixels.',
-    category: 'Perception Debugging',
-    status: 'Live Tool',
-    tags: ['Playwright', 'Pixelmatch', 'Screenshot Diff', 'CI/CD'],
-    canonicalPath: '/ux-auditor',
-    deepDivePath: '/research/deployment-impact-analyzer',
-    sourceUrl: 'https://github.com/arii/tech-dancer/tree/main/dev-tools',
-    isFeatured: true,
-    image: '/assets/research/ux-auditor-preview.png',
-    imageAlt: 'Screenshot of the Visual Regression & UX Auditor interface comparing pixel deltas'
-  },
-  {
     id: 'wcs-navigator',
     taxonomyBucket: 'live-experiments',
     title: 'WCS Navigator',
