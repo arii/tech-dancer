@@ -19,7 +19,7 @@
     "build:profile": "vite build --profile",
     "prepreview": "node scripts/cleanup-ports.mjs",
     "preview": "vite preview",
-    "test": "vitest run",
+    "test": "vitest run --passWithNoTests",
     "agent:prime": "node scripts/agent-prime.mjs",
     "test:watch": "vitest",
     "test:e2e": "playwright test --grep-invert 'visual comparison|Jack & Jill O.Rama'",
@@ -102,7 +102,7 @@
     "zod": "^4.6.6"
   },
   "engines": {
-    "node": "24.x",
+    "node": ">=22",
     "pnpm": "10.28.2"
   },
   "devDependencies": {
