@@ -47,13 +47,14 @@ export interface Improvement {
 export interface ViewportAnalysis {
   summary: string;
   improvements: Improvement[];
+  unavailable?: 'Capture unavailable' | 'Analysis unavailable';
 }
 
 export interface UXReport {
   id: string;
   url: string;
   timestamp: number;
-  status: 'processing' | 'completed';
+  status: 'processing' | 'completed' | 'partial' | 'unavailable';
   [key: string]: string | number | ViewportAnalysis | undefined; // Allow dynamic keys like findings_mobile, image_mobile
 }
 
@@ -177,29 +178,38 @@ export function useUXAuditor() {
       }
 
       const activeViewports = VIEWPORTS.filter(vp => selectedViewports.includes(vp.name));
+      let successes = 0;
 
       for (const vp of activeViewports) {
-        let mockImg = `https://placehold.co/${vp.width}x${vp.height}/6366f1/ffffff?text=${vp.name}+Analysis+Pending`;
-        let base64DataUri = "";
+        const key = vp.name.toLowerCase();
+        let snapshot: string;
 
         try {
           const snapshotUrl = getSnapshotUrl(targetUrl, vp);
-          base64DataUri = await fetchSnapshot(snapshotUrl);
-          mockImg = base64DataUri;
+          snapshot = await fetchSnapshot(snapshotUrl);
         } catch {
-          console.error("Failed to fetch snapshot, using placeholder");
+          await updateReport(reportId, {
+            [`findings_${key}`]: {
+              unavailable: 'Capture unavailable',
+              summary: 'Capture the viewport with pnpm ux:capture and audit the image manually.',
+              improvements: [],
+            },
+          });
+          continue;
         }
 
-        const analysis = await analyzeViewport(vp, targetUrl, base64DataUri);
+        const analysis = await analyzeViewport(vp, targetUrl, snapshot);
+        if (!analysis.unavailable) successes++;
 
         await updateReport(reportId, {
-          [`findings_${vp.name.toLowerCase()}`]: analysis,
-          [`image_${vp.name.toLowerCase()}`]: mockImg
+          [`findings_${key}`]: analysis,
+          [`image_${key}`]: snapshot,
         });
       }
 
-      await updateReport(reportId, { status: 'completed' });
-      return { ...newReport, status: 'completed' } as UXReport;
+      const status = successes === 0 ? 'unavailable' : successes === activeViewports.length ? 'completed' : 'partial';
+      await updateReport(reportId, { status });
+      return { ...newReport, status };
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['ux-reports', user?.uid] });
@@ -212,7 +222,7 @@ export function useUXAuditor() {
     auditMutation.mutate(targetUrl);
   }, [auditMutation]);
 
-  const analyzeViewport = async (viewport: { name: string, width: number, height: number }, targetUrl: string, base64DataUri?: string) => {
+  const analyzeViewport = async (viewport: { name: string, width: number, height: number }, targetUrl: string, base64DataUri: string): Promise<ViewportAnalysis> => {
     const fociText = selectedFoci.join(', ');
     const systemPrompt = `You are a specialized ${viewport.name} UX engineer. Analyze ONLY the attached ${viewport.name} (${viewport.width}x${viewport.height}) viewport snapshot for ${targetUrl}.
 
@@ -297,26 +307,21 @@ Limit response to the top 3-5 highest-severity, actionable issues. Respond stric
         throw new Error("Invalid API response structure");
       }
 
-      return JSON.parse(result.candidates[0].content.parts[0].text) as ViewportAnalysis;
+      const analysis = JSON.parse(result.candidates[0].content.parts[0].text) as ViewportAnalysis | null;
+      if (typeof analysis?.summary !== 'string' || !Array.isArray(analysis.improvements) ||
+        !analysis.improvements.every(item => item && typeof item.element === 'string' &&
+          typeof item.issue === 'string' && typeof item.suggestion === 'string' &&
+          typeof item.severity === 'number' && Number.isFinite(item.severity))) {
+        throw new Error("Invalid analysis payload");
+      }
+      return { summary: analysis.summary, improvements: analysis.improvements };
     } catch (err: unknown) {
-      const errorMessage = err instanceof Error ? err.message : String(err);
       console.error("Gemini API Error:", err);
-      // Provide a populated prompt if API fails, as requested
-      const imgContext = base64DataUri
-        ? `Here is the base64 encoded snapshot:\n${base64DataUri}`
-        : `[Please attach the image from pnpm ux:capture here]`;
-
       return {
-        summary: `Analysis failed: ${errorMessage}. Manual analysis required. Copy the prompt below.`,
-        improvements: [
-          {
-            element: "Manual Audit Required",
-            issue: `The Gemini API returned an error: ${errorMessage}`,
-            suggestion: `Prompt: You are a Senior UX Auditor. Analyze the UI for ${viewport.name}. Focus on specific elements, accessibility, and visual bugs. Identify 'Cardocalypse', 'Centering Sickness', and violations of flat design principles. Provide recommendations.\n\n${imgContext}`.trim(),
-            severity: 5
-          }
-        ]
-      } as ViewportAnalysis;
+        unavailable: 'Analysis unavailable',
+        summary: `Attach the captured image and ask a reviewer to audit ${viewport.name} for layout, accessibility, and visual bugs.`,
+        improvements: [],
+      };
     }
   };
 
@@ -325,6 +330,11 @@ Limit response to the top 3-5 highest-severity, actionable issues. Respond stric
   const getMarkdown = () => {
     if (!activeReport) return "";
     let md = `# Visual UX Audit Matrix: ${activeReport.url}\n\n`;
+    for (const vp of VIEWPORTS) {
+      const data = activeReport[`findings_${vp.name.toLowerCase()}`] as ViewportAnalysis | undefined;
+      if (data) md += `- ${vp.name}: ${data.unavailable ?? 'Audit complete'}.${data.unavailable ? ` ${data.summary}` : ''}\n`;
+    }
+    md += '\n';
     md += `| Component | Viewport | Severity | Identified Issue | Structural Fix |\n`;
     md += `| --- | --- | --- | --- | --- |\n`;
 

@@ -197,7 +197,7 @@ function WCSScraperStats({ latency, totalEvents }: { latency: number | null, tot
           </Box>
           <Box display="flex" justify="between" align="center" paddingBottom={2} className="border-b border-line/20">
             <Text variant="body" size="xs" color="dim">Events Processed</Text>
-            <Text variant="mono" size="xs" color="brand" weight="font-bold">{totalEvents || '---'}</Text>
+            <Text variant="mono" size="xs" color="brand" weight="font-bold">{totalEvents ?? '---'}</Text>
           </Box>
           <Box display="flex" justify="between" align="center">
             <Text variant="body" size="xs" color="dim">Safe Access</Text>
@@ -213,6 +213,7 @@ export function WCSScraperTool() {
   const {
     filteredData,
     isLoading,
+    isUnpublished,
     isSearching,
     latency,
     error,
@@ -230,38 +231,20 @@ export function WCSScraperTool() {
   const [isMethodologyOpen, setIsMethodologyOpen] = useState(false);
 
   useEffect(() => {
-    if (!searchTerm) return;
+    if (isLoading || isUnpublished || error || !searchTerm) return;
     const timer = setTimeout(() => {
       window.gtag?.('event', 'search', { search_term: searchTerm, tool: 'wcs_scraper' });
     }, 500);
     return () => clearTimeout(timer);
-  }, [searchTerm]);
+  }, [isLoading, isUnpublished, error, searchTerm]);
 
   const handleFilterChange = useCallback((filter: 'all' | 'promoted' | 'not-promoted') => {
     setFilterPromoted(filter);
     window.gtag?.('event', 'filter_change', { filter_type: 'promotion', value: filter, tool: 'wcs_scraper' });
   }, [setFilterPromoted]);
 
-  if (error) {
-    return (
-      <Box border surface="muted" padding="card" className="border-accent/20">
-        <Stack align="center" gap={4} paddingY={10}>
-          <AlertCircle className="w-12 h-12 text-accent opacity-muted" />
-          <Stack align="center" gap={1}>
-            <Text variant="mono" size="sm" weight="font-bold" uppercase>Data Synchronisation Failed</Text>
-            <Text variant="body" size="xs" color="dim" textAlign="center">{error}</Text>
-          </Stack>
-          <Box paddingTop={4}>
-            <ActionButton variant="secondary" paddingX={6} paddingY={3} onClick={() => window.location.reload()}>
-              Retry Connection
-            </ActionButton>
-          </Box>
-        </Stack>
-      </Box>
-    );
-  }
-
-  const eventsCountFormatted = (totalEvents || 6308).toLocaleString();
+  const isAvailable = !isLoading && !isUnpublished && !error;
+  const eventsCountFormatted = isAvailable ? totalEvents.toLocaleString() : '—';
 
   return (
     <Stack gap={8}>
@@ -327,7 +310,7 @@ export function WCSScraperTool() {
                 <Text variant="mono" size="micro" weight="font-bold" uppercase color="dim">Safe Access</Text>
               </Box>
               <Box display="flex" align="center" gap={2}>
-                <StatusBadge label="OPERATIONAL" />
+                <StatusBadge label="ON HOLD" />
               </Box>
               <Text variant="body" size="micro" color="dim">Rate-limited extraction</Text>
             </Stack>
@@ -340,7 +323,7 @@ export function WCSScraperTool() {
                 <Text variant="mono" size="micro" weight="font-bold" uppercase color="dim">Verification</Text>
               </Box>
               <Text variant="mono" size="sm" weight="font-bold" color="accent">
-                ACTIVE
+                SCHEMA CHECK
               </Text>
               <Text variant="body" size="micro" color="dim">Dual Result-ID validation</Text>
             </Stack>
@@ -350,12 +333,12 @@ export function WCSScraperTool() {
             <Stack gap={2}>
               <Box display="flex" align="center" gap={2}>
                 <Clock className="w-4 h-4 text-accent shrink-0" />
-                <Text variant="mono" size="micro" weight="font-bold" uppercase color="dim">Last Sync</Text>
+                <Text variant="mono" size="micro" weight="font-bold" uppercase color="dim">Latest Event</Text>
               </Box>
               <Text variant="mono" size="sm" weight="font-bold">
-                {isLoading ? 'PENDING' : lastSync || 'RECENT'}
+                {isLoading ? 'PENDING' : isAvailable && lastSync ? lastSync : '—'}
               </Text>
-              <Text variant="body" size="micro" color="dim">Automated Parquet update</Text>
+              <Text variant="body" size="micro" color="dim">Date in the published dataset</Text>
             </Stack>
           </Box>
         </Grid>
@@ -426,7 +409,7 @@ export function WCSScraperTool() {
       </Box>
 
       {/* Prominent Search Bar & Filter Controls */}
-      <Box border surface="muted" padding="card" radius="xl">
+      {isAvailable && <Box border surface="muted" padding="card" radius="xl">
         <Stack gap={6}>
           <Box display="flex" align="center" justify="between">
             <Box display="flex" align="center" gap={3}>
@@ -473,23 +456,19 @@ export function WCSScraperTool() {
             </Stack>
           </Grid>
         </Stack>
-      </Box>
+      </Box>}
 
-      {isLoading ? (
-        <Grid cols={{ base: 1, lg: 3 }} gap={8} align="start">
-          <Stack gap={8} className="lg:col-span-2">
-            <Grid cols={{ base: 1, md: 2 }} gap={{ base: 4, md: 8 }}>
-              <Skeleton height={64} width="full" />
-              <Skeleton height={64} width="full" />
-            </Grid>
-            <Skeleton height={96} width="full" />
-          </Stack>
-          <Stack gap={8}>
-            <Skeleton height={48} width="full" />
-            <Skeleton height={32} width="full" />
-          </Stack>
-        </Grid>
-      ) : isSearching ? (
+      {error ? (
+        <Box role="alert" border surface="muted" padding="card">
+          <Text weight="font-bold">Data Synchronisation Failed</Text>
+          <Text color="dim">{error}</Text>
+          <ActionButton variant="secondary" paddingX={6} paddingY={3} onClick={() => window.location.reload()}>
+            Retry Connection
+          </ActionButton>
+        </Box>
+      ) : isUnpublished ? (
+        <Text role="status" color="dim">The scoring dataset is not published. The methodology remains available above.</Text>
+      ) : isLoading || isSearching ? (
         <Grid cols={{ base: 1, lg: 3 }} gap={8} align="start">
           <Stack gap={8} className="lg:col-span-2">
             <Grid cols={{ base: 1, md: 2 }} gap={{ base: 4, md: 8 }}>

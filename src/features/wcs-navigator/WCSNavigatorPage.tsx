@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { Box, Stack, Text } from '@/layouts/Primitives';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { SEO } from '@/components/SEO';
@@ -57,6 +57,11 @@ export const WCSNavigatorPage: React.FC = () => {
   const [step, setStep] = useState<WizardStep>('search');
   const [isMockMode, setIsMockMode] = useState<boolean>(false);
   const [isGuideOpen, setIsGuideOpen] = useState<boolean>(false);
+  const [generationReady, setGenerationReady] = useState(false);
+  const [generationFallback, setGenerationFallback] = useState(false);
+  const finishGeneration = useCallback(() => {
+    if (generationReady) setStep('results');
+  }, [generationReady]);
 
   // Selected State
   const [activeEventName, setActiveEventName] = useState<string>(CALIFORNIA_2026_EVENTS[0].name);
@@ -176,6 +181,7 @@ export const WCSNavigatorPage: React.FC = () => {
       if (genResult.telemetry) {
         setActiveTelemetry(genResult.telemetry);
       }
+      setGenerationFallback(genResult.source === 'fallback');
       return genResult.decisionTrace;
     }
 
@@ -209,6 +215,8 @@ export const WCSNavigatorPage: React.FC = () => {
       answers,
     });
 
+    setGenerationReady(false);
+    setGenerationFallback(false);
     setStep('generating');
 
     let activeTrace = await resolveActiveTrace(answers);
@@ -238,6 +246,7 @@ export const WCSNavigatorPage: React.FC = () => {
     );
 
     setDiscoveryData((prev) => ({ ...prev, visualScheduleMarkdown: markdownDoc }));
+    setGenerationReady(true);
   };
 
   const navigatorSchema = [
@@ -436,7 +445,7 @@ export const WCSNavigatorPage: React.FC = () => {
             eventName={activeEventName}
             division={activeDivision}
             role={activeRole}
-            onComplete={() => setStep('results')}
+            onComplete={finishGeneration}
           />
         )}
 
@@ -449,6 +458,15 @@ export const WCSNavigatorPage: React.FC = () => {
               onSelectPreset={handleSelectEventPreset}
               onRetryUpload={() => setStep('search')}
             />
+            {generationFallback && (
+              <GatewayFallbackBanner
+                eventName={activeEventName}
+                source="client_heuristic"
+                phase="generation"
+                onSelectPreset={handleSelectEventPreset}
+                onRetryUpload={() => setStep('search')}
+              />
+            )}
             <AgentMindTrace
               trace={decisionTrace}
               activeEventName={activeEventName}
