@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Cpu,
   FileText,
   Github,
   Search,
@@ -22,7 +21,7 @@ const ResearchAnalytics = () => {
   const baseUrl = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
-  const liveTools = tools.filter(t => ['wcs-navigator'].includes(t.id));
+  const liveTools = tools.filter(t => t.id === 'wcs-navigator');
 
   const collectionSchemas = generateCollectionPageSchema({
     name: "Laboratory & Experiments",
@@ -99,7 +98,7 @@ const ResearchAnalytics = () => {
                     <Stack gap={0} height="full">
                       <Box display="flex" justify="between" align="start" width="full" marginBottom={3}>
                         <Box width={12} height={12} surface="muted" radius="md" display="flex" align="center" justify="center">
-                          <Icon icon={tool.category.includes('DevAI') ? Cpu : Search} size="lg" color="accent" />
+                          <Icon icon={Search} size="lg" color="accent" />
                         </Box>
                       </Box>
                       <Text as="h3" variant="display" size="2xl" weight="font-black" marginBottom={2}>
