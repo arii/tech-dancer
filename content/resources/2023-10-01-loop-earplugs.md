@@ -70,3 +70,9 @@ Every pair of Loop Experience 2 earplugs includes a comprehensive accessory pack
 ### Loop Quiet for rest and recovery
 
 For sleeping at events in noisy convention hotels, consider the Loop Quiet version. They are made of soft silicone for comfort and provide even more decibel reduction to help you rest and recover.
+
+## Why I wear them
+
+loop experience is better to reduce loud noises but still hear the beat they come in a variety of different colors
+
+the quiet version of the loop earplugs are good for very loud ballrooms and sleeping with roommates

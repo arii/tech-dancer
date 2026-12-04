@@ -21,6 +21,10 @@ affiliateProvider: amazon
 
 If you are looking to convert your own shoes for ballroom or social dancing, these are the specific adhesive suede sheets I use and recommend.
 
+## Why I use these
+
+these sheets are suede stick on that i used to make my dance sneaker work for indoor settings. I haven't had to replace them. I was alwso able to use them to repair suede that fell off the heel of one of my dance sandals
+
 ### Product Overview
 
 - **Material:** Industrial-strength adhesive-backed suede.
