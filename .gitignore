@@ -84,7 +84,7 @@ scratch_*/
 gbp-upload-assets/
 nandatown/
 
-# Python / ETL
+# Python
 **/__pycache__/
 *.py[cod]
 *$py.class
@@ -96,8 +96,6 @@ ENV/
 .mypy_cache/
 .pytest_cache/
 .ruff_cache/
-etl/data/*
-!etl/data/event_queue.json
 *.parquet
 
 # Package Manager Lockfiles

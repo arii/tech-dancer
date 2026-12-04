@@ -21,18 +21,12 @@ import type { ResearchTool } from '@/config/research-tools';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 
 // Lazy load tool components to help with bundle size
-const BlogDrafter = lazy(lazyWithRetry(() => import('@/features/lab/BlogDrafter').then(m => ({ default: m.BlogDrafter }))));
-const WCSScraperTool = lazy(lazyWithRetry(() => import('./components/WCSScraperTool').then(m => ({ default: m.WCSScraperTool }))));
 const GitOpsReviewerTool = lazy(lazyWithRetry(() => import('./components/GitOpsReviewerTool').then(m => ({ default: m.GitOpsReviewerTool }))));
 const DeploymentImpactAnalyzerTool = lazy(lazyWithRetry(() => import('./components/DeploymentImpactAnalyzerTool').then(m => ({ default: m.DeploymentImpactAnalyzerTool }))));
-const EcommerceAutomationTool = lazy(lazyWithRetry(() => import('./components/EcommerceAutomationTool').then(m => ({ default: m.EcommerceAutomationTool }))));
 
 const TOOL_REGISTRY: Record<string, ComponentType> = {
-  'blog-drafter': BlogDrafter,
-  'wcs-scraper': WCSScraperTool,
   'gitops-pr-reviewer': GitOpsReviewerTool,
   'deployment-impact-analyzer': DeploymentImpactAnalyzerTool,
-  'ecommerce-automation': EcommerceAutomationTool,
 };
 
 interface ResearchToolContentProps {

@@ -51,35 +51,6 @@ export const RESEARCH_TOOLS: ResearchTool[] = [
     imageAlt: 'Screenshot of the WCS Navigator interactive schedule explorer and persona presets'
   },
   {
-    id: 'blog-drafter',
-    taxonomyBucket: 'live-experiments',
-    title: 'AI Blog Drafter',
-    subtitle: 'HUMAN-IN-THE-LOOP CONTENT ENGINE',
-    description: 'A prompt engineering platform designed for brand-consistent content generation. It combines RAG over existing blog posts with a human-in-the-loop workflow to maintain editorial quality.',
-    category: 'Content Tools',
-    status: 'Live Tool',
-    tags: ['LLM', 'RAG', 'Content Generation', 'Productivity'],
-    canonicalPath: '/research/blog-drafter',
-    isFeatured: true,
-    image: '/assets/research/blog-drafter-preview.png',
-    imageAlt: 'Screenshot of the AI Blog Drafter prompt workspace and article generator'
-  },
-  {
-    id: 'wcs-scraper',
-    taxonomyBucket: 'live-experiments',
-    title: 'High-Scale Telemetry Ingestion ETL',
-    subtitle: 'SCRAPER-TO-PARQUET PIPELINE (ON HOLD)',
-    description: 'A data engineering showcase for DevAI systems, transforming raw competitive dance records into compressed Parquet formats. Automated ETL workflows and Git LFS data storage are currently on hold.',
-    category: 'Data Engineering',
-    status: 'On Hold',
-    tags: ['ETL', 'Apache Parquet', 'Scraping', 'Data Pipelines'],
-    canonicalPath: '/research/wcs-scraper',
-    deepDivePath: '/research/wcs-scraper-initial-sync',
-    isFeatured: false,
-    image: '/assets/research/wcs-scraper-preview.png',
-    imageAlt: 'Screenshot of the WCS-Scraper telemetry ETL pipeline dashboard and ingestion log viewer'
-  },
-  {
     id: 'gitops-pr-reviewer',
     taxonomyBucket: 'migrated',
     title: 'GitOps Code Review Agent',
@@ -91,19 +62,6 @@ export const RESEARCH_TOOLS: ResearchTool[] = [
     canonicalPath: '/research/gitops-pr-reviewer',
     migratedUrl: 'https://arii.github.io',
     sourceUrl: 'https://github.com/arii/tech-dancer/tree/main/dev-tools'
-  },
-  {
-    id: 'ecommerce-automation',
-    taxonomyBucket: 'e-commerce',
-    title: 'Ecommerce Automation Experiments',
-    subtitle: 'Printful & Merch Pipeline',
-    description: 'Automated merch operations including programmatic design generation, Printful API storefront sync, and incoming Amazon affiliate integration workflows.',
-    category: 'Business Automation',
-    status: 'In Progress',
-    tags: ['Printful API', 'Image Gen', 'Amazon Sync', 'Workflow'],
-    canonicalPath: '/research/ecommerce-automation',
-    image: '/assets/research/ecommerce-automation-preview.webp',
-    imageAlt: 'Screenshot of the Ecommerce Automation pipeline and metadata QA interface'
   },
   // Migrated Flagship Tools (Preserved for route resolution & graceful SEO fallbacks)
   {

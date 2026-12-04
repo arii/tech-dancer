@@ -25,7 +25,6 @@
     "dependency-cruiser",
     "fallow",
     "@google/genai",
-    "@langchain/google-genai",
     "@vercel/node"
   ],
   "duplicates": {

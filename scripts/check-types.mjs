@@ -69,7 +69,7 @@ function runTsc(project) {
  */
 function stripAbsPaths(msg) {
   return msg.replace(
-    /'[^']*\/((?:src|scripts|tests|node_modules|public|etl)\/[^']*|tsconfig[^']*)'/g,
+    /'[^']*\/((?:src|scripts|tests|node_modules|public)\/[^']*|tsconfig[^']*)'/g,
     "'$1'"
   );
 }
