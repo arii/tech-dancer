@@ -50,8 +50,6 @@
       "src/components/ui/ResponsiveDiagram.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
       "src/components/ui/ResponsiveDiagram.tsx|TS7016|Could not find a declaration file for module 'react-dom'. 'node_modules/react-dom/index.js' implicitly has an 'any' type.",
       "src/components/ui/ScrollToTopButton.tsx|TS2322|Type '{ children: Element; as: ForwardRefComponent<HTMLButtonElement, HTMLMotionProps<\"button\">>; onClick: () => void; ... 13 more ...; \"data-testid\": string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
-      "src/features/home/GearShelf.tsx|TS2339|Property 'imageText' does not exist on type '{ label: string; image: string; href: string; }'.",
-      "src/features/home/GearShelf.tsx|TS2339|Property 'imageText' does not exist on type '{ label: string; image: string; href: string; }'.",
       "src/features/journal/components/BlogPostDetail.tsx|TS18048|'p.tags' is possibly 'undefined'.",
       "src/features/journal/components/BlogPostDetail.tsx|TS18048|'post.tags' is possibly 'undefined'.",
       "src/features/journal/useBlog.ts|TS2345|Argument of type 'ViewMode' is not assignable to parameter of type '\"card\"'.",
