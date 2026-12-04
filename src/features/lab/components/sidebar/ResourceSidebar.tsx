@@ -8,7 +8,7 @@ import { MERCH_PRODUCTS } from '@/data/merch';
 interface ResourceSidebarProps {
   slug?: string;
   affiliateIds?: string[];
-  affiliateLink?: string; // For manual entry in BlogDrafter
+  affiliateLink?: string;
   shopUrl?: string;
   provider?: string;
   specs?: Record<string, string>;

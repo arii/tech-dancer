@@ -1,6 +1,6 @@
 # Affiliate Tooling Documentation
 
-The Affiliate Tooling (Blog Drafter extension) automates the creation of Amazon affiliate items, ensuring consistent URLs, image validation, and seamless PR creation.
+The Affiliate Tooling automates the creation of Amazon affiliate items, ensuring consistent URLs, image validation, and PR creation.
 
 ## 🧠 Safety First: Dry-Run by Default
 

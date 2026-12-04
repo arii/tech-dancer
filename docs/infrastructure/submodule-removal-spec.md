@@ -89,7 +89,6 @@ paths:
 # After:
 paths:
   - 'src/**'
-  - 'etl/**'
   - 'package.json'
   - 'pnpm-lock.yaml'
 ```

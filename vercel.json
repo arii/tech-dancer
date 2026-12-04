@@ -36,6 +36,11 @@
       "permanent": true
     },
     {
+      "source": "/research/blog-drafter",
+      "destination": "/research",
+      "permanent": true
+    },
+    {
       "source": "/ai-council",
       "destination": "/research",
       "permanent": true

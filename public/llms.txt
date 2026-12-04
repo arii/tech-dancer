@@ -16,7 +16,6 @@
 
 ## AI Engineering & DevAI Research Tools
 - [WCS Navigator](https://boomtick.blog/wcs-navigator): Stateless AI schedule engine utilizing Gemini 3.5 Flash to generate personalized RFC 5545 calendar files for WCS conventions.
-- [High-Scale Telemetry Ingestion ETL](https://boomtick.blog/research/wcs-scraper): Data engineering pipeline transforming competitive dance telemetry into Parquet formats for analytical queries.
 
 ## About the Author
 - [About Ariel Anders, PhD](https://boomtick.blog/about): Background in MIT AI Lab robotics, computer vision, and competitive West Coast Swing dancing.
