@@ -9,14 +9,12 @@ When a CI check fails, do not immediately run the full test suite. Instead:
 1.  **Extract failure details**: Use the `extract_failing_info` helper (via `td agent plan-review --pr <PR>`) or manually search for error patterns:
     - **TypeScript**: `error TS\d+: <message>`
     - **Playwright**: `\d+\) [<project>] › <file>:<line>:<col> › <test_name>`
-    - **Vitest**: `FAIL  <file>` followed by `❯ <file>:<line>:<col>`
 
    Agents should aim to represent failures in the [Structured CI Failure Format](ci-failure.schema.json) for consistent reasoning.
 
 2.  **Identify the scope**: Determine if the failure is in:
     - **Linting**: Run `pnpm run lint`.
     - **Type checking**: Run `pnpm run type-check`.
-    - **Unit tests**: Run `pnpm run test` or `pnpm run test -- <file_pattern>`.
     - **E2E tests**: Run `pnpm run test:e2e` (see below for targeted runs).
 
 ## 2. Targeted E2E Testing (Playwright)

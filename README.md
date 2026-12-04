@@ -30,7 +30,6 @@ Important optional settings:
 ```bash
 pnpm build
 pnpm preview
-pnpm test
 pnpm type-check
 pnpm lint
 ```
@@ -46,7 +45,7 @@ pnpm setup:playwright
 pnpm test:e2e
 ```
 
-Use `pnpm test:e2e:targeted` when you need the unfiltered Playwright suite. See `package.json` for the exact commands and default exclusions. CI configuration lives in `.github/workflows/`; it adds security, audit and workflow checks beyond the local unit tests.
+Use `pnpm test:e2e:targeted` when you need the unfiltered Playwright suite. See `package.json` for the exact commands and default exclusions. CI configuration lives in `.github/workflows/`; it adds security, audit and workflow checks beyond the functional integration suite.
 
 ## Optional developer automation
 
@@ -61,6 +60,11 @@ td preflight
 See the [Boomtick onboarding guide](https://github.com/arii/boomtick/blob/main/docs/onboarding.md) for supported runtime requirements and the separate `@arii/boomtick-mcp` server. This repository's `setup-agent.sh` installs the CLI, registers MCP integrations, runs `td doctor` and primes repository context; review it before running because it changes the local automation environment.
 
 ## Documentation
+
+- Manual UX capture: `pnpm ux:capture <url> [mobile|tablet|desktop]` writes screenshots to `public/ux-audits/`.
+- Manual Navigator PDF export: `bash scripts/generate_all_code_and_docs_pdfs.sh` writes code and documentation PDFs to `pdf_docs/`. It requires Enscript, Ghostscript and the Python PDF tools.
+- Manual LinkedIn preview: after building the site, run `pnpm exec tsx scripts/record-linkedin-preview.ts` with Chromium and FFmpeg installed. It writes the video to `artifacts/video/`.
+- Manual gear image staging: `bash scripts/download-amazon-gear-images.sh` downloads missing images from `scripts/amazon-image-map.tsv`. See [affiliate tooling](docs/affiliate-tooling.md) for sourcing rules.
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): contribution notes. References to the former `boomtick-pkg` layout belong to the standalone repository, not this checkout.
 - [AGENTS.md](AGENTS.md): project coding conventions and runtime notes.

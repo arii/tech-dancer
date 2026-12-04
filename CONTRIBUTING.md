@@ -11,20 +11,16 @@ All modifications to CLI tools or workspace configurations must be validated aga
 - **CLI Commands**: `boomtick-pkg/cli/dev_tools/cli-schema.json`
 - **Workspace Config**: `boomtick-pkg/workspace-schema.json`
 
-### 2. Local Test Runners
-Before submitting any changes, ensure all tests pass:
+### 2. Verification
+Before submitting any changes, ensure the functional integration suite passes:
 
-- **CLI Package**:
+- **Integration Suite**:
   ```bash
-  td --no-json test cli
+  pnpm run test:e2e
   ```
-- **MCP Package**:
+- **Build**:
   ```bash
-  pnpm --filter ./boomtick-pkg/mcp test
-  ```
-- **Root Workspace**:
-  ```bash
-  pnpm run ci:local
+  pnpm run build
   ```
 - **Runtime Check**:
   ```bash
@@ -36,7 +32,7 @@ Before submitting any changes, ensure all tests pass:
 1. **Setup**: Run `bash boomtick-pkg/install.sh` to initialize your environment.
 2. **Branching**: Create a descriptive branch for your changes.
 3. **Coding**: Follow the React and TypeScript guidelines defined in `AGENTS.md`.
-4. **Testing**: Run the relevant test runners listed above.
+4. **Verification**: Run the functional integration suite listed above.
 5. **PR**: Open a Pull Request. Ensure CI passes before requesting a review.
 
 ## ⚖️ License

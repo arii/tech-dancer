@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 import { getVisualTestMasks } from './utils/playwright-helpers';
 
 const tools = [
-  { name: 'UX Auditor', path: 'ux-auditor' },
   { name: 'Blog Drafter', path: 'research/blog-drafter' },
   { name: 'WCS Scraper', path: 'research/wcs-scraper' },
   { name: 'WCS Navigator', path: 'research/wcs-navigator' },
@@ -23,9 +22,7 @@ test.describe('Research Tools Mobile UX', () => {
       await page.waitForLoadState('domcontentloaded');
 
       // Wait for lazy components based on tool path using robust locators with generous timeouts
-      if (tool.path.includes('ux-auditor')) {
-        await page.getByLabel(/URL to audit/i).first().waitFor({ state: 'visible', timeout: 45000 });
-      } else if (tool.path.includes('blog-drafter')) {
+      if (tool.path.includes('blog-drafter')) {
         await page.getByText(/CONTENT PIPELINE/i).first().waitFor({ state: 'visible', timeout: 45000 });
       } else if (tool.path.includes('wcs-navigator')) {
         await page.getByRole('combobox').first().waitFor({ state: 'visible', timeout: 45000 });

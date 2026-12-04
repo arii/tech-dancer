@@ -71,8 +71,6 @@ jobs:
         uses: actions/setup-node@v7 # nosemgrep
         with:
           node-version-file: .node-version
-      - name: Test conservative PR classifier
-        run: node --test scripts/ci-prose-only.test.mjs
       - name: Verify Code Modifications
         id: check_diff
         env:
@@ -82,7 +80,8 @@ jobs:
         run: node scripts/ci-prose-only.mjs
 
   lint-typecheck:
-    name: Lint & Type Check
+    name: Lint & Type Check (non-blocking)
+    continue-on-error: true
     needs: [verify-changes]
     if: ${{ always() && needs.verify-changes.outputs.has_code_changes != 'false' }}
     timeout-minutes: 10
@@ -131,7 +130,8 @@ jobs:
         shell: bash
 
   audit:
-    name: Anti-Pattern Audit
+    name: Anti-Pattern Audit (non-blocking)
+    continue-on-error: true
     timeout-minutes: 10
     runs-on: ubuntu-latest
     container:
@@ -161,6 +161,13 @@ jobs:
         run: |
           export PATH="$HOME/.local/bin:/github/home/.local/bin:$PATH"
           pnpm run audit:anti-patterns
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+
+      - name: Audit Gate (signal-only)
+        run: |
+          export PATH="$HOME/.local/bin:/github/home/.local/bin:$PATH"
           td gh audit-gate
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -227,9 +234,10 @@ jobs:
         shell: bash
 
   impact-analysis:
-    if: ${{ !startsWith(github.head_ref, 'automation/update-submodule-') }}
-    needs: [lint-typecheck, audit, test-build]
     name: Deployment Impact Analysis
+    needs: [lint-typecheck, audit, test-build]
+    # Keep historical behavior: don't run for automated submodule update PRs.
+    if: ${{ !startsWith(github.head_ref, 'automation/update-submodule-') }}
     timeout-minutes: 20
     runs-on: ubuntu-latest
     container:

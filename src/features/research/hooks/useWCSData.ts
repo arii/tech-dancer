@@ -18,6 +18,7 @@ export interface WCSRecord {
 export function useWCSData() {
   const [data, setData] = useState<WCSRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isUnpublished, setIsUnpublished] = useState(false);
   const [latency, setLatency] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useSearchParam('search');
@@ -36,14 +37,14 @@ export function useWCSData() {
 
   // Debounce local search input changes by 300ms before updating searchTerm & URL
   useEffect(() => {
-    if (searchInput === searchTerm) return;
+    if (isLoading || isUnpublished || error || searchInput === searchTerm) return;
 
     const timer = setTimeout(() => {
       setSearchTerm(searchInput);
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [searchInput, searchTerm, setSearchTerm]);
+  }, [isLoading, isUnpublished, error, searchInput, searchTerm, setSearchTerm]);
 
   useEffect(() => {
     const loadData = async () => {
@@ -63,10 +64,7 @@ export function useWCSData() {
           // Attempt 2: Full Fetch Fallback
           const res = await fetch(parquetUrl);
           if (res.status === 404) {
-            // Dataset has been decommissioned / placed on hold
-            setData([]);
-            setLatency(performance.now() - startTime);
-            setIsLoading(false);
+            setIsUnpublished(true);
             return;
           }
           if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`, { cause: lazyErr });
@@ -87,18 +85,10 @@ export function useWCSData() {
 
         setData(formattedObjects as unknown as WCSRecord[]);
         setLatency(performance.now() - startTime);
-        setIsLoading(false);
       } catch (err) {
-        // If file not found or network fetch failed, treat as decommissioned/on hold gracefully
-        const isNotFound = err instanceof Error && (err.message.includes('404') || err.message.includes('Failed to fetch'));
-        if (isNotFound) {
-          setData([]);
-          setLatency(performance.now() - startTime);
-          setIsLoading(false);
-          return;
-        }
         console.warn("Failed to load WCS data:", err);
         setError("Failed to load dataset. Please ensure the data source is available.");
+      } finally {
         setIsLoading(false);
       }
     };
@@ -174,7 +164,8 @@ export function useWCSData() {
       if (!r.event_date) return latest;
       const parts1 = r.event_date.split('/');
       const parts2 = latest.split('/');
-      if (parts1.length < 3 || parts2.length < 3) return latest;
+      if (parts1.length < 3) return latest;
+      if (!latest) return r.event_date;
       
       const [m1, d1] = [Number(parts1[0]), Number(parts1[1])];
       const y1 = Number(parts1.length > 3 ? parts1[3] : parts1[2]);
@@ -185,7 +176,7 @@ export function useWCSData() {
       const date1 = new Date(y1, m1 - 1, d1);
       const date2 = new Date(y2, m2 - 1, d2);
       return date1 > date2 ? r.event_date : latest;
-    }, '01/01/2023');
+    }, '');
 
     return {
       filteredData: filteredResults,
@@ -200,6 +191,7 @@ export function useWCSData() {
     data,
     filteredData,
     isLoading,
+    isUnpublished,
     isSearching,
     latency,
     searchTerm,

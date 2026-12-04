@@ -206,8 +206,8 @@ jobs:
             ./manage-previews.sh ../open_prs.txt
             rm ./manage-previews.sh
 
-            # Use the latest dashboard UI from the current deployment
-            cp ../dist-assets/previews/index.html previews/index.html
+            # The previews dashboard no longer ships (c6671b674a); drop its stale copy
+            rm -f previews/index.html previews/dashboard.js
 
             # 6. Commit and Push
             git config user.name "github-actions[bot]"
@@ -245,7 +245,6 @@ jobs:
             const branchName = context.ref.replace('refs/heads/', '');
             const baseUrl = `https://${owner}.github.io/${repo}/`;
             const previewUrl = branchName === 'main' ? baseUrl : `https://${owner}.github.io/${repo}/${branchName}/`;
-            const dashboardUrl = `https://${owner}.github.io/${repo}/previews/index.html`;
             const markerUrl = branchName === 'main'
               ? `${baseUrl}.deploy.json`
               : `${baseUrl}${branchName}/.deploy.json`;
@@ -262,8 +261,7 @@ jobs:
               .addTable([
                 ['Site', 'URL'],
                 ['Main Site', `<a href="${baseUrl}">${baseUrl}</a>`],
-                ['Preview URL', `<a href="${previewUrl}">${previewUrl}</a>`],
-                ['Preview Dashboard', `<a href="${dashboardUrl}">${dashboardUrl}</a>`]
+                ['Preview URL', `<a href="${previewUrl}">${previewUrl}</a>`]
               ])
               .addRaw(`**Last updated:** ${pstTime} PST`)
               .write();
@@ -290,7 +288,6 @@ jobs:
                 '',
                 statusLine,
                 `- **Preview URL:** ${previewUrl}`,
-                `- **Preview Dashboard:** ${dashboardUrl}`,
                 `- **Commit SHA:** \`${process.env.GITHUB_SHA.slice(0, 7)}\``,
                 `- **Marker File:** [verify here](${markerUrl})`,
                 '',

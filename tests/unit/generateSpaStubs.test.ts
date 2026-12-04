@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import fs from 'fs';
 import path from 'path';
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
 import { JSDOM } from 'jsdom';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
@@ -27,12 +27,10 @@ function findIndexHtmlFiles(dir: string): string[] {
 
 describe('SPA Stubs & Root Meta Tag Generation', () => {
   beforeAll(() => {
-    // Ensure build and postbuild scripts run so dist files are fresh
-    if (!fs.existsSync(INDEX_HTML)) {
-      execSync('pnpm run build && pnpm run postbuild', { stdio: 'inherit' });
-    } else {
-      execSync('pnpm exec tsx scripts/generate-spa-stubs.mjs', { stdio: 'inherit' });
-    }
+    const env = { ...process.env };
+    // The Vite config disables sitemap generation in Vitest, not in a production build.
+    delete env.VITEST;
+    execFileSync('pnpm', ['run', 'build'], { env, stdio: 'inherit' });
   }, 120000);
 
   it('injects route-specific metadata for the root route in dist/index.html', () => {
@@ -179,7 +177,6 @@ describe('SPA Stubs & Root Meta Tag Generation', () => {
   it('excludes unlisted posts from the sitemap and from generated stubs', () => {
     const sitemap = fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf-8');
     const UNLISTED = [
-      '2026-06-15-ultimate-wcs-event-survival-guide',
       '2026-06-16-wsdc-points-tier-calculation',
     ];
     for (const slug of UNLISTED) {

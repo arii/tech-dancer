@@ -3,31 +3,36 @@ import { useRouteError, isRouteErrorResponse, useNavigate } from 'react-router-d
 import { Box, Stack, Text } from '@/layouts/Primitives';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { isChunkLoadError, handleChunkLoadError } from '@/lib/lazyWithRetry';
+import { reportError } from '@/utils/telemetry';
+
+const describeRouteData = (data: unknown): string => {
+  if (typeof data === 'string') return data;
+  try {
+    return JSON.stringify(data, null, 2) ?? '';
+  } catch {
+    return 'Route error data could not be displayed.';
+  }
+};
 
 export function GlobalErrorBoundary() {
   const error = useRouteError();
   const navigate = useNavigate();
+  const routeError = isRouteErrorResponse(error) ? error : null;
+  const exception = error instanceof Error ? error : null;
+  const message = routeError
+    ? `${routeError.status} ${routeError.statusText}`
+    : exception?.message || (typeof error === 'string' ? error : 'An unexpected error occurred.');
 
   useEffect(() => {
-    if (isChunkLoadError(error)) {
-      handleChunkLoadError(error);
+    reportError({ message, type: 'react-error', stack: exception?.stack });
+    if (isChunkLoadError(exception ?? message)) {
+      handleChunkLoadError(exception ?? message);
     }
-  }, [error]);
+  }, [error, exception, message]);
 
-  let errorMessage = 'An unexpected error occurred.';
-  let errorDetail = '';
-
-  if (isRouteErrorResponse(error)) {
-    errorMessage = `${error.status} ${error.statusText}`;
-    errorDetail = error.data?.message || error.data || '';
-  } else if (error instanceof Error) {
-    errorMessage = error.message;
-    errorDetail = error.stack || '';
-  } else if (typeof error === 'string') {
-    errorMessage = error;
-  }
-
-  const isProduction = import.meta.env.PROD;
+  const errorDetail = import.meta.env.DEV
+    ? routeError ? describeRouteData(routeError.data) : exception?.stack
+    : '';
 
   return (
     <Stack
@@ -59,7 +64,7 @@ export function GlobalErrorBoundary() {
           </Text>
         </Stack>
 
-        <Box
+        {import.meta.env.DEV && <Box
           padding={4}
           radius="md"
           surface="sunken"
@@ -71,9 +76,9 @@ export function GlobalErrorBoundary() {
           className="border-line/50"
         >
           <Text weight="bold" color="error" marginBottom={2} display="block">
-            {errorMessage}
+            {message}
           </Text>
-          {!isProduction && errorDetail && (
+          {errorDetail && (
             <Text
               as="pre"
               size="xs"
@@ -82,7 +87,7 @@ export function GlobalErrorBoundary() {
               {errorDetail}
             </Text>
           )}
-        </Box>
+        </Box>}
 
         <Stack direction="row" gap={4}>
           <ActionButton

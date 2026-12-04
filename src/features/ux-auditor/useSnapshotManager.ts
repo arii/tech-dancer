@@ -33,9 +33,14 @@ export function useSnapshotManager() {
     const res = await fetch(url);
     if (!res.ok) throw new Error('Failed to fetch snapshot');
     const blob = await res.blob();
-    return new Promise<string>((resolve) => {
+    if (!blob.size || !/^image\/[a-z]+$/.test(blob.type)) throw new Error('Invalid snapshot image');
+    return new Promise<string>((resolve, reject) => {
       const reader = new FileReader();
-      reader.onloadend = () => resolve(reader.result as string);
+      reader.onload = () => {
+        if (typeof reader.result === 'string') resolve(reader.result);
+        else reject(new Error('Invalid snapshot data'));
+      };
+      reader.onerror = () => reject(reader.error);
       reader.readAsDataURL(blob);
     });
   };

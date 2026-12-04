@@ -1,4 +1,5 @@
-import { Home, BookOpen, Database, User, Tag, ShieldCheck, Shirt, Laugh, Compass, Briefcase } from 'lucide-react';
+import { redirect } from 'react-router-dom';
+import { Home, BookOpen, Database, User, Tag, Shirt, Laugh, Compass, Briefcase } from 'lucide-react';
 import { RouteConfig } from '@/lib/types/routes';
 
 import { LucideIcon } from 'lucide-react';
@@ -121,54 +122,23 @@ export const routes: RouteConfig[] = [
   },
   {
     path: '/research/wcs-navigator',
-    lazy: lazyWithRetry(() => import('@/pages/WCSNavigator').then(m => ({ Component: m.default }))),
+    loader: () => redirect('/wcs-navigator'),
     label: 'WCS Navigator',
     icon: Compass,
     skeleton: 'grid',
     isTopNav: false,
-    sitemap: true
+    sitemap: false
   },
   {
     path: '/wcs-navigator',
     lazy: lazyWithRetry(() => import('@/pages/WCSNavigator').then(m => ({ Component: m.default }))),
     skeleton: 'grid',
-    sitemap: false
+    sitemap: true
   },
   {
     path: '/research/:id',
     lazy: lazyWithRetry(() => import('@/pages/ResearchDetail').then(m => ({ Component: m.default }))),
     skeleton: 'post'
-  },
-  {
-    path: '/versiontruth',
-    lazy: lazyWithRetry(() => import('@/pages/VersionTruth').then(m => ({ Component: m.default }))),
-    label: 'VersionTruth',
-    icon: ShieldCheck,
-    skeleton: 'simple',
-    sitemap: false
-  },
-  {
-    path: '/ux-auditor',
-    lazy: lazyWithRetry(() => import('@/pages/UXAuditor').then(m => ({ Component: m.default }))),
-    skeleton: 'grid',
-    sitemap: false
-  },
-  {
-    path: '/preview',
-    lazy: lazyWithRetry(() => import('@/pages/ComponentPreview').then(m => ({ Component: m.default }))),
-    skeleton: 'grid',
-    sitemap: false
-  },
-  {
-    path: '/previews',
-    Component: () => {
-      const base = import.meta.env.BASE_URL || '/';
-      const cleanBase = base.endsWith('/') ? base : base + '/';
-      window.location.replace(cleanBase + 'previews/index.html');
-      return null;
-    },
-    sitemap: false,
-    stub: false
   },
   {
     path: '*',

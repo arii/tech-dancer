@@ -1,4 +1,31 @@
 import { test, expect } from '@playwright/test';
+import { MOCK_EVENT_RESULTS } from '../../src/features/wcs-navigator/data/mockResults';
+
+for (const scenario of ['discovery fallback', 'generation fallback', 'live generation'] as const) {
+  test(`labels the custom itinerary: ${scenario}`, async ({ page }) => {
+    const mock = MOCK_EVENT_RESULTS['south-bay-dance-fling-2026'];
+    await page.route('**/api/v1/discover', route => scenario === 'discovery fallback'
+      ? route.fulfill({ status: 503 })
+      : route.fulfill({ json: mock.discovery }));
+    await page.route('**/api/v1/generate', route => scenario === 'generation fallback'
+      ? route.fulfill({ status: 503 })
+      : route.fulfill({ json: { decisionTrace: mock.decisionTrace, icsContent: mock.decisionTrace.icsContent } }));
+
+    await page.goto('./wcs-navigator');
+    const search = page.getByRole('combobox', { name: /paste PDF URL/i });
+    await search.fill('https://example.org/schedule.pdf');
+    await search.press('Enter');
+    if (scenario === 'discovery fallback') {
+      await page.getByRole('button', { name: /use unverified synthesized draft/i }).click();
+    }
+    await page.getByRole('button', { name: /skip all & generate/i }).click();
+    await expect(page.getByRole('button', { name: /add to calendar/i })).toBeVisible({ timeout: 15_000 });
+    const discovery = page.getByText(/live parsing unavailable/i);
+    const generation = page.getByText(/live itinerary generation unavailable/i);
+    await (scenario === 'discovery fallback' ? expect(discovery).toBeVisible() : expect(discovery).toHaveCount(0));
+    await (scenario === 'generation fallback' ? expect(generation).toBeVisible() : expect(generation).toHaveCount(0));
+  });
+}
 
 const MOBILE_VIEWPORTS = [
   { name: 'iPhone SE (375px)', viewport: { width: 375, height: 667 } },

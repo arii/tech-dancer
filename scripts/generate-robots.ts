@@ -6,7 +6,6 @@ const hostname = APP_URL.replace(/\/$/, '');
 
 const robotsContent = `User-agent: *
 Allow: /
-Disallow: /previews/
 Disallow: /404.html
 
 Sitemap: ${hostname}/sitemap.xml

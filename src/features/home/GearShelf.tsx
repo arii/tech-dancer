@@ -4,7 +4,14 @@ import { Box, Text, Grid } from '@/layouts/Primitives';
 import { CategoryPlaceholder } from '@/components/ui/CategoryPlaceholder';
 import { ASSET_PREFIX } from '@/config/constants';
 
-const PICKS = [
+interface GearPick {
+  label: string;
+  image?: string;
+  imageText?: string;
+  href: string;
+}
+
+const PICKS: GearPick[] = [
   { label: 'Earplugs', image: '/images/gear/sketches/loop-earplugs.webp', href: '/gear/2023-10-01-loop-earplugs' },
   { label: 'Steamer', image: '/images/gear/sketches/travel-steamer.webp', href: '/gear/2023-11-01-travel-steamer' },
   { label: 'Portable Speaker', image: '/images/gear/sketches/ue-wonderboom.webp', href: '/gear/2024-01-01-portable-speaker' },
@@ -36,14 +43,29 @@ export function GearShelf() {
         Small things I pack now without thinking.
       </Text>
 
-      {/* Desktop: square image tile grid — visual shelf, not list cards */}
+      {/* One render for all viewports: horizontal snap-scroll shelf on
+          mobile, 3-column grid on desktop. Each pick (and its image) is
+          in the DOM exactly once. */}
       <Grid
-        display={{ base: "none", lg: "grid" }}
+        display={{ base: "flex", lg: "grid" }}
         cols={{ lg: 3 }}
-        gap={{ lg: 4 }}
+        gap={{ base: 3, lg: 4 }}
+        width="full"
+        maxWidth="full"
+        overflowX="auto"
+        overscroll="x-contain"
+        paddingBottom={{ base: 3, lg: 0 }}
+        paddingRight={{ base: 4, lg: 0 }}
+        noScrollbar
+        className="scroll-mask-fade snap-x snap-mandatory lg:snap-none lg:[mask-image:none] lg:[-webkit-mask-image:none]"
       >
         {PICKS.map(({ label, image, imageText, href }) => (
-          <Box key={label} as={NavLink} to={href} className="group">
+          <Box
+            key={label}
+            as={NavLink}
+            to={href}
+            className="group w-28 shrink-0 min-w-0 snap-start lg:w-auto"
+          >
             <Box
               radius="lg"
               overflow="hidden"
@@ -69,65 +91,17 @@ export function GearShelf() {
             </Box>
             <Text
               variant="body"
-              size="sm"
+              size={{ base: "xs", lg: "sm" }}
               weight="font-bold"
-              marginTop={2}
+              marginTop={{ base: 1.5, lg: 2 }}
               hoverColor="accent"
+              className="text-center lg:text-left"
             >
               {label}
             </Text>
           </Box>
         ))}
       </Grid>
-
-      {/* Mobile: horizontal scroll of compact tiles — fade mask signals
-          scrollability; snap keeps resting positions on full tiles. */}
-      <Box
-        display={{ base: "flex", lg: "none" }}
-        gap={3}
-        width="full"
-        maxWidth="full"
-        overflowX="auto"
-        overscroll="x-contain"
-        paddingBottom={3}
-        paddingRight={4}
-        noScrollbar
-        className="scroll-mask-fade snap-x snap-mandatory"
-      >
-        {PICKS.map(({ label, image, imageText, href }) => (
-          <Box
-            key={`mobile-${label}`}
-            as={NavLink}
-            to={href}
-            className="group w-28 shrink-0 min-w-0 snap-start"
-          >
-            <Box radius="lg" overflow="hidden" border display="flex" align="center" justify="center" className="aspect-square bg-surface-alt transition-all group-hover:border-accent/40">
-              {image ? (
-                <img
-                  src={`${ASSET_PREFIX}${image}`}
-                  alt={`${label} preview`}
-                  className="block h-full w-full max-w-full object-cover"
-                />
-              ) : imageText ? (
-                <Text variant="body" size="xs" weight="font-bold" className="text-center">
-                  [{imageText}]
-                </Text>
-              ) : (
-                <CategoryPlaceholder category="gear" size="sm" />
-              )}
-            </Box>
-            <Text
-              variant="body"
-              size="xs"
-              weight="font-bold"
-              marginTop={1.5}
-              textAlign="center"
-            >
-              {label}
-            </Text>
-          </Box>
-        ))}
-      </Box>
     </Box>
   );
 }
