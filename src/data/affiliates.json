@@ -685,6 +685,33 @@
     "image": "/images/gear/amazon/glitter-freckles.jpg",
     "imageMode": "contain"
   },
+  "dobreva-bra": {
+    "id": "dobreva-bra",
+    "name": "DOBREVA Front Closure Bra",
+    "url": "https://www.amazon.com/dp/B07B9SNVG1?tag=onasafari0a-20",
+    "category": "gear",
+    "description": "Always get complements on this bra and purchased it in another color I like it so much amazing back design.",
+    "image": "/images/gear/amazon/dobreva-women-s-push-up-bra-racerback-front-closure-bras-lace-padded-u.jpg",
+    "imageMode": "contain"
+  },
+  "escolite-uv-blacklight": {
+    "id": "escolite-uv-blacklight",
+    "name": "Escolite UV Blacklight",
+    "url": "https://www.amazon.com/dp/B008133KB4?tag=onasafari0a-20",
+    "category": "gear",
+    "description": "You will never know if it pops or not until you get it under a blacklite (Wear sunglasses don't loom directly!).",
+    "image": "/images/gear/amazon/escolite-uv-flashlight-black-light-51-led-395-nm-ultraviolet-blackligh.jpg",
+    "imageMode": "contain"
+  },
+  "kaximil-dress": {
+    "id": "kaximil-dress",
+    "name": "Kaximil Bodycon Dress Set",
+    "url": "https://www.amazon.com/dp/B07W6G755K?tag=onasafari0a-20",
+    "category": "gear",
+    "description": "While skirts are not common if you are going to wear one this is great and stretchy and pops under backlight.",
+    "image": "/images/gear/amazon/kaximil-women-s-sexy-bodycon-midi-club-dresses-basic-casual-2-piece-ou.jpg",
+    "imageMode": "contain"
+  },
   "hxyoo-dance-boots": {
     "id": "hxyoo-dance-boots",
     "name": "HXYOO Ballroom Dance Boots",
