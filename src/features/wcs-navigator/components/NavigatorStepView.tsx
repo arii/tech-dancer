@@ -1,0 +1,140 @@
+import { Stack, Text } from '@/layouts/Primitives';
+import type { NavigatorWizard } from '../hooks/useNavigatorWizard';
+import { EventSearchHero } from './EventSearchHero';
+import { AgentDiscoveryTransition } from './AgentDiscoveryTransition';
+import { AgentGenerationTransition } from './AgentGenerationTransition';
+import { DynamicQuestionnaire } from './DynamicQuestionnaire';
+import { AgentMindTrace } from './AgentMindTrace';
+import { GatewayFallbackBanner } from './GatewayFallbackBanner';
+
+export interface NavigatorStepViewProps {
+  wizard: NavigatorWizard;
+}
+
+/** Renders whichever wizard step is active. */
+const NavigatorStepView = ({ wizard }: NavigatorStepViewProps) => {
+  const {
+    step,
+    setStep,
+    generationFallback,
+    finishGeneration,
+    activeEventName,
+    activeDivision,
+    activeRole,
+    activeAnswers,
+    activeTelemetry,
+    uploadedPayload,
+    uploadType,
+    isDiscoveryLoading,
+    discoverySource,
+    discoveryErrorReason,
+    discoveryData,
+    decisionTrace,
+    handleSelectEventPreset,
+    handleStartCustomDiscovery,
+    handleDiscoveryComplete,
+    handleGenerateItinerary,
+  } = wizard;
+
+  return (
+    <>
+        {step === 'search' && (
+          <EventSearchHero
+            onDiscoverPreset={handleSelectEventPreset}
+            onDiscoverPdf={(file) => handleStartCustomDiscovery(file, file.name.replace(/\.pdf$/i, ''))}
+            onDiscoverUrl={(url) => handleStartCustomDiscovery(url, url)}
+          />
+        )}
+
+        {step === 'discovering' && (
+          <AgentDiscoveryTransition
+            eventName={activeEventName}
+            targetName={uploadedPayload instanceof File ? uploadedPayload.name : typeof uploadedPayload === 'string' ? uploadedPayload : activeEventName}
+            isCustomUpload={Boolean(uploadedPayload)}
+            uploadType={uploadType}
+            isAsyncLoading={isDiscoveryLoading}
+            onComplete={handleDiscoveryComplete}
+          />
+        )}
+
+        {step === 'discovery-error' && (
+          <Stack gap={3} role="alert">
+            <Text>We could not prepare a schedule. Try another file, URL or California preset.</Text>
+            <button type="button" onClick={() => setStep('search')} className="min-h-11 underline">Try another schedule</button>
+          </Stack>
+        )}
+
+        {step === 'fallback-choice' && (
+          <Stack gap={6} width="full" maxWidth="3xl" marginX="auto">
+            <GatewayFallbackBanner
+              eventName={activeEventName}
+              source={discoverySource}
+              errorReason={discoveryErrorReason}
+              onSelectPreset={handleSelectEventPreset}
+              onRetryUpload={() => setStep('search')}
+              onAcceptDraft={() => setStep('questionnaire')}
+            />
+          </Stack>
+        )}
+
+        {step === 'questionnaire' && (
+          <Stack gap={6} width="full" maxWidth="3xl" marginX="auto">
+            <GatewayFallbackBanner
+              eventName={activeEventName}
+              source={discoverySource}
+              errorReason={discoveryErrorReason}
+              onSelectPreset={handleSelectEventPreset}
+              onRetryUpload={() => setStep('search')}
+            />
+            <DynamicQuestionnaire
+              activeEventName={activeEventName}
+              discoveryResponse={discoveryData}
+              onSubmit={handleGenerateItinerary}
+            />
+          </Stack>
+        )}
+
+        {step === 'generating' && (
+          <AgentGenerationTransition
+            eventName={activeEventName}
+            division={activeDivision}
+            role={activeRole}
+            onComplete={finishGeneration}
+          />
+        )}
+
+        {step === 'results' && (
+          <Stack gap={6} width="full">
+            <GatewayFallbackBanner
+              eventName={activeEventName}
+              source={discoverySource}
+              errorReason={discoveryErrorReason}
+              onSelectPreset={handleSelectEventPreset}
+              onRetryUpload={() => setStep('search')}
+            />
+            {generationFallback && (
+              <GatewayFallbackBanner
+                eventName={activeEventName}
+                source="client_heuristic"
+                phase="generation"
+                onSelectPreset={handleSelectEventPreset}
+                onRetryUpload={() => setStep('search')}
+              />
+            )}
+            <AgentMindTrace
+              trace={decisionTrace}
+              activeEventName={activeEventName}
+              selectedDivision={activeDivision}
+              selectedRole={activeRole}
+              telemetry={activeTelemetry}
+              answers={activeAnswers}
+              discoveryData={discoveryData}
+              visualScheduleMarkdown={(discoveryData?.visualScheduleMarkdown) || (discoveryData?.preset_name ? `# Your WCS Visual Schedule for ${discoveryData.preset_name}\n\nGenerated by WCS Navigator.` : undefined)}
+            />
+          </Stack>
+        )}
+    </>
+  );
+};
+
+export default NavigatorStepView;

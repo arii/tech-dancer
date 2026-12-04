@@ -18,3 +18,16 @@ export function downloadIcsFile(icsString: string, filename: string = 'wcs-navig
   document.body.removeChild(link);
   URL.revokeObjectURL(url);
 }
+
+/** Triggers a client-side download of a Markdown string (e.g. the mobile itinerary). */
+export function downloadMarkdownFile(markdown: string, filename: string = 'wcs-visual-schedule.md'): void {
+  const blob = new Blob([markdown], { type: 'text/markdown;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.setAttribute('download', filename);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+}

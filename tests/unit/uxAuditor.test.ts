@@ -22,7 +22,7 @@ it.each([
       improvements: [{ element: 'Fixture element', issue: 'Fixture issue', suggestion: 'Fixture fix', severity: 4 }],
     }) }] } }] })
     : new Response(null, { status: 503 }));
-  vi.stubGlobal('fetch', vi.fn((url: string) => Promise.resolve(url.includes('generateContent')
+  vi.stubGlobal('fetch', vi.fn((url: string) => Promise.resolve(url.includes('/api/ux-analyze')
     ? analyze()
     : captureQueue.shift()
       ? { ok: true, blob: async () => new Blob(['fixture'], { type: 'image/png' }) }

@@ -1,6 +1,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { VIEWPORTS } from '@/constants/visual-viewports';
 import { useSnapshotManager } from './useSnapshotManager';
 import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged, User } from 'firebase/auth';
@@ -19,17 +20,14 @@ import {
 
 
 // --- Configuration & Constants ---
-const env = (typeof import.meta !== 'undefined' && import.meta.env ? import.meta.env : {}) as Record<string, string>;
-const apiKey = env.VITE_OPENAI_API_KEY || env.VITE_GEMINI_API_KEY || "";
+// The model call runs server-side (api/ux-analyze.ts), which holds the Gemini key.
+const UX_ANALYZE_ENDPOINT = '/api/ux-analyze';
 declare const __app_id: string | undefined;
 declare const __firebase_config: string | undefined;
 declare const __initial_auth_token: string | undefined;
 
 const appId = typeof __app_id !== 'undefined' ? __app_id : 'ux-auditor-v2';
 const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-
-import { VIEWPORTS } from '@/constants/visual-viewports';
-import { DEFAULT_GEMINI_MODEL } from '@/lib/geminiModelConfig';
 
 export { VIEWPORTS };
 
@@ -118,7 +116,7 @@ export function useUXAuditor() {
   }, []);
 
   // Fetch Reports (Real-time with TanStack Query)
-  const { data: reports = [] } = useQuery({
+  const { data: reports = [] } = useQuery<UXReport[]>({
     queryKey: ['ux-reports', user?.uid],
     queryFn: () => queryClient.getQueryData(['ux-reports', user?.uid]) ?? [],
     enabled: !!user && !!firebaseConfig,
@@ -223,78 +221,24 @@ export function useUXAuditor() {
   }, [auditMutation]);
 
   const analyzeViewport = async (viewport: { name: string, width: number, height: number }, targetUrl: string, base64DataUri: string): Promise<ViewportAnalysis> => {
-    const fociText = selectedFoci.join(', ');
-    const systemPrompt = `You are a specialized ${viewport.name} UX engineer. Analyze ONLY the attached ${viewport.name} (${viewport.width}x${viewport.height}) viewport snapshot for ${targetUrl}.
-
-Evaluation Focus Areas: ${fociText}
-Design System Constraint: ${selectedPreset}
-
-Strict Spatial & UX Rules:
-1. Centering Sickness: Prevent center-alignment on multi-line body text and nav links that break western F-shaped scanning.
-2. Grid Interval Compliance: Normalize disjointed padding/margin intervals.
-3. Ultrawide Line Length (SEV 4.0): Flag body prose exceeding 75-80 characters per line without max-w-3xl / max-w-prose limits.
-4. Tablet Breakpoint Collisions (SEV 4.5): Flag awkward or broken multi-column grid densities during intermediate tablet viewport scaling.
-5. Cardocalypse: Identify carousel cards or card stacks that overlap or exceed container boundary limits.
-6. Design Preset Enforcement:
-   - Flat / Minimal: Enforce clean borders, structural whitespace, and zero unnecessary drop-shadows or heavy gradients. Do not request shadows on flat UI.
-   - Modern Semi-Flat: Expect subtle elevation shadows and refined depth.
-   - Unrestricted: Do not police subjective visual styling unless spatial rules are broken.
-
-Limit response to the top 3-5 highest-severity, actionable issues. Respond strictly in JSON.`;
-
-    const userQuery = `Perform scoped ${viewport.name} UX analysis for ${targetUrl}. Focus on ${fociText} under ${selectedPreset} design rules.`;
-
     try {
-      const effectiveApiKey = customApiKey || apiKey;
-      if (!effectiveApiKey) {
-        throw new Error("API Key missing");
-      }
+      // Extract mimeType and data from a data URI: data:image/png;base64,xxxx
+      const match = base64DataUri.match(/^data:(image\/[a-z]+);base64,(.+)$/);
 
-      const parts: Array<{ text?: string; inline_data?: { mime_type: string; data: string } }> = [{ text: userQuery }];
-      if (base64DataUri) {
-        // Extract data and mimeType from data URI: data:image/png;base64,xxxx
-        const match = base64DataUri.match(/^data:(image\/[a-z]+);base64,(.+)$/);
-        if (match) {
-          parts.push({
-            inline_data: {
-              mime_type: match[1],
-              data: match[2]
-            }
-          });
-        }
-      }
+      const headers: Record<string, string> = { 'Content-Type': 'application/json' };
+      // Optional user-typed key; otherwise the server's own key is used.
+      if (customApiKey) headers['x-user-api-key'] = customApiKey;
 
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${DEFAULT_GEMINI_MODEL}:generateContent`, {
+      const response = await fetch(UX_ANALYZE_ENDPOINT, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-goog-api-key': effectiveApiKey
-        },
+        headers,
         body: JSON.stringify({
-          contents: [{ parts }],
-          systemInstruction: { parts: [{ text: systemPrompt }] },
-          generationConfig: {
-            responseMimeType: "application/json",
-            responseSchema: {
-              type: "OBJECT",
-              properties: {
-                summary: { type: "STRING" },
-                improvements: {
-                  type: "ARRAY",
-                  items: {
-                    type: "OBJECT",
-                    properties: {
-                      element: { type: "STRING" },
-                      issue: { type: "STRING" },
-                      suggestion: { type: "STRING" },
-                      severity: { type: "NUMBER" }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        })
+          viewport: { name: viewport.name, width: viewport.width, height: viewport.height },
+          targetUrl,
+          foci: selectedFoci,
+          preset: selectedPreset,
+          image: match ? { mimeType: match[1], data: match[2] } : null,
+        }),
       });
 
       if (!response.ok) {
@@ -316,7 +260,7 @@ Limit response to the top 3-5 highest-severity, actionable issues. Respond stric
       }
       return { summary: analysis.summary, improvements: analysis.improvements };
     } catch (err: unknown) {
-      console.error("Gemini API Error:", err);
+      console.error("UX analysis error:", err);
       return {
         unavailable: 'Analysis unavailable',
         summary: `Attach the captured image and ask a reviewer to audit ${viewport.name} for layout, accessibility, and visual bugs.`,

@@ -1,9 +1,10 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { createPortal } from 'react-dom';
 import { Box, Stack, Text, Button } from '@/layouts/Primitives';
 import { AuditSession } from '../types';
 import { X, Clock, MapPin, Search, Check, Plus } from 'lucide-react';
 import { Icon } from '@/components/ui/Icon';
+import { useScrollLock } from '@/hooks/useScrollLock';
 
 export interface FullScheduleModalProps {
   isOpen: boolean;
@@ -42,16 +43,7 @@ export const FullScheduleModal: React.FC<FullScheduleModalProps> = ({
     });
   }, [sessions, activeDay, searchQuery]);
 
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isOpen]);
+  useScrollLock(isOpen);
 
   if (!isOpen || typeof document === 'undefined') return null;
 
@@ -60,7 +52,7 @@ export const FullScheduleModal: React.FC<FullScheduleModalProps> = ({
     if (title.includes('prelim') || title.includes('strictly') || title.includes('competition') || title.includes('jack & jill')) {
       return {
         badge: '🏆 Competition',
-        style: 'bg-surface-alt border-amber-500 text-amber-500',
+        style: 'bg-surface-alt border-brand-amber text-brand-amber',
       };
     }
     if (title.includes('social') || title.includes('party') || title.includes('glow') || title.includes('gala') || title.includes('survivor')) {
@@ -72,7 +64,7 @@ export const FullScheduleModal: React.FC<FullScheduleModalProps> = ({
     if (title.includes('break') || title.includes('lunch') || title.includes('dinner')) {
       return {
         badge: '🍽️ Meal / Rest Break',
-        style: 'bg-surface-alt border-emerald-500 text-emerald-500',
+        style: 'bg-surface-alt border-brand-green text-brand-green',
       };
     }
     return {
@@ -261,7 +253,7 @@ export const FullScheduleModal: React.FC<FullScheduleModalProps> = ({
                           surface="alt"
                           className={`text-xs font-mono shrink-0 ${
                             isIncluded
-                              ? 'text-emerald-500 font-bold'
+                              ? 'text-brand-green font-bold'
                               : 'text-dim'
                           }`}
                         >

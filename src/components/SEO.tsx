@@ -1,7 +1,8 @@
-import { useMemo, useLayoutEffect } from "react";
+import { useMemo } from "react";
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { BASE_URL, SITE_NAME, GOOGLE_SITE_VERIFICATION, ASSET_PREFIX } from '@/config/constants';
+import { usePrerenderedHeadCleanup } from '@/hooks/usePrerenderedHeadCleanup';
 
 type SchemaType = Record<string, unknown> | unknown;
 
@@ -67,12 +68,7 @@ export function SEO({
     return JSON.stringify(schemas.length === 1 ? schemas[0] : schemas);
   }, [schema, jsonLd]);
 
-  // Clean up static pre-rendered head tags upon client-side mount / navigation
-  // to avoid duplication with client-side Helmet tags.
-  useLayoutEffect(() => {
-    const prerendered = document.querySelectorAll('head [data-prerendered="true"]');
-    prerendered.forEach(el => el.remove());
-  }, [pathname]);
+  usePrerenderedHeadCleanup(pathname);
 
   return (
     <Helmet>

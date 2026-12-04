@@ -225,4 +225,3 @@ def test_agent_tools():
 
     res_route = route_event_details("Hyatt Regency SFO", "Grand Ballroom")
     assert "Hyatt Regency SFO" in res_route
-

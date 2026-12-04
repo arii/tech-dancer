@@ -145,7 +145,7 @@ export const AgentGenerationTransition: React.FC<AgentGenerationTransitionProps>
                   gap={3}
                   className={`transition-all duration-300 ${
                     isDone
-                      ? 'text-emerald-500 opacity-90'
+                      ? 'text-brand-green opacity-90'
                       : isCurrent
                       ? 'text-brand-cyan opacity-100'
                       : 'text-text-dim/40 opacity-30'
@@ -153,7 +153,7 @@ export const AgentGenerationTransition: React.FC<AgentGenerationTransitionProps>
                 >
                   <Box shrink={0} paddingTop={0.5}>
                     {isDone ? (
-                      <Icon icon={CheckCircle2} size="xs" className="text-emerald-500" />
+                      <Icon icon={CheckCircle2} size="xs" className="text-brand-green" />
                     ) : isCurrent ? (
                       <Icon icon={Loader2} size="xs" className="animate-spin text-brand-cyan" />
                     ) : (
@@ -162,10 +162,10 @@ export const AgentGenerationTransition: React.FC<AgentGenerationTransitionProps>
                   </Box>
 
                   <Stack gap={0.5} className="text-xs">
-                    <Text weight="font-bold" size="xs" className={isCurrent ? 'text-white' : isDone ? 'text-emerald-300' : 'text-text-dim'}>
+                    <Text weight="font-bold" size="xs" className={isCurrent ? 'text-white' : isDone ? 'text-brand-green' : 'text-text-dim'}>
                       {stage.title}
                     </Text>
-                    <Text size="micro" className={isCurrent ? 'text-text-dim' : isDone ? 'text-emerald-400/70' : 'text-text-dim/40'}>
+                    <Text size="micro" className={isCurrent ? 'text-text-dim' : isDone ? 'text-brand-green/70' : 'text-text-dim/40'}>
                       {stage.detail}
                     </Text>
                   </Stack>

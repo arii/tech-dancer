@@ -120,7 +120,7 @@ export const ClientSpotlight = () => {
                   radius="lg"
                   className={`text-xs sm:text-sm font-bold transition-all ${
                     isSelected
-                      ? 'bg-accent text-slate-950 shadow-sm'
+                      ? 'bg-accent text-bg shadow-sm'
                       : 'text-dim hover:text-main hover:bg-surface-alt/50'
                   }`}
                   aria-pressed={isSelected}

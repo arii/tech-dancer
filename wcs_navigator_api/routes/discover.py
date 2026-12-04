@@ -34,7 +34,7 @@ async def discover_schedule(
 ) -> DiscoveryResponse:
     """Stage 1 Discovery Pass endpoint for PDF upload or URL pre-scan."""
     pdf_bytes: Optional[bytes] = None
-
+  
     if file is not None and file.filename:
         pdf_bytes = await extract_pdf_bytes_from_upload(file)
     else:
@@ -69,8 +69,8 @@ async def discover_schedule(
         return DiscoveryResponse.model_validate(cached_data)
 
     pdf_part = create_genai_pdf_part(pdf_bytes)
-
     try:
+      
         client = get_genai_client()
         response = client.models.generate_content(
             model=settings.GEMINI_MODEL,

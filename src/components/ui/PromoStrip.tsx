@@ -1,4 +1,5 @@
 
+import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { Box, Stack, Text } from '@/layouts/Primitives';
@@ -23,6 +24,9 @@ export function PromoStrip({
 }: PromoStripProps) {
   const fullImageSrc = imageSrc;
   const resolvedHref = href;
+  // Hide the image container if the image fails to load, to avoid a broken icon.
+  const [imageFailed, setImageFailed] = useState(false);
+  const handleImageError = () => setImageFailed(true);
 
   return (
     <Box
@@ -39,31 +43,26 @@ export function PromoStrip({
       className="group transition-all hover:bg-white/5"
     >
       <Stack direction="row" align="center" gap={{ base: 3, sm: 4 }}>
-        <Box
-          width={{ base: 10, sm: 12 }}
-          height={{ base: 10, sm: 12 }}
-          radius="md"
-          overflow="hidden"
-          className="shrink-0 bg-white/10"
-        >
-          <img
-            loading="lazy"
-            decoding="async"
-            width={48}
-            height={48}
-            src={fullImageSrc.includes('norcal-bestcal-front') ? fullImageSrc.replace('norcal-bestcal-front.webp', 'norcal-bestcal-front-400w.webp') : fullImageSrc}
-            alt={imageAlt || title}
-            className="w-full h-full object-cover"
-            onError={(e) => {
-              // Hide image container on error to prevent broken icon
-              const img = e.currentTarget;
-              img.style.display = 'none';
-              if (img.parentElement) {
-                img.parentElement.style.display = 'none';
-              }
-            }}
-          />
-        </Box>
+        {!imageFailed && (
+          <Box
+            width={{ base: 10, sm: 12 }}
+            height={{ base: 10, sm: 12 }}
+            radius="md"
+            overflow="hidden"
+            className="shrink-0 bg-white/10"
+          >
+            <img
+              loading="lazy"
+              decoding="async"
+              width={48}
+              height={48}
+              src={fullImageSrc.includes('norcal-bestcal-front') ? fullImageSrc.replace('norcal-bestcal-front.webp', 'norcal-bestcal-front-400w.webp') : fullImageSrc}
+              alt={imageAlt || title}
+              className="w-full h-full object-cover"
+              onError={handleImageError}
+            />
+          </Box>
+        )}
 
         <Stack gap={0} flex className="min-w-0">
           <Text weight="font-bold" size={{ base: 'sm', sm: 'base' }} className="leading-tight">{title}</Text>
