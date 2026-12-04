@@ -65,7 +65,7 @@ const ResearchAnalytics = () => {
           <PageHeader
             label="LABORATORY"
             title="Experiments"
-            description="A live testing environment for AI-assisted tools."
+            description="WCS Navigator turns West Coast Swing convention schedules into a personal calendar."
             as="h1"
           />
 
