@@ -158,7 +158,7 @@ export function cleanInjectedHtml(html) {
   const doc = dom.window.document;
 
   const toRemove = doc.head.querySelectorAll(
-    'title, meta[name="description"], meta[name="robots"], link[rel="canonical"], meta[property^="og:"], meta[name^="twitter:"], script[type="application/ld+json"], link[rel="preload"][as="image"], style[data-prerendered="true"]'
+    'title, meta[name="description"], meta[name="robots"], link[rel="canonical"], meta[property^="og:"], meta[name^="twitter:"], script[type="application/ld+json"], link[rel="preload"][as="image"], style[data-prerendered="true"], noscript[data-prerendered="true"]'
   );
   toRemove.forEach(el => el.remove());
 
@@ -172,11 +172,13 @@ export function cleanInjectedHtml(html) {
   return dom.serialize();
 }
 
-// Minimal readable styling for the pre-hydration render: crawlers and no-JS
-// visitors get a legible page, and JS visitors see a clean flash of real
-// content before React replaces #root (createRoot replaces, never hydrates).
+// Keep the stub in the HTML without flashing it before React replaces #root.
+// Visitors without JavaScript get the readable fallback.
 const PRERENDER_STYLE_TAG = `<style data-prerendered="true">
-.prerender{max-width:44rem;margin:0 auto;padding:2rem 1.25rem;color:#e5e7eb;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+.prerender{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+</style>
+<noscript data-prerendered="true"><style>
+.prerender{position:static;width:auto;height:auto;overflow:visible;clip:auto;max-width:44rem;margin:0 auto;padding:2rem 1.25rem;color:#e5e7eb;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
 .prerender h1{font-size:1.75rem;line-height:1.25;margin:0 0 .5rem;color:#f9fafb}
 .prerender h2{font-size:1.3rem;margin:1.5rem 0 .5rem;color:#f3f4f6}
 .prerender h3{font-size:1.1rem;margin:1.25rem 0 .5rem;color:#f3f4f6}
@@ -194,7 +196,7 @@ const PRERENDER_STYLE_TAG = `<style data-prerendered="true">
 .prerender-list{list-style:none;padding:0}
 .prerender-list li{margin:0 0 1.25rem}
 .prerender-list h2{margin:0 0 .25rem;font-size:1.15rem}
-</style>`;
+</style></noscript>`;
 
 // Render one markdown document to plain, sanitized, visible HTML. This uses
 // the same markdown engine and plugins as the app's MarkdownRenderer, without
