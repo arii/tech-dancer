@@ -12,6 +12,7 @@ import { getAllRoutes } from '../src/lib/routes-discovery.ts';
 import { routes as ROUTE_CONFIGS, TOP_NAV_ROUTES } from '../src/config/routes.ts';
 import { RESEARCH_TOOLS } from '../src/config/research-tools.ts';
 import { parseFrontmatter } from '../src/lib/content/frontmatter.ts';
+import { ABOUT_TITLE, ABOUT_DESCRIPTION } from '../src/features/profile/aboutMeta.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -37,15 +38,23 @@ ROUTE_CONFIGS.forEach(r => {
   if (r.path && !r.path.includes(':') && r.path !== '*') {
     const isRoot = r.path === '/';
     const isServices = r.path === '/services';
+    const isAbout = r.path === '/about';
     staticRouteMetaMap.set(r.path, {
       title: isRoot
         ? 'BoomTick.blog - West Coast Swing & AI Engineering'
         : (isServices
           ? 'Web Design & Digital Systems for San Francisco Creatives | BoomTick'
-          : (r.label ? `${r.label} | BoomTick.blog` : 'BoomTick.blog - West Coast Swing & AI Engineering')),
+          : (isAbout
+            ? ABOUT_TITLE
+            : (r.label ? `${r.label} | BoomTick.blog` : 'BoomTick.blog - West Coast Swing & AI Engineering'))),
+      // /about's stub meta comes from the same constants as the runtime SEO
+      // component (src/features/profile/aboutMeta.ts), so crawlers and users
+      // always see the same title and description.
       description: isServices
         ? 'Digital business systems and web design for San Francisco creatives, artists, and independent studios. Fast websites, booking systems, ecommerce, and workflow automation.'
-        : 'West Coast Swing dance resources, custom apparel, gear guides, WCS Navigator event scheduling, and creator digital operations.',
+        : (isAbout
+          ? ABOUT_DESCRIPTION
+          : 'West Coast Swing dance resources, custom apparel, gear guides, WCS Navigator event scheduling, and creator digital operations.'),
       image: `${BASE_URL}/assets/home/wcs-travel-pack.webp`
     });
   }
