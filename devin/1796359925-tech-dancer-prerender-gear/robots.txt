@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /404.html
-
-Sitemap: https://arii.github.io/tech-dancer/devin/1796359925-tech-dancer-prerender-gear/sitemap.xml
