@@ -15,3 +15,5 @@ bestFor: ["Elegance"]
 ---
 
 Quality fishnet tights that complement both casual and formal dancewear. Durable and affordable when buying in bulk.
+
+we don't often wear dresses or shorts/skirts but if so fishnets are a great addition

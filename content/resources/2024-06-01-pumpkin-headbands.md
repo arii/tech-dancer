@@ -15,3 +15,5 @@ bestFor: ["Theming"]
 ---
 
 Perfect for Halloween-themed social dances. Lightweight and won't interfere with dancing.
+
+headband for one of my most popular halloween costumes -- diy pumpkin
