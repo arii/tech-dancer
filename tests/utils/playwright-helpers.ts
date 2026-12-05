@@ -34,7 +34,7 @@ export function getVisualTestMasks(page: Page) {
     page.getByTestId('ux-analysis-snapshot'),
     // Mask generic dynamic content explicitly tagged
     page.locator('[data-visual-mask]'),
-    // Mask UX Auditor dynamic content
+    // Mask pulsing loading skeletons
     page.locator('[class*="animate-pulse"]'),
     page.locator('text=/\\d{1,2}:\\d{2}:\\d{2}/'), // Matches timestamps like 12:00:00
     // Mask search input values

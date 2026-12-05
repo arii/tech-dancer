@@ -357,7 +357,7 @@ jobs:
 
           ### Files expected to change
 
-          1. Package manifest (e.g., `package.json`, `requirements.txt`, `etl/requirements.txt`)
+          1. Package manifest (e.g., `package.json`, `requirements.txt`)
           2. Lockfile (e.g., `pnpm-lock.yaml`)
 
           ## UNDERSTAND THE ISSUE

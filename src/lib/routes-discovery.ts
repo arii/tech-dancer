@@ -70,12 +70,9 @@ export function getAllRoutes() {
           current > latest ? current : latest, getFileLastMod('src/features/dashboard/Dashboard.tsx'));
       } else {
         // Fallback to the component file's modification time
-        let fileName = r.path.slice(1).split('-').map(part =>
+        const fileName = r.path.slice(1).split('-').map(part =>
           part.charAt(0).toUpperCase() + part.slice(1)
         ).join('');
-
-        // Special case for UXAuditor
-        if (fileName === 'UxAuditor') fileName = 'UXAuditor';
 
         lastmod = getFileLastMod(`src/pages/${fileName || 'Home'}.tsx`);
       }
@@ -89,7 +86,7 @@ export function getAllRoutes() {
     });
 
   // 2. Dynamic research tool routes
-  // Use canonicalPath if available to avoid duplicates (e.g. /ux-auditor vs /research/ux-auditor)
+  // Use canonicalPath if available to avoid duplicates (e.g. /wcs-navigator vs /research/wcs-navigator)
   const toolRoutes = RESEARCH_TOOLS.map(tool => ({
     path: resolveCanonical(`/research/${tool.id}`, tool),
     lastmod: getFileLastMod('src/config/research-tools.ts'),

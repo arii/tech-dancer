@@ -27,19 +27,17 @@ These consolidated issues provide high-level targets to systematically reduce re
 
 ---
 
-## Issue 2 — Unify research tools and scraper panel components
+## Issue 2 — Unify research tool panel components
 
 **Labels:** `refactor`, `research`, `layouts`
 
-**Problem:** Research feature tools (`BlastRadiusTool`, `GitOpsReviewerTool`, `EcommerceAutomationTool`) repeat the same frame layout, description card layout, control button states, and data panels. Scraper components also duplicate panels, tables, and statistics cards.
+**Problem:** Research feature tools (`BlastRadiusTool`, `GitOpsReviewerTool`) repeat the same frame layout, description card layout, control button states, and data panels.
 
 **Duplicate candidates:**
 - `src/features/research/components/BlastRadiusTool.tsx` ↔ `src/features/research/components/GitOpsReviewerTool.tsx` (91% similar layout structure)
-- `src/features/research/components/WCSScraperTool.tsx#WCSScraperStats` ↔ `WCSExportTools` ↔ `WCSDataTable`
 
 **Suggested fix:**
 - Extract a shared `ResearchToolLayout` or `ResearchToolShell` primitive wrapper that takes actions, description copy, and inputs as props.
-- Unify WCS subpanels into generic `DataPanel`, `StatsCard`, and `ActionBar` layout components.
 
 **Acceptance criteria:**
 - Individual research files contain only their specific domain logic, parameters, and results payload.
@@ -47,21 +45,17 @@ These consolidated issues provide high-level targets to systematically reduce re
 
 ---
 
-## Issue 3 — Centralize chart panels, date utility helpers, and shared logic
+## Issue 3 — Centralize date utility helpers and shared logic
 
 **Labels:** `refactor`, `analytics`, `utilities`
 
-**Problem:** Recharts container components duplicate identical panel chrome and fallback cards. Additionally, date formatting, relative time calculation, sorting, and ID generation are repeated inline across multiple features.
+**Problem:** Date formatting, relative time calculation, sorting, and ID generation are repeated inline across multiple features.
 
 **Duplicate candidates:**
-- `src/features/research/components/WCSChartContainers.tsx#ScoreDistributionChart` ↔ `AvgScoreTrendChart` (100% similar layout wrappers)
-- `src/lib/utils.ts#parseDate` / `formatRelativeTime` ↔ `WSDCReminders.tsx` ↔ `UXAuditor.tsx` (redundant date parses/timestamps)
-- `src/features/lab/useBlogDrafter.ts#generateId` (duplicate ID string helper)
+- `src/lib/utils.ts#parseDate` / `formatRelativeTime` ↔ `WSDCReminders.tsx` (redundant date parses/timestamps)
 
 **Suggested fix:**
-- Extract a shared `AnalyticsChartCard` component containing title, description, loading, and layout styles, receiving only the chart node.
 - Consolidate all parsing, formatting, relative calculations, and ID generation under a dedicated `src/lib/date-time.ts` utility file.
 
 **Acceptance criteria:**
-- Chart panels share container styles, headers, and responsive margins.
-- Date sorting and display behavior across routes, reminders, and drafts are fully unit-tested under the unified utility.
+- Date sorting and display behavior across routes and reminders are fully unit-tested under the unified utility.

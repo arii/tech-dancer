@@ -131,7 +131,7 @@ export default defineConfig(({mode}) => {
         resolveDependencies(_filename, deps) {
           // Filter out heavy non-critical dynamic chunks from initial index.html modulepreload links
           return deps.filter(dep => {
-            return !/react-syntax-highlighter|jspdf|recharts|firebase|hyparquet|yaml|papaparse|fuse\.js|WCSNavigator|UXAuditor|BlogDrafter|WCSScraperTool|DeploymentImpactAnalyzerTool|EcommerceAutomationTool|GitOpsReviewerTool/.test(dep);
+            return !/react-syntax-highlighter|yaml|fuse\.js|WCSNavigator|DeploymentImpactAnalyzerTool|GitOpsReviewerTool/.test(dep);
           });
         },
       },
@@ -148,16 +148,11 @@ export default defineConfig(({mode}) => {
 
               const MANUAL_CHUNK_GROUPS: [string, string[]][] = [
                 ['lucide-react', ['lucide-react']],
-                ['recharts', ['recharts', 'd3-shape', 'd3-path', 'd3-array', 'd3-scale', 'd3-color', 'd3-interpolate', 'd3-format', 'd3-time', 'd3-time-format', 'victory-vendor', 'react-smooth']],
                 ['framer-motion', ['motion', 'framer-motion', 'motion-dom', 'motion-utils']],
-                ['firebase', ['firebase', '@firebase']],
                 ['tanstack-react-query', ['@tanstack']],
                 ['react-syntax-highlighter', ['react-syntax-highlighter', 'highlight.js', 'refractor', 'lowlight', 'prismjs']],
-                ['jspdf', ['jspdf', 'jspdf-autotable', 'canvg', 'html2canvas', 'dompurify', 'stackblur-canvas', 'svg-pathdata']],
                 ['yaml', ['yaml']],
                 ['fuse.js', ['fuse.js']],
-                ['hyparquet', ['hyparquet', 'fast-png', 'pako', 'iobuffer', 'fflate']],
-                ['papaparse', ['papaparse']],
               ];
 
               for (const [chunkName, patterns] of MANUAL_CHUNK_GROUPS) {
