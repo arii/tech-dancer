@@ -720,5 +720,44 @@
     "description": "If you buy too many things like me, you need to start folding clothes to keep better space.",
     "image": "/images/gear/sketches/drawer-organizer.webp",
     "imageMode": "wide"
+  },
+  "hxyoo-dance-boots": {
+    "id": "hxyoo-dance-boots",
+    "name": "HXYOO Ballroom Dance Boots",
+    "url": "https://www.amazon.com/dp/B092HMKD3H?tag=onasafari0a-20",
+    "category": "fashion",
+    "description": "Lace-up ballroom dance boots with a 2 1/2 inch heel.",
+    "gearSlug": "2026-12-01-hxyoo-dance-boots",
+    "image": "/images/gear/sketches/hxyoo-dance-boots.webp",
+    "imageMode": "apparel"
+  },
+  "urban-decay-moondust": {
+    "id": "urban-decay-moondust",
+    "name": "Urban Decay 24/7 Moondust Eyeshadow - Space Cowboy",
+    "url": "https://www.amazon.com/dp/B092JT62XB?tag=onasafari0a-20",
+    "category": "gear",
+    "description": "Champagne gold shimmer eyeshadow compact.",
+    "gearSlug": "2026-12-01-urban-decay-moondust",
+    "image": "/images/gear/sketches/urban-decay-moondust-space-cowboy.webp"
+  },
+  "freeprance-pants": {
+    "id": "freeprance-pants",
+    "name": "Freeprance Paper Bag Pants",
+    "url": "https://www.amazon.com/dp/B07HD8PGCN?tag=onasafari0a-20",
+    "category": "fashion",
+    "description": "Black paper bag waist trousers with elastic waist and pockets.",
+    "gearSlug": "2026-12-01-freeprance-paper-bag-pants",
+    "image": "/images/gear/sketches/freeprance-paper-bag-pants.webp",
+    "imageMode": "apparel"
+  },
+  "gym-people-shorts": {
+    "id": "gym-people-shorts",
+    "name": "The Gym People Running Shorts",
+    "url": "https://www.amazon.com/dp/B097DHNKY4?tag=onasafari0a-20",
+    "category": "fashion",
+    "description": "High waisted quick dry running shorts with mesh liner and zipper pockets.",
+    "gearSlug": "2026-12-01-gym-people-running-shorts",
+    "image": "/images/gear/sketches/gym-people-running-shorts.webp",
+    "imageMode": "apparel"
   }
 }
