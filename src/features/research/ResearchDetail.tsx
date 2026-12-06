@@ -1,100 +1,20 @@
-import { useMemo, lazy, Suspense } from 'react';
+import { useMemo } from 'react';
 import { useParams, useLocation, Navigate, useNavigate } from 'react-router-dom';
-import { Database, Activity, Search, ArrowLeft } from 'lucide-react';
-import { Box, Stack, Text, Grid } from '@/layouts/Primitives';
-import { StatusBadge } from '@/components/ui/StatusBadge';
+import { ArrowLeft } from 'lucide-react';
+import { Box, Stack, Text } from '@/layouts/Primitives';
 import { useResearch } from './useResearch';
 import { SEO } from '@/components/SEO';
-import { PageHeader } from '@/components/ui/PageHeader';
-import { ComponentType } from 'react';
 import { BASE_URL } from '@/config/constants';
-import { AUTHOR_ARIEL_ANDERS, formatIsoDate, generateArticleMediaSchema, generateBreadcrumbSchema } from '@/utils/schema';
 import { EditorialLayout } from '@/components/editorial/EditorialLayout';
 import { EditorialHeader } from '@/components/editorial/EditorialHeader';
 import { MarkdownRenderer } from '@/components/ui/MarkdownRenderer';
 import { readingTime } from '@/lib/content';
 import { ArticleNavigation } from '@/components/editorial/ArticleNavigation';
 import { useArticleNavigation } from '@/lib/hooks/useArticleNavigation';
-import { ActionButton } from '@/components/ui/ActionButton';
 import { RoboticsPortfolioCard } from '@/components/ui/RoboticsPortfolioCard';
-import type { ResearchTool } from '@/config/research-tools';
-import { lazyWithRetry } from '@/lib/lazyWithRetry';
-
-// Lazy load tool components to help with bundle size
-const GitOpsReviewerTool = lazy(lazyWithRetry(() => import('./components/GitOpsReviewerTool').then(m => ({ default: m.GitOpsReviewerTool }))));
-const DeploymentImpactAnalyzerTool = lazy(lazyWithRetry(() => import('./components/DeploymentImpactAnalyzerTool').then(m => ({ default: m.DeploymentImpactAnalyzerTool }))));
-
-const TOOL_REGISTRY: Record<string, ComponentType> = {
-  'gitops-pr-reviewer': GitOpsReviewerTool,
-  'deployment-impact-analyzer': DeploymentImpactAnalyzerTool,
-};
-
-interface ResearchToolContentProps {
-  tool: ResearchTool;
-  id: string | null;
-  embedded?: boolean;
-}
-
-const ResearchToolContent = ({ tool, id, embedded = false }: ResearchToolContentProps) => (
-  tool.status !== 'Coming Soon' && id && TOOL_REGISTRY[id] ? (
-    <Suspense fallback={
-      <Box padding={20} display="flex" align="center" justify="center">
-        <Activity className="animate-spin text-accent" />
-      </Box>
-    }>
-      {(() => {
-        const ToolComponent = TOOL_REGISTRY[id];
-        return <ToolComponent />;
-      })()}
-    </Suspense>
-  ) : (
-    <Stack gap={12}>
-      <Stack gap={4}>
-        <PageHeader
-          label={`PROJECT // ${embedded ? tool.taxonomyBucket || 'RESEARCH' : tool.category}`}
-          title={tool.title}
-          as={embedded ? 'h2' : undefined}
-          paddingBottom={0}
-          border="none"
-        />
-        <Box border radius="md" surface="default" padding="compact">
-          <Text variant="body" size="lg" color="dim">{tool.description}</Text>
-        </Box>
-      </Stack>
-
-      <Grid cols={{ base: 1, md: 2 }} gap={12}>
-        <Stack gap={4}>
-          <Text variant="mono" size="micro" color="dim" uppercase tracking="widest">Status</Text>
-          <Box border radius="md" padding="compact" display="flex" align="center" gap={3}>
-            <Activity className="w-4 h-4 text-accent" />
-            <StatusBadge label={tool.status} />
-          </Box>
-        </Stack>
-        <Stack gap={4}>
-          <Text variant="mono" size="micro" color="dim" uppercase tracking="widest">Source</Text>
-          <Box border radius="md" padding="compact" display="flex" align="center" gap={3}>
-            <Database className="w-4 h-4 text-accent" />
-            <Text variant="mono" size="xs">WSDC REGISTRY // PUBLIC</Text>
-          </Box>
-        </Stack>
-      </Grid>
-
-      {tool.status === 'Coming Soon' && (
-        <Box border radius="md" padding="card" {...(embedded ? {surface: 'muted' as const, borderStyle: 'dashed'} : {className: 'bg-surface/50 border-dashed'})}>
-          <Stack gap={4} align="center" textAlign="center">
-            <Search className="w-8 h-8 text-accent opacity-muted" />
-            <Stack gap={2}>
-              <Text variant="display" size="xl">Work in Progress</Text>
-              <Text variant="body" size="sm" color="dim" maxWidth="md">
-                This tool is currently being built. We are finishing the data analysis and layout.
-              </Text>
-            </Stack>
-          </Stack>
-        </Box>
-      )}
-    </Stack>
-  )
-);
+import ResearchToolContent from './components/ResearchToolContent';
+import MigratedProjectNotice from './components/MigratedProjectNotice';
+import { buildStudySchema, buildToolSchema } from './researchStructuredData';
 
 export default function ResearchDetail() {
   const navigate = useNavigate();
@@ -117,77 +37,8 @@ export default function ResearchDetail() {
   const study = id ? getStudy(id) : null;
 
   const structuredData = useMemo(() => {
-    if (study) {
-      const studyImageUrl = study.authorImage || `${BASE_URL}/assets/home/wcs-travel-pack.webp`;
-
-      const isAriel = !study.author || study.author === 'Ariel Anders' || study.author.includes('Ariel');
-      const authorName = study.author || "Ariel Anders";
-      const authorSchema = isAriel
-        ? AUTHOR_ARIEL_ANDERS
-        : {
-            "@type": "Person" as const,
-            "name": study.author,
-            "url": `${BASE_URL}/about`
-          };
-
-      const techArticleSchema = {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "name": study.title,
-        "headline": study.title,
-        "description": study.excerpt,
-        "inLanguage": "en-US",
-        "proficiencyLevel": "Expert",
-        "articleSection": "Technical Deep Dive",
-        "dependencies": study.tags || ["React", "TypeScript", "Playwright", "FastAPI"],
-        "keywords": study.tags?.join(', ') || "DevAI, Playwright, RAG, Software Engineering",
-        "author": authorSchema,
-        "datePublished": formatIsoDate(study.date),
-        "dateModified": formatIsoDate(study.date),
-        ...generateArticleMediaSchema({ imageUrl: studyImageUrl, imageName: study.title, authorName }),
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "name": study.title,
-          "@id": `${BASE_URL}/research/${study.slug}`
-        }
-      };
-
-      const breadcrumbSchema = generateBreadcrumbSchema([
-        { name: "Home", path: "/" },
-        { name: "Research", path: "/research" },
-        { name: study.title, path: `/research/${study.slug}` }
-      ]);
-
-      return [techArticleSchema, breadcrumbSchema];
-    }
-    if (tool) {
-      const toolSchema = {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": tool.title,
-        "description": tool.description,
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "All",
-        "inLanguage": "en-US",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
-        },
-        "browserRequirements": "Requires JavaScript and HTML5 canvas/WebGL support. Works in Chrome, Firefox, Safari, Edge.",
-        "featureList": tool.tags,
-        "codeRepository": tool.sourceUrl || "https://github.com/arii/tech-dancer"
-      };
-
-      const breadcrumbSchema = generateBreadcrumbSchema([
-        { name: "Home", path: "/" },
-        { name: "Research", path: "/research" },
-        { name: tool.title, path: tool.canonicalPath || `/research/${tool.id}` }
-      ]);
-
-      return [toolSchema, breadcrumbSchema];
-    }
+    if (study) return buildStudySchema(study);
+    if (tool) return buildToolSchema(tool);
     return null;
   }, [tool, study]);
 
@@ -263,42 +114,7 @@ export default function ResearchDetail() {
   }
 
   if (!tool || tool.taxonomyBucket === 'migrated') {
-    const migratedTitle = tool?.title || 'Project Migrated';
-    const migratedUrl = tool?.migratedUrl || 'https://arii.github.io';
-
-    return (
-      <Box padding="panel" textAlign="center" maxWidth="3xl" marginX="auto">
-        <SEO
-          title={`${migratedTitle} - Migrated`}
-          description="This project has been migrated to Ariel Anders' primary portfolio at arii.github.io."
-          noindex
-        />
-        <Stack gap={8} align="center">
-          <Box width={16} height={16} surface="muted" radius="full" display="flex" align="center" justify="center">
-            <Database size={32} className="text-accent" />
-          </Box>
-          <Stack gap={2}>
-            <Text variant="display" size="3xl" weight="font-black">{migratedTitle}</Text>
-            <Text variant="body" size="lg" color="dim">
-              This flagship project is hosted on Ariel's official primary portfolio for production engineering and robotics work.
-            </Text>
-          </Stack>
-
-          <Stack direction={{ base: "col", sm: "row" }} gap={4}>
-            <Box as="a" href={migratedUrl} target="_blank" rel="noopener noreferrer">
-              <ActionButton variant="primary" paddingX={6} paddingY={3}>
-                View on arii.github.io →
-              </ActionButton>
-            </Box>
-            <Box as="button" onClick={() => navigate('/research')}>
-              <ActionButton variant="secondary" paddingX={6} paddingY={3}>
-                Explore Live Experiments
-              </ActionButton>
-            </Box>
-          </Stack>
-        </Stack>
-      </Box>
-    );
+    return <MigratedProjectNotice tool={tool} onExplore={() => navigate('/research')} />;
   }
 
   return (

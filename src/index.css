@@ -21,6 +21,7 @@
   --color-text-dim: var(--raw-color-text-dim);
   --color-error: var(--raw-color-error);
   --color-error-surface: var(--raw-color-error-bg);
+  --color-warning: var(--raw-color-warning);
   --color-brand-purple: var(--raw-color-accent-purple);
   --color-brand-green: var(--raw-color-brand-green);
   --color-brand-cyan: var(--raw-color-accent-brand);

@@ -48,7 +48,7 @@ export const variants = {
     default: "text-text-main",
     success: "text-accent",
     danger: "text-error",
-    warning: "text-amber-500",
+    warning: "text-warning",
   },
   emphasis: {
     solid: "bg-text-main text-bg border-transparent",

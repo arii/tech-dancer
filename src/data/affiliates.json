@@ -66,7 +66,7 @@
   "listerine-tabs": {
     "id": "listerine-tabs",
     "name": "Listerine PocketPaks Breath Strips",
-    "url": "https://amzn.to/4cuVGnv",
+    "url": "https://www.amazon.com/dp/B000QXH4PK?tag=onasafari0a-20",
     "category": "travel",
     "description": "Instant fresh breath strips in a pocket-sized pack for dance events.",
     "image": "/images/gear/amazon/listerine-ready-tabs-chewable-tablets-with-clean-mint-flavor-revolutio.jpg",
@@ -121,7 +121,7 @@
   "foam-roller": {
     "id": "foam-roller",
     "name": "Foam Roller",
-    "url": "https://a.co/d/060ddIVz",
+    "url": "https://www.amazon.com/dp/B072J37MQF?tag=onasafari0a-20",
     "category": "recovery",
     "description": "Solid-core foam roller great for post-dance deep tissue recovery, though less travel-friendly than hollow models.",
     "image": "/images/gear/sketches/foam-roller.webp",
@@ -131,10 +131,10 @@
     "id": "sequin-bomber-jacket",
     "name": "Sequin Bomber Jacket",
     "url": "https://www.amazon.com/dp/B06XHV5X5G?tag=onasafari0a-20",
-    "category": "gear",
+    "category": "outfits",
     "description": "Flashy jacket to stand out on the social floor.",
-    "image": "/images/gear/amazon/cresay-women-s-sequin-fitted-long-sleeve-zipper-blazer-bomber-jacket-r.jpg",
-    "imageMode": "apparel"
+    "image": "/images/gear/amazon/sequin-bomber-jacket.jpg",
+    "imageMode": "contain"
   },
   "ombre-dance-dress": {
     "id": "ombre-dance-dress",
@@ -175,7 +175,7 @@
     "url": "https://www.amazon.com/dp/B079X5FTZR?tag=onasafari0a-20",
     "category": "travel",
     "description": "this is good for long flights and has straps to secure the pillow and your neck",
-    "image": "https://m.media-amazon.com/images/I/51bHGyZRrgL._AC_SL1080_.jpg"
+    "image": "https://m.media-amazon.com/images/I/51bHGv2Rgl._AC_SL1080_.jpg"
   },
   "microfiber-towel": {
     "id": "microfiber-towel",
@@ -191,7 +191,7 @@
     "url": "https://www.amazon.com/dp/B003NXM9HS?tag=onasafari0a-20",
     "category": "travel",
     "description": "I love Oribe products and this one smells amazing while refreshing your hair between workshops and socials.",
-    "image": "https://m.media-amazon.com/images/I/71enRpyGa+L._SL1500_.jpg"
+    "image": "https://m.media-amazon.com/images/I/71enRpvGa+L._SL1500_.jpg"
   },
   "electric-fan": {
     "id": "electric-fan",
@@ -223,7 +223,7 @@
   "hand-sanitizer": {
     "id": "hand-sanitizer",
     "name": "Purell Advanced Hand Sanitizer",
-    "url": "https://amzn.to/4zUnb3P",
+    "url": "https://www.amazon.com/dp/B0B4BM18DW?tag=onasafari0a-20",
     "category": "travel",
     "description": "Stay healthy while dancing with hundreds of people.",
     "image": "/images/gear/amazon/purell-advanced-hand-sanitizer.jpg",
@@ -244,7 +244,7 @@
     "url": "https://boomtick.printful.me/product/love-neon-tshirt-ask-me-to-follow",
     "category": "fashion",
     "description": "Express your style and your role on the floor with this neon-inspired follow shirt.",
-    "image": "/assets/gear/love-neon-tshirt-ask-me-to-follow-front.webp",
+    "image": "/images/gear/love-neon-tshirt-ask-me-to-follow-front.webp",
     "gearSlug": "2024-06-01-love-neon-follow-shirt"
   },
   "love-neon-lead-shirt": {
@@ -253,7 +253,7 @@
     "url": "https://boomtick.printful.me/product/love-neon-tshirt-ask-me-to-lead",
     "category": "fashion",
     "description": "Express your style and your role on the floor with this neon-inspired lead shirt.",
-    "image": "/assets/gear/love-neon-tshirt-ask-me-to-lead-front.webp",
+    "image": "/images/gear/love-neon-tshirt-ask-me-to-lead-front.webp",
     "gearSlug": "2024-06-01-love-neon-lead-shirt"
   },
   "norcal-pride-gate-shirt": {
@@ -262,34 +262,34 @@
     "url": "https://boomtick.printful.me/product/norcal-bestcal-golden-gate-rainbow-pride-shirt",
     "category": "fashion",
     "description": "Classic Golden Gate bridge design with a vibrant rainbow twist for NorCal dancers.",
-    "image": "/assets/gear/norcal-bestcal-golden-gate-rainbow-pride-shirt-front.webp",
+    "image": "/images/gear/norcal-bestcal-golden-gate-rainbow-pride-shirt-front.webp",
     "gearSlug": "2024-06-01-norcal-pride-gate-shirt"
   },
   "norcal-pride-bear-shirt": {
     "id": "norcal-pride-bear-shirt",
-    "name": "NorCal Best Cal Pride California Bear Apparel",
+    "name": "NorCal BestCal California Bear Apparel",
     "url": "https://boomtick.printful.me/product/norcal-best-cal-pride-california-bear-apparel",
     "category": "fashion",
     "description": "The iconic California bear, redesigned with Pride colors for the West Coast Swing community.",
-    "image": "/assets/gear/norcal-best-cal-pride-california-bear-apparel-front.webp",
+    "image": "/images/gear/norcal-best-cal-pride-california-bear-apparel-front.webp",
     "gearSlug": "2024-06-01-norcal-pride-bear-shirt"
   },
   "war-eagle-shirt": {
     "id": "war-eagle-shirt",
-    "name": "War Eagle oversized high neck t-shirt",
+    "name": "War Eagle Oversized High Neck T-Shirt",
     "url": "https://boomtick.printful.me/product/war-eagle-oversized-high-neck-t-shirt",
     "category": "fashion",
     "description": "Oversized high-neck t-shirt featuring the War Eagle design.",
-    "image": "/assets/gear/war-eagle-oversized-high-neck-t-shirt-front.webp",
+    "image": "/images/gear/war-eagle-shirt.webp",
     "gearSlug": "2024-06-01-war-eagle-shirt"
   },
   "love-neon-switch-shirt": {
     "id": "love-neon-switch-shirt",
-    "name": "Lead follow or switch LOVE shirt in Neon",
+    "name": "Lead Follow or Switch LOVE Shirt in Neon",
     "url": "https://boomtick.printful.me/product/lead-follow-or-switch-love-shirt-in-neon",
     "category": "fashion",
     "description": "Show your versatility on the dance floor with this neon 'Lead, Follow, or Switch' LOVE shirt.",
-    "image": "/assets/gear/lead-follow-or-switch-love-shirt-in-neon-front.webp",
+    "image": "/images/gear/love-neon-switch-shirt-in-neon-front.webp",
     "gearSlug": "2024-06-01-love-neon-switch-shirt"
   },
   "norcal-bear-tank": {
@@ -297,17 +297,17 @@
     "name": "Men's Bear Tank Nor Cal Best Cal",
     "url": "https://boomtick.printful.me/product/mens-bear-tank-nor-cal-best-cal",
     "category": "fashion",
-    "description": "Comfortable men's tank top with the NorCal Best Cal bear design.",
-    "image": "/assets/gear/norcal-bear-tank-front.webp",
+    "description": "Comfortable men's tank with the NorCal Best Cal bear design.",
+    "image": "/images/gear/norcal-bear-tank.webp",
     "gearSlug": "2024-06-01-norcal-bear-tank"
   },
   "norcal-crop-top": {
     "id": "norcal-crop-top",
-    "name": "NorCal Best Cal Cropped top",
+    "name": "NorCal Best Cal Cropped Top",
     "url": "https://boomtick.printful.me/product/norcal-best-cal-cropped-top",
     "category": "fashion",
     "description": "Stylish cropped top for NorCal dancers.",
-    "image": "/assets/gear/norcal-crop-top-front.webp",
+    "image": "/images/gear/norcal-best-cal-cropped-top-front.webp",
     "gearSlug": "2024-06-01-norcal-crop-top"
   },
   "norcal-gate-crop-hoodie": {
@@ -316,25 +316,25 @@
     "url": "https://boomtick.printful.me/product/norcal-bestcal-golden-gate-crop-hoodie",
     "category": "fashion",
     "description": "Cozy crop hoodie with the Golden Gate bridge design.",
-    "image": "/assets/gear/norcal-gate-crop-hoodie.webp",
+    "image": "/images/gear/norcal-bestcal-golden-gate-crop-hoodie-front.webp",
     "gearSlug": "2024-06-01-norcal-gate-crop-hoodie"
   },
   "love-unisex-shirt": {
     "id": "love-unisex-shirt",
-    "name": "LOVE Lead Follow or Switch Unisex shirt",
+    "name": "LOVE Lead Follow or Switch Unisex Shirt",
     "url": "https://boomtick.printful.me/product/unisex-t-shirt",
     "category": "fashion",
     "description": "Unisex 'Lead, Follow, or Switch' LOVE shirt.",
-    "image": "/assets/gear/unisex-t-shirt-front.webp",
+    "image": "/images/gear/unisex-t-shirt-front.webp",
     "gearSlug": "2024-06-01-love-unisex-shirt"
   },
   "norcal-bestcal-tshirt": {
     "id": "norcal-bestcal-tshirt",
-    "name": "NorCal BestCal",
+    "name": "NorCal BestCal T-Shirt",
     "url": "https://boomtick.printful.me/product/norcal-bestcal",
     "category": "fashion",
     "description": "The original NorCal BestCal t-shirt.",
-    "image": "/assets/gear/norcal-bestcal-front.webp",
+    "image": "/images/gear/norcal-bestcal-t-shirt-front.webp",
     "gearSlug": "2024-06-01-norcal-bestcal-tshirt"
   },
   "dance-bag": {
@@ -367,7 +367,6 @@
     "url": "https://amazon.com/?tag=onasafari0a-20",
     "category": "gear",
     "description": "Keep cool and stay flashy with this holographic folding fan.",
-    "draft": true,
     "image": "/images/gear/amazon/a-alfeel-2-pack-large-folding-rave-fan-for-women-men-holographic-festi.jpg",
     "imageMode": "contain"
   },
@@ -393,8 +392,8 @@
     "id": "short-sleeve-romper",
     "name": "Short Sleeve Romper",
     "url": "https://www.amazon.com/dp/B08QMP3YXK?tag=onasafari0a-20",
-    "category": "gear",
-    "description": "Fun romper to dance in and perfect for tall girls too!",
+    "category": "outfits",
+    "description": "Comfortable romper to dance in and perfect for tall girls too!",
     "image": "/images/gear/amazon/short-sleeve-romper.jpg",
     "imageMode": "contain"
   },
@@ -403,13 +402,13 @@
     "name": "Princess Tiara",
     "url": "https://www.amazon.com/dp/B0816B3CYK?tag=onasafari0a-20",
     "category": "gear",
-    "description": "Gorgeous princess tiara perfect for dancing while celebrating your birthday or any other reason, really.",
+    "description": "Gorgeous princess tiara perfect for dancing while celebrating your birthday or any other reason, really!",
     "image": "/images/gear/amazon/princess-tiara.jpg",
     "imageMode": "contain"
   },
   "led-shot-glasses": {
     "id": "led-shot-glasses",
-    "name": "LED Shot Glasses party pack",
+    "name": "LED Shot Glasses",
     "url": "https://www.amazon.com/dp/B075B5D5F2?tag=onasafari0a-20",
     "category": "gear",
     "description": "Colorful light up shot glasses perfect for parties.",
@@ -418,19 +417,20 @@
   },
   "reflective-crop-tops": {
     "id": "reflective-crop-tops",
-    "name": "Reflective Casual Crop Tops",
+    "name": "Reflective Crop Tops",
     "url": "https://www.amazon.com/dp/B0953CF3DH?tag=onasafari0a-20",
-    "category": "fashion",
+    "category": "outfits",
     "description": "Reflective casual crop tops for visibility and style on and off the dance floor.",
     "gearSlug": "2024-06-01-reflective-crop-tops",
-    "image": "/images/gear/sketches/floerns-women-s-casual-reflective-short-sleeve-round-neck-crop-tops-t.webp"
+    "image": "/images/gear/sketches/fiora-women-s-casual-reflective-short-sleeve-round-neck-crop-tops-t.webp",
+    "imageMode": "contain"
   },
   "pumpkin-headbands": {
     "id": "pumpkin-headbands",
     "name": "Halloween Pumpkin Headbands",
     "url": "https://www.amazon.com/dp/B07DYMH79K?tag=onasafari0a-20",
-    "category": "fashion",
-    "description": "Cute pumpkin headbands for themed social dancing without sacrificing movement.",
+    "category": "gear",
+    "description": "Festive pumpkin headbands for themed social dancing without sacrificing movement.",
     "gearSlug": "2024-06-01-pumpkin-headbands",
     "image": "/images/gear/sketches/pumpkin-headbands.webp"
   },
@@ -438,10 +438,10 @@
     "id": "pumpkin-stickers",
     "name": "Halloween Adhesive Felt Stickers",
     "url": "https://www.amazon.com/dp/B0B17JS8LC?tag=onasafari0a-20",
-    "category": "fashion",
+    "category": "gear",
     "description": "Adhesive felt pumpkin stickers for easy costume assembly.",
     "gearSlug": "2024-06-01-pumpkin-stickers",
-    "image": "/images/gear/amazon/pumpkin-stickers.webp",
+    "image": "/images/gear/sketches/pumpkin-stickers.webp",
     "imageMode": "contain"
   },
   "sports-crop-tops": {
@@ -450,8 +450,8 @@
     "url": "https://www.amazon.com/dp/B08X6RM32P?tag=onasafari0a-20",
     "category": "fashion",
     "description": "Comfortable and stylish crop tops for dancing.",
-    "gearSlug": "2024-06-01-crop-tops",
-    "image": "/images/gear/sketches/porvike-3-pack-sports-crop-tank-tops-women-s-cotton-racerback-yoga-gym.webp"
+    "gearSlug": "2024-06-01-sports-crop-tops",
+    "image": "/images/gear/sketches/norvik-3-pack-sports-crop-tank-tops-women-s-cotton-racerback-yoga-gym.webp"
   },
   "mesh-fishnet-top": {
     "id": "mesh-fishnet-top",
@@ -464,7 +464,7 @@
   },
   "portable-speaker": {
     "id": "portable-speaker",
-    "name": "Portable Bluetooth Speaker (UE Wonderboom 4)",
+    "name": "Portable Bluetooth Speaker (JBL Wonderboom 4)",
     "url": "https://www.amazon.com/dp/B0BRXJVG1S?tag=onasafari0a-20",
     "category": "gear",
     "description": "Rugged, waterproof, and surprisingly loud. Perfect for hotel practice sessions or outdoor social gatherings.",
@@ -486,30 +486,28 @@
     "id": "yellow-fun-romper",
     "name": "Yellow Fun Romper",
     "url": "https://www.amazon.com/dp/B097XSKNRB?tag=onasafari0a-20",
-    "category": "gear",
-    "description": "Yellow fun romper that is great to dance in.",
+    "category": "outfits",
+    "description": "Bright yellow fun romper that is great to dance in.",
     "image": "/images/gear/amazon/yellow-fun-romper.jpg",
     "imageMode": "contain"
   },
   "charging-cables": {
     "id": "charging-cables",
     "name": "Multi-Charging Cables (USB 3A Fast Charge)",
-    "url": "https://amazon.com/?tag=onasafari0a-20",
-    "category": "travel",
+    "url": "https://www.amazon.com/dp/B07H8PGCN?tag=onasafari0a-20",
+    "category": "gear",
     "description": "Fast-charging USB cables for keeping your devices powered during multi-day conventions.",
-    "gearSlug": "2024-06-01-charging-cables",
     "draft": true,
     "image": "/images/gear/sketches/short-multi-charging-cable-3a-3pack-multiple-usb-fast-charger-cable-fo.webp"
   },
   "fishnet-tights": {
     "id": "fishnet-tights",
     "name": "Fishnet Lace Tights",
-    "url": "https://amazon.com/?tag=onasafari0a-20",
+    "url": "https://www.amazon.com/dp/B07FY8QZP6?tag=onasafari0a-20",
     "category": "fashion",
     "description": "Six-pack of fishnet lace tights for elegant leg coverage and style.",
-    "gearSlug": "2024-06-01-fishnet-tights",
     "draft": true,
-    "image": "/images/gear/sketches/isadora-paccini-women-s-6-pack-fishnet-lace-pantyhose-tights-queen-bla.webp"
+    "image": "/images/gear/sketches/risadore-paccini-women-s-6-pack-fishnet-lace-pantyhose-tights-queen-b1e.webp"
   },
   "running-belt": {
     "id": "running-belt",
@@ -525,33 +523,33 @@
     "name": "Electric Shoe Dryer and Deodorizer",
     "url": "https://www.amazon.com/dp/B0CG9FFK4Z?plpRedirect=mhFallback&th=1&linkCode=ll2&tag=onasafari0a-20&linkId=df47784ae76a9609dad0572a9439d16a&language=en_US&gaOptInStatus=true&ref_=as_li_ss_tl",
     "category": "travel",
-    "description": "Fast boot dryer with timer to keep dance shoes fresh and ready for the next event.",
+    "description": "Shoe dryer and deodorizer with timer to keep dance shoes fresh and ready for the next event.",
     "gearSlug": "2024-06-01-shoe-dryer",
     "draft": true,
-    "image": "/images/gear/sketches/shoe-dryer-and-deodorizer-enhanced-deodorising-boot-dryer-with-timer-s.webp"
+    "image": "/images/gear/sketches/shoe-dryer-and-deodorizer-enhanced-deodorizing-boot-dryer-with-timer-1.webp"
   },
   "piercing-aftercare-swabs": {
     "id": "piercing-aftercare-swabs",
     "name": "Dr. Piercing Aftercare Swabs",
     "url": "https://www.amazon.com/dp/B000KM1656?tag=onasafari0a-20",
-    "category": "travel",
-    "description": "perfect for travel individually wrapped swabs",
-    "image": "/images/gear/amazon/mebak-piercing-aftercare-swabs-saline-solution-for-piercings-earring-n.jpg"
+    "category": "recovery",
+    "description": "Sterile saline solution for travel individually wrapped swabs.",
+    "image": "https://m.media-amazon.com/images/I/71nQg6V3KZL._SL1500_.jpg"
   },
   "womens-long-zip-hoodie": {
     "id": "womens-long-zip-hoodie",
-    "name": "Womens Long Zip Up Hoodies",
+    "name": "Women's Long Zip Hoodie",
     "url": "https://www.amazon.com/dp/B07SR42WW4?tag=onasafari0a-20",
-    "category": "gear",
-    "description": "Fun long hoodie perfect for a chilly ballroom length is nice for keeping part of your legs warm and looks good",
-    "image": "/images/gear/amazon/ablanczoom-hoodies-for-women-casual-full-zip-up-hoodie-comfortable-wom.jpg"
+    "category": "outfits",
+    "description": "Fun long hoodie perfect for a chilly ballroom length is nice for keeping part of your legs warm and cozy.",
+    "image": "/images/gear/amazon/womens-long-zip-hoodie.jpg"
   },
   "convenience-travel-kit": {
     "id": "convenience-travel-kit",
     "name": "Convenience Travel Kit",
     "url": "https://www.amazon.com/dp/B08HK9WS7S?tag=onasafari0a-20",
     "category": "travel",
-    "description": "when flying baggage prices are so high it can be more convenient and cheaper to ship products directly to the hotel",
+    "description": "When flying luggage prices are so high it can be more convenient and cheaper to ship products directly to the hotel.",
     "image": "/images/gear/amazon/convenience-kits-international-women-s-15-pc-kit-featuring-palmer-s-ha.jpg"
   },
   "bling-keychain-pill-case": {
@@ -560,7 +558,7 @@
     "url": "https://www.amazon.com/dp/B0BXGX6CJM?tag=onasafari0a-20",
     "category": "travel",
     "description": "Bling keychain pill case that is good for keeping small earplugs in.",
-    "image": "/images/gear/amazon/wllhyf-2-pieces-bling-pill-container-waterproof-pill-bottle-case-porta.jpg"
+    "image": "/images/gear/amazon/allyf-2-pieces-bling-container-waterproof-pill-bottle-case-porta.jpg"
   },
   "rainbow-bustle": {
     "id": "rainbow-bustle",
@@ -568,13 +566,13 @@
     "url": "https://www.amazon.com/dp/B06XKBMKJY?tag=onasafari0a-20",
     "category": "gear",
     "description": "A fun and flowy rainbow bustle skirt for themed nights.",
-    "image": "/images/gear/amazon/nhsunray-women-girls-dancing-tutu-skirt-layered-organza-lace-rainbow-b.jpg",
+    "image": "/images/gear/amazon/womens-rainbow-bustle-skirt-tutu-skirt-2-layered-organza-lace-rainbow-b.jpg",
     "imageMode": "apparel"
   },
   "tripod": {
     "id": "tripod",
     "name": "Compact Travel Tripod",
-    "url": "https://amzn.to/46pO1DL",
+    "url": "https://www.amazon.com/dp/B0C6PRDFY3?tag=onasafari0a-20",
     "category": "gear",
     "description": "Perfect for filming your competition heats and practice sessions.",
     "image": ""
@@ -582,9 +580,9 @@
   "alien-mask": {
     "id": "alien-mask",
     "name": "Alien Latex Mask",
-    "url": "https://a.co/d/0jg488qU",
+    "url": "https://www.amazon.com/dp/B08BP53D6Y?tag=onasafari0a-20",
     "category": "gear",
-    "description": "Commit to the Galactic theme with a high-quality alien mask.",
+    "description": "Commit to the galactic theme with a high-quality alien mask.",
     "image": "/images/gear/sketches/alien-mask.webp",
     "imageMode": "contain"
   },
@@ -599,7 +597,7 @@
   "nerd-set": {
     "id": "nerd-set",
     "name": "Nerd Hat, Socks, Bowtie & Suspenders Set",
-    "url": "https://a.co/d/0hvRgmAd",
+    "url": "https://www.amazon.com/dp/B0CLNY8RFC?tag=onasafari0a-20",
     "category": "gear",
     "description": "Quick and easy costume for Nerd Night.",
     "image": "/images/gear/sketches/suspenders.webp",
@@ -608,8 +606,8 @@
   "sunscreen": {
     "id": "sunscreen",
     "name": "Sunscreen",
-    "url": "https://a.co/d/0i0D8738",
-    "category": "travel",
+    "url": "https://www.amazon.com/dp/B08NGM4S5C?tag=onasafari0a-20",
+    "category": "gear",
     "description": "Essential for outdoor dancing and daytime festivals, with added glitter and sparkles!",
     "image": "/images/gear/amazon/coppertone-glow-shimmer-sunscreen.webp"
   },
@@ -624,7 +622,7 @@
   "light-up-suspenders": {
     "id": "light-up-suspenders",
     "name": "Light Up Suspenders",
-    "url": "https://a.co/d/04mny83c",
+    "url": "https://www.amazon.com/dp/B07FCKRVLQ?tag=onasafari0a-20",
     "category": "gear",
     "description": "Stand out on the dance floor with these battery-operated LED light up suspenders.",
     "image": "/images/gear/sketches/glow_suspenders.webp",
@@ -651,18 +649,17 @@
     "name": "Relavel Travel Hanging Toiletry Bag",
     "url": "https://www.amazon.com/dp/B07TBCXCJH?tag=onasafari0a-20",
     "category": "travel",
-    "description": "An absolute MUST-HAVE travel bag. The Relavel Travel Hanging Toiletry Bag is an essential item for anyone who travels frequently. It's waterproof, spacious, and features multiple compartments to keep your makeup and shaving gear organized. Hang it in the bathroom for easy access to all your toiletries.",
+    "description": "An absolute MUST-HAVE travel bag. The Relavel Travel Hanging Toiletry Bag is an essential item for shaving gear organized. Hang it in the bathroom for easy access to all your toiletries.",
     "gearSlug": "relavel-travel-bag",
-    "image": "/images/gear/sketches/relavel-travel-bag.webp",
-    "imageMode": "contain"
+    "image": "/images/gear/sketches/relavel-travel-bag.webp"
   },
   "stick-on-mirrors": {
     "id": "stick-on-mirrors",
     "name": "Stick-on Mirrors",
-    "url": "https://a.co/d/03oedvuH",
+    "url": "https://www.amazon.com/dp/B0BRPVSBYN?tag=onasafari0a-20",
     "category": "gear",
     "description": "Renter-friendly, shatterproof mirror panels perfect for home practice spaces.",
-    "image": "/images/gear/sketches/stick-on-mirrors.jpeg",
+    "image": "/images/gear/sketches/stick-on-mirrors.jpg",
     "imageMode": "contain"
   },
   "glitter-gel": {
@@ -670,7 +667,7 @@
     "name": "Chunky Body Glitter Gel",
     "url": "https://link.amazon/B08eIPVIf?tag=onasafari0a-20",
     "category": "gear",
-    "description": "12-color chunky body glitter gel set. Perfect for festival makeup and filling in temporary tattoo gaps.",
+    "description": "Multi-color chunky body glitter gel set. Perfect for festival makeup and filling in temporary tattoo gaps.",
     "draft": false,
     "image": "/images/gear/amazon/glitter-gel.jpg",
     "imageMode": "contain"
@@ -680,7 +677,7 @@
     "name": "Glitter Makeup Patches (Silver Freckles)",
     "url": "https://link.amazon/B09nEOIv4?tag=onasafari0a-20",
     "category": "gear",
-    "description": "Silver glitter freckles makeup patches (30-pack). Quick-apply faux glitter freckles, great paired with glitter gel to fill in tattoo gaps.",
+    "description": "Silver glitter freckles makeup patches (30-pack). Quick-apply faux glitter freckles, great paired with glitter gel or temporary tattoo gaps.",
     "draft": false,
     "image": "/images/gear/amazon/glitter-freckles.jpg",
     "imageMode": "contain"
@@ -690,7 +687,7 @@
     "name": "DOBREVA Front Closure Bra",
     "url": "https://www.amazon.com/dp/B07B9SNVG1?tag=onasafari0a-20",
     "category": "gear",
-    "description": "Always get complements on this bra and purchased it in another color I like it so much amazing back design.",
+    "description": "Always get compliments on this bra and purchased it in another color I like it so much amazing back design.",
     "image": "/images/gear/amazon/dobreva-women-s-push-up-bra-racerback-front-closure-bras-lace-padded-u.jpg",
     "imageMode": "contain"
   },
@@ -699,8 +696,8 @@
     "name": "Escolite UV Blacklight",
     "url": "https://www.amazon.com/dp/B008133KB4?tag=onasafari0a-20",
     "category": "gear",
-    "description": "You will never know if it pops or not until you get it under a blacklite (Wear sunglasses don't loom directly!).",
-    "image": "/images/gear/amazon/escolite-uv-flashlight-black-light-51-led-395-nm-ultraviolet-blackligh.jpg",
+    "description": "You will never know if it pops or not until you get it under a blacklight (wear sunglasses don't look directly).",
+    "image": "/images/gear/amazon/escolite-uv-flashlight-black-light-51-led-395-nm-ultraviolet-blacklight.jpg",
     "imageMode": "contain"
   },
   "kaximil-dress": {
@@ -708,28 +705,28 @@
     "name": "Kaximil Bodycon Dress Set",
     "url": "https://www.amazon.com/dp/B07W6G755K?tag=onasafari0a-20",
     "category": "gear",
-    "description": "While skirts are not common if you are going to wear one this is great and stretchy and pops under backlight.",
+    "description": "Little skirts are not common if you are going to wear one this is great and stretchy and pops under blacklight.",
     "image": "/images/gear/amazon/kaximil-women-s-sexy-bodycon-midi-club-dresses-basic-casual-2-piece-ou.jpg",
     "imageMode": "contain"
   },
   "drawer-organizer": {
     "id": "drawer-organizer",
-    "name": "Drawer Organizer Clothes 8 Pack",
+    "name": "Drawer Organizer (Clothes & Pack)",
     "url": "https://www.amazon.com/dp/B095HG3CVN?tag=onasafari0a-20",
     "category": "gear",
     "description": "If you buy too many things like me, you need to start folding clothes to keep better space.",
     "image": "/images/gear/sketches/drawer-organizer.webp",
-    "imageMode": "wide"
+    "imageMode": "contain"
   },
   "hxyoo-dance-boots": {
     "id": "hxyoo-dance-boots",
-    "name": "HXYOO Ballroom Dance Boots",
+    "name": "HYXOO Ballroom Dance Boots",
     "url": "https://www.amazon.com/dp/B092HMKD3H?tag=onasafari0a-20",
     "category": "fashion",
-    "description": "Lace-up ballroom dance boots with a 2 1/2 inch heel.",
-    "gearSlug": "2026-12-01-hxyoo-dance-boots",
+    "description": "Faux-leather ballroom dance boots with a 2 1/2 inch heel.",
+    "gearSlug": "2024-12-01-hxyoo-dance-boots",
     "image": "/images/gear/sketches/hxyoo-dance-boots.webp",
-    "imageMode": "apparel"
+    "imageMode": "contain"
   },
   "urban-decay-moondust": {
     "id": "urban-decay-moondust",
@@ -737,7 +734,7 @@
     "url": "https://www.amazon.com/dp/B092JT62XB?tag=onasafari0a-20",
     "category": "gear",
     "description": "Champagne gold shimmer eyeshadow compact.",
-    "gearSlug": "2026-12-01-urban-decay-moondust",
+    "gearSlug": "2024-12-01-urban-decay-moondust",
     "image": "/images/gear/sketches/urban-decay-moondust-space-cowboy.webp"
   },
   "freeprance-pants": {
@@ -746,17 +743,17 @@
     "url": "https://www.amazon.com/dp/B07HD8PGCN?tag=onasafari0a-20",
     "category": "fashion",
     "description": "Black paper bag waist trousers with elastic waist and pockets.",
-    "gearSlug": "2026-12-01-freeprance-paper-bag-pants",
+    "gearSlug": "2024-12-01-freeprance-pants",
     "image": "/images/gear/sketches/freeprance-paper-bag-pants.webp",
     "imageMode": "apparel"
   },
   "gym-people-shorts": {
     "id": "gym-people-shorts",
-    "name": "The Gym People Running Shorts",
+    "name": "Gym People Running Shorts",
     "url": "https://www.amazon.com/dp/B097DHNKY4?tag=onasafari0a-20",
     "category": "fashion",
     "description": "High waisted quick dry running shorts with mesh liner and zipper pockets.",
-    "gearSlug": "2026-12-01-gym-people-running-shorts",
+    "gearSlug": "2024-12-01-gym-people-shorts",
     "image": "/images/gear/sketches/gym-people-running-shorts.webp",
     "imageMode": "apparel"
   }

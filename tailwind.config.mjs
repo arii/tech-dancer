@@ -46,6 +46,7 @@ export default {
         "brand-terminal-green": "#27C93F",
         error: "var(--color-error)",
         "error-surface": "var(--color-error-surface)",
+        warning: "var(--color-warning)",
       },
       backgroundImage: {
         'equalizer': 'linear-gradient(180deg, var(--raw-color-accent-brand), var(--raw-color-accent-purple), var(--raw-color-accent-magenta))'

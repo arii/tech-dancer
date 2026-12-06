@@ -41,6 +41,21 @@
       "permanent": true
     },
     {
+      "source": "/research/wcs-scraper",
+      "destination": "/research",
+      "permanent": true
+    },
+    {
+      "source": "/research/ecommerce-automation",
+      "destination": "/research",
+      "permanent": true
+    },
+    {
+      "source": "/ux-auditor",
+      "destination": "/research",
+      "permanent": true
+    },
+    {
       "source": "/ai-council",
       "destination": "/research",
       "permanent": true

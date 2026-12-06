@@ -95,8 +95,8 @@ export const ThemeDressCodeCard = ({ themes = DEFAULT_THEMES, className }: Theme
                     Recommended Outfits:
                   </Text>
                   <Box as="ul" paddingLeft={1} className="space-y-1">
-                    {item.recommendedAttire.map((attire, idx) => (
-                      <Stack direction="row" align="center" gap={1.5} as="li" key={idx}>
+                    {item.recommendedAttire.map((attire) => (
+                      <Stack direction="row" align="center" gap={1.5} as="li" key={`${item.id}-${attire}`}>
                         <Text size="xs" color="dim" className="list-none text-text-dim text-xs">•</Text>
                         <Text size="xs" color="dim" className="list-none">{attire}</Text>
                       </Stack>
