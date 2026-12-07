@@ -61,6 +61,26 @@ RESEARCH_TOOLS.forEach(tool => {
   });
 });
 
+// Title, description and h1 the React pages render, applied so the raw HTML
+// Googlebot fetches matches the hydrated DOM (#4989). Update when a page changes.
+const STATIC_SEO_OVERRIDES = {
+  "/": {"title": "West Coast Swing Dance Guides & Gear | BoomTick.blog", "description": "Discover West Coast Swing dance training tips, competition travel guides, and curated dance gear reviews by Ariel Anders. Level up your dancing today.", "heading": "Pack smart. Dance more."},
+  "/blog": {"title": "West Coast Swing Dance Articles & Tips | BoomTick.blog", "description": "Explore practical West Coast Swing tips, competition travel advice, dance shoe DIY guides, and community insights written by Ariel Anders, PhD."},
+  "/about": {"title": "About Ariel Anders | Roboticist & WCS Dancer | BoomTick.blog", "description": "Learn about Ariel Anders, PhD: West Coast Swing dancer, roboticist, and creator of BoomTick. Discover dance lifestyle insights and robotics projects.", "heading": "Ariel Anders, PhD"},
+  "/merch": {"title": "West Coast Swing Dance Merch & Shirts | BoomTick.blog", "description": "Shop official BoomTick apparel for West Coast Swing dancers. Explore premium tees, crop hoodies, tanks, and accessories for leads, follows, and switch dancers.", "heading": "West Coast Swing Dance Merch"},
+  "/privacy": {"description": "BoomTick Privacy Policy detailing data collection, authentication usage, non-sharing guarantees, security measures, and developer contact information."},
+  "/terms": {"description": "BoomTick Terms of Service detailing acceptance of terms, service descriptions, user conduct, intellectual property, limitation of liability, and contact details."},
+  "/shipping": {"title": "Shipping & Fulfillment Policy | BoomTick.blog", "description": "Learn about BoomTick shipping times, Printful made-to-order production timelines, variable rate calculation at checkout, and delivery estimates.", "heading": "Shipping & Fulfillment Policy"},
+  "/return-policy": {"title": "Return & Refund Policy | BoomTick.blog", "description": "Review BoomTick return policy, replacement guidelines for damaged or misprinted orders, 30-day claim instructions, and custom apparel size guidance.", "heading": "Return & Refund Policy"},
+  "/services": {"title": "Web Design & Digital Systems for San Francisco Creatives | BoomTick.blog", "description": "High-performance websites, automated booking & intake workflows, local SEO, custom AI applications, and cloud architecture for service businesses, private practices, and independent creators.", "heading": "Ariel Anders Consulting: Digital business systems for independent creatives"},
+  "/wcs-navigator": {"title": "WCS Navigator — AI Dance Convention Itinerary & Calendar Optimizer | BoomTick.blog", "description": "Google Search-style AI agent for West Coast Swing conventions. Pre-scans multi-room schedules, computes backward flight buffer math, and streams calendar files.", "heading": "WCS Navigator"},
+  "/research": {"description": "Experiments and live testing ground by Ariel Anders, PhD, featuring WCS Navigator, an AI convention schedule planner."},
+};
+Object.entries(STATIC_SEO_OVERRIDES).forEach(([route, override]) => {
+  const base = staticRouteMetaMap.get(route);
+  if (base) staticRouteMetaMap.set(route, { ...base, ...override });
+});
+
 // Load markdown metadata
 const markdownMetaMap = new Map();
 
@@ -282,7 +302,7 @@ export function buildVisibleContentHtml(route, meta, listings = {}) {
   if (route === '/' && (listings['/'] || []).length > 0) {
     // buildListingHtml escapes the heading itself; pass the raw title so a
     // pre-escaped heading is not double-escaped.
-    return buildListingHtml(meta.rawTitle || meta.title || '', meta.description, listings['/']);
+    return buildListingHtml(meta.heading || meta.rawTitle || meta.title || '', meta.description, listings['/']);
   }
 
   const headingText = getPreRenderHeading(meta);
@@ -318,6 +338,9 @@ function escapeHtml(str) {
 }
 
 function getPreRenderHeading(meta) {
+  if (meta.heading) {
+    return escapeHtml(meta.heading.slice(0, 150));
+  }
   if (meta.rawTitle) {
     return escapeHtml((meta.rawTitle || '').slice(0, 150));
   }
