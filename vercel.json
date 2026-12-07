@@ -13,7 +13,7 @@
         }
       ],
       "destination": "https://boomtick.blog/$1",
-      "statusCode": 301
+      "statusCode": 308
     },
     {
       "source": "/consulting",
@@ -38,6 +38,31 @@
     {
       "source": "/research/blog-drafter",
       "destination": "/research",
+      "permanent": true
+    },
+    {
+      "source": "/research/ecommerce-automation",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/versiontruth",
+      "destination": "/research/2026-07-10-latest-version-check-skill",
+      "permanent": true
+    },
+    {
+      "source": "/research/gitops-pr-reviewer",
+      "destination": "/research",
+      "permanent": true
+    },
+    {
+      "source": "/research/repo-auditor-ai",
+      "destination": "/research",
+      "permanent": true
+    },
+    {
+      "source": "/research/hrm-flagship",
+      "destination": "/blog/2026-11-04-the-heart-rate-monitor-behind-my-remote-workouts",
       "permanent": true
     },
     {

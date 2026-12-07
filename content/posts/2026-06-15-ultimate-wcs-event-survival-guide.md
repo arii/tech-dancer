@@ -37,5 +37,3 @@ Dancing all night takes a toll. You need a targeted recovery strategy to survive
 ### 4. WSDC Points and Scoring
 
 If you are competing, understanding how the World Swing Dance Council points system works is crucial for tracking your progress.
-
-→ **[WSDC Points Tier Calculation Explained](/blog/2026-06-16-wsdc-points-tier-calculation)**
