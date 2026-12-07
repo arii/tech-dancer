@@ -119,14 +119,16 @@ loadMarkdownMeta('content/posts', '/blog');
 loadMarkdownMeta('content/resources', '/gear');
 loadMarkdownMeta('content/studies', '/research');
 
-// Page text for the simple policy pages, saved from the rendered pages so the raw
+// Page text for the static pages, saved from the rendered pages so the raw
 // HTML carries the real sections (#4990). Files live in scripts/prerender-static/.
 // Refresh them when the page copy changes.
 const STATIC_BODY_ROUTES = {
   '/privacy': 'privacy.html',
   '/terms': 'terms.html',
   '/shipping': 'shipping.html',
-  '/return-policy': 'return-policy.html'
+  '/return-policy': 'return-policy.html',
+  '/about': 'about.html',
+  '/services': 'services.html'
 };
 const staticBodyHtmlMap = new Map();
 Object.entries(STATIC_BODY_ROUTES).forEach(([route, file]) => {
