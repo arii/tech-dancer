@@ -20,6 +20,7 @@
   --color-text-body: var(--raw-color-text-body);
   --color-text-dim: var(--raw-color-text-dim);
   --color-error: var(--raw-color-error);
+  --color-warning: var(--raw-color-brand-amber);
   --color-error-surface: var(--raw-color-error-bg);
   --color-brand-purple: var(--raw-color-accent-purple);
   --color-brand-green: var(--raw-color-brand-green);
