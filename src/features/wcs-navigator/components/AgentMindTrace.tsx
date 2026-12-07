@@ -215,10 +215,10 @@ function ThemeCard({ theme }: { theme?: ThemeDressCode }) {
         </Text>
       </Stack>
       <Box display="flex" wrap gap={1.5} align="center">
-        {theme.recommendedAttire.map((attire, i) => (
+        {theme.recommendedAttire.map((attire, index, items) => (
           <Text
             as="span"
-            key={i}
+            key={JSON.stringify([attire, items.slice(0, index).filter((item) => item === attire).length])}
             size="xs"
             color="main"
             weight="font-medium"
