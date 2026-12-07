@@ -119,6 +119,21 @@ loadMarkdownMeta('content/posts', '/blog');
 loadMarkdownMeta('content/resources', '/gear');
 loadMarkdownMeta('content/studies', '/research');
 
+// Page text for the simple policy pages, saved from the rendered pages so the raw
+// HTML carries the real sections (#4990). Files live in scripts/prerender-static/.
+// Refresh them when the page copy changes.
+const STATIC_BODY_ROUTES = {
+  '/privacy': 'privacy.html',
+  '/terms': 'terms.html',
+  '/shipping': 'shipping.html',
+  '/return-policy': 'return-policy.html'
+};
+const staticBodyHtmlMap = new Map();
+Object.entries(STATIC_BODY_ROUTES).forEach(([route, file]) => {
+  const filePath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'prerender-static', file);
+  staticBodyHtmlMap.set(route, fs.readFileSync(filePath, 'utf-8').trim());
+});
+
 function getRouteMetadata(route) {
   if (markdownMetaMap.has(route)) {
     return markdownMetaMap.get(route);
@@ -283,6 +298,10 @@ export function buildVisibleContentHtml(route, meta, listings = {}) {
     // buildListingHtml escapes the heading itself; pass the raw title so a
     // pre-escaped heading is not double-escaped.
     return buildListingHtml(meta.rawTitle || meta.title || '', meta.description, listings['/']);
+  }
+
+  if (staticBodyHtmlMap.has(route)) {
+    return staticBodyHtmlMap.get(route);
   }
 
   const headingText = getPreRenderHeading(meta);
