@@ -37,12 +37,12 @@
         padding: 0;
       }
     </style>
-    <script type="module" crossorigin="" src="/tech-dancer/assets/index-CK5nWdSj.js"></script>
+    <script type="module" crossorigin="" src="/tech-dancer/assets/index-C50tw6XB.js"></script>
     <link rel="modulepreload" crossorigin="" href="/tech-dancer/assets/vendor-tYvCDTrA.js">
     <link rel="modulepreload" crossorigin="" href="/tech-dancer/assets/tanstack-react-query-CNeIpwHZ.js">
     <link rel="modulepreload" crossorigin="" href="/tech-dancer/assets/lucide-react-BQ-jXRX-.js">
     <link rel="modulepreload" crossorigin="" href="/tech-dancer/assets/framer-motion-CV53s4lT.js">
-    <link rel="stylesheet" crossorigin="" href="/tech-dancer/assets/index-6NWDCSts.css">
+    <link rel="stylesheet" crossorigin="" href="/tech-dancer/assets/index-D4logEAD.css">
     <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
       <style data-prerendered="true">
 .prerender{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
@@ -97,7 +97,7 @@
 <p>In every case, the failure is the same: an agent&#x27;s internal sense of &quot;the latest version I know about&quot; silently overrides what&#x27;s actually true right now. My existing <code>verify_versions.py</code> / <code>version_utils.py</code> tooling already catches this <em>after the fact</em> — it diffs a PR, checks proposed versions against HEAD and against the real registries (npm, nodejs.org, GitHub Releases), and hard-blocks Node.js downgrades unless explicitly overridden. It&#x27;s a good backstop.</p>
 <p>What it isn&#x27;t is something an agent can consult <em>before</em> it writes the bad edit in the first place.</p>
 <h2>VersionTruth</h2>
-<p>For NandaHack I packaged the same live-registry-lookup logic as a small public API called VersionTruth, along with a hosted <code>SKILL.md</code> that tells any agent how to use it. You can interact with it directly; <a href="https://boomtick.blog/versiontruth">https://boomtick.blog/versiontruth</a> is a live active tool!</p>
+<p>For NandaHack I packaged the same live-registry-lookup logic as a small public API called VersionTruth, along with a hosted <code>SKILL.md</code> that tells any agent how to use it.</p>
 <p><img src="/images/studies/AI_Version_Hallucination_Solution.webp" alt="VersionTruth Solution"/></p>
 <pre><code>GET /api/latest-version?ecosystem=gh-action&amp;name=actions/checkout
 → { &quot;ecosystem&quot;: &quot;gh-action&quot;, &quot;name&quot;: &quot;actions/checkout&quot;, &quot;latest&quot;: &quot;v6.0.1&quot;, ... }
