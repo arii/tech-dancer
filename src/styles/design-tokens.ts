@@ -31,7 +31,7 @@ export const layout = {
 } as const;
 
 export const inputs = {
-  base: "w-full bg-bg border border-line px-4 py-3 text-sm font-sans text-slate-100 placeholder:text-slate-400 placeholder:opacity-100 focus:outline-none focus:border-accent transition-all duration-150",
+  base: "w-full bg-bg border border-line px-4 py-3 text-sm font-sans text-text-main placeholder:text-text-dim placeholder:opacity-100 focus:outline-none focus:border-accent transition-all duration-150",
   label: "text-tiny font-mono font-bold uppercase tracking-widest text-text-dim block mb-2",
   select: "bg-bg border border-line px-3 py-1 text-tiny font-mono font-bold uppercase tracking-widest text-accent focus:outline-none focus:border-accent",
   error: "border-error focus:border-error focus:ring-error/20",
