@@ -128,7 +128,8 @@ const STATIC_BODY_ROUTES = {
   '/shipping': 'shipping.html',
   '/return-policy': 'return-policy.html',
   '/about': 'about.html',
-  '/services': 'services.html'
+  '/services': 'services.html',
+  '/merch': 'merch.html'
 };
 const staticBodyHtmlMap = new Map();
 Object.entries(STATIC_BODY_ROUTES).forEach(([route, file]) => {
