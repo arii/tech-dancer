@@ -176,9 +176,9 @@ describe('SPA Stubs & Root Meta Tag Generation', () => {
 
   it('excludes unlisted posts from the sitemap and from generated stubs', () => {
     const sitemap = fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf-8');
-    const UNLISTED = [
-      '2026-06-16-wsdc-points-tier-calculation',
-    ];
+    const UNLISTED = fs.readdirSync('content/posts')
+      .filter(file => file.endsWith('.md') && /^unlisted: true$/m.test(fs.readFileSync(path.join('content/posts', file), 'utf8')))
+      .map(file => file.slice(0, -3));
     for (const slug of UNLISTED) {
       // Test premise: the posts are still marked unlisted in frontmatter
       const postSource = fs.readFileSync(

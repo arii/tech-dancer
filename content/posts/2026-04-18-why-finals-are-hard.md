@@ -74,6 +74,8 @@ graph LR
 
 ### Looking at the Big Picture
 
+See also: [WSDC Points Tier Calculation & Scoring Explained](/blog/2026-06-16-wsdc-points-tier-calculation).
+
 I'm building tools in the [DevAI Portfolio](/research) to normalize these results. By tracking whether you are consistently making Semis in Tier 4 or placing in Tier 3, we can see a much more reliable picture of your improvement than a single "No Recall" at a major event.
 
 Let the math inform your expectations. If you made the Semis at a Tier 4 event, you are likely an "above-average" dancer who just got caught in the survival math.

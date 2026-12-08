@@ -59,7 +59,7 @@ if (fs.existsSync(targetPath)) {
         loc: fullImgUrl,
         title: title || 'BoomTick Image',
         caption: caption || title || 'BoomTick West Coast Swing & AI Content',
-        license: `${canonicalDomain}/about#terms`
+        license: `${canonicalDomain}/terms`
       });
     }
   }

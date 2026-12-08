@@ -203,7 +203,8 @@ export default defineConfig(({mode}) => {
       !process.env.VITEST && Sitemap({
         hostname,
         basePath: base.replace(/\/$/, ''),
-        dynamicRoutes: dynamicRoutes.filter(route => route !== '/').map(route => route.replace(/\/$/, '') || '/'),
+        extensions: [],
+        dynamicRoutes,
         // The production Pages deploy replaces /blog with a redirect.
         exclude: [
           '/404', '/previews', '/previews/',
