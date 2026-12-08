@@ -32,7 +32,7 @@ export function SEO({
   googleVerification = GOOGLE_SITE_VERIFICATION
 }: SEOProps) {
   const { pathname } = useLocation();
-  useAdSenseLoader(noindex !== true, pathname);
+  useAdSenseLoader(noindex !== true);
 
   // Normalize pathname to prevent trailing slash inconsistencies in canonical URLs (except root "/")
   const normalizedPathname = pathname === '/' ? '/' : pathname.replace(/\/$/, '');

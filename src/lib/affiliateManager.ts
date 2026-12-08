@@ -79,7 +79,7 @@ export const affiliateManager = {
     const link = AFFILIATE_DATABASE[id] || findMerchLink(id);
     if (!link) return undefined;
 
-    const nonAffiliateUrl = getNonAffiliateUrl(new URL(link.url));
+    const nonAffiliateUrl = URL.canParse(link.url) ? getNonAffiliateUrl(new URL(link.url)) : undefined;
     const url = nonAffiliateUrl ?? link.url;
 
     // Normalize image path if present and relative

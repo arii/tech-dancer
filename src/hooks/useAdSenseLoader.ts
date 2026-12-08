@@ -50,7 +50,7 @@ const applyConsent = (client: string, consent: AdConsent): void => {
  * configured. Ads stay non-personalized until the visitor accepts the
  * Advertisement category, and later consent changes apply to subsequent ad requests.
  */
-export function useAdSenseLoader(indexable: boolean, pathname: string): void {
+export function useAdSenseLoader(indexable: boolean): void {
   const client = getAdSenseClient();
 
   useLayoutEffect(() => {
@@ -63,5 +63,5 @@ export function useAdSenseLoader(indexable: boolean, pathname: string): void {
       unsubscribe();
       document.getElementById(LOADER_ID)?.remove();
     };
-  }, [client, indexable, pathname]);
+  }, [client, indexable]);
 }
