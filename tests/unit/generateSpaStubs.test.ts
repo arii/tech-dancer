@@ -37,19 +37,19 @@ describe('SPA Stubs & Root Meta Tag Generation', () => {
     expect(fs.existsSync(INDEX_HTML)).toBe(true);
     const indexContent = fs.readFileSync(INDEX_HTML, 'utf-8');
 
-    expect(indexContent).toContain('<title data-rh="true" data-prerendered="true">BoomTick.blog - West Coast Swing & AI Engineering</title>');
-    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" name="description" content="West Coast Swing dance resources, custom apparel, gear guides, WCS Navigator event scheduling, and creator digital operations." />');
+    expect(indexContent).toContain('<title data-rh="true" data-prerendered="true">West Coast Swing Dance Guides & Gear | BoomTick.blog</title>');
+    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" name="description" content="Discover West Coast Swing dance training tips, competition travel guides, and curated dance gear reviews by Ariel Anders. Level up your dancing today." />');
     expect(indexContent).toContain('<link data-rh="true" data-prerendered="true" rel="canonical" href="https://boomtick.blog/" />');
-    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" property="og:title" content="BoomTick.blog - West Coast Swing & AI Engineering" />');
-    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" property="og:description" content="West Coast Swing dance resources, custom apparel, gear guides, WCS Navigator event scheduling, and creator digital operations." />');
-    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" name="twitter:title" content="BoomTick.blog - West Coast Swing & AI Engineering" />');
+    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" property="og:title" content="West Coast Swing Dance Guides & Gear | BoomTick.blog" />');
+    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" property="og:description" content="Discover West Coast Swing dance training tips, competition travel guides, and curated dance gear reviews by Ariel Anders. Level up your dancing today." />');
+    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" name="twitter:title" content="West Coast Swing Dance Guides & Gear | BoomTick.blog" />');
   });
 
   it('ensures sub-routes maintain their custom metadata without root tag pollution', () => {
     expect(fs.existsSync(ABOUT_INDEX_HTML)).toBe(true);
     const aboutContent = fs.readFileSync(ABOUT_INDEX_HTML, 'utf-8');
 
-    expect(aboutContent).toContain('<title data-rh="true" data-prerendered="true">About | BoomTick.blog</title>');
+    expect(aboutContent).toContain('<title data-rh="true" data-prerendered="true">About Ariel Anders | Roboticist & WCS Dancer | BoomTick.blog</title>');
     expect(aboutContent).toContain('<link data-rh="true" data-prerendered="true" rel="canonical" href="https://boomtick.blog/about" />');
     expect(aboutContent).not.toContain('<link rel="canonical" href="https://boomtick.blog/" />');
 
