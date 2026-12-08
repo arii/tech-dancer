@@ -3,6 +3,7 @@ import { Box, Stack, Text } from '@/layouts/Primitives';
 import { BaseCard } from './BaseCard';
 import { AffiliateLink } from '@/types';
 import { cn } from '@/lib/utils';
+import { affiliateRel } from '@/lib/affiliateLinks';
 
 interface AffiliateCardProps {
   link: AffiliateLink;
@@ -18,7 +19,7 @@ export function AffiliateCard({ link, layout = 'compact' }: AffiliateCardProps) 
       padding={{ base: 3, sm: 3.5 }}
       height="full"
       href={link.url}
-      rel="noopener noreferrer sponsored"
+      rel={affiliateRel(link.url)}
       ariaLabel={`Open ${link.name}`}
       className="w-full overflow-hidden"
     >

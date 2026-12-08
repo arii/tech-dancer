@@ -7,6 +7,7 @@ import { AffiliateLink } from '../types';
 import AFFILIATE_DATABASE_JSON from '../data/affiliates.json';
 import { ASSET_PREFIX } from '@/config/constants';
 import { MERCH_PRODUCTS } from '../data/merch';
+import { getNonAffiliateUrl } from './affiliateLinks';
 
 const AFFILIATE_DATABASE: Record<string, AffiliateLink> = AFFILIATE_DATABASE_JSON as Record<string, AffiliateLink>;
 
@@ -78,15 +79,19 @@ export const affiliateManager = {
     const link = AFFILIATE_DATABASE[id] || findMerchLink(id);
     if (!link) return undefined;
 
+    const nonAffiliateUrl = getNonAffiliateUrl(new URL(link.url));
+    const url = nonAffiliateUrl ?? link.url;
+
     // Normalize image path if present and relative
     if (link.image && link.image.startsWith('/') && !link.image.startsWith(ASSET_PREFIX)) {
       return {
         ...link,
+        url,
         image: `${ASSET_PREFIX}${link.image}`
       };
     }
 
-    return link;
+    return nonAffiliateUrl ? { ...link, url } : link;
   },
   
   resolveUrl: (id: string, metadata?: Record<string, string>): string => {
@@ -94,6 +99,8 @@ export const affiliateManager = {
     if (!link) return '#';
     
     const url = new URL(link.url);
+    const nonAffiliateUrl = getNonAffiliateUrl(url);
+    if (nonAffiliateUrl) return nonAffiliateUrl;
 
     if (metadata) {
       Object.entries(metadata).forEach(([rawKey, value]) => {

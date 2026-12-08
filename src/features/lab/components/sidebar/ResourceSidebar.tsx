@@ -2,7 +2,8 @@ import { ExternalLink, ShoppingBag, Palette, Ruler, CheckCircle2 } from 'lucide-
 import { Box, Stack, Text, Grid } from '@/layouts/Primitives';
 import { affiliateManager } from '@/lib/affiliateManager';
 import { SpecsTable } from '@/components/layout/DetailElements';
-import { DISCLOSURE_TEXT } from '@/components/ui/AffiliateDisclosure';
+import { affiliateRel } from '@/lib/affiliateLinks';
+import { AffiliateDisclosure } from '@/components/ui/AffiliateDisclosure';
 import { MERCH_PRODUCTS } from '@/data/merch';
 
 interface ResourceSidebarProps {
@@ -113,7 +114,7 @@ export function ResourceSidebar({ slug, affiliateIds, affiliateLink, shopUrl, pr
                 as="a"
                 href={effectiveShopUrl}
                 target="_blank"
-                rel="sponsored noopener noreferrer"
+                rel="sponsored nofollow noopener"
                 display="flex"
                 align="center"
                 justify="center"
@@ -149,13 +150,14 @@ export function ResourceSidebar({ slug, affiliateIds, affiliateLink, shopUrl, pr
           <Text variant="mono" size="xs" weight="font-bold" color="dim" className="border-b border-line" paddingBottom={2}>
             Where to Buy
           </Text>
+          <AffiliateDisclosure compact />
           <Grid cols={1} gap={3}>
             {effectiveShopUrl && (
               <Box
                 as="a"
                 href={effectiveShopUrl}
                 target="_blank"
-                rel="sponsored noopener noreferrer"
+                rel="sponsored nofollow noopener"
                 display="flex"
                 align="center"
                 justify="center"
@@ -189,7 +191,7 @@ export function ResourceSidebar({ slug, affiliateIds, affiliateLink, shopUrl, pr
                   as="a"
                   href={link.url}
                   target="_blank"
-                  rel="sponsored noopener noreferrer"
+                  rel={affiliateRel(link.url)}
                   display="flex"
                   align="center"
                   justify="center"
@@ -211,7 +213,7 @@ export function ResourceSidebar({ slug, affiliateIds, affiliateLink, shopUrl, pr
                 as="a"
                 href={affiliateLink}
                 target="_blank"
-                rel="sponsored noopener noreferrer"
+                rel={affiliateRel(affiliateLink)}
                 display="flex"
                 align="center"
                 justify="center"
@@ -228,9 +230,6 @@ export function ResourceSidebar({ slug, affiliateIds, affiliateLink, shopUrl, pr
               </Box>
             )}
           </Grid>
-          <Text variant="mono" size="micro" color="dim" emphasis="low" className="leading-tight not-italic">
-            {DISCLOSURE_TEXT}
-          </Text>
         </Stack>
       )}
     </Stack>

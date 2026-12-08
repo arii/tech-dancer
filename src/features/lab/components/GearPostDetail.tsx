@@ -174,7 +174,7 @@ function MerchPostDetail({ post, matchedMerch, onBack, backLabel }: MerchPostDet
                     as="a"
                     href={effectiveShopUrl}
                     target="_blank"
-                    rel="sponsored noopener noreferrer"
+                    rel="sponsored nofollow noopener"
                     display="flex"
                     align="center"
                     justify="center"

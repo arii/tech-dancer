@@ -1,5 +1,60 @@
 import { test, expect } from '@playwright/test';
 
+test('Chase affiliate link is disclosed in static HTML and the rendered article', async ({ page, request }) => {
+  const path = './blog/2026-10-22-my-favorite-credit-cards-for-hyatt-hosted-west-coast-swing-events';
+  const response = await request.get(path + '/index.html');
+  expect(response.ok()).toBe(true);
+  const html = await response.text();
+  expect(html).toContain('rel="sponsored nofollow noopener"');
+  expect(html).toContain('I may also earn a referral bonus from Chase links.');
+
+  await page.goto(path);
+  const link = page.locator('article a[href*="referyourchasecard.com"]').first();
+  await expect(link).toHaveAttribute('rel', 'sponsored nofollow noopener');
+  await expect(page.locator('article .affiliate-disclosure')).toBeVisible();
+  expect(await link.evaluate(anchor => {
+    const disclosure = anchor.closest('article')?.querySelector('.affiliate-disclosure');
+    return Boolean(disclosure && disclosure.compareDocumentPosition(anchor) & Node.DOCUMENT_POSITION_FOLLOWING);
+  })).toBe(true);
+  await page.locator('article .affiliate-disclosure a').click();
+  await expect(page.getByRole('heading', { name: 'Affiliate Disclosure', exact: true })).toBeVisible();
+  await expect(page.locator('main')).toContainText('Printful fulfills');
+  await page.goto('./privacy');
+  await expect(page.locator('main')).toContainText('Google Tag Manager');
+  await expect(page.locator('main a[href="mailto:ari@boomtick.blog"]')).toBeVisible();
+});
+
+test('configured AdSense loads on the blog but not on a noindex merch detail page', async ({ page, request }) => {
+  await page.goto('./blog');
+  const configured = await page.locator('meta[name="google-adsense-account"]').count();
+  test.skip(configured === 0, 'Build with VITE_ADSENSE_CLIENT to exercise script loading');
+  await expect(page.locator('script#adsbygoogle-loader')).toHaveCount(1);
+
+  const adRequests: string[] = [];
+  page.on('request', request => {
+    if (request.url().includes('/pagead/js/adsbygoogle.js')) adRequests.push(request.url());
+  });
+  const stub = await request.get('./gear/slot-era-tote-bag/index.html');
+  expect(await stub.text()).not.toContain('google-adsense-account');
+  await page.goto('./gear/slot-era-tote-bag');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  await expect(page.locator('script#adsbygoogle-loader')).toHaveCount(0);
+  expect(adRequests).toEqual([]);
+});
+
+test('an affiliate notice discloses its Amazon link before the card', async ({ page }) => {
+  await page.goto('./blog/2026-06-01-event-travel-packing');
+  const body = page.locator('main .prose-counters');
+  const disclosure = body.locator('.affiliate-disclosure');
+  const link = body.getByTestId('affiliate-card').first().getByRole('link');
+  await expect(link).toHaveAttribute('rel', 'sponsored nofollow noopener');
+  await expect(disclosure).toBeVisible();
+  expect(await link.evaluate(anchor => {
+    const disclosure = anchor.closest('.prose-counters')?.querySelector('.affiliate-disclosure');
+    return Boolean(disclosure && disclosure.compareDocumentPosition(anchor) & Node.DOCUMENT_POSITION_FOLLOWING);
+  })).toBe(true);
+});
+
 test.describe('Merch Page', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('./merch');
@@ -15,7 +70,7 @@ test.describe('Merch Page', () => {
     await expect(referralLinks).toHaveCount(2);
 
     for (const link of await referralLinks.all()) {
-      await expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer');
+      await expect(link).toHaveAttribute('rel', 'sponsored nofollow noopener');
       await expect(link).toHaveAttribute('target', '_blank');
     }
   });
@@ -47,7 +102,7 @@ test.describe('Merch Page', () => {
     await expect(printfulLinks.first()).toBeVisible();
 
     for (const link of await printfulLinks.all()) {
-      await expect(link).toHaveAttribute('rel', 'sponsored noopener noreferrer');
+      await expect(link).toHaveAttribute('rel', 'sponsored nofollow noopener');
       await expect(link).toHaveAttribute('target', '_blank');
     }
   });

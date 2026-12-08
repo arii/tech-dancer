@@ -84,7 +84,7 @@ export function ReferralBanner({ layout = 'expanded', className }: ReferralBanne
           as="a"
           href={PRINTFUL_REFERRAL.URL}
           target="_blank"
-          rel="sponsored noopener noreferrer"
+          rel="sponsored nofollow noopener"
           variant="outline"
           className={cn(!isCompact && "w-fit")}
         >

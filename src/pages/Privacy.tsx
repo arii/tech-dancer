@@ -8,6 +8,8 @@ import { AdvertisingDisclosure } from '@/components/privacy/AdvertisingDisclosur
 import { ShieldCheck, Database, Share2, Lock, Mail } from 'lucide-react';
 import { useMemo } from 'react';
 
+export { default as AffiliateDisclosurePage } from '@/pages/AffiliateDisclosurePage';
+
 export default function Privacy() {
   const breadcrumbs = useMemo(() => generateBreadcrumbSchema([
     { name: "Home", path: "/" },
@@ -61,6 +63,11 @@ export default function Privacy() {
 
         {/* Advertising (Google AdSense) */}
         <AdvertisingDisclosure />
+        <PolicySection title="Analytics, Affiliate Links and Order Fulfillment" icon={<Database className="w-5 h-5" />} fullWidth>
+          <Text>BoomTick uses Google Analytics to measure site usage and Google Tag Manager to manage site tags.</Text>
+          <Text>Amazon and Chase links may track qualifying purchases or referrals. Printful processes order information to fulfill BoomTick merchandise orders.</Text>
+          <Text>Cookies support essential site functions, analytics and advertising. See the cookie banner for your choices.</Text>
+        </PolicySection>
 
         {/* Developer Contact */}
         <PolicySection title="Developer &amp; Privacy Contact" icon={<Mail className="w-5 h-5" />} fullWidth>

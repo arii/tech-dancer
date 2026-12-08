@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
+import { affiliateRel, rehypeAffiliateLinks } from '@/lib/affiliateLinks';
 import { lazy, Suspense } from 'react';
 
 async function loadSyntaxHighlighter() {
@@ -286,7 +287,8 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[
           rehypeRaw,
-          [rehypeSanitize, MARKDOWN_SANITIZATION_SCHEMA]
+          [rehypeSanitize, MARKDOWN_SANITIZATION_SCHEMA],
+          rehypeAffiliateLinks
         ]}
         components={{
           // Explicitly map layout primitives for clarity and type safety
@@ -325,34 +327,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
             if (isInternal) {
               return <Link to={href} {...props} />;
             }
-            let isAffiliateOrCommercial = false;
-            if (href) {
-              try {
-                const parsedUrl = new URL(href, 'https://localhost');
-                const host = parsedUrl.hostname.toLowerCase();
-                const isAffiliateDomain =
-                  host === 'amazon.com' ||
-                  host.endsWith('.amazon.com') ||
-                  host === 'amzn.to' ||
-                  host.endsWith('.amzn.to') ||
-                  host === 'printful.com' ||
-                  host.endsWith('.printful.com') ||
-                  host === 'printful.me' ||
-                  host.endsWith('.printful.me');
-
-                const hasAffiliateParams =
-                  parsedUrl.searchParams.has('tag') ||
-                  parsedUrl.searchParams.has('affiliate');
-
-                isAffiliateOrCommercial = isAffiliateDomain || hasAffiliateParams;
-              } catch {
-                isAffiliateOrCommercial = false;
-              }
-            }
-
-            const rel = isAffiliateOrCommercial
-              ? 'sponsored noopener noreferrer'
-              : 'noopener noreferrer';
+            const rel = affiliateRel(href ?? '');
 
             return <a href={href} {...props} rel={rel} target="_blank" />;
           },
