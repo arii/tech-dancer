@@ -104,6 +104,26 @@
       "source": "/page/:page",
       "destination": "/blog",
       "permanent": true
+    },
+    {
+      "source": "/research/wcs-navigator",
+      "destination": "/wcs-navigator",
+      "permanent": true
+    },
+    {
+      "source": "/research/wcs-scraper-initial-sync",
+      "destination": "/research",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-06-14-the-story-behind-the-merch-page",
+      "destination": "/merch",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/about#contact",
+      "permanent": true
     }
   ]
 }
