@@ -2,7 +2,6 @@ import fs from 'fs';
 import { execFileSync } from 'node:child_process';
 import { match } from 'path-to-regexp';
 import vercel from '../../vercel.json';
-import path from 'path';
 import { CONTENT_DIR_MAP, getContentSlugs } from '../../scripts/content-loader.ts';
 import { routes } from '../config/routes.ts';
 import { RESEARCH_TOOLS } from '../config/research-tools.ts';
@@ -19,14 +18,12 @@ function resolveCanonical(path: string, config?: { canonicalPath?: string }): st
  */
 function getFileLastMod(filePath: string): string {
   try {
-    // filePath is derived from internal route config, safe from traversal
-    // nosemgrep: javascript.lang.security.audit.path-traversal.path-join-resolve-traversal.path-join-resolve-traversal
     const committed = execFileSync('git', ['log', '-1', '--format=%cI', '--', filePath], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
     if (committed) return new Date(committed).toISOString();
   } catch {
     // Source archives do not necessarily include Git history.
   }
-  return fs.statSync(path.resolve(process.cwd(), filePath)).mtime.toISOString();
+  return fs.statSync(filePath).mtime.toISOString();
 }
 
 /**
