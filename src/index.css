@@ -2,6 +2,7 @@
 @import "tw-animate-css";
 @import "./styles/tokens.css";
 @plugin "@tailwindcss/typography";
+@source inline("aspect-[4/5]");
 
 @theme {
   /* Colors */
