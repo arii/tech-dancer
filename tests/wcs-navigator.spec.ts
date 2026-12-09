@@ -79,14 +79,80 @@ test('plans a pasted schedule on-device and downloads a valid itinerary', async 
 test('shows verified event presets without inventing session times', async ({ page }) => {
   await page.goto('./research/wcs-navigator');
   const preset = page.getByRole('combobox', { name: 'Event preset' });
-  await preset.selectOption('open-2026');
-  await expect(page.getByRole('link', { name: 'Event source' })).toHaveAttribute('href', 'https://theopenswing.com/');
-  await page.getByRole('button', { name: 'Use local parser' }).click();
-  await expect(page.getByRole('checkbox', { name: /Doors open.*2026-11-25 · 17:00/ })).toBeVisible();
+  await expect(preset.locator('option')).toHaveText([
+    'Paste my own schedule',
+    'SwingCo — January 7–10, 2027',
+    'Monterey SwingFest — January 14–17, 2027',
+    'ULTRA Westie Fest — January 29–31, 2027',
+    'Easter Swing — March 25–29, 2027',
+    'Jack & Jill O’Rama — June 10–14, 2027',
+    'Swingtacular — August 5–8, 2027',
+    'Boogie by the Bay — September 30–October 3, 2027',
+    'Halloween SwingThing — October 21–24, 2027',
+  ]);
+  await preset.selectOption('halloween-2027');
+  await expect(page.getByText(/WSDC listing only/)).toBeVisible();
   await preset.selectOption('boogie-2027');
+  await expect(page.getByRole('link', { name: 'Event source' })).toHaveAttribute('href', 'https://boogiebythebay.com/');
   await expect(page.getByText(/No session times are included/)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Use local parser' })).toBeDisabled();
+  const calendarEvent = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download event dates (.ics)' }).click();
+  const calendar = await calendarEvent;
+  expect(calendar.suggestedFilename()).toBe('boogie-2027.ics');
+  const raw = await readFile(await calendar.path(), 'utf8');
+  expect(raw).toMatch(/^BEGIN:VCALENDAR\r\nVERSION:2\.0\r\n/);
+  expect(raw).toMatch(/END:VCALENDAR\r\n$/);
+  expect(raw.match(/BEGIN:VEVENT/g)).toHaveLength(1);
+  expect(raw).toContain('DTSTART;VALUE=DATE:20270930\r\nDTEND;VALUE=DATE:20271004');
+  expect(raw).toContain('SUMMARY:Boogie by the Bay');
+  expect(raw).toContain('LOCATION:Burlingame\\, CA');
   await page.getByRole('textbox', { name: 'Schedule text' }).fill('Friday\n8:00 PM | Undated social');
   await page.getByRole('button', { name: 'Use local parser' }).click();
   await expect(page.getByRole('alert')).toHaveText(/Local parser failed: No dated sessions found/);
 });
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test('cross-links and related thumbnails at ' + viewport.width + 'px', async ({ page, baseURL }) => {
+    const errors: string[] = [];
+    const localPreview = /^https?:\/\/(?:localhost|127\.0\.0\.1)(?=[:/]|$)/.test(baseURL ?? '');
+    const reportError = (text: string) => {
+      if (localPreview && text.startsWith('Looks like your website URL has changed.')
+        && text.includes('www.cookieyes.com/support')) return;
+      errors.push(text);
+    };
+    page.on('pageerror', error => reportError(error.message));
+    page.on('console', message => {
+      if (message.type() === 'error') reportError(message.text());
+    });
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => {
+      let cls = 0;
+      new PerformanceObserver(list => {
+        for (const entry of list.getEntries() as (PerformanceEntry & { hadRecentInput: boolean; value: number })[]) {
+          if (!entry.hadRecentInput) cls += entry.value;
+        }
+        document.documentElement.dataset.cls = String(cls);
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    expect((await page.goto('./wcs-navigator'))?.status()).toBe(200);
+    await expect(page.getByRole('heading', { name: 'WCS Navigator' })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    expect(await page.evaluate(() => Number(document.documentElement.dataset.cls ?? 0))).toBeLessThan(0.05);
+    await page.getByRole('link', { name: '2027 West Coast Swing event calendar', exact: true }).click();
+    await expect(page.getByRole('heading', { name: '2027 West Coast Swing Event Calendar', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'WCS Navigator', exact: true })).toHaveAttribute('href', /\/wcs-navigator$/);
+    const thumbnails = page.getByText('Related Guides', { exact: true }).locator('..').locator('img');
+    expect(await thumbnails.count()).toBeGreaterThan(0);
+    for (const image of await thumbnails.all()) {
+      await expect(image).toHaveAttribute('loading', 'lazy');
+      await expect(image).toHaveAttribute('decoding', 'async');
+      await expect(image).toHaveAttribute('width', '64');
+      await expect(image).toHaveAttribute('height', '64');
+    }
+    await page.getByRole('link', { name: 'WCS weekend cost guide', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'How Much Does a West Coast Swing Weekend Cost?', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'WCS Navigator', exact: true })).toHaveAttribute('href', /\/wcs-navigator$/);
+    expect(errors).toEqual([]);
+  });
+}

@@ -11,7 +11,7 @@ import { schedulePresets } from './data/californiaEvents';
 import { useNavigatorStorage } from './hooks/useNavigatorStorage';
 import { parseSchedule } from './services/liveScheduleExtractor';
 import { extractWithLocalAI, localAIAvailability } from './services/localScheduleAI';
-import { downloadScheduleFile, formatCalendar } from './utils/icsDownloader';
+import { downloadScheduleFile, formatCalendar, formatPresetCalendar } from './utils/icsDownloader';
 
 const description = 'Build a West Coast Swing itinerary on your device. Paste a schedule, pick sessions, and export a calendar.';
 const schema = {
@@ -95,6 +95,16 @@ export const WCSNavigatorPage = () => {
     }
   };
 
+  const handlePresetCalendar = async () => {
+    if (!preset) return;
+    setError('');
+    try {
+      downloadScheduleFile(await formatPresetCalendar(preset), preset.id + '.ics', 'text/calendar');
+    } catch (cause) {
+      setError('Calendar export failed: ' + (cause instanceof Error ? cause.message : String(cause)));
+    }
+  };
+
   const handleMarkdown = () => downloadScheduleFile(
     ['# WCS itinerary', '', 'Times are event-local.', '', ...picks.map(session =>
       '- ' + [session.start, session.end && 'to ' + session.end, session.title, session.room, session.division, session.type].filter(Boolean).join(' — ')), ''].join('\n'),
@@ -106,6 +116,7 @@ export const WCSNavigatorPage = () => {
       <SEO title="WCS Navigator — Local Dance Convention Itinerary Planner" description={description} schema={schema} noindex />
       <PageHeader title="WCS Navigator" as="h1" />
       <p>{description}</p>
+      <p>Plan your trip with the <Link className="underline" to="/blog/west-coast-wcs-event-calendar-2027">2027 West Coast Swing event calendar</Link> and the <Link className="underline" to="/blog/how-much-a-wcs-weekend-costs">WCS weekend cost guide</Link>.</p>
       <p>Picking a Jack &amp; Jill division? Check the <Link className="underline" to="/blog/2026-06-16-wsdc-points-tier-calculation">WSDC points tiers and advancement rules</Link>.</p>
       <Box padding={3} className="rounded border border-line">
         <p role="status">{progress !== undefined && progress < 100 ? 'Downloading Gemma: ' + progress + '%' : busy ? 'Extracting schedule on this device…' : capabilityMessage}</p>
@@ -115,14 +126,18 @@ export const WCSNavigatorPage = () => {
       <Stack as="label" gap={1}>
         Event preset
         <select className={button + ' min-w-0 w-full'} value={draft.presetId} disabled={busy} onChange={event => {
-          const option = schedulePresets.find(item => item.id === event.target.value);
-          handleText(option?.text ?? '', event.target.value);
+          handleText('', event.target.value);
         }}>
           <option value="">Paste my own schedule</option>
-          {schedulePresets.map(option => <option key={option.id} value={option.id}>{option.name}</option>)}
+          {schedulePresets.map(option => <option key={option.id} value={option.id}>{option.name} — {option.dates}, 2027</option>)}
         </select>
       </Stack>
-      {preset && <p>{preset.note} <a className="underline" href={preset.source}>Event source</a></p>}
+      {preset && (
+        <Stack gap={2}>
+          <p>{preset.location}. {preset.note} No session times are included. Paste the published program below to plan individual sessions. <a className="underline" href={preset.source}>Event source</a></p>
+          <button type="button" className={button + ' self-start'} onClick={() => void handlePresetCalendar()}>Download event dates (.ics)</button>
+        </Stack>
+      )}
       <Stack as="label" gap={1}>
         Schedule text
         <Box as="textarea" minHeight={32} width="full" padding={3} className="rounded border border-line bg-surface" disabled={busy} value={draft.text}

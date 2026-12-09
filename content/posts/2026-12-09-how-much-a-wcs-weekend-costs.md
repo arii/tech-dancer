@@ -44,4 +44,6 @@ For a Hyatt-hosted weekend, compare [my Hyatt credit card picks](/blog/2026-10-2
 
 If you already have Wells Fargo Attune, [check which dance and transit purchases may earn 4%](/blog/wells-fargo-attune-wcs-card) before counting rewards toward the budget.
 
+Once you’ve picked a weekend, save its dates and plan your sessions in [WCS Navigator](/wcs-navigator).
+
 Not financial advice.

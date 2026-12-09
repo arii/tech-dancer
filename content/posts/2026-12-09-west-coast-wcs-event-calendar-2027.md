@@ -30,6 +30,8 @@ Here are West Coast Swing weekends in California, Oregon, and Washington for 202
 
 ## Picking a first event
 
+Use [WCS Navigator](/wcs-navigator) to save a weekend as an all-day calendar entry, and the [WCS weekend cost guide](/blog/how-much-a-wcs-weekend-costs) to budget the trip.
+
 Start with a local event. When you're ready to travel, try a smaller weekend like Halloween SwingThing or Monterey SwingFest. Save Jack & Jill O'Rama for a later trip rather than making it your first event.
 
 <!-- TODO(author): approve cleaned quote wording -->
