@@ -12,6 +12,7 @@ import rehypeSanitize from 'rehype-sanitize';
 import { AFFILIATE_DISCLOSURE_PATH, rehypeAffiliateLinks } from '../src/lib/affiliateLinks.ts';
 import { getAllRoutes } from '../src/lib/routes-discovery.ts';
 import { routes as ROUTE_CONFIGS, TOP_NAV_ROUTES } from '../src/config/routes.ts';
+import { getRouteMetadataOverride } from '../src/config/route-metadata.ts';
 import { RESEARCH_TOOLS } from '../src/config/research-tools.ts';
 import { parseFrontmatter } from '../src/lib/content/frontmatter.ts';
 
@@ -361,7 +362,7 @@ export function buildStubHtml(cleanedIndexContent, route, meta, listings = {}) {
   const indexContent = meta.noindex
     ? cleanedIndexContent.replace(/<meta name="google-adsense-account"[^>]*>/g, '')
     : cleanedIndexContent;
-  let stubContent = indexContent.replace('</head>', `    ${PRERENDER_STYLE_TAG}\n    ${metaTags}\n  </head>`);
+  let stubContent = indexContent.replace('</head>', () => `    ${PRERENDER_STYLE_TAG}\n    ${metaTags}\n  </head>`);
   stubContent = stubContent.replace('<div id="root"></div>', buildStubRootHtml(contentHtml));
   return stubContent;
 }
@@ -391,8 +392,13 @@ function getPreRenderHeading(meta) {
 
 function generateMetadataTags(route, meta) {
   const canonicalUrl = `${BASE_URL}${route}`;
-  const title = (meta.title || '').replace(/"/g, '&quot;');
-  const description = (meta.description || '').replace(/"/g, '&quot;');
+  const override = getRouteMetadataOverride(route);
+  const rawTitle = override?.title ?? meta.title ?? '';
+  const rawDescription = override?.description ?? meta.description ?? '';
+  if (rawTitle.length > 60) throw new Error(`SEO metadata: ${route} title is ${rawTitle.length} characters (maximum 60)`);
+  if (rawDescription.length > 160) throw new Error(`SEO metadata: ${route} description is ${rawDescription.length} characters (maximum 160)`);
+  const title = escapeHtml(rawTitle);
+  const description = escapeHtml(rawDescription);
   const image = meta.image;
 
   const publisherOrganization = {

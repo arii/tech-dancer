@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { useAdSenseLoader } from '@/hooks/useAdSenseLoader';
 import { BASE_URL, SITE_NAME, GOOGLE_SITE_VERIFICATION, ASSET_PREFIX } from '@/config/constants';
+import { getRouteMetadataOverride } from '@/config/route-metadata';
 
 type SchemaType = Record<string, unknown> | unknown;
 
@@ -37,7 +38,9 @@ export function SEO({
   // Normalize pathname to prevent trailing slash inconsistencies in canonical URLs (except root "/")
   const normalizedPathname = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
   const url = canonical || `${BASE_URL}${normalizedPathname}`;
-  const displayTitle = `${title} | ${SITE_NAME}`;
+  const metadata = getRouteMetadataOverride(normalizedPathname);
+  const displayTitle = metadata?.title ?? `${title} | ${SITE_NAME}`;
+  const displayDescription = metadata?.description ?? description;
 
   const defaultImage = `${BASE_URL}${ASSET_PREFIX}/assets/home/wcs-travel-pack.webp`;
 
@@ -82,7 +85,7 @@ export function SEO({
       {googleVerification && <meta data-rh="true" name="google-site-verification" content={googleVerification} />}
       {noindex && <meta data-rh="true" name="robots" content="noindex, nofollow" />}
       <title data-rh="true">{displayTitle}</title>
-      <meta data-rh="true" name="description" content={description} />
+      <meta data-rh="true" name="description" content={displayDescription} />
       {keywords && <meta data-rh="true" name="keywords" content={keywords} />}
       <link data-rh="true" rel="canonical" href={url} />
 
@@ -91,14 +94,14 @@ export function SEO({
       <meta data-rh="true" property="og:type" content={type} />
       <meta data-rh="true" property="og:url" content={url} />
       <meta data-rh="true" property="og:title" content={displayTitle} />
-      <meta data-rh="true" property="og:description" content={description} />
+      <meta data-rh="true" property="og:description" content={displayDescription} />
       <meta data-rh="true" property="og:image" content={seoImage} />
 
       {/* Twitter */}
       <meta data-rh="true" name="twitter:card" content="summary_large_image" />
       <meta data-rh="true" name="twitter:url" content={url} />
       <meta data-rh="true" name="twitter:title" content={displayTitle} />
-      <meta data-rh="true" name="twitter:description" content={description} />
+      <meta data-rh="true" name="twitter:description" content={displayDescription} />
       <meta data-rh="true" name="twitter:image" content={seoImage} />
 
       {/* Structured Data */}

@@ -10,11 +10,11 @@ affiliateProvider: "amazon"
 tags: ["makeup", "competition", "fashion"]
 image: "/images/gear/sketches/urban-decay-moondust-space-cowboy.webp"
 verdict: "Understated shimmer that works on so many complexions"
-description: "moondust works on so many compelxions and is awesome more undestated"
+description: "Moondust eyeshadow works on many complexions and looks great worn understated."
 ---
 
 ## Why I use it
 
-moondust works on so many compelxions and is awesome more undestated
+Moondust eyeshadow works on many complexions and looks great worn understated.
 
 _Affiliate disclosure: Links in this guide may earn a commission at no cost to you._
