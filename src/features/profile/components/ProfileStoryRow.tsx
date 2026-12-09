@@ -78,7 +78,7 @@ const ProfileStoryRow = ({
               border
               className="border-line/60 bg-surface shadow-xl group transition-all duration-300 hover:border-brand-cyan/40"
             >
-              <Box width="full" overflow="hidden" position="relative" aspect="4/5">
+              <Box width="full" overflow="hidden" position="relative" className="aspect-portrait">
                 <img
                   src={imageSrc}
                   alt={imageAlt || title}

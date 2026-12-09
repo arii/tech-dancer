@@ -48,8 +48,11 @@ for (const viewport of viewports) {
           });
           page.on('pageerror', (error) => {
             // CookieYes rejects unregistered localhost previews, not the production domain.
-            if (localhostPreview && error.message.startsWith('Looks like your website URL has changed.')
-              && error.stack?.includes('https://cdn-cookieyes.com/client_data/')) return;
+            if (localhostPreview && error.message.startsWith('Looks like your website URL has changed.')) {
+              const frameUrl = error.stack?.match(/^\s+at (?:[^\n(]+ \()?((?:https?):\/\/[^\s)]+):\d+:\d+\)?$/m)?.[1];
+              const source = frameUrl ? URL.parse(frameUrl) : null;
+              if (source?.origin === 'https://cdn-cookieyes.com' && source.pathname.startsWith('/client_data/')) return;
+            }
             errors.push(error.message);
           });
 
