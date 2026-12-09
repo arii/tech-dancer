@@ -1,15 +1,12 @@
+import { Link } from 'react-router-dom';
 import { Box, Text } from '@/layouts/Primitives';
+import { DISCLOSURE_TEXT } from '@/lib/affiliateLinks';
 
 interface AffiliateDisclosureProps {
   compact?: boolean;
 }
 
-export const DISCLOSURE_TEXT = 'As an Amazon Associate, I earn from qualifying purchases.';
-
-const COMPACT_TEXT = 'As an Amazon Associate, I earn from qualifying purchases.';
-
 export const AffiliateDisclosure = ({ compact = false }: AffiliateDisclosureProps) => {
-  const text = compact ? COMPACT_TEXT : DISCLOSURE_TEXT;
 
   return (
     <Box
@@ -23,12 +20,13 @@ export const AffiliateDisclosure = ({ compact = false }: AffiliateDisclosureProp
     >
       <Text
         variant="body"
-        size="sm"
+        size={compact ? 'xs' : 'sm'}
         color="dim"
         weight="font-semibold"
         className="not-italic leading-relaxed text-text-dim/90"
       >
-        {text}
+        {DISCLOSURE_TEXT}{' '}
+        <Link to="/affiliate-disclosure">Affiliate disclosure</Link>
       </Text>
     </Box>
   );

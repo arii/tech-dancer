@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { adsenseLoaderUrl, getAdSenseClient } from '@/lib/ads/adSenseConfig';
 import { getAdConsent, subscribeAdConsent, type AdConsent } from '@/lib/ads/adConsentStore';
 
@@ -50,14 +50,18 @@ const applyConsent = (client: string, consent: AdConsent): void => {
  * configured. Ads stay non-personalized until the visitor accepts the
  * Advertisement category, and later consent changes apply to subsequent ad requests.
  */
-export function useAdSenseLoader(): void {
+export function useAdSenseLoader(indexable: boolean): void {
   const client = getAdSenseClient();
 
-  useEffect(() => {
-    if (!client) return;
+  useLayoutEffect(() => {
+    if (!client || !indexable) return;
     injectAccountMeta(client);
 
     applyConsent(client, getAdConsent());
-    return subscribeAdConsent(next => applyConsent(client, next));
-  }, [client]);
+    const unsubscribe = subscribeAdConsent(next => applyConsent(client, next));
+    return () => {
+      unsubscribe();
+      document.getElementById(LOADER_ID)?.remove();
+    };
+  }, [client, indexable]);
 }

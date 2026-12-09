@@ -88,7 +88,7 @@ export function GearCard(props: GearCardProps) {
           as="a"
           href={resolvedHref}
           target="_blank"
-          rel="noopener noreferrer sponsored"
+          rel="sponsored nofollow noopener"
           aria-label={`View ${title} on Amazon`}
           position="relative"
           aspect="video"
@@ -145,7 +145,7 @@ export function GearCard(props: GearCardProps) {
               as="a"
               href={resolvedHref}
               target="_blank"
-              rel="noopener noreferrer sponsored"
+              rel="sponsored nofollow noopener"
               className="outline-none focus-visible:ring-2 focus-visible:ring-accent hover:underline"
             >
               <Text
@@ -186,7 +186,7 @@ export function GearCard(props: GearCardProps) {
             as="a"
             href={resolvedHref}
             target="_blank"
-            rel="noopener noreferrer sponsored"
+            rel="sponsored nofollow noopener"
             display="flex"
             align="center"
             gap={1.5}

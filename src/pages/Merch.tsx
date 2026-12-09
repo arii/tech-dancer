@@ -75,10 +75,10 @@ export default function Merch() {
           ctaMarginTop={{ base: 8, sm: 10 }}
           cta={
             <Stack direction={{ base: 'col', sm: 'row' }} gap={{ base: 5, sm: 4 }} align={{ base: 'stretch', sm: 'center' }}>
-              <Button as="a" href="https://boomtick.printful.me/" target="_blank" rel="sponsored noopener noreferrer" variant="primary" width={{ base: 'full', sm: 'auto' }}>
+              <Button as="a" href="https://boomtick.printful.me/" target="_blank" rel="sponsored nofollow noopener" variant="primary" width={{ base: 'full', sm: 'auto' }}>
                  Shop Printful Store
               </Button>
-              <Button as="a" href={PRINTFUL_REFERRAL.URL} target="_blank" rel="sponsored noopener noreferrer" variant="outline" width={{ base: 'full', sm: 'auto' }}>
+              <Button as="a" href={PRINTFUL_REFERRAL.URL} target="_blank" rel="sponsored nofollow noopener" variant="outline" width={{ base: 'full', sm: 'auto' }}>
                  Claim $5 Discount
               </Button>
             </Stack>

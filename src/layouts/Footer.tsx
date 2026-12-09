@@ -1,7 +1,7 @@
 import { Box, Stack, Text } from '@/layouts/Primitives';
 import { ActionButton } from '@/components/ui/ActionButton';
 import { NavLink } from 'react-router-dom';
-import { DISCLOSURE_TEXT } from '@/components/ui/AffiliateDisclosure';
+import { DISCLOSURE_TEXT } from '@/lib/affiliateLinks';
 import { formatRelativeTime } from '@/lib/utils';
 import { useEffect, useState } from 'react';
 
@@ -18,6 +18,7 @@ export function Footer() {
     { label: 'Shipping', to: '/shipping' },
     { label: 'Returns', to: '/return-policy' },
     { label: 'Privacy', to: '/privacy' },
+    { label: 'Affiliate Disclosure', to: '/affiliate-disclosure' },
     { label: 'Terms', to: '/terms' },
     { label: 'Contact', to: '/about#contact' },
   ];

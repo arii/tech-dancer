@@ -6,7 +6,6 @@ import { ScrollToTopButton } from '@/components/ui/ScrollToTopButton';
 import { useScrollManagement } from '@/hooks/useScrollManagement';
 import { useGlobalSearch } from '@/hooks/useGlobalSearch';
 import { useCommandKey } from '@/hooks/useHotkeys';
-import { useAdSenseLoader } from '@/hooks/useAdSenseLoader';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 
 const GlobalSearch = lazy(lazyWithRetry(() => import('@/components/GlobalSearch').then(m => ({ default: m.GlobalSearch }))));
@@ -16,7 +15,6 @@ const GlobalSearch = lazy(lazyWithRetry(() => import('@/components/GlobalSearch'
 export function MainLayout({ children }: { children: ReactNode }) {
   const scrollRef = useRef<HTMLElement | null>(null);
   const { isOpen: isSearchOpen, open: openSearch } = useGlobalSearch();
-  useAdSenseLoader();
 
   useCommandKey('k', (e) => {
     e.preventDefault();

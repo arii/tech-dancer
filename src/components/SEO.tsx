@@ -1,6 +1,7 @@
 import { useMemo, useLayoutEffect } from "react";
 import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
+import { useAdSenseLoader } from '@/hooks/useAdSenseLoader';
 import { BASE_URL, SITE_NAME, GOOGLE_SITE_VERIFICATION, ASSET_PREFIX } from '@/config/constants';
 
 type SchemaType = Record<string, unknown> | unknown;
@@ -31,6 +32,7 @@ export function SEO({
   googleVerification = GOOGLE_SITE_VERIFICATION
 }: SEOProps) {
   const { pathname } = useLocation();
+  useAdSenseLoader(noindex !== true);
 
   // Normalize pathname to prevent trailing slash inconsistencies in canonical URLs (except root "/")
   const normalizedPathname = pathname === '/' ? '/' : pathname.replace(/\/$/, '');

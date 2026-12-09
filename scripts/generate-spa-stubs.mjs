@@ -9,10 +9,12 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
+import { rehypeAffiliateLinks } from '../src/lib/affiliateLinks.ts';
 import { getAllRoutes } from '../src/lib/routes-discovery.ts';
 import { routes as ROUTE_CONFIGS, TOP_NAV_ROUTES } from '../src/config/routes.ts';
 import { RESEARCH_TOOLS } from '../src/config/research-tools.ts';
 import { parseFrontmatter } from '../src/lib/content/frontmatter.ts';
+import { getBasePath } from './base-path.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -146,6 +148,7 @@ loadMarkdownMeta('content/studies', '/research');
 // Refresh them when the page copy changes.
 const STATIC_BODY_ROUTES = {
   '/privacy': 'privacy.html',
+  '/affiliate-disclosure': 'affiliate-disclosure.html',
   '/terms': 'terms.html',
   '/shipping': 'shipping.html',
   '/return-policy': 'return-policy.html',
@@ -245,7 +248,10 @@ export function renderMarkdownBody(markdown) {
   return renderToStaticMarkup(
     React.createElement(
       ReactMarkdown,
-      { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeRaw, rehypeSanitize] },
+      {
+        remarkPlugins: [remarkGfm],
+        rehypePlugins: [rehypeRaw, rehypeSanitize, [rehypeAffiliateLinks, { disclosurePath: getBasePath() + 'affiliate-disclosure' }]]
+      },
       markdown
     )
   );
@@ -347,7 +353,10 @@ export function buildStubHtml(cleanedIndexContent, route, meta, listings = {}) {
   const contentHtml = buildVisibleContentHtml(route, meta, listings);
 
   // Inject meta tags + prerender style into <head>, real content into <div id="root">
-  let stubContent = cleanedIndexContent.replace('</head>', `    ${PRERENDER_STYLE_TAG}\n    ${metaTags}\n  </head>`);
+  const indexContent = meta.noindex
+    ? cleanedIndexContent.replace(/<meta name="google-adsense-account"[^>]*>/g, '')
+    : cleanedIndexContent;
+  let stubContent = indexContent.replace('</head>', `    ${PRERENDER_STYLE_TAG}\n    ${metaTags}\n  </head>`);
   stubContent = stubContent.replace('<div id="root"></div>', buildStubRootHtml(contentHtml));
   return stubContent;
 }

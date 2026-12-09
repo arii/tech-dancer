@@ -80,7 +80,7 @@ export function ProductCard({
           as="a"
           href={item.href}
           target="_blank"
-          rel="sponsored noopener noreferrer"
+          rel="sponsored nofollow noopener"
           aria-label={`Order ${item.title} on Printful`}
           display="block"
           width="full"
@@ -118,7 +118,7 @@ export function ProductCard({
             as="a"
             href={item.href}
             target="_blank"
-            rel="sponsored noopener noreferrer"
+            rel="sponsored nofollow noopener"
             variant="body"
             size={isFeatured ? { base: 'xl', md: '2xl' } : { base: 'lg', md: 'xl' }}
             weight="font-bold"
@@ -167,7 +167,7 @@ export function ProductCard({
             as="a"
             href={item.href}
             target="_blank"
-            rel="sponsored noopener noreferrer"
+            rel="sponsored nofollow noopener"
             variant="primary"
             fullWidth
             minHeight={11}
