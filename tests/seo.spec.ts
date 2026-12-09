@@ -214,6 +214,66 @@ test('published WSDC article is served, indexed and linked both ways', async ({ 
   expect(sitemap).not.toContain('/research/wcs-navigator</loc>');
 });
 
+const attune = '/blog/wells-fargo-attune-wcs-card';
+const creditCardCompanions = [
+  {
+    route: '/blog/2026-10-22-my-favorite-credit-cards-for-hyatt-hosted-west-coast-swing-events',
+    outbound: 'the Hyatt credit card guide',
+    inbound: 'which purchases may earn 4% if you already have Wells Fargo Attune',
+  },
+  {
+    route: '/blog/how-much-a-wcs-weekend-costs',
+    outbound: 'West Coast Swing weekend cost guide',
+    inbound: 'check which dance and transit purchases may earn 4%',
+  },
+];
+
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test(`Attune guide serves valid metadata and reciprocal links at ${viewport.width}px`, async ({ page, request }) => {
+    await page.setViewportSize(viewport);
+    await page.addInitScript(() => {
+      const metrics = Object.assign(window, { attuneLayoutShift: 0 });
+      new PerformanceObserver(list => {
+        for (const entry of list.getEntries() as Array<PerformanceEntry & { hadRecentInput: boolean; value: number }>) {
+          if (!entry.hadRecentInput) metrics.attuneLayoutShift += entry.value;
+        }
+      }).observe({ type: 'layout-shift', buffered: true });
+    });
+    const response = await page.goto(`.${attune}`);
+    expect(response?.status()).toBe(200);
+    const main = page.getByRole('main');
+    await expect(main.getByRole('heading', { level: 1 })).toHaveText('Wells Fargo Attune for West Coast Swing');
+    await expect(main).toContainText('June 15, 2026');
+    await expect(main).not.toContainText('TODO(author)');
+    await expect(page.locator('head title[data-rh]:not([data-prerendered])')).toHaveCount(1);
+    const title = await page.title();
+    expect(title.length).toBeLessThanOrEqual(60);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
+    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', title);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^.{1,160}$/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://boomtick.blog${attune}`);
+    for (const { route, outbound } of creditCardCompanions) {
+      const link = main.getByRole('link', { name: outbound, exact: true });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', route);
+    }
+    await page.waitForLoadState('networkidle');
+    const cls = await page.evaluate(() => (window as Window & { attuneLayoutShift: number }).attuneLayoutShift);
+    expect(cls).toBeLessThan(0.05);
+    console.log(`Attune ${viewport.width}x${viewport.height}: HTTP 200, title ${title.length}, CLS ${cls.toFixed(4)}`);
+
+    for (const { route, inbound } of creditCardCompanions) {
+      expect((await page.goto(`.${route}`))?.status()).toBe(200);
+      const link = page.getByRole('main').getByRole('link', { name: inbound, exact: true });
+      await expect(link).toBeVisible();
+      await expect(link).toHaveAttribute('href', attune);
+    }
+    const sitemap = await request.get('./sitemap.xml');
+    expect(sitemap.status()).toBe(200);
+    expect(await sitemap.text()).toContain(`${attune}</loc>`);
+  });
+}
+
 test('noindex merch detail does not advertise Product JSON-LD', async ({ page }) => {
   await page.goto('./gear/slot-era-tote-bag');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);

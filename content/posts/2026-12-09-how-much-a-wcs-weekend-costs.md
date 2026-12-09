@@ -42,4 +42,6 @@ Fund your Roth IRA first if you're eligible and it's part of your plan. Use cred
 
 For a Hyatt-hosted weekend, compare [my Hyatt credit card picks](/blog/2026-10-22-my-favorite-credit-cards-for-hyatt-hosted-west-coast-swing-events). For packing and pace, read the [WCS event survival guide](/blog/2026-06-15-ultimate-wcs-event-survival-guide).
 
+If you already have Wells Fargo Attune, [check which dance and transit purchases may earn 4%](/blog/wells-fargo-attune-wcs-card) before counting rewards toward the budget.
+
 Not financial advice.
