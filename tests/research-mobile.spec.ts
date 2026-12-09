@@ -8,7 +8,7 @@ test.describe('Research Tools Mobile UX', () => {
 
     // Relative path respects baseURL with BASE_PATH in CI
     await page.goto('research/wcs-navigator');
-    await page.getByRole('combobox').first().waitFor({ state: 'visible', timeout: 45000 });
+    await page.getByRole('textbox', { name: 'Schedule text' }).waitFor({ state: 'visible', timeout: 45000 });
 
     await expect
       .poll(() => page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth))

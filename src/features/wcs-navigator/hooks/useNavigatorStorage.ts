@@ -1,143 +1,40 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
-import { QuestionAnswerValue } from '../types/navigator';
+import { useRef, useState } from 'react';
+import type { ScheduleSession } from '../services/liveScheduleExtractor';
 
-interface NavigatorDraftState {
-  eventId: string;
-  eventName: string;
-  division: string;
-  role: string;
-  answers: Record<string, QuestionAnswerValue>;
-  timestamp: number;
+const storageKey = 'wcs-navigator-local-v1';
+type Source = 'Local parser' | 'Chrome local AI';
+interface Draft {
+  text: string;
+  presetId: string;
+  sessions: ScheduleSession[];
+  selected: string[];
+  buffer: number;
+  source?: Source;
 }
 
-interface SavedScheduleCustomization {
-  eventId: string;
-  includedSessionIds: string[];
-  lastModified: number;
-}
+const emptyDraft: Draft = { text: '', presetId: '', sessions: [], selected: [], buffer: 90 };
 
-const DRAFT_STORAGE_KEY = 'tech-dancer-wcs-draft';
-const SCHEDULE_STORAGE_PREFIX = 'wcs_navigator_schedule_';
-
-function safeGetItem(key: string): string | null {
-  try {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      return window.localStorage.getItem(key);
+export function useNavigatorStorage() {
+  const [draft, setDraftState] = useState<Draft>(() => {
+    try {
+      const saved = localStorage.getItem(storageKey);
+      return saved ? JSON.parse(saved) as Draft : emptyDraft;
+    } catch {
+      return emptyDraft;
     }
-  } catch (err) {
-    console.warn('[useNavigatorStorage] Failed to read key from localStorage:', key, err);
-  }
-  return null;
-}
-
-function safeSetItem(key: string, value: string): void {
-  try {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      window.localStorage.setItem(key, value);
-    }
-  } catch (err) {
-    console.warn('[useNavigatorStorage] Failed to save key to localStorage:', key, err);
-  }
-}
-
-function safeRemoveItem(key: string): void {
-  try {
-    if (typeof window !== 'undefined' && window.localStorage) {
-      window.localStorage.removeItem(key);
-    }
-  } catch (err) {
-    console.warn('[useNavigatorStorage] Failed to remove key from localStorage:', key, err);
-  }
-}
-
-export function useNavigatorStorage(_activeEventId?: string) {
-  const [draft, setDraft] = useState<NavigatorDraftState | null>(() => {
-    const raw = safeGetItem(DRAFT_STORAGE_KEY);
-    if (raw) {
-      try {
-        return JSON.parse(raw) as NavigatorDraftState;
-      } catch {
-        return null;
-      }
-    }
-    return null;
   });
-
-  const saveTimerRef = useRef<NodeJS.Timeout | null>(null);
-
-  useEffect(() => {
-    return () => {
-      if (saveTimerRef.current) {
-        clearTimeout(saveTimerRef.current);
-      }
-    };
-  }, []);
-
-  const saveDraftDebounced = useCallback((draftData: Partial<NavigatorDraftState>) => {
-    if (saveTimerRef.current) {
-      clearTimeout(saveTimerRef.current);
+  const currentDraft = useRef(draft);
+  const [storageFailed, setStorageFailed] = useState(false);
+  const setDraft = (update: (current: Draft) => Draft) => {
+    const next = update(currentDraft.current);
+    currentDraft.current = next;
+    setDraftState(next);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      setStorageFailed(false);
+    } catch {
+      setStorageFailed(true);
     }
-
-    saveTimerRef.current = setTimeout(() => {
-      setDraft((prev) => {
-        const next: NavigatorDraftState = {
-          eventId: draftData.eventId ?? prev?.eventId ?? '',
-          eventName: draftData.eventName ?? prev?.eventName ?? '',
-          division: draftData.division ?? prev?.division ?? 'novice',
-          role: draftData.role ?? prev?.role ?? '',
-          answers: { ...prev?.answers, ...draftData.answers },
-          timestamp: Date.now(),
-        };
-        safeSetItem(DRAFT_STORAGE_KEY, JSON.stringify(next));
-        return next;
-      });
-    }, 500);
-  }, []);
-
-  const clearDraft = useCallback(() => {
-    safeRemoveItem(DRAFT_STORAGE_KEY);
-    setDraft(null);
-  }, []);
-
-  const getSavedSchedule = useCallback((eventId: string): string[] | null => {
-    if (!eventId) return null;
-    const cleanId = eventId.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    const raw = safeGetItem(`${SCHEDULE_STORAGE_PREFIX}${cleanId}`);
-    if (raw) {
-      try {
-        const parsed: SavedScheduleCustomization = JSON.parse(raw);
-        return parsed.includedSessionIds || null;
-      } catch {
-        return null;
-      }
-    }
-    return null;
-  }, []);
-
-  const saveCustomSchedule = useCallback((eventId: string, includedSessionIds: string[]) => {
-    if (!eventId) return;
-    const cleanId = eventId.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    const payload: SavedScheduleCustomization = {
-      eventId: cleanId,
-      includedSessionIds,
-      lastModified: Date.now(),
-    };
-    safeSetItem(`${SCHEDULE_STORAGE_PREFIX}${cleanId}`, JSON.stringify(payload));
-  }, []);
-
-  const clearCustomSchedule = useCallback((eventId: string) => {
-    if (!eventId) return;
-    const cleanId = eventId.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-    safeRemoveItem(`${SCHEDULE_STORAGE_PREFIX}${cleanId}`);
-  }, []);
-
-  return {
-    draft,
-    saveDraftDebounced,
-    clearDraft,
-    getSavedSchedule,
-    saveCustomSchedule,
-    clearCustomSchedule,
   };
+  return { draft, setDraft, storageFailed };
 }
-
