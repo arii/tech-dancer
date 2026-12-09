@@ -1,4 +1,5 @@
 import { useEffect, useState, type ChangeEvent } from 'react';
+import { Link } from 'react-router-dom';
 
 import { SEO } from '@/components/SEO';
 import { PageHeader } from '@/components/ui/PageHeader';
@@ -105,6 +106,7 @@ export const WCSNavigatorPage = () => {
       <SEO title="WCS Navigator — Local Dance Convention Itinerary Planner" description={description} schema={schema} noindex />
       <PageHeader title="WCS Navigator" as="h1" />
       <p>{description}</p>
+      <p>Picking a Jack &amp; Jill division? Check the <Link className="underline" to="/blog/2026-06-16-wsdc-points-tier-calculation">WSDC points tiers and advancement rules</Link>.</p>
       <Box padding={3} className="rounded border border-line">
         <p role="status">{progress !== undefined && progress < 100 ? 'Downloading Gemma: ' + progress + '%' : busy ? 'Extracting schedule on this device…' : capabilityMessage}</p>
         <p className="text-sm text-text-dim">Schedule text stays on this device. Both modes cost $0 in API fees.</p>

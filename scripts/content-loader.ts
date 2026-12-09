@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { parseFrontmatter, resolveContentSlug } from '../src/lib/content/frontmatter';
 
 /**
  * Mapping of URL prefixes to their corresponding content directories.
@@ -44,10 +45,12 @@ export function getContentSlugs(dir: string, prefix: string): ContentItem[] {
         const filePath = path.join(fullPath, f);
         const stats = fs.statSync(filePath);
         let lastmod = stats.mtime.toISOString();
+        let slug = resolveContentSlug(f, undefined);
 
         // Attempt to get updated date or date from frontmatter for stable lastmod
         try {
           const content = fs.readFileSync(filePath, 'utf-8');
+          slug = resolveContentSlug(f, parseFrontmatter(content).data.slug);
 
           // Skip draft items
           const draftMatch = content.match(/^draft:\s*(true|false)/m);
@@ -78,7 +81,7 @@ export function getContentSlugs(dir: string, prefix: string): ContentItem[] {
         }
 
         return {
-          slug: `${prefix}/${f.replace(/\.md$/, '')}`,
+          slug: `${prefix}/${slug}`,
           lastmod
         };
       })
