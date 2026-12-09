@@ -3,6 +3,8 @@ interface RouteMetadataOverride {
   description?: string;
 }
 
+export const SITE_NAME = 'BoomTick.blog';
+
 const routeMetadata = new Map<string, RouteMetadataOverride>(Object.entries({
   "/": {
     title: "BoomTick – West Coast Swing Guides & Gear by Ariel Anders",
@@ -76,6 +78,12 @@ const routeMetadata = new Map<string, RouteMetadataOverride>(Object.entries({
     title: "General Health & Home Care for Dancers | WCS Guide",
     description: "Build a post-event recovery routine with targeted foam rolling, muscle maintenance, and self-care for active West Coast Swing dancers.",
   },
+  "/blog/how-much-a-wcs-weekend-costs": {
+    title: "How Much Does a West Coast Swing Weekend Cost?",
+  },
+  "/blog/sharing-a-hotel-room-at-wcs-events": {
+    title: "Sharing a Hotel Room at West Coast Swing Events",
+  },
   "/research/ai-devops-pipeline": {
     title: "Stop Asking the LLM to Review Everything | BoomTick",
     description: "A hybrid review pipeline with GitHub Actions, Gemini, GitHub Models, and Playwright makes first-pass review repeatable without replacing human review.",
@@ -100,4 +108,11 @@ const routeMetadata = new Map<string, RouteMetadataOverride>(Object.entries({
 
 export function getRouteMetadataOverride(pathname: string) {
   return routeMetadata.get(pathname);
+}
+
+export function resolvePageTitle(pathname: string, title: string, seoTitle?: string) {
+  const override = getRouteMetadataOverride(pathname);
+  if (override) return override.title;
+  if (seoTitle) return seoTitle.includes('BoomTick') ? seoTitle : `${seoTitle} | BoomTick`;
+  return `${title} | ${SITE_NAME}`;
 }

@@ -102,6 +102,7 @@ export default function BlogPost() {
     <>
       <SEO
         title={post.title}
+        seoTitle={post.seoTitle}
         description={post.excerpt}
         type="article"
         image={post.image}

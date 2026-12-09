@@ -3,12 +3,13 @@ import { Helmet } from 'react-helmet-async';
 import { useLocation } from 'react-router-dom';
 import { useAdSenseLoader } from '@/hooks/useAdSenseLoader';
 import { BASE_URL, SITE_NAME, GOOGLE_SITE_VERIFICATION, ASSET_PREFIX } from '@/config/constants';
-import { getRouteMetadataOverride } from '@/config/route-metadata';
+import { getRouteMetadataOverride, resolvePageTitle } from '@/config/route-metadata';
 
 type SchemaType = Record<string, unknown> | unknown;
 
 interface SEOProps {
   title: string;
+  seoTitle?: string;
   description: string;
   keywords?: string;
   type?: 'website' | 'article' | 'profile';
@@ -22,6 +23,7 @@ interface SEOProps {
 
 export function SEO({
   title,
+  seoTitle,
   description,
   keywords,
   type = 'website',
@@ -39,7 +41,7 @@ export function SEO({
   const normalizedPathname = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
   const url = canonical || `${BASE_URL}${normalizedPathname}`;
   const metadata = getRouteMetadataOverride(normalizedPathname);
-  const displayTitle = metadata?.title ?? `${title} | ${SITE_NAME}`;
+  const displayTitle = resolvePageTitle(normalizedPathname, title, seoTitle);
   const displayDescription = metadata?.description ?? description;
 
   const defaultImage = `${BASE_URL}${ASSET_PREFIX}/assets/home/wcs-travel-pack.webp`;

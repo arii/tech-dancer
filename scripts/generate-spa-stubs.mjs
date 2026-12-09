@@ -12,7 +12,7 @@ import rehypeSanitize from 'rehype-sanitize';
 import { AFFILIATE_DISCLOSURE_PATH, rehypeAffiliateLinks } from '../src/lib/affiliateLinks.ts';
 import { getAllRoutes } from '../src/lib/routes-discovery.ts';
 import { routes as ROUTE_CONFIGS, TOP_NAV_ROUTES } from '../src/config/routes.ts';
-import { getRouteMetadataOverride } from '../src/config/route-metadata.ts';
+import { getRouteMetadataOverride, resolvePageTitle } from '../src/config/route-metadata.ts';
 import { RESEARCH_TOOLS } from '../src/config/research-tools.ts';
 import { parseFrontmatter, resolveContentSlug } from '../src/lib/content/frontmatter.ts';
 
@@ -118,10 +118,12 @@ function loadMarkdownMeta(dirPath, routePrefix) {
     }
 
     let computedTitle = '';
-    if (data.seoTitle) {
+    if (routePrefix === '/blog') {
+      computedTitle = String(data.title || 'Untitled');
+    } else if (data.seoTitle) {
       computedTitle = data.seoTitle.includes('BoomTick') ? data.seoTitle : `${data.seoTitle} | BoomTick`;
     } else if (data.title) {
-      if (route.startsWith('/blog/') || route.startsWith('/gear/')) {
+      if (routePrefix === '/gear') {
         computedTitle = `${data.title} | WCS Guide`;
       } else {
         computedTitle = `${data.title} | BoomTick`;
@@ -132,6 +134,7 @@ function loadMarkdownMeta(dirPath, routePrefix) {
 
     markdownMetaMap.set(route, {
       title: computedTitle,
+      seoTitle: data.seoTitle ? String(data.seoTitle) : undefined,
       description: data.seoDescription || data.excerpt || data.description || 'BoomTick.blog West Coast Swing & AI research article.',
       image: img,
       rawTitle: data.title || slug,
@@ -180,7 +183,7 @@ function getRouteMetadata(route) {
   if (route.startsWith('/blog/')) {
     const slugName = route.replace('/blog/', '').replace(/-/g, ' ');
     return {
-      title: `${slugName.charAt(0).toUpperCase() + slugName.slice(1)} | WCS Guide`,
+      title: slugName.charAt(0).toUpperCase() + slugName.slice(1),
       description: 'West Coast Swing guide, tips, and insights on BoomTick.',
       image: `${BASE_URL}/assets/home/wcs-travel-pack.webp`
     };
@@ -393,11 +396,13 @@ function getPreRenderHeading(meta) {
 function generateMetadataTags(route, meta) {
   const canonicalUrl = `${BASE_URL}${route}`;
   const override = getRouteMetadataOverride(route);
-  const rawTitle = override?.title ?? meta.title ?? '';
+  const renderedTitle = route.startsWith('/blog/')
+    ? resolvePageTitle(route, meta.title, meta.seoTitle)
+    : (override?.title ?? meta.title ?? '');
   const rawDescription = override?.description ?? meta.description ?? '';
-  if (rawTitle.length > 60) throw new Error(`SEO metadata: ${route} title is ${rawTitle.length} characters (maximum 60)`);
+  if (renderedTitle.length > 60) throw new Error(`SEO metadata: ${route} rendered title is ${renderedTitle.length} characters (maximum 60)`);
   if (rawDescription.length > 160) throw new Error(`SEO metadata: ${route} description is ${rawDescription.length} characters (maximum 160)`);
-  const title = escapeHtml(rawTitle);
+  const title = escapeHtml(renderedTitle);
   const description = escapeHtml(rawDescription);
   const image = meta.image;
 
