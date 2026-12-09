@@ -1,10 +1,13 @@
 import { expect, test } from '@playwright/test';
 
+const pointsRoute = '/blog/2026-06-16-wsdc-points-tier-calculation';
+const calendarRoute = '/blog/west-coast-wcs-event-calendar-2027';
 const routes = [
   '/',
   '/about',
   '/blog',
-  '/blog/2026-06-16-wsdc-points-tier-calculation',
+  pointsRoute,
+  calendarRoute,
   '/research',
   '/merch',
   '/wcs-navigator',
@@ -80,6 +83,20 @@ for (const viewport of viewports) {
             expect.soft(snapshot.scrollWidth, `${route}: horizontal overflow`).toBeLessThanOrEqual(viewport.width);
             expect.soft(errors, `${route}: console or page errors`).toEqual([]);
             expect.soft(snapshot.cls, `${route}: CLS`).toBeLessThan(0.1);
+            if (route === pointsRoute || route === calendarRoute) {
+              expect.soft(snapshot.cls, `${route}: CLS`).toBeLessThan(0.05);
+              await expect(main).not.toContainText('TODO(author)');
+            }
+            if (route === pointsRoute) {
+              await expect(main.getByRole('table').first().getByRole('row')).toHaveCount(7);
+              await expect(main.getByRole('table').first()).toContainText('1 each, 6th–12th');
+              expect((await page.title()).length).toBeLessThanOrEqual(60);
+            }
+            if (route === calendarRoute) {
+              await expect(main.getByRole('table').getByRole('row')).toHaveCount(9);
+              await expect(main).toContainText('Last verified: 2026-12-09');
+              await expect(main).toContainText('Dates differ on WSDC');
+            }
             if (route === '/about') {
               const photo = main.getByRole('img', { name: /performing a West Coast Swing extension/i });
               await expect.soft(photo.locator('..')).toHaveCSS('aspect-ratio', '4 / 5');
@@ -93,6 +110,17 @@ for (const viewport of viewports) {
     });
   });
 }
+
+test('the calendar uses its explicit slug in the sitemap and prerendered HTML', async ({ request }) => {
+  const sitemap = await request.get('/sitemap.xml');
+  expect(sitemap.ok()).toBe(true);
+  const xml = await sitemap.text();
+  expect(xml).toContain(`${calendarRoute}</loc>`);
+  expect(xml).not.toContain('/blog/2026-12-09-west-coast-wcs-event-calendar-2027</loc>');
+  const calendar = await request.get(calendarRoute);
+  expect(calendar.ok()).toBe(true);
+  expect(await calendar.text()).toContain('2027 West Coast Swing Event Calendar');
+});
 
 test('site integrity: rendered internal links resolve to pages and anchors', async ({ browser, baseURL }) => {
   test.setTimeout(150_000);

@@ -9,6 +9,12 @@ function getLineBreakLength(str: string): number {
   return 0;
 }
 
+export function resolveContentSlug(path: string, slug: unknown): string {
+  return typeof slug === 'string' && /^[a-z0-9]+(?:[-][a-z0-9]+)*$/.test(slug)
+    ? slug
+    : (path.split('/').pop() ?? '').replace(/\.md$/, '');
+}
+
 /**
  * Fast, lightweight browser-safe YAML frontmatter parser.
  * Eliminates the heavy 'yaml' dependency from initial bundle bootstrap.

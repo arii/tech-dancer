@@ -14,7 +14,7 @@ import { getAllRoutes } from '../src/lib/routes-discovery.ts';
 import { routes as ROUTE_CONFIGS, TOP_NAV_ROUTES } from '../src/config/routes.ts';
 import { getRouteMetadataOverride } from '../src/config/route-metadata.ts';
 import { RESEARCH_TOOLS } from '../src/config/research-tools.ts';
-import { parseFrontmatter } from '../src/lib/content/frontmatter.ts';
+import { parseFrontmatter, resolveContentSlug } from '../src/lib/content/frontmatter.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -109,7 +109,7 @@ function loadMarkdownMeta(dirPath, routePrefix) {
     // "not found"), so they get no stub and no sitemap entry either.
     if (data.unlisted === true) return;
 
-    const slug = file.replace(/\.md$/, '');
+    const slug = resolveContentSlug(file, data.slug);
     const route = `${routePrefix}/${slug}`;
 
     let img = data.image || '/assets/home/wcs-travel-pack.webp';

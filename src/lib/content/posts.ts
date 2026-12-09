@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { parseFrontmatter } from './frontmatter';
+import { parseFrontmatter, resolveContentSlug } from './frontmatter';
 import { normalizeAsset, normalizeStatus } from './assets';
 import { normalizeReadTime } from './utils';
 import type { Post, Resource, Study } from '../types/content';
@@ -19,8 +19,6 @@ const contentModules = {
   studies: import.meta.glob('/content/studies/*.md', { eager: true, query: '?raw' }),
   resources: import.meta.glob('/content/resources/*.md', { eager: true, query: '?raw' }),
 };
-
-const slugFrom = (path: string) => path.split('/').pop()?.replace('.md', '') || '';
 
 function transform<T extends { date?: string; draft?: boolean }>(
   modules: Record<string, string | ContentModule>,
@@ -61,7 +59,7 @@ function transform<T extends { date?: string; draft?: boolean }>(
         readTime: normalizeReadTime(data.readTime),
 
         content: content || "",
-        slug: slugFrom(path),
+        slug: resolveContentSlug(path, data.slug),
       };
 
       return result as unknown as T;

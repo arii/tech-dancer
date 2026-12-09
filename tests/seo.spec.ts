@@ -166,10 +166,10 @@ const finals = './blog/2026-04-18-why-finals-are-hard';
 test('published WSDC article is served, indexed and linked both ways', async ({ page, request }) => {
   const response = await page.goto(points);
   expect(response?.status()).toBe(200);
-  await expect(page.locator('main h1')).toHaveText('WSDC Points Tier Calculation & Scoring Explained');
+  await expect(page.locator('main h1')).toHaveText('WSDC Points by Tier');
   await expect(page.locator('main a[href$="/2026-04-18-why-finals-are-hard"]').first()).toBeVisible();
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^.{1,160}$/);
-  await expect(page).toHaveTitle(/WSDC Points Tier Calculation & Scoring Explained/);
+  await expect(page).toHaveTitle(/WSDC Points by Tier/);
   const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents())
     .flatMap(text => JSON.parse(text));
   expect(schemas).toContainEqual(expect.objectContaining({
