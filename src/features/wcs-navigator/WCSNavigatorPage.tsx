@@ -64,18 +64,21 @@ export const WCSNavigatorPage = () => {
     setSkipped([]);
     setProgress(undefined);
     setBusy(true);
+    let source: 'Chrome local AI' | 'Local parser' = useAI ? 'Chrome local AI' : 'Local parser';
     try {
-      if (useAI && (capability === 'unavailable' || capability === 'failed')) {
+      if (useAI && capability === 'failed') {
         throw new Error('Chrome local AI is unavailable. Follow the Chrome setup instructions or choose the local parser.');
       }
-      const { sessions, skipped: ignored } = useAI
+      const localResult = useAI && capability !== 'unavailable'
         ? await extractWithLocalAI(draft.text, setProgress)
-        : parseSchedule(draft.text);
-      if (useAI) setCapability('available');
+        : null;
+      if (!localResult) source = 'Local parser';
+      if (useAI) setCapability(localResult ? 'available' : 'unavailable');
+      const { sessions, skipped: ignored } = localResult ?? parseSchedule(draft.text);
       setSkipped(ignored);
-      setDraft(previous => ({ ...previous, sessions, selected: [], source: useAI ? 'Chrome local AI' : 'Local parser' }));
+      setDraft(previous => ({ ...previous, sessions, selected: [], source }));
     } catch (cause) {
-      setError((useAI ? 'Local AI extraction failed: ' : 'Local parser failed: ') + (cause instanceof Error ? cause.message : String(cause)));
+      setError((source === 'Chrome local AI' ? 'Local AI extraction failed: ' : 'Local parser failed: ') + (cause instanceof Error ? cause.message : String(cause)));
     } finally {
       setProgress(undefined);
       setBusy(false);
