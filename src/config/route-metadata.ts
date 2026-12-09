@@ -110,6 +110,9 @@ export function getRouteMetadataOverride(pathname: string) {
   return routeMetadata.get(pathname);
 }
 
-export function resolvePageTitle(pathname: string, title: string) {
-  return getRouteMetadataOverride(pathname)?.title ?? `${title} | ${SITE_NAME}`;
+export function resolvePageTitle(pathname: string, title: string, seoTitle?: string) {
+  const override = getRouteMetadataOverride(pathname);
+  if (override) return override.title;
+  if (seoTitle) return seoTitle.includes('BoomTick') ? seoTitle : `${seoTitle} | BoomTick`;
+  return `${title} | ${SITE_NAME}`;
 }

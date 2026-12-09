@@ -8,6 +8,7 @@ export interface Post {
   draft?: boolean;
   slug: string;
   title: string;
+  seoTitle?: string;
   date: string;
   author: string;
   authorAvatar?: string;

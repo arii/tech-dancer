@@ -9,6 +9,7 @@ type SchemaType = Record<string, unknown> | unknown;
 
 interface SEOProps {
   title: string;
+  seoTitle?: string;
   description: string;
   keywords?: string;
   type?: 'website' | 'article' | 'profile';
@@ -22,6 +23,7 @@ interface SEOProps {
 
 export function SEO({
   title,
+  seoTitle,
   description,
   keywords,
   type = 'website',
@@ -39,7 +41,7 @@ export function SEO({
   const normalizedPathname = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
   const url = canonical || `${BASE_URL}${normalizedPathname}`;
   const metadata = getRouteMetadataOverride(normalizedPathname);
-  const displayTitle = resolvePageTitle(normalizedPathname, title);
+  const displayTitle = resolvePageTitle(normalizedPathname, title, seoTitle);
   const displayDescription = metadata?.description ?? description;
 
   const defaultImage = `${BASE_URL}${ASSET_PREFIX}/assets/home/wcs-travel-pack.webp`;

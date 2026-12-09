@@ -134,6 +134,7 @@ function loadMarkdownMeta(dirPath, routePrefix) {
 
     markdownMetaMap.set(route, {
       title: computedTitle,
+      seoTitle: data.seoTitle ? String(data.seoTitle) : undefined,
       description: data.seoDescription || data.excerpt || data.description || 'BoomTick.blog West Coast Swing & AI research article.',
       image: img,
       rawTitle: data.title || slug,
@@ -396,7 +397,7 @@ function generateMetadataTags(route, meta) {
   const canonicalUrl = `${BASE_URL}${route}`;
   const override = getRouteMetadataOverride(route);
   const renderedTitle = route.startsWith('/blog/')
-    ? resolvePageTitle(route, meta.title)
+    ? resolvePageTitle(route, meta.title, meta.seoTitle)
     : (override?.title ?? meta.title ?? '');
   const rawDescription = override?.description ?? meta.description ?? '';
   if (renderedTitle.length > 60) throw new Error(`SEO metadata: ${route} rendered title is ${renderedTitle.length} characters (maximum 60)`);

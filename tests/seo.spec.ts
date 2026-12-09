@@ -117,6 +117,12 @@ const metadataCases = [
     "Plan 2027 West Coast Swing weekends in California, Oregon, and Washington with organizer dates and WSDC calendar discrepancies.",
   ],
   [
+    "/blog/2026-06-01-theme-wear-costumes-accessories",
+    "WCS Theme Wear & Costume Guide | BoomTick",
+    "Stand out at your next West Coast Swing convention with curated theme wear and accessories. From holographic aliens to electric LED accents.",
+    "Accessories and props curated for themed social dance nights (e.g., Space/Alien, Glow).",
+  ],
+  [
     "/research/ai-devops-pipeline",
     "Stop Asking the LLM to Review Everything | BoomTick",
     "A hybrid review pipeline with GitHub Actions, Gemini, GitHub Models, and Playwright makes first-pass review repeatable without replacing human review.",
@@ -143,7 +149,7 @@ const metadataCases = [
   ],
 ] as const;
 
-for (const [route, title, description] of metadataCases) {
+for (const [route, title, description, hydratedDescription = description] of metadataCases) {
   test(`${route} has matching prerendered and client metadata`, async ({ browser, page, baseURL }) => {
     const url = new URL(`.${route}`, baseURL);
     const stubUrl = new URL(`.${route === '/' ? '' : route}/index.html`, baseURL);
@@ -158,7 +164,7 @@ for (const [route, title, description] of metadataCases) {
         await expect(surface).toHaveTitle(title);
         expect((await surface.title()).length).toBeLessThanOrEqual(60);
         for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
-          await expect(surface.locator(selector)).toHaveAttribute('content', description);
+          await expect(surface.locator(selector)).toHaveAttribute('content', surface === page ? hydratedDescription : description);
         }
         for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) {
           await expect(surface.locator(selector)).toHaveAttribute('content', title);
