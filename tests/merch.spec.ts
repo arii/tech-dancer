@@ -7,6 +7,7 @@ test('Chase affiliate link is disclosed in static HTML and the rendered article'
   const html = await response.text();
   expect(html).toContain('rel="sponsored nofollow noopener"');
   expect(html).toContain('I may also earn a referral bonus from Chase links.');
+  expect(html).toContain('/privacy#affiliate-disclosure');
 
   await page.goto(path);
   const link = page.locator('article a[href*="referyourchasecard.com"]').first();
@@ -17,11 +18,20 @@ test('Chase affiliate link is disclosed in static HTML and the rendered article'
     return Boolean(disclosure && disclosure.compareDocumentPosition(anchor) & Node.DOCUMENT_POSITION_FOLLOWING);
   })).toBe(true);
   await page.locator('article .affiliate-disclosure a').click();
-  await expect(page.getByRole('heading', { name: 'Affiliate Disclosure', exact: true })).toBeVisible();
-  await expect(page.locator('main')).toContainText('Printful fulfills');
-  await page.goto('./privacy');
+  await expect(page).toHaveURL(/\/privacy#affiliate-disclosure$/);
+  const section = page.locator('#affiliate-disclosure');
+  await expect(section.getByRole('heading', { name: 'Affiliate Disclosure', level: 2 })).toBeVisible();
+  await expect(section).toContainText('Printful fulfills');
   await expect(page.locator('main')).toContainText('Google Tag Manager');
   await expect(page.locator('main a[href="mailto:ari@boomtick.blog"]')).toBeVisible();
+  await expect(page.locator('footer').getByRole('link', { name: 'Affiliate Disclosure' })).toHaveCount(0);
+
+  const privacy = await request.get('./privacy/index.html');
+  expect(privacy.ok()).toBe(true);
+  expect(await privacy.text()).toContain('id="affiliate-disclosure"');
+  const sitemap = await request.get('./sitemap.xml');
+  expect(sitemap.ok()).toBe(true);
+  expect(await sitemap.text()).not.toMatch(/\/affiliate-disclosure\/?<\/loc>/);
 });
 
 test('configured AdSense loads on the blog but not on a noindex merch detail page', async ({ page, request }) => {

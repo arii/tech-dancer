@@ -3,7 +3,7 @@ type: post
 title: "Theme Wear, Costumes & Accessories"
 date: "2026-06-01"
 author: "Ariel Anders"
-category: "Costumes"
+category: "Gear"
 excerpt: "Accessories and props curated for themed social dance nights (e.g., Space/Alien, Glow)."
 image: "/images/gear/sketches/glow_suspenders.webp"
 imageAlt: "Vibrant neon LED suspenders pulsing with electric blue light on a dark dance floor."

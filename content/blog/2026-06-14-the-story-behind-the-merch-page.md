@@ -3,7 +3,7 @@ type: blog
 title: "The Story Behind the Merch: From Jack & Jill Orama to NorCal Pride"
 date: "2026-06-14"
 author: "Ariel Anders"
-category: "Community"
+category: "Merch"
 excerpt: "How a last-minute scramble to get shirts printed for Jack & Jill Orama turned into a fun side project making dance tees."
 image: "/assets/events/jjo-hero.svg"
 imageAlt: "Dancers at Jack & Jill Orama wearing event t-shirts."

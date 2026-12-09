@@ -9,12 +9,12 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
-import { rehypeAffiliateLinks } from '../src/lib/affiliateLinks.ts';
+import { AFFILIATE_DISCLOSURE_PATH, rehypeAffiliateLinks } from '../src/lib/affiliateLinks.ts';
 import { getAllRoutes } from '../src/lib/routes-discovery.ts';
 import { routes as ROUTE_CONFIGS, TOP_NAV_ROUTES } from '../src/config/routes.ts';
+import { getRouteMetadataOverride } from '../src/config/route-metadata.ts';
 import { RESEARCH_TOOLS } from '../src/config/research-tools.ts';
 import { parseFrontmatter } from '../src/lib/content/frontmatter.ts';
-import { getBasePath } from './base-path.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -86,6 +86,9 @@ Object.entries(STATIC_SEO_OVERRIDES).forEach(([route, override]) => {
 
 // Load markdown metadata
 const markdownMetaMap = new Map();
+const BLOG_CATEGORIES = new Set(['Gear', 'Travel', 'Guide', 'Event', 'Merch', 'Resources', 'Opinion']);
+const BANNED_PHRASES = /seamless|deep dive|unlock|important to note|fast-paced|elevate|game.changer|in conclusion/i;
+const AUTHOR_TODO = /\bTODO\(author\)/i;
 
 function loadMarkdownMeta(dirPath, routePrefix) {
   const fullPath = path.resolve(process.cwd(), dirPath);
@@ -97,6 +100,9 @@ function loadMarkdownMeta(dirPath, routePrefix) {
     const filePath = path.join(fullPath, file);
     const content = fs.readFileSync(filePath, 'utf-8');
     const { data, content: body } = parseFrontmatter(content);
+    if (routePrefix === '/blog' && !BLOG_CATEGORIES.has(data.category)) {
+      throw new Error(`Content Compass: ${filePath} has an unapproved blog category: ${data.category ?? '(missing)'}`);
+    }
 
     if (data.draft === true) return;
     // Unlisted posts are filtered out at runtime (the post page renders
@@ -140,6 +146,7 @@ function loadMarkdownMeta(dirPath, routePrefix) {
 }
 
 loadMarkdownMeta('content/posts', '/blog');
+loadMarkdownMeta('content/blog', '/blog');
 loadMarkdownMeta('content/resources', '/gear');
 loadMarkdownMeta('content/studies', '/research');
 
@@ -148,7 +155,6 @@ loadMarkdownMeta('content/studies', '/research');
 // Refresh them when the page copy changes.
 const STATIC_BODY_ROUTES = {
   '/privacy': 'privacy.html',
-  '/affiliate-disclosure': 'affiliate-disclosure.html',
   '/terms': 'terms.html',
   '/shipping': 'shipping.html',
   '/return-policy': 'return-policy.html',
@@ -250,7 +256,7 @@ export function renderMarkdownBody(markdown) {
       ReactMarkdown,
       {
         remarkPlugins: [remarkGfm],
-        rehypePlugins: [rehypeRaw, rehypeSanitize, [rehypeAffiliateLinks, { disclosurePath: getBasePath() + 'affiliate-disclosure' }]]
+        rehypePlugins: [rehypeRaw, rehypeSanitize, [rehypeAffiliateLinks, { disclosurePath: getBasePath() + AFFILIATE_DISCLOSURE_PATH.slice(1) }]]
       },
       markdown
     )
@@ -356,7 +362,7 @@ export function buildStubHtml(cleanedIndexContent, route, meta, listings = {}) {
   const indexContent = meta.noindex
     ? cleanedIndexContent.replace(/<meta name="google-adsense-account"[^>]*>/g, '')
     : cleanedIndexContent;
-  let stubContent = indexContent.replace('</head>', `    ${PRERENDER_STYLE_TAG}\n    ${metaTags}\n  </head>`);
+  let stubContent = indexContent.replace('</head>', () => `    ${PRERENDER_STYLE_TAG}\n    ${metaTags}\n  </head>`);
   stubContent = stubContent.replace('<div id="root"></div>', buildStubRootHtml(contentHtml));
   return stubContent;
 }
@@ -386,8 +392,13 @@ function getPreRenderHeading(meta) {
 
 function generateMetadataTags(route, meta) {
   const canonicalUrl = `${BASE_URL}${route}`;
-  const title = (meta.title || '').replace(/"/g, '&quot;');
-  const description = (meta.description || '').replace(/"/g, '&quot;');
+  const override = getRouteMetadataOverride(route);
+  const rawTitle = override?.title ?? meta.title ?? '';
+  const rawDescription = override?.description ?? meta.description ?? '';
+  if (rawTitle.length > 60) throw new Error(`SEO metadata: ${route} title is ${rawTitle.length} characters (maximum 60)`);
+  if (rawDescription.length > 160) throw new Error(`SEO metadata: ${route} description is ${rawDescription.length} characters (maximum 160)`);
+  const title = escapeHtml(rawTitle);
+  const description = escapeHtml(rawDescription);
   const image = meta.image;
 
   const publisherOrganization = {
@@ -513,6 +524,14 @@ function generateMetadataTags(route, meta) {
   return tags.join('\n    ');
 }
 
+function verifyPublishedCopy(route, html) {
+  const content = JSDOM.fragment(html).querySelector('.prerender');
+  content.querySelectorAll('[hidden], script, style, template').forEach(node => node.remove());
+  const text = content.textContent.replace(/\s+/g, ' ');
+  const match = text.match(AUTHOR_TODO) ?? (route.startsWith('/blog/') ? text.match(BANNED_PHRASES) : null);
+  if (match) throw new Error(`Content Compass: ${route} contains "${match[0]}"`);
+}
+
 function verifySitemap() {
   const xml = fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
   const document = new JSDOM(xml, { contentType: 'application/xml' }).window.document;
@@ -562,6 +581,7 @@ async function generateStubs() {
       meta.bodyHtml = true;
     }
     const stubContent = buildStubHtml(indexContent, route, meta, listings);
+    verifyPublishedCopy(route, stubContent);
 
     const targetFile = path.join(dirPath, 'index.html');
     fs.writeFileSync(targetFile, stubContent);
@@ -570,7 +590,9 @@ async function generateStubs() {
 
   // Inject metadata for root route ('/') into dist/index.html
   const rootMeta = getRouteMetadata('/');
-  fs.writeFileSync(INDEX_HTML, buildStubHtml(indexContent, '/', rootMeta, listings));
+  const rootStub = buildStubHtml(indexContent, '/', rootMeta, listings);
+  verifyPublishedCopy('/', rootStub);
+  fs.writeFileSync(INDEX_HTML, rootStub);
   console.log(`Injected root route metadata into ${INDEX_HTML}`);
 
   console.log('SPA stubs generated successfully.');

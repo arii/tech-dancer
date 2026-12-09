@@ -2,6 +2,7 @@ import type { Root } from 'hast';
 import { visit } from 'unist-util-visit';
 
 export const AFFILIATE_REL = 'sponsored nofollow noopener';
+export const AFFILIATE_DISCLOSURE_PATH = '/privacy#affiliate-disclosure';
 export const DISCLOSURE_TEXT = 'As an Amazon Associate, I earn from qualifying purchases. I may also earn a referral bonus from Chase links.';
 
 const NON_AFFILIATE_ORTHOTICS_URL = 'https://a.co/d/0gTM8HJ9';
@@ -48,7 +49,7 @@ export const rehypeAffiliateLinks = (options?: { disclosurePath?: string }) => (
     properties: { className: ['affiliate-disclosure'] },
     children: [
       { type: 'text', value: `${DISCLOSURE_TEXT} ` },
-      { type: 'element', tagName: 'a', properties: { href: options?.disclosurePath ?? '/affiliate-disclosure' }, children: [{ type: 'text', value: 'Affiliate disclosure' }] }
+      { type: 'element', tagName: 'a', properties: { href: options?.disclosurePath ?? AFFILIATE_DISCLOSURE_PATH }, children: [{ type: 'text', value: 'Affiliate disclosure' }] }
     ],
   });
 };

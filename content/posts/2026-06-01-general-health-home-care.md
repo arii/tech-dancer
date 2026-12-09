@@ -3,7 +3,7 @@ type: post
 title: "General Health & Home Care for Dancers"
 date: "2026-06-01"
 author: "Ariel Anders"
-category: "Health"
+category: "Guide"
 excerpt: "Master your post-event recovery routine with targeted foam-rolling techniques, muscle maintenance, and self-care strategies for the active West Coast Swing dancer."
 image: "/images/gear/sketches/foam-roller.webp"
 imageAlt: "A technical sketch of a high-density foam roller used for dancer recovery."
