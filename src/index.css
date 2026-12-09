@@ -4,6 +4,8 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
+  --aspect-portrait: 4 / 5;
+
   /* Colors */
   --color-bg: var(--raw-color-bg);
   --color-surface: var(--raw-color-surface);
