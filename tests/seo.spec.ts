@@ -102,6 +102,21 @@ const metadataCases = [
     "Build a post-event recovery routine with targeted foam rolling, muscle maintenance, and self-care for active West Coast Swing dancers.",
   ],
   [
+    "/blog/how-much-a-wcs-weekend-costs",
+    "How Much Does a West Coast Swing Weekend Cost?",
+    "Budget a West Coast Swing weekend: passes, Jack & Jill entries, hotel shares, rides, and the meals that don't show up at registration.",
+  ],
+  [
+    "/blog/sharing-a-hotel-room-at-wcs-events",
+    "Sharing a Hotel Room at West Coast Swing Events",
+    "Find a roommate for a West Coast Swing event and agree on beds, quiet hours, check-in, and how to split the hotel bill before you book.",
+  ],
+  [
+    "/blog/west-coast-wcs-event-calendar-2027",
+    "2027 West Coast Swing Event Calendar | BoomTick.blog",
+    "Plan 2027 West Coast Swing weekends in California, Oregon, and Washington with organizer dates and WSDC calendar discrepancies.",
+  ],
+  [
     "/research/ai-devops-pipeline",
     "Stop Asking the LLM to Review Everything | BoomTick",
     "A hybrid review pipeline with GitHub Actions, Gemini, GitHub Models, and Playwright makes first-pass review repeatable without replacing human review.",
@@ -141,6 +156,7 @@ for (const [route, title, description] of metadataCases) {
       await expect(page.locator('head title[data-rh]:not([data-prerendered])')).toHaveCount(1);
       for (const surface of [prerendered, page]) {
         await expect(surface).toHaveTitle(title);
+        expect((await surface.title()).length).toBeLessThanOrEqual(60);
         for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
           await expect(surface.locator(selector)).toHaveAttribute('content', description);
         }

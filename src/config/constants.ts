@@ -1,6 +1,7 @@
+export { SITE_NAME } from './route-metadata';
+
 export const BASE_URL = (import.meta.env.VITE_APP_URL || 'https://boomtick.blog').replace(/\/$/, '');
 export const ASSET_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
-export const SITE_NAME = 'BoomTick.blog';
 
 export const SOCIAL_LINKS = {
   INSTAGRAM: 'https://www.instagram.com/onasafari/',
