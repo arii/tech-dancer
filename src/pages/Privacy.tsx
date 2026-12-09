@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+import { ShieldCheck, Database, Share2, Lock, Mail } from 'lucide-react';
 import { PolicyContactText } from '@/components/legal/PolicyContactText';
 import { PolicySection } from '@/components/legal/PolicySection';
 import { Box, Stack, Grid, Text } from '@/layouts/Primitives';
@@ -5,10 +7,6 @@ import { SEO } from '@/components/SEO';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { generateBreadcrumbSchema } from '@/utils/schema';
 import { AdvertisingDisclosure } from '@/components/privacy/AdvertisingDisclosure';
-import { ShieldCheck, Database, Share2, Lock, Mail } from 'lucide-react';
-import { useMemo } from 'react';
-
-export { default as AffiliateDisclosurePage } from '@/pages/AffiliateDisclosurePage';
 
 export default function Privacy() {
   const breadcrumbs = useMemo(() => generateBreadcrumbSchema([
@@ -68,6 +66,15 @@ export default function Privacy() {
           <Text>Amazon and Chase links may track qualifying purchases or referrals. Printful processes order information to fulfill BoomTick merchandise orders.</Text>
           <Text>Cookies support essential site functions, analytics and advertising. See the cookie banner for your choices.</Text>
         </PolicySection>
+
+        <Box as="section" id="affiliate-disclosure" padding={{ base: 6, md: 8 }} radius="md" border surface="card">
+          <Stack gap={4}>
+            <Text as="h2" variant="headline" size="lg" weight="font-bold" tracking="tight">Affiliate Disclosure</Text>
+            <Text>As an Amazon Associate, I earn from qualifying purchases.</Text>
+            <Text>I may earn a referral bonus when you sign up through a Chase referral link.</Text>
+            <Text>Printful fulfills BoomTick merchandise orders.</Text>
+          </Stack>
+        </Box>
 
         {/* Developer Contact */}
         <PolicySection title="Developer &amp; Privacy Contact" icon={<Mail className="w-5 h-5" />} fullWidth>

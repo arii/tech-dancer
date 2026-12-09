@@ -8,6 +8,10 @@ runtime environment used in this repository.
 > **UI code should build UI using standard pieces, and the runtime environment
 > must remain consistent.**
 
+Keep boomtick.blog navigation and footer lean. Do not add standalone contact,
+additional privacy, or affiliate disclosure pages; keep those details on
+the existing Privacy Policy.
+
 ---
 
 ## 1) Import Order

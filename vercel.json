@@ -5,6 +5,17 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "tech-dancer.vercel.app"
+        }
+      ],
+      "destination": "https://boomtick.blog/:path*",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [
         {

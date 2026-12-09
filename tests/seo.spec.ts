@@ -46,6 +46,16 @@ test('noindex merch detail does not advertise Product JSON-LD', async ({ page })
   expect(schemas).not.toContainEqual(expect.objectContaining({ '@type': 'Product' }));
 });
 
+test('blog filters use the approved categories', async ({ page }) => {
+  await page.goto('./blog');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('button', { name: 'WCS', exact: true })).toHaveCount(0);
+  await expect(main.getByRole('button', { name: 'Costumes', exact: true })).toHaveCount(0);
+  await main.getByRole('button', { name: 'Guide', exact: true }).click();
+  await expect(page).toHaveURL(/category=Guide/i);
+  await expect(main.locator('a[href$="/2026-04-18-why-finals-are-hard"]').first()).toBeVisible();
+});
+
 for (const route of ['./blog', './research/ai-devops-pipeline', './research/deployment-impact-analyzer']) {
   test(`${route} has one visible H1`, async ({ page }) => {
     await page.goto(route);

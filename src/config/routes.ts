@@ -5,8 +5,6 @@ import { RouteConfig } from '@/lib/types/routes';
 import { LucideIcon } from 'lucide-react';
 import { lazyWithRetry } from '../lib/lazyWithRetry';
 
-const loadPrivacyPages = () => import('@/pages/Privacy');
-
 export const routes: RouteConfig[] = [
   {
     path: '/',
@@ -85,14 +83,8 @@ export const routes: RouteConfig[] = [
     sitemap: true
   },
   {
-    path: '/affiliate-disclosure',
-    lazy: lazyWithRetry(() => loadPrivacyPages().then(m => ({ Component: m.AffiliateDisclosurePage }))),
-    label: 'Affiliate Disclosure',
-    skeleton: 'simple'
-  },
-  {
     path: '/privacy',
-    lazy: lazyWithRetry(() => loadPrivacyPages().then(m => ({ Component: m.default }))),
+    lazy: lazyWithRetry(() => import('@/pages/Privacy').then(m => ({ Component: m.default }))),
     label: 'Privacy Policy',
     skeleton: 'simple',
     sitemap: true

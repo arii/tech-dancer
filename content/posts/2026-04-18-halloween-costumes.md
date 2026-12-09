@@ -3,7 +3,7 @@ type: post
 title: "Halloween costumes you can dance in"
 date: "2026-04-18"
 author: "Ariel Anders"
-category: "Costumes"
+category: "Gear"
 excerpt: "Easiest DIY pumpkin costume: orange outfit + pumpkin headband + stick-on jack-o’-lantern face. No sewing, no felt cutting, still cute enough for Halloween dancing."
 image: "/images/gear/sketches/assembly-guide.webp"
 imageAlt: "A dancer's guide to a DIY pumpkin costume, showing an orange outfit base, a pumpkin headband, and adhesive felt face stickers."
@@ -75,4 +75,3 @@ Use large, pre-cut adhesive felt stickers to assemble a jack-o’-lantern face o
 <notice type='affiliate' id='pumpkin-stickers'></notice>
 
 Disclosure: As an Amazon Associate, I may earn from qualifying purchases.
-

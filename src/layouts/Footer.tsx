@@ -18,7 +18,6 @@ export function Footer() {
     { label: 'Shipping', to: '/shipping' },
     { label: 'Returns', to: '/return-policy' },
     { label: 'Privacy', to: '/privacy' },
-    { label: 'Affiliate Disclosure', to: '/affiliate-disclosure' },
     { label: 'Terms', to: '/terms' },
     { label: 'Contact', to: '/about#contact' },
   ];
