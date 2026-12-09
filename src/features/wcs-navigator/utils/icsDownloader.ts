@@ -1,3 +1,4 @@
+import type { SchedulePreset } from '../data/californiaEvents';
 import type { ScheduleSession } from '../services/liveScheduleExtractor';
 
 const escapeText = (value: string) => value.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[,;]/g, '\\$&');
@@ -24,20 +25,39 @@ async function stableUID(id: string) {
   return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('') + '@boomtick.blog';
 }
 
-export async function formatCalendar(sessions: ScheduleSession[]) {
+async function formatEvents(entries: { id: string; properties: string[] }[]) {
   const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, '');
-  const events = await Promise.all(sessions.map(async session => [
+  const events = await Promise.all(entries.map(async ({ id, properties }) => [
     'BEGIN:VEVENT',
-    'UID:' + await stableUID(session.id),
+    'UID:' + await stableUID(id),
     'DTSTAMP:' + stamp,
+    ...properties,
+    'END:VEVENT',
+  ]));
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BoomTick//WCS Navigator//EN', ...events.flat(), 'END:VCALENDAR', ''].map(fold).join('\r\n');
+}
+
+export function formatCalendar(sessions: ScheduleSession[]) {
+  return formatEvents(sessions.map(session => ({ id: session.id, properties: [
     'DTSTART:' + calendarTime(session.start),
     ...(session.end ? ['DTEND:' + calendarTime(session.end)] : []),
     'SUMMARY:' + escapeText(session.title),
     ...(session.room ? ['LOCATION:' + escapeText(session.room)] : []),
     'DESCRIPTION:' + escapeText([session.type, session.division].filter(Boolean).join(' / ')),
-    'END:VEVENT',
-  ]));
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BoomTick//WCS Navigator//EN', ...events.flat(), 'END:VCALENDAR', ''].map(fold).join('\r\n');
+  ] })));
+}
+
+export function formatPresetCalendar(preset: SchedulePreset) {
+  const end = new Date(preset.lastDate);
+  end.setUTCDate(end.getUTCDate() + 1);
+  return formatEvents([{ id: preset.id, properties: [
+    'DTSTART;VALUE=DATE:' + preset.startDate.replace(/-/g, ''),
+    'DTEND;VALUE=DATE:' + end.toISOString().slice(0, 10).replace(/-/g, ''),
+    'SUMMARY:' + escapeText(preset.name),
+    'LOCATION:' + escapeText(preset.location),
+    'DESCRIPTION:' + escapeText(preset.note),
+    'URL:' + preset.source,
+  ] }]);
 }
 
 export function downloadScheduleFile(content: string, filename: string, mime: string) {

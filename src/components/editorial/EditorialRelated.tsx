@@ -29,7 +29,7 @@ export function EditorialRelated({ title = "Related Guides", items }: EditorialR
               <Stack direction="row" align="center" gap={3} padding={3} border radius="md" className={journalVariants.card({ interactive: true })}>
                 {item.image && (
                   <Box width={16} height={16} shrink={0} radius="md" overflow="hidden" border className="bg-surface-alt">
-                    <img src={item.image} alt="" width={64} height={64} loading="lazy" className="w-full h-full object-cover object-top" />
+                    <img src={item.image} alt="" width={64} height={64} loading="lazy" decoding="async" className="w-full h-full object-cover object-top" />
                   </Box>
                 )}
                 <Stack gap={1} minWidth={0}>
