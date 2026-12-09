@@ -17,8 +17,8 @@ const routeMetadata = new Map<string, RouteMetadataOverride>(Object.entries({
     description: "Websites, automated booking and intake workflows, local SEO and custom AI apps for San Francisco service businesses, private practices and creators.",
   },
   "/wcs-navigator": {
-    title: "WCS Navigator: AI Dance Convention Itinerary Planner",
-    description: "WCS Navigator is an AI agent for West Coast Swing conventions: it scans multi-room schedules, works out flight buffers and exports calendar files.",
+    title: "WCS Navigator: Local Dance Convention Itinerary Planner",
+    description: "Paste a West Coast Swing schedule, pick sessions, calculate your arrival buffer and export a calendar on your device.",
   },
   "/blog/2026-06-14-the-story-behind-the-merch-page": {
     title: "The Story Behind the BoomTick Merch | BoomTick.blog",

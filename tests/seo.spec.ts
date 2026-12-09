@@ -18,8 +18,8 @@ const metadataCases = [
   ],
   [
     "/wcs-navigator",
-    "WCS Navigator: AI Dance Convention Itinerary Planner",
-    "WCS Navigator is an AI agent for West Coast Swing conventions: it scans multi-room schedules, works out flight buffers and exports calendar files.",
+    "WCS Navigator: Local Dance Convention Itinerary Planner",
+    "Paste a West Coast Swing schedule, pick sessions, calculate your arrival buffer and export a calendar on your device.",
   ],
   [
     "/blog/2026-06-14-the-story-behind-the-merch-page",

@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T17:40:05.583Z",
+  "updatedAt": "2026-12-09T04:05:20.764Z",
   "note": "Ratchet baseline for scripts/check-types.mjs. Shrink-only: fix errors, then regenerate with node scripts/check-types.mjs --update-baseline. Do not add entries to absorb new errors.",
   "projects": {
     "tsconfig.app.json": [
@@ -75,15 +75,6 @@
       "src/features/services/BookingModal.tsx|TS7016|Could not find a declaration file for module 'react-dom'. 'node_modules/react-dom/index.js' implicitly has an 'any' type.",
       "src/features/services/ClientSpotlight.tsx|TS2322|Type '{ children: Element[]; as: \"a\"; href: string; target: string; rel: string; variant: \"primary\"; size: \"md\"; className: string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
       "src/features/services/IntakeForm.tsx|TS2322|Type '{ children: Element; as: \"a\"; href: any; target: string; rel: string; variant: \"primary\"; size: \"lg\"; width: string; className: string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
-      "src/features/wcs-navigator/WCSNavigatorPage.tsx|TS2322|Type '\"none\"' is not assignable to type 'boolean | \"t\" | \"b\" | \"l\" | \"r\" | \"x\" | \"y\" | undefined'.",
-      "src/features/wcs-navigator/WCSNavigatorPage.tsx|TS2339|Property 'visualScheduleMarkdown' does not exist on type 'DiscoveryResponse'.",
-      "src/features/wcs-navigator/components/AgentMindTrace.tsx|TS18048|'selectedRole' is possibly 'undefined'.",
-      "src/features/wcs-navigator/components/DropzoneUpload.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
-      "src/features/wcs-navigator/components/EventSearchHero.tsx|TS2739|Type '{ lateNight: true; }' is missing the following properties from type 'UserPreferences': division, role, focusTrack",
-      "src/features/wcs-navigator/components/FullScheduleModal.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
-      "src/features/wcs-navigator/components/FullScheduleModal.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
-      "src/features/wcs-navigator/components/FullScheduleModal.tsx|TS7016|Could not find a declaration file for module 'react-dom'. 'node_modules/react-dom/index.js' implicitly has an 'any' type.",
-      "src/features/wcs-navigator/utils/scheduleRuleEngine.ts|TS2322|Type 'BufferStep[] | ({ time: string; type: \"transit\" | \"local_arrival\"; label: string; description: string; bufferMinutes: number; iconName: string; } | { time: string; type: \"hotel\"; label: string; description: string; bufferMinutes: number; iconName: string; } | { ...; } | { ...; })[]' is not assignable to type 'BufferStep[]'.",
       "src/hooks/useScrollManagement.ts|TS18047|'container' is possibly 'null'.",
       "src/hooks/useScrollManagement.ts|TS2345|Argument of type 'HTMLElement | null' is not assignable to parameter of type 'Element'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"auto\" | \"isolate\" | undefined'.",

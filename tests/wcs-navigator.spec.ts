@@ -1,220 +1,92 @@
-import { test, expect } from './fixtures/visual';
+import { readFile } from 'node:fs/promises';
+import { expect, test } from '@playwright/test';
 
-test.describe('WCS Navigator E2E Journeys & Accessibility Audit', () => {
-  test.beforeEach(async ({ page }) => {
-    await page.goto('./research/wcs-navigator', { waitUntil: 'networkidle' });
+test.use({ launchOptions: { args: ['--disable-blink-features=AIPromptAPI'] } });
+
+test('plans a pasted schedule on-device and downloads a valid itinerary', async ({ page }) => {
+  const cloudCalls: string[] = [];
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if (url.hostname.endsWith('.run.app') || /^\/api\/v1\/(?:discover|generate)/.test(url.pathname) ||
+      request.postData()?.includes('Novice Jack & Jill')) cloudCalls.push(request.url());
   });
+  await page.goto('./wcs-navigator');
+  expect(await page.evaluate(() => 'LanguageModel' in globalThis)).toBe(false);
+  await expect(page.getByRole('status')).toHaveText(/Chrome local AI is unavailable/);
+  await expect(page.getByRole('link', { name: /setup instructions/i })).toBeVisible();
 
-  test('Step 1: Ingestion & Preset Selection with ARIA combobox semantics', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: /WCS Navigator/i })).toBeVisible();
+  const input = page.getByRole('textbox', { name: 'Schedule text' });
+  await input.fill([
+    'Example convention program',
+    'Friday, October 1, 2027',
+    '5:30 PM – 6:15 PM | Novice Jack & Jill, Prelims | Ballroom A; East | Novice | Competition',
+    '11:30–1 PM | Connection Workshop | Studio B',
+    '2027-10-02 | 23:30-01:00 | Late Night Social | Ballroom A',
+    '28:00 | Invalid time row',
+  ].join('\n'));
 
-    const searchInput = page.getByRole('combobox', { name: /Search convention/i });
-    await expect(searchInput).toBeVisible();
-    await expect(searchInput).toHaveAttribute('aria-expanded', 'false');
+  await page.getByRole('button', { name: 'Use Chrome local AI' }).click();
+  await expect(page.getByRole('alert')).toHaveText(/Local AI extraction failed: Chrome local AI is unavailable/);
+  await expect(page.getByRole('region', { name: 'Extracted sessions' })).toHaveCount(0);
 
-    // Search and select Boogie by the Bay
-    await searchInput.click();
-    await searchInput.fill('Boogie');
-    await expect(searchInput).toHaveAttribute('aria-expanded', 'true');
+  await page.getByRole('button', { name: 'Use local parser' }).click();
+  await expect(page.getByText('Extracted with: Local parser.', { exact: false })).toBeVisible();
+  await expect(page.getByText('1 timed lines could not be parsed')).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: /Connection Workshop.*11:30.*13:00/ })).toBeVisible();
+  await page.getByRole('combobox', { name: 'Session type' }).selectOption('Competition');
+  await expect(page.getByRole('checkbox')).toHaveCount(1);
+  await page.getByRole('checkbox', { name: /Novice Jack & Jill/ }).check();
+  await page.getByRole('combobox', { name: 'Session type' }).selectOption('');
+  const search = page.getByRole('textbox', { name: /Search title/ });
+  await search.fill('Ballroom A');
+  await expect(page.getByRole('checkbox')).toHaveCount(2);
+  await page.getByRole('checkbox', { name: /Late Night Social/ }).check();
+  await page.getByRole('spinbutton', { name: /Arrival buffer/ }).fill('60');
+  await expect(page.getByText(/Arrive by 2027-10-01 · 16:30/)).toBeVisible();
 
-    const boogieButton = page.getByRole('button', { name: /Boogie by the Bay/i }).first();
-    await expect(boogieButton).toBeVisible();
-    await boogieButton.click();
+  const calendarEvent = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download .ics' }).click();
+  const calendar = await calendarEvent;
+  expect(calendar.suggestedFilename()).toBe('wcs-itinerary.ics');
+  const raw = await readFile(await calendar.path(), 'utf8');
+  expect(raw.split('\r\n').every(line => Buffer.byteLength(line) <= 75)).toBe(true);
+  const unfolded = raw.replace(/\r\n /g, '');
+  expect(unfolded).toMatch(/^BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:/);
+  expect(unfolded).toMatch(/END:VCALENDAR\r\n$/);
+  expect(unfolded.match(/BEGIN:VEVENT/g)).toHaveLength(2);
+  expect(unfolded.match(/UID:[a-f0-9]{64}@boomtick\.blog/g)).toHaveLength(2);
+  expect(unfolded.match(/DTSTAMP:\d{8}T\d{6}Z/g)).toHaveLength(2);
+  expect(unfolded).toContain('DTSTART:20271001T173000\r\nDTEND:20271001T181500');
+  expect(unfolded).toContain('DTSTART:20271002T233000\r\nDTEND:20271003T010000');
+  expect(unfolded).toContain('SUMMARY:Novice Jack & Jill\\, Prelims');
+  expect(unfolded).toContain('LOCATION:Ballroom A\\; East');
+  expect(unfolded).not.toContain('Connection Workshop');
 
-    // Verify Discovery scanning transition moves to Questionnaire Step 1
-    await expect(page.getByText(/Step 1/i)).toBeVisible({ timeout: 15000 });
-  });
+  const markdownEvent = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Download Markdown' }).click();
+  const markdown = await markdownEvent;
+  expect(markdown.suggestedFilename()).toBe('wcs-itinerary.md');
+  expect(await readFile(await markdown.path(), 'utf8')).toContain('Late Night Social');
 
-  test('Step 1.5: Custom Schedule PDF Ingestion Drawer Toggle & URL Search Ingestion', async ({ page }) => {
-    // Exercise offline fallback deterministically, without calling the live gateway.
-    await page.route('**/api/v1/discover', (route) => route.abort());
-    const uploadToggleBtn = page.getByRole('button', { name: /Or upload custom schedule PDF/i });
-    await expect(uploadToggleBtn).toBeVisible();
-    await uploadToggleBtn.click();
+  await page.reload();
+  await expect(input).toHaveValue(/Novice Jack & Jill/);
+  await expect(page.getByRole('checkbox', { name: /Novice Jack & Jill/ })).toBeChecked();
+  await expect(page.getByRole('checkbox', { name: /Late Night Social/ })).toBeChecked();
+  await expect(page.getByRole('spinbutton', { name: /Arrival buffer/ })).toHaveValue('60');
+  expect(cloudCalls).toEqual([]);
+});
 
-    await expect(page.getByText(/Drop Event Schedule PDF here/i)).toBeVisible();
-
-    // Test URL Ingestion via Search Box Omnibox
-    const searchInput = page.getByRole('combobox', { name: /Search convention/i });
-    await searchInput.fill('https://boogiebythebay.org/schedule.pdf');
-    await searchInput.press('Enter');
-
-    const acceptDraft = page.getByRole('button', { name: 'Use unverified synthesized draft', exact: true });
-    await expect(acceptDraft).toBeVisible({ timeout: 15000 });
-    await expect(page.getByText(/Step 1/i)).not.toBeVisible();
-    await acceptDraft.click();
-    await expect(page.getByText(/Step 1/i)).toBeVisible({ timeout: 15000 });
-  });
-
-  test('Step 2 - Step 6: Local Novice Competitor end-to-end journey with debug inspector tabs, modal customization, and edit recovery', async ({ page }) => {
-    // Step 1: Preset Selection (Boogie by the Bay)
-    const searchInput = page.getByRole('combobox', { name: /Search convention/i });
-    await searchInput.click();
-    await searchInput.fill('Boogie by the Bay');
-    await page.getByRole('button', { name: /Boogie by the Bay/i }).first().click();
-
-    await expect(page.getByText(/Step 1/i)).toBeVisible({ timeout: 15000 });
-
-    // Step 2: Dynamic Questionnaire — Answering Local Novice Competitor (No Intensives)
-    // Question 1: Intensives
-    const noIntensiveOption = page.locator('button:has(h4:has-text("No — Not attending"))').first();
-    await expect(noIntensiveOption).toBeVisible();
-    await noIntensiveOption.click();
-
-    // Question 2: Division / Persona
-    const noviceCard = page.locator('button:has(h4:has-text("Novice Competitor Track"))').first();
-    await expect(noviceCard).toBeVisible({ timeout: 5000 });
-    await noviceCard.click();
-
-    // Question 3: Arrival Target (Local Commute)
-    const localDriveOption = page.locator('button:has(h4:has-text("Local Bay Area Commute"))').first();
-    await expect(localDriveOption).toBeVisible({ timeout: 5000 });
-    await localDriveOption.click();
-
-    // Question 4: Multi-Room Track
-    const competitorTrackOption = page.locator('button:has(h4:has-text("Competitor Leveled Workshops"))').first();
-    await expect(competitorTrackOption).toBeVisible({ timeout: 5000 });
-    await competitorTrackOption.click();
-
-    // Finish remaining steps or click Generate Itinerary if prompt is visible
-    const generateBtn = page.locator('button:has-text("Skip All & Generate Itinerary"), button:has-text("Generate Final Itinerary")').first();
-    if (await generateBtn.isVisible({ timeout: 2000 }).catch(() => false)) {
-      await generateBtn.click();
-    }
-
-    // Step 2.5 & Step 3: Generation & Personalized Itinerary Timeline Verification
-    await expect(page.getByText(/Pre-Event Transit Logistics/i)).toBeVisible({ timeout: 15000 });
-    await expect(page.getByText(/Add to Calendar \(\.ics\)/i)).toBeVisible();
-    await expect(page.getByText(/View All Schedule/i)).toBeVisible();
-
-    // Verify Local Commute landing target and transit logistics
-    await expect(page.getByText(/Local Commute \(Drive-In\)/i)).toBeVisible();
-    await expect(page.getByText(/Pre-Event Transit Logistics/i)).toBeVisible();
-
-    // Verify Day-by-Day Chronological Sections, Sessions, & Themes
-    await expect(page.getByText(/Friday — Arrival, Warmup & Prelims/i)).toBeVisible();
-    await expect(page.getByText(/Saturday — Daytime Workshops & Champions Gala/i)).toBeVisible();
-    await expect(page.getByText(/Sunday — Intensive Masterclasses & Survivor Social/i)).toBeVisible();
-    await expect(page.getByText(/Novice Strictly Swing/i).first()).toBeVisible();
-
-    // Step 4: Decision Logic & Taskmaker Debug Inspector Verification
-    const debugBtn = page.getByRole('button', { name: /Decision Logic & Debug/i });
-    await expect(debugBtn).toBeVisible();
-    await debugBtn.click();
-
-    await expect(page.getByText(/Agent Decision Logic & Taskmaker Telemetry/i)).toBeVisible();
-
-    // Tab 1: Confirmed Inputs (Assert division NOVICE and unconfirmed role handled gracefully)
-    await page.getByRole('button', { name: /1\. Confirmed Inputs/i }).click();
-    await expect(page.getByText('Confirmed Division Persona')).toBeVisible();
-    await expect(page.getByText('NOVICE', { exact: true }).first()).toBeVisible();
-    await expect(page.getByText('None Specified (Universal)')).toBeVisible();
-
-    // Tab 2: Gateway & Engine
-    await page.getByRole('button', { name: /2\. Gateway & Engine/i }).click();
-    await expect(page.getByText(/Execution Latency/i)).toBeVisible();
-    await expect(page.getByText('HTTP 200', { exact: true }).first()).toBeVisible();
-
-    // Tab 3: Rule Engine Audit
-    await page.getByRole('button', { name: /3\. Rule Engine Audit/i }).click();
-    const auditSearch = page.getByPlaceholder(/Search audit sessions/i);
-    await expect(auditSearch).toBeVisible();
-    await auditSearch.fill('Strictly');
-
-    // Tab 4: Raw JSON Schemas
-    await page.getByRole('button', { name: /4\. Raw JSON Schemas/i }).click();
-    await expect(page.getByRole('button', { name: /Copy JSON/i })).toBeVisible();
-
-    // Step 5: Full Schedule Browser Modal & Customization
-    const fullScheduleBtn = page.getByRole('button', { name: /View All Schedule/i });
-    await expect(fullScheduleBtn).toBeVisible();
-    await fullScheduleBtn.click();
-
-    await expect(page.getByRole('dialog')).toBeVisible();
-    await expect(page.getByText(/Full Event Timetable/i)).toBeVisible();
-
-    // Toggle session addition/exclusion
-    const toggleBtn = page.locator('button:has-text("Add to Schedule"), button:has-text("Remove from Schedule")').first();
-    if ((await toggleBtn.count()) > 0) {
-      await toggleBtn.click();
-    }
-
-    const doneBtn = page.getByRole('button', { name: /Done Customizing/i });
-    await expect(doneBtn).toBeVisible();
-    await doneBtn.click();
-    await expect(page.getByRole('dialog')).not.toBeVisible();
-
-    // Test Reset to AI Plan
-    const resetBtn = page.getByRole('button', { name: /Reset/i });
-    await expect(resetBtn).toBeVisible();
-    await resetBtn.click();
-
-    // Step 6: Questionnaire Breadcrumb & Edit Recovery
-    const editBtn = page.getByRole('button', { name: /Edit Questionnaire/i });
-    await expect(editBtn).toBeVisible();
-    await editBtn.click();
-
-    await expect(page.getByText(/Step 1/i)).toBeVisible();
-  });
-
-  test('Mobile Responsive Viewport & Clean Formatting Check', async ({ page }) => {
-    // Set viewport to mobile screen (375x812 iPhone)
-    await page.setViewportSize({ width: 375, height: 812 });
-
-    const searchInput = page.getByRole('combobox', { name: /Search convention/i });
-    await searchInput.click();
-    await searchInput.fill('Boogie');
-    await page.getByRole('button', { name: /Boogie by the Bay/i }).first().click();
-
-    await expect(page.getByText(/Step 1/i)).toBeVisible({ timeout: 15000 });
-
-    // Click Skip All & Generate to directly advance to Results
-    const skipAllBtn = page.getByRole('button', { name: /Skip All & Generate/i });
-    if (await skipAllBtn.isVisible()) {
-      await skipAllBtn.click();
-    }
-
-    await expect(page.getByText(/Pre-Event Transit Logistics/i)).toBeVisible({ timeout: 15000 });
-
-    // Verify Mobile Decision Logic & Debug button works cleanly without overlap
-    const debugBtn = page.getByRole('button', { name: /Decision Logic & Debug/i });
-    await expect(debugBtn).toBeVisible();
-    await debugBtn.click();
-    await expect(page.getByText(/Agent Decision Logic & Taskmaker Telemetry/i)).toBeVisible();
-  });
-
-  test('Accessibility & Keyboard Focus Trapping', async ({ page }) => {
-    // Test Workflow Explainer Modal Dismissal
-    const howItWorksBtn = page.getByRole('button', { name: /How WCS Navigator Works guide/i });
-    await expect(howItWorksBtn).toBeVisible();
-    await howItWorksBtn.click();
-
-    await expect(page.getByRole('heading', { name: /How WCS Navigator Works/i })).toBeVisible();
-    await page.getByRole('button', { name: /Hide Details/i }).click();
-
-    // Select preset to advance to results and test FullScheduleModal dismiss button
-    const searchInput = page.getByRole('combobox', { name: /Search convention/i });
-    await searchInput.click();
-    await searchInput.fill('Halloween');
-    await page.getByRole('button', { name: /Halloween SwingThing/i }).first().click();
-
-    await expect(page.getByText(/Step 1/i)).toBeVisible({ timeout: 15000 });
-
-    // Click Skip All & Generate to directly advance to Results
-    const skipAllBtn = page.getByRole('button', { name: /Skip All & Generate/i });
-    if (await skipAllBtn.isVisible()) {
-      await skipAllBtn.click();
-    }
-
-    await expect(page.getByText(/Pre-Event Transit Logistics/i)).toBeVisible({ timeout: 15000 });
-
-    // Open Full Schedule Modal
-    await page.getByRole('button', { name: /View All Schedule/i }).click();
-    const dialog = page.getByRole('dialog');
-    await expect(dialog).toBeVisible();
-
-    // Close modal via Close Button
-    await page.getByRole('button', { name: /Close schedule browser/i }).click();
-    await expect(dialog).not.toBeVisible();
-  });
+test('shows verified event presets without inventing session times', async ({ page }) => {
+  await page.goto('./research/wcs-navigator');
+  const preset = page.getByRole('combobox', { name: 'Event preset' });
+  await preset.selectOption('open-2026');
+  await expect(page.getByRole('link', { name: 'Event source' })).toHaveAttribute('href', 'https://theopenswing.com/');
+  await page.getByRole('button', { name: 'Use local parser' }).click();
+  await expect(page.getByRole('checkbox', { name: /Doors open.*2026-11-25 · 17:00/ })).toBeVisible();
+  await preset.selectOption('boogie-2027');
+  await expect(page.getByText(/No session times are included/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Use local parser' })).toBeDisabled();
+  await page.getByRole('textbox', { name: 'Schedule text' }).fill('Friday\n8:00 PM | Undated social');
+  await page.getByRole('button', { name: 'Use local parser' }).click();
+  await expect(page.getByRole('alert')).toHaveText(/Local parser failed: No dated sessions found/);
 });

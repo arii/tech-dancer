@@ -1,20 +1,50 @@
-/**
- * Triggers a direct client-side in-memory download of an .ics calendar string.
- * Uses Blob object to avoid backend file storage requirement.
- *
- * @param icsString Content of the RFC 5545 ICS file
- * @param filename Default filename for download (defaults to 'wcs-navigator-schedule.ics')
- */
-export function downloadIcsFile(icsString: string, filename: string = 'wcs-navigator-schedule.ics'): void {
-  if (!icsString) return;
+import type { ScheduleSession } from '../services/liveScheduleExtractor';
 
-  const blob = new Blob([icsString], { type: 'text/calendar;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
+const escapeText = (value: string) => value.replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/[,;]/g, '\\$&');
+const calendarTime = (value: string) => value.replace(/[-:]/g, '') + '00';
+
+function fold(line: string) {
+  const encoder = new TextEncoder();
+  let length = 0;
+  let result = '';
+  for (const character of line) {
+    const bytes = encoder.encode(character).length;
+    if (length + bytes > 75) {
+      result += '\r\n ';
+      length = 1;
+    }
+    result += character;
+    length += bytes;
+  }
+  return result;
+}
+
+async function stableUID(id: string) {
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(id));
+  return Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('') + '@boomtick.blog';
+}
+
+export async function formatCalendar(sessions: ScheduleSession[]) {
+  const stamp = new Date().toISOString().replace(/[-:]|\.\d{3}/g, '');
+  const events = await Promise.all(sessions.map(async session => [
+    'BEGIN:VEVENT',
+    'UID:' + await stableUID(session.id),
+    'DTSTAMP:' + stamp,
+    'DTSTART:' + calendarTime(session.start),
+    ...(session.end ? ['DTEND:' + calendarTime(session.end)] : []),
+    'SUMMARY:' + escapeText(session.title),
+    ...(session.room ? ['LOCATION:' + escapeText(session.room)] : []),
+    'DESCRIPTION:' + escapeText([session.type, session.division].filter(Boolean).join(' / ')),
+    'END:VEVENT',
+  ]));
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BoomTick//WCS Navigator//EN', ...events.flat(), 'END:VCALENDAR', ''].map(fold).join('\r\n');
+}
+
+export function downloadScheduleFile(content: string, filename: string, mime: string) {
+  const url = URL.createObjectURL(new Blob([content], { type: mime + ';charset=utf-8' }));
   const link = document.createElement('a');
   link.href = url;
-  link.setAttribute('download', filename);
-  document.body.appendChild(link);
+  link.download = filename;
   link.click();
-  document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
