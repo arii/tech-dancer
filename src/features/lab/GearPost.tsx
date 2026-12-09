@@ -6,15 +6,9 @@ import { getResourceBySlug, readingTime } from '@/lib/content';
 import { SEO } from '@/components/SEO';
 import { BASE_URL } from '@/config/constants';
 import { GearPostDetail } from './components/GearPostDetail';
-import type { SchemaProduct } from '@/utils/schema';
-import { MERCH_PRODUCTS } from '@/data/merch';
 import {
-  DEFAULT_BRAND,
-  DEFAULT_PRINTFUL_SHIPPING_DETAILS,
-  DEFAULT_PRINTFUL_RETURN_POLICY,
   AUTHOR_ARIEL_ANDERS,
   formatIsoDate,
-  parsePrice,
   generateBreadcrumbSchema,
   extractHowToFromMarkdown,
   extractFaqFromMarkdown,
@@ -48,12 +42,6 @@ export default function GearPost() {
   const structuredData = useMemo(() => {
     if (!resource) return null;
 
-    const sku = resource.internalSku || resource.slug;
-    const matchedMerch = MERCH_PRODUCTS.find(
-      (p) => (resource.slug && (p.gearSlug === resource.slug || p.id === resource.slug)) || (resource.shopUrl && p.printfulUrl === resource.shopUrl)
-    );
-    const rawPrice = matchedMerch?.price || (resource as unknown as { price?: string | number }).price;
-    const price = parsePrice(rawPrice, "25.00");
     const productImageUrl = resource.image
       ? (resource.image.startsWith('http') ? resource.image : `${BASE_URL}${resource.image}`)
       : `${BASE_URL}/assets/home/wcs-travel-pack.webp`;
@@ -64,32 +52,6 @@ export default function GearPost() {
       { name: resource.title, path: `/gear/${resource.slug}` }
     ]);
 
-    if (isMerch) {
-      const productSchema: SchemaProduct = {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "name": resource.title,
-        "description": resource.excerpt,
-        "image": productImageUrl,
-        "category": "Apparel & Accessories > Clothing",
-        "sku": sku,
-        "mpn": sku,
-        "brand": DEFAULT_BRAND,
-        "offers": {
-          "@type": "Offer",
-          "price": price,
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock",
-          "itemCondition": "https://schema.org/NewCondition",
-          "url": `${BASE_URL}/gear/${resource.slug}`,
-          "shippingDetails": DEFAULT_PRINTFUL_SHIPPING_DETAILS,
-          "hasMerchantReturnPolicy": DEFAULT_PRINTFUL_RETURN_POLICY,
-        }
-      };
-      return [productSchema, breadcrumbSchema];
-    }
-
-    // For third-party affiliate items, emit standard Article & Breadcrumbs (no Product schema to prevent merchant listing misclassification)
     const authorName = resource.author || "Ariel Anders";
     const isAriel = !resource.author || resource.author === 'Ariel Anders' || resource.author.includes('Ariel');
     const authorSchema = isAriel

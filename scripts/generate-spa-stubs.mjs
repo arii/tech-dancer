@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { JSDOM } from 'jsdom';
+import { getBasePath } from './base-path.js';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import ReactMarkdown from 'react-markdown';
@@ -25,7 +26,7 @@ const BASE_URL = 'https://boomtick.blog';
 const SR_ONLY_ATTRS = `class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0;"`;
 
 // Automatically discover all routes
-const { stubs: STUB_ROUTES, noindex: NOINDEX_ROUTES } = getAllRoutes();
+const { stubs: STUB_ROUTES, noindex: NOINDEX_ROUTES, sitemap: SITEMAP_ROUTES } = getAllRoutes();
 const NOINDEX_ROUTE_SET = new Set(NOINDEX_ROUTES);
 
 // Filter out root path as it already has index.html
@@ -127,7 +128,8 @@ function loadMarkdownMeta(dirPath, routePrefix) {
       image: img,
       rawTitle: data.title || slug,
       rawExcerpt: data.excerpt || data.description || '',
-      date: data.updated || data.date || '',
+      date: data.date || '',
+      updated: data.updated || data.date || '',
       author: data.author || 'Ariel Anders',
       category: data.category || '',
       body
@@ -453,13 +455,13 @@ function generateMetadataTags(route, meta) {
       "author": {
         "@type": "Person",
         "name": meta.author || "Ariel Anders",
-        "url": `${BASE_URL}/about`
+        "url": 'https://boomtick.blog/about'
       },
       "publisher": { "@id": `${BASE_URL}/#organization` }
     };
     if (meta.date) {
       articleLd.datePublished = meta.date;
-      articleLd.dateModified = meta.date;
+      articleLd.dateModified = meta.updated || meta.date;
     }
     schemas.push(articleLd);
   } else {
@@ -502,7 +504,21 @@ function generateMetadataTags(route, meta) {
   return tags.join('\n    ');
 }
 
+function verifySitemap() {
+  const xml = fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
+  const document = new JSDOM(xml, { contentType: 'application/xml' }).window.document;
+  const base = getBasePath().replace(/\/$/, '');
+  const pagesDeployment = process.env.VITE_APP_URL?.replace(/\/$/, '') === 'https://arii.github.io/tech-dancer';
+  const expected = new Set(SITEMAP_ROUTES.filter(route => !pagesDeployment || route !== '/blog').map(route => base + route));
+  for (const location of document.querySelectorAll('url > loc')) {
+    const pathname = new URL(location.textContent).pathname;
+    if (!expected.delete(pathname)) throw new Error(`Unexpected or duplicate sitemap route: ${pathname}`);
+  }
+  if (expected.size) throw new Error(`Missing sitemap routes: ${[...expected].join(', ')}`);
+}
+
 async function generateStubs() {
+  verifySitemap();
   if (!fs.existsSync(INDEX_HTML)) {
     console.error('dist/index.html not found. Run build first.');
     process.exit(1);
