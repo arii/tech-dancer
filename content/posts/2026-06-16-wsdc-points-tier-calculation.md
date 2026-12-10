@@ -4,7 +4,7 @@ title: "WSDC Points by Tier"
 date: "2026-06-16"
 author: "Ariel Anders"
 category: "Guide"
-excerpt: "Points by placement and when to move up."
+excerpt: "See how WSDC Jack & Jill points are awarded by tier and placement, why partners can earn different points, and when to move up a division."
 image: "/assets/home/wcs-travel-pack.webp"
 tags:
   - wcs

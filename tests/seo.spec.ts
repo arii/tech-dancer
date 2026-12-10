@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { MERCH_PRODUCTS } from '../src/data/merch';
 
 const metadataCases = [
   [
@@ -215,7 +216,7 @@ test('published WSDC article is served, indexed and linked both ways', async ({ 
   expect(response?.status()).toBe(200);
   await expect(page.locator('main h1')).toHaveText('WSDC Points by Tier');
   await expect(page.locator('main a[href$="/2026-04-18-why-finals-are-hard"]').first()).toBeVisible();
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^.{1,160}$/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^.{130,155}$/);
   await expect(page).toHaveTitle(/WSDC Points by Tier/);
   const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents())
     .flatMap(text => JSON.parse(text));
@@ -237,6 +238,25 @@ test('published WSDC article is served, indexed and linked both ways', async ({ 
   expect(sitemap).not.toContain('/gear/slot-era-tote-bag</loc>');
   expect(sitemap).not.toContain('/wcs-navigator</loc>');
   expect(sitemap).not.toContain('/research/wcs-navigator</loc>');
+});
+
+test.describe('published SEO without scripts', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('WSDC article serves the expanded description in its HTML', async ({ page }) => {
+    expect((await page.goto(`${points}/index.html`))?.status()).toBe(200);
+    await expect(page.locator('head meta[name="description"]')).toHaveAttribute('content', /^.{130,155}$/);
+  });
+
+  test('the indexable merch page lists every catalog product in its body', async ({ page }) => {
+    expect((await page.goto('./merch/index.html'))?.status()).toBe(200);
+    await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', 'https://boomtick.blog/merch');
+    await expect(page.locator('head meta[name="robots"][content*="noindex" i]')).toHaveCount(0);
+    const main = page.getByRole('main');
+    for (const product of MERCH_PRODUCTS) {
+      await expect(main.getByText(product.title, { exact: true }).first()).toBeVisible();
+    }
+  });
 });
 
 const attune = '/blog/wells-fargo-attune-wcs-card';
