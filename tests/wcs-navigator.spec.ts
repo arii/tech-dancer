@@ -26,8 +26,8 @@ test('plans a pasted schedule on-device and downloads a valid itinerary', async 
   ].join('\n'));
 
   await page.getByRole('button', { name: 'Use Chrome local AI' }).click();
-  await expect(page.getByRole('alert')).toHaveText(/Local AI extraction failed: Chrome local AI is unavailable/);
-  await expect(page.getByRole('region', { name: 'Extracted sessions' })).toHaveCount(0);
+  await expect(page.getByRole('status')).toHaveText(/Chrome local AI is unavailable/);
+  await expect(page.getByRole('region', { name: 'Extracted sessions' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Use local parser' }).click();
   await expect(page.getByText('Extracted with: Local parser.', { exact: false })).toBeVisible();
@@ -75,6 +75,47 @@ test('plans a pasted schedule on-device and downloads a valid itinerary', async 
   await expect(page.getByRole('spinbutton', { name: /Arrival buffer/ })).toHaveValue('60');
   expect(cloudCalls).toEqual([]);
 });
+
+for (const mode of ['diagnostic', 'echo', 'structured'] as const) {
+  test('handles local Prompt API output: ' + mode, async ({ page }) => {
+    const extractionRequests: string[] = [];
+    await page.addInitScript(responseMode => {
+      Object.defineProperty(globalThis, 'LanguageModel', {
+        value: {
+          availability: async () => 'available',
+          create: async () => ({
+            prompt: async (input: string) => {
+              if (responseMode === 'echo') return input;
+              if (responseMode === 'diagnostic') {
+                return 'On-device model is not available in Chromium, this API is just echoing back the input:\n' + input;
+              }
+              return JSON.stringify([{
+                date: '2027-10-01', start: '17:30', end: '18:15', title: 'AI Workshop',
+                room: '', division: '', type: '',
+              }]);
+            },
+            destroy: () => undefined,
+          }),
+        },
+      });
+    }, mode);
+    await page.goto('./wcs-navigator');
+    const status = page.getByRole('status');
+    await expect(status).toHaveText('Chrome local AI is ready.');
+    await page.getByRole('textbox', { name: 'Schedule text' }).fill('2027-10-01\n5:30 PM | Pasted Workshop');
+    page.on('request', request => {
+      if (['fetch', 'xhr'].includes(request.resourceType()) || request.postData()?.includes('Pasted Workshop')) {
+        extractionRequests.push(request.url());
+      }
+    });
+    await page.getByRole('button', { name: 'Use Chrome local AI' }).click();
+    await expect(page.getByRole('checkbox', { name: mode === 'structured' ? /AI Workshop/ : /Pasted Workshop/ })).toBeVisible();
+    await expect(page.getByText(/Extracted with:/)).toContainText(mode === 'structured' ? 'Chrome local AI' : 'Local parser');
+    await expect(status).toHaveText(mode === 'structured' ? /local AI is ready/ : /local AI is unavailable/);
+    await expect(page.getByRole('alert')).toHaveCount(0);
+    expect(extractionRequests).toEqual([]);
+  });
+}
 
 test('shows verified event presets without inventing session times', async ({ page }) => {
   await page.goto('./research/wcs-navigator');
