@@ -14,9 +14,10 @@ export interface AdSenseQueue extends Array<Record<string, unknown>> {
 
 const LOADER_ID = 'adsbygoogle-loader';
 const META_NAME = 'google-adsense-account';
+const ACCOUNT_META_SELECTOR = `meta[name="${META_NAME}"]`;
 
 const injectAccountMeta = (client: string): void => {
-  if (document.head.querySelector(`meta[name="${META_NAME}"]`)) return;
+  if (document.head.querySelector(ACCOUNT_META_SELECTOR)) return;
   const meta = document.createElement('meta');
   meta.name = META_NAME;
   meta.content = client;
@@ -54,7 +55,11 @@ export function useAdSenseLoader(indexable: boolean): void {
   const client = getAdSenseClient();
 
   useLayoutEffect(() => {
-    if (!client || !indexable) return;
+    if (!indexable) {
+      document.head.querySelector(ACCOUNT_META_SELECTOR)?.remove();
+      return;
+    }
+    if (!client) return;
     injectAccountMeta(client);
 
     applyConsent(client, getAdConsent());
