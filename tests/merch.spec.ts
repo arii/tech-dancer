@@ -28,13 +28,19 @@ test('Chase affiliate link is disclosed in static HTML and the rendered article'
 
   const privacy = await request.get('./privacy/index.html');
   expect(privacy.ok()).toBe(true);
-  expect(await privacy.text()).toContain('id="affiliate-disclosure"');
+  const privacyHtml = await privacy.text();
+  expect(privacyHtml).toContain('id="affiliate-disclosure"');
+  for (const text of ['Printful referral link', 'cookies or referral identifiers', 'check out with Printful', 'Necessary cookies']) {
+    expect(privacyHtml).toContain(text);
+    await expect(page.locator('main')).toContainText(text);
+  }
   const sitemap = await request.get('./sitemap.xml');
   expect(sitemap.ok()).toBe(true);
   expect(await sitemap.text()).not.toMatch(/\/affiliate-disclosure\/?<\/loc>/);
 });
 
 test('configured AdSense loads on the blog but not on a noindex merch detail page', async ({ page, request }) => {
+  await page.route('https://pagead2.googlesyndication.com/**', route => route.abort());
   await page.goto('./blog');
   const configured = await page.locator('meta[name="google-adsense-account"]').count();
   test.skip(configured === 0, 'Build with VITE_ADSENSE_CLIENT to exercise script loading');
@@ -49,7 +55,35 @@ test('configured AdSense loads on the blog but not on a noindex merch detail pag
   await page.goto('./gear/slot-era-tote-bag');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
   await expect(page.locator('script#adsbygoogle-loader')).toHaveCount(0);
+  await expect(page.locator('meta[name="google-adsense-account"]')).toHaveCount(0);
   expect(adRequests).toEqual([]);
+});
+
+test('AdSense is removed when an SPA navigation enters a noindex route and restored on return', async ({ page }) => {
+  let loaderRequests = 0;
+  await page.route('**/pagead/js/adsbygoogle.js?*', route => {
+    loaderRequests++;
+    return route.abort();
+  });
+  await page.goto('./merch');
+  const account = page.locator('head meta[name="google-adsense-account"]');
+  test.skip(await account.count() === 0, 'Build with VITE_ADSENSE_CLIENT to exercise script loading');
+  const loader = page.locator('script#adsbygoogle-loader');
+  await expect(loader).toHaveCount(1);
+  await expect.poll(() => loaderRequests).toBe(1);
+
+  await page.getByRole('link', { name: /view product details for Slot Era WCS Tote Bag/i }).first().click();
+  await expect(page).toHaveURL(/\/gear\/slot-era-tote-bag$/);
+  await expect(page.locator('head meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  await expect(loader).toHaveCount(0);
+  await expect(account).toHaveCount(0);
+  expect(loaderRequests).toBe(1);
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/merch$/);
+  await expect(loader).toHaveCount(1);
+  await expect(account).toHaveCount(1);
+  await expect.poll(() => loaderRequests).toBe(2);
 });
 
 test('an affiliate notice discloses its Amazon link before the card', async ({ page }) => {

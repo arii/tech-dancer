@@ -45,9 +45,9 @@ export default function Privacy() {
           </PolicySection>
 
           {/* Data Sharing & Transfer */}
-          <PolicySection title="Data Sharing & Non-Disclosure" icon={<Share2 className="w-5 h-5" />}>
+          <PolicySection title="Authentication Data" icon={<Share2 className="w-5 h-5" />}>
             <Text variant="body" size="base" color="dim" leading="relaxed" className="text-pretty">
-              We strictly do not sell, trade, rent, or transfer your authentication data or personal details to outside third parties. Information is used strictly within the BoomTick ecosystem to facilitate your requested interactions.
+              We do not sell, trade, or rent your Google sign-in profile for advertising. Analytics, advertising, affiliate referrals, and merchandise orders are handled separately from your BoomTick sign-in.
             </Text>
           </PolicySection>
 
@@ -63,8 +63,8 @@ export default function Privacy() {
         <AdvertisingDisclosure />
         <PolicySection title="Analytics, Affiliate Links and Order Fulfillment" icon={<Database className="w-5 h-5" />} fullWidth>
           <Text>BoomTick uses Google Analytics to measure site usage and Google Tag Manager to manage site tags.</Text>
-          <Text>Amazon and Chase links may track qualifying purchases or referrals. Printful processes order information to fulfill BoomTick merchandise orders.</Text>
-          <Text>Cookies support essential site functions, analytics and advertising. See the cookie banner for your choices.</Text>
+          <Text>When you follow an affiliate link, Amazon or Chase may use cookies or referral identifiers to attribute a qualifying purchase or signup. If you order merchandise, you check out with Printful, which processes your order and shipping information.</Text>
+          <Text>Necessary cookies support site functions and remember your preferences. Analytics cookies measure site usage, while advertisement cookies support ad delivery and measurement. Use the cookie banner to manage optional categories.</Text>
         </PolicySection>
 
         <Box as="section" id="affiliate-disclosure" padding={{ base: 6, md: 8 }} radius="md" border surface="card">
@@ -72,7 +72,7 @@ export default function Privacy() {
             <Text as="h2" variant="headline" size="lg" weight="font-bold" tracking="tight">Affiliate Disclosure</Text>
             <Text>As an Amazon Associate, I earn from qualifying purchases.</Text>
             <Text>I may earn a referral bonus when you sign up through a Chase referral link.</Text>
-            <Text>Printful fulfills BoomTick merchandise orders.</Text>
+            <Text>Printful fulfills BoomTick merchandise orders. BoomTick may also receive a referral reward when you use a Printful referral link.</Text>
           </Stack>
         </Box>
 
