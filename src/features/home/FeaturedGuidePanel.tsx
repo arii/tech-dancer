@@ -2,10 +2,12 @@ import { NavLink } from 'react-router-dom';
 import { Box, Stack, Text } from '@/layouts/Primitives';
 import { ASSET_PREFIX } from '@/config/constants';
 
+export const FEATURED_GUIDE_IMAGE = '/assets/home/wcs-travel-pack.webp';
+
 const FEATURED = {
   title: 'The WCS Travel Pack',
   subtitle: 'Your checklist for a smoother, better dance weekend.',
-  image: '/assets/home/wcs-travel-pack.webp',
+  image: FEATURED_GUIDE_IMAGE,
   href: '/blog/2026-04-19-practical-tools-essentials',
 };
 

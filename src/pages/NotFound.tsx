@@ -21,12 +21,14 @@ import { Home, ChevronRight } from 'lucide-react';
 import { Box, Stack, Text } from '@/layouts/Primitives';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { ActionButton } from '@/components/ui/ActionButton';
+import { SEO } from '@/components/SEO';
 
 export default function NotFound() {
   const navigate = useNavigate();
 
   return (
     <Box>
+      <SEO title="Page Not Found" description="The requested page does not exist." noindex canonical={false} />
       <Stack gap={12} paddingBottom={20}>
         <Box paddingX={{ base: 4, md: 16, lg: 20 }}>
           <PageHeader

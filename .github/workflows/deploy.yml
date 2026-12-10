@@ -56,7 +56,7 @@ jobs:
           # 1. Determine Base Path
           if [ "$REF_NAME" = "main" ]; then
             VITE_BASE_PATH=/$REPO_NAME/; export VITE_BASE_PATH
-            VITE_APP_URL="https://$OWNER.github.io/$REPO_NAME/"; export VITE_APP_URL
+            VITE_APP_URL="https://boomtick.blog/"; export VITE_APP_URL
           else
             VITE_BASE_PATH=/$REPO_NAME/$REF_NAME/; export VITE_BASE_PATH
             VITE_APP_URL="https://$OWNER.github.io/$REPO_NAME/$REF_NAME/"; export VITE_APP_URL
@@ -67,7 +67,7 @@ jobs:
 
           # 3. SEO Aggregation (Only on Main)
           if [ "$REF_NAME" = "main" ]; then
-            cp scripts/pages-blog-redirect.html dist/blog/index.html
+            node scripts/redirect-pages-mirror.mjs dist
 
             # Generate robots.txt pointing at canonical sitemap location
             {
@@ -75,7 +75,7 @@ jobs:
               echo "Allow: /$REPO_NAME/"
               echo "Disallow: /$REPO_NAME/previews/"
               echo "Disallow: /$REPO_NAME/404.html"
-              echo "Sitemap: https://$OWNER.github.io/$REPO_NAME/sitemap.xml"
+              echo "Sitemap: https://boomtick.blog/sitemap.xml"
             } > dist/robots.txt
 
             # Submit URLs to IndexNow engines for canonical production domain

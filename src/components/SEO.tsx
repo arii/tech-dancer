@@ -14,7 +14,7 @@ interface SEOProps {
   keywords?: string;
   type?: 'website' | 'article' | 'profile';
   image?: string;
-  canonical?: string;
+  canonical?: string | false;
   noindex?: boolean;
   schema?: SchemaType | SchemaType[];
   jsonLd?: SchemaType | SchemaType[];
@@ -39,7 +39,7 @@ export function SEO({
 
   // Normalize pathname to prevent trailing slash inconsistencies in canonical URLs (except root "/")
   const normalizedPathname = pathname === '/' ? '/' : pathname.replace(/\/$/, '');
-  const url = canonical || `${BASE_URL}${normalizedPathname}`;
+  const url = canonical === false ? undefined : canonical || `${BASE_URL}${normalizedPathname}`;
   const metadata = getRouteMetadataOverride(normalizedPathname);
   const displayTitle = resolvePageTitle(normalizedPathname, title, seoTitle);
   const displayDescription = metadata?.description ?? description;
@@ -89,19 +89,19 @@ export function SEO({
       <title data-rh="true">{displayTitle}</title>
       <meta data-rh="true" name="description" content={displayDescription} />
       {keywords && <meta data-rh="true" name="keywords" content={keywords} />}
-      <link data-rh="true" rel="canonical" href={url} />
+      {url && <link data-rh="true" rel="canonical" href={url} />}
 
       {/* Open Graph / Facebook */}
       <meta data-rh="true" property="og:site_name" content={SITE_NAME} />
       <meta data-rh="true" property="og:type" content={type} />
-      <meta data-rh="true" property="og:url" content={url} />
+      {url && <meta data-rh="true" property="og:url" content={url} />}
       <meta data-rh="true" property="og:title" content={displayTitle} />
       <meta data-rh="true" property="og:description" content={displayDescription} />
       <meta data-rh="true" property="og:image" content={seoImage} />
 
       {/* Twitter */}
       <meta data-rh="true" name="twitter:card" content="summary_large_image" />
-      <meta data-rh="true" name="twitter:url" content={url} />
+      {url && <meta data-rh="true" name="twitter:url" content={url} />}
       <meta data-rh="true" name="twitter:title" content={displayTitle} />
       <meta data-rh="true" name="twitter:description" content={displayDescription} />
       <meta data-rh="true" name="twitter:image" content={seoImage} />
