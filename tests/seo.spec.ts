@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { MERCH_PRODUCTS } from '../src/data/merch';
 
 const metadataCases = [
   [
@@ -88,17 +89,17 @@ const metadataCases = [
   ],
   [
     "/blog/2026-04-18-halloween-costumes",
-    "Halloween costumes you can dance in | WCS Guide",
+    "Halloween Costumes You Can Dance In | BoomTick",
     "Easy DIY pumpkin costume: orange outfit, pumpkin headband and stick-on jack-o’-lantern face. No sewing or felt cutting, and cute enough for Halloween dancing.",
   ],
   [
     "/blog/2026-04-18-make-shoe-dance",
-    "Make Any Shoe a Dance Shoe | WCS Guide",
+    "Make Any Shoe a Dance Shoe | BoomTick",
     "Turn sneakers or flats into dance shoes with adhesive suede. This DIY improves spins, reduces joint strain, and lasts through long social dance weekends.",
   ],
   [
     "/blog/2026-06-01-general-health-home-care",
-    "General Health & Home Care for Dancers | WCS Guide",
+    "General Health & Home Care for Dancers | BoomTick",
     "Build a post-event recovery routine with targeted foam rolling, muscle maintenance, and self-care for active West Coast Swing dancers.",
   ],
   [
@@ -118,9 +119,8 @@ const metadataCases = [
   ],
   [
     "/blog/2026-06-01-theme-wear-costumes-accessories",
-    "WCS Theme Wear & Costume Guide | BoomTick",
-    "Stand out at your next West Coast Swing convention with curated theme wear and accessories. From holographic aliens to electric LED accents.",
-    "Accessories and props curated for themed social dance nights (e.g., Space/Alien, Glow).",
+    "West Coast Swing Theme Wear & Costumes | BoomTick",
+    "Find accessories and props for themed West Coast Swing socials, including space and glow parties.",
   ],
   [
     "/research/ai-devops-pipeline",
@@ -182,6 +182,32 @@ test('homepage has google-site-verification meta tag', async ({ page }) => {
   await expect(metaTag).toHaveAttribute('content', 'FGbpuhF_c3YUFon1LzrzqmW1jvVPFygugss24n0wn5k');
 });
 
+test('404 has no canonical and opts out of indexing, with or without JavaScript', async ({ page, browser }) => {
+  await page.goto('./missing-seo-route');
+  await expect(page.getByRole('heading', { name: 'Page Not Found' })).toBeVisible();
+  await expect(page.locator('head meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  await expect(page.locator('head link[rel="canonical"]')).toHaveCount(0);
+
+  const staticPage = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    await staticPage.goto(new URL('./404.html', page.url()).href);
+    await expect(staticPage.getByRole('heading', { name: 'Page Not Found' })).toBeVisible();
+    await expect(staticPage.locator('head meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(staticPage.locator('head link[rel="canonical"]')).toHaveCount(0);
+  } finally {
+    await staticPage.close();
+  }
+});
+
+test('homepage shows one featured travel-pack image and its guide is reachable', async ({ page }) => {
+  await page.goto('./');
+  const guide = page.getByRole('link', { name: /The WCS Travel Pack/ });
+  await expect(guide).toBeVisible();
+  await expect(page.locator('main img[src$="/wcs-travel-pack.webp"]')).toHaveCount(1);
+  const response = await page.request.get(new URL(await guide.getAttribute('href') ?? '', page.url()).href);
+  expect(response.status()).toBe(200);
+});
+
 const points = './blog/2026-06-16-wsdc-points-tier-calculation';
 const finals = './blog/2026-04-18-why-finals-are-hard';
 
@@ -190,7 +216,7 @@ test('published WSDC article is served, indexed and linked both ways', async ({ 
   expect(response?.status()).toBe(200);
   await expect(page.locator('main h1')).toHaveText('WSDC Points by Tier');
   await expect(page.locator('main a[href$="/2026-04-18-why-finals-are-hard"]').first()).toBeVisible();
-  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^.{1,160}$/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^.{130,155}$/);
   await expect(page).toHaveTitle(/WSDC Points by Tier/);
   const schemas = (await page.locator('script[type="application/ld+json"]').allTextContents())
     .flatMap(text => JSON.parse(text));
@@ -212,6 +238,25 @@ test('published WSDC article is served, indexed and linked both ways', async ({ 
   expect(sitemap).not.toContain('/gear/slot-era-tote-bag</loc>');
   expect(sitemap).not.toContain('/wcs-navigator</loc>');
   expect(sitemap).not.toContain('/research/wcs-navigator</loc>');
+});
+
+test.describe('published SEO without scripts', () => {
+  test.use({ javaScriptEnabled: false });
+
+  test('WSDC article serves the expanded description in its HTML', async ({ page }) => {
+    expect((await page.goto(`${points}/index.html`))?.status()).toBe(200);
+    await expect(page.locator('head meta[name="description"]')).toHaveAttribute('content', /^.{130,155}$/);
+  });
+
+  test('the indexable merch page lists every catalog product in its body', async ({ page }) => {
+    expect((await page.goto('./merch/index.html'))?.status()).toBe(200);
+    await expect(page.locator('head link[rel="canonical"]')).toHaveAttribute('href', 'https://boomtick.blog/merch');
+    await expect(page.locator('head meta[name="robots"][content*="noindex" i]')).toHaveCount(0);
+    const main = page.getByRole('main');
+    for (const product of MERCH_PRODUCTS) {
+      await expect(main.getByText(product.title, { exact: true }).first()).toBeVisible();
+    }
+  });
 });
 
 const attune = '/blog/wells-fargo-attune-wcs-card';

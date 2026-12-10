@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { Box, Stack, Text } from '@/layouts/Primitives';
 import { getPosts } from '@/lib/content';
 import { CategoryPlaceholder } from '@/components/ui/CategoryPlaceholder';
+import { FEATURED_GUIDE_IMAGE } from './FeaturedGuidePanel';
 
 export function LatestPosts() {
   const posts = useMemo(() => getPosts().slice(0, 3), []);
@@ -59,7 +60,7 @@ export function LatestPosts() {
               marginTop={0.5}
               surface="alt"
             >
-              {post.image ? (
+              {post.image && !post.image.endsWith(FEATURED_GUIDE_IMAGE) ? (
                 <img
                   src={post.image}
                   alt={post.title}

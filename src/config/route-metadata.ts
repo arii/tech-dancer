@@ -67,19 +67,23 @@ const routeMetadata = new Map<string, RouteMetadataOverride>(Object.entries({
     description: "BoomTick Terms of Service: acceptance of terms, service descriptions, user conduct, intellectual property, limitation of liability, and contact details.",
   },
   "/blog/2026-04-18-halloween-costumes": {
-    title: "Halloween costumes you can dance in | WCS Guide",
+    title: "Halloween Costumes You Can Dance In | BoomTick",
     description: "Easy DIY pumpkin costume: orange outfit, pumpkin headband and stick-on jack-o’-lantern face. No sewing or felt cutting, and cute enough for Halloween dancing.",
   },
   "/blog/2026-04-18-make-shoe-dance": {
-    title: "Make Any Shoe a Dance Shoe | WCS Guide",
+    title: "Make Any Shoe a Dance Shoe | BoomTick",
     description: "Turn sneakers or flats into dance shoes with adhesive suede. This DIY improves spins, reduces joint strain, and lasts through long social dance weekends.",
   },
   "/blog/2026-06-01-general-health-home-care": {
-    title: "General Health & Home Care for Dancers | WCS Guide",
+    title: "General Health & Home Care for Dancers | BoomTick",
     description: "Build a post-event recovery routine with targeted foam rolling, muscle maintenance, and self-care for active West Coast Swing dancers.",
   },
   "/blog/how-much-a-wcs-weekend-costs": {
     title: "How Much Does a West Coast Swing Weekend Cost?",
+  },
+  "/blog/2026-06-01-theme-wear-costumes-accessories": {
+    title: "West Coast Swing Theme Wear & Costumes | BoomTick",
+    description: "Find accessories and props for themed West Coast Swing socials, including space and glow parties.",
   },
   "/blog/sharing-a-hotel-room-at-wcs-events": {
     title: "Sharing a Hotel Room at West Coast Swing Events",
