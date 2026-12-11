@@ -180,20 +180,8 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
     await expect(page.getByRole('heading', { name: 'WCS Navigator' })).toBeVisible();
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
     expect(await page.evaluate(() => Number(document.documentElement.dataset.cls ?? 0))).toBeLessThan(0.05);
-    await page.getByRole('link', { name: '2027 West Coast Swing event calendar', exact: true }).click();
-    await expect(page.getByRole('heading', { name: '2027 West Coast Swing Event Calendar', exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'WCS Navigator', exact: true })).toHaveAttribute('href', /\/wcs-navigator$/);
-    const thumbnails = page.getByText('Related Guides', { exact: true }).locator('..').locator('img');
-    expect(await thumbnails.count()).toBeGreaterThan(0);
-    for (const image of await thumbnails.all()) {
-      await expect(image).toHaveAttribute('loading', 'lazy');
-      await expect(image).toHaveAttribute('decoding', 'async');
-      await expect(image).toHaveAttribute('width', '64');
-      await expect(image).toHaveAttribute('height', '64');
-    }
-    await page.getByRole('link', { name: 'WCS weekend cost guide', exact: true }).click();
-    await expect(page.getByRole('heading', { name: 'How Much Does a West Coast Swing Weekend Cost?', exact: true })).toBeVisible();
-    await expect(page.getByRole('link', { name: 'WCS Navigator', exact: true })).toHaveAttribute('href', /\/wcs-navigator$/);
+    await expect(page.getByRole('link', { name: '2027 West Coast Swing event calendar', exact: true })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'WCS weekend cost guide', exact: true })).toHaveCount(0);
     expect(errors).toEqual([]);
   });
 }

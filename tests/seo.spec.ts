@@ -103,21 +103,6 @@ const metadataCases = [
     "Build a post-event recovery routine with targeted foam rolling, muscle maintenance, and self-care for active West Coast Swing dancers.",
   ],
   [
-    "/blog/how-much-a-wcs-weekend-costs",
-    "How Much Does a West Coast Swing Weekend Cost?",
-    "Budget a West Coast Swing weekend: passes, Jack & Jill entries, hotel shares, rides, and the meals that don't show up at registration.",
-  ],
-  [
-    "/blog/sharing-a-hotel-room-at-wcs-events",
-    "Sharing a Hotel Room at West Coast Swing Events",
-    "Find a roommate for a West Coast Swing event and agree on beds, quiet hours, check-in, and how to split the hotel bill before you book.",
-  ],
-  [
-    "/blog/west-coast-wcs-event-calendar-2027",
-    "2027 West Coast Swing Event Calendar | BoomTick.blog",
-    "Plan 2027 West Coast Swing weekends in California, Oregon, and Washington with organizer dates and WSDC calendar discrepancies.",
-  ],
-  [
     "/blog/2026-06-01-theme-wear-costumes-accessories",
     "West Coast Swing Theme Wear & Costumes | BoomTick",
     "Find accessories and props for themed West Coast Swing socials, including space and glow parties.",
@@ -259,65 +244,19 @@ test.describe('published SEO without scripts', () => {
   });
 });
 
-const attune = '/blog/wells-fargo-attune-wcs-card';
-const creditCardCompanions = [
-  {
-    route: '/blog/2026-10-22-my-favorite-credit-cards-for-hyatt-hosted-west-coast-swing-events',
-    outbound: 'the Hyatt credit card guide',
-    inbound: 'which purchases may earn 4% if you already have Wells Fargo Attune',
-  },
-  {
-    route: '/blog/how-much-a-wcs-weekend-costs',
-    outbound: 'West Coast Swing weekend cost guide',
-    inbound: 'check which dance and transit purchases may earn 4%',
-  },
-];
-
-for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
-  test(`Attune guide serves valid metadata and reciprocal links at ${viewport.width}px`, async ({ page, request }) => {
-    await page.setViewportSize(viewport);
-    await page.addInitScript(() => {
-      const metrics = Object.assign(window, { attuneLayoutShift: 0 });
-      new PerformanceObserver(list => {
-        for (const entry of list.getEntries() as Array<PerformanceEntry & { hadRecentInput: boolean; value: number }>) {
-          if (!entry.hadRecentInput) metrics.attuneLayoutShift += entry.value;
-        }
-      }).observe({ type: 'layout-shift', buffered: true });
-    });
-    const response = await page.goto(`.${attune}`);
-    expect(response?.status()).toBe(200);
-    const main = page.getByRole('main');
-    await expect(main.getByRole('heading', { level: 1 })).toHaveText('Wells Fargo Attune for West Coast Swing');
-    await expect(main).toContainText('June 15, 2026');
-    await expect(main).not.toContainText('TODO(author)');
-    await expect(page.locator('head title[data-rh]:not([data-prerendered])')).toHaveCount(1);
-    const title = await page.title();
-    expect(title.length).toBeLessThanOrEqual(60);
-    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
-    await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute('content', title);
-    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /^.{1,160}$/);
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://boomtick.blog${attune}`);
-    for (const { route, outbound } of creditCardCompanions) {
-      const link = main.getByRole('link', { name: outbound, exact: true });
-      await expect(link).toBeVisible();
-      await expect(link).toHaveAttribute('href', route);
-    }
-    await page.waitForLoadState('networkidle');
-    const cls = await page.evaluate(() => (window as Window & { attuneLayoutShift: number }).attuneLayoutShift);
-    expect(cls).toBeLessThan(0.05);
-    console.log(`Attune ${viewport.width}x${viewport.height}: HTTP 200, title ${title.length}, CLS ${cls.toFixed(4)}`);
-
-    for (const { route, inbound } of creditCardCompanions) {
-      expect((await page.goto(`.${route}`))?.status()).toBe(200);
-      const link = page.getByRole('main').getByRole('link', { name: inbound, exact: true });
-      await expect(link).toBeVisible();
-      await expect(link).toHaveAttribute('href', attune);
-    }
-    const sitemap = await request.get('./sitemap.xml');
-    expect(sitemap.status()).toBe(200);
-    expect(await sitemap.text()).toContain(`${attune}</loc>`);
-  });
-}
+test('unpublished drafts stay out of the sitemap', async ({ request }) => {
+  const sitemap = await request.get('./sitemap.xml');
+  expect(sitemap.status()).toBe(200);
+  const xml = await sitemap.text();
+  for (const slug of [
+    'how-much-a-wcs-weekend-costs',
+    'sharing-a-hotel-room-at-wcs-events',
+    'wells-fargo-attune-wcs-card',
+    'west-coast-wcs-event-calendar-2027',
+  ]) {
+    expect(xml).not.toContain(`${slug}</loc>`);
+  }
+});
 
 test('noindex merch detail does not advertise Product JSON-LD', async ({ page }) => {
   await page.goto('./gear/slot-era-tote-bag');

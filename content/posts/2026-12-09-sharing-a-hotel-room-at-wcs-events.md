@@ -1,5 +1,6 @@
 ---
 type: post
+draft: true
 title: "Sharing a Hotel Room at West Coast Swing Events"
 slug: "sharing-a-hotel-room-at-wcs-events"
 date: "2026-12-09"

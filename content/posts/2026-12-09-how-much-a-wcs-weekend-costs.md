@@ -1,5 +1,6 @@
 ---
 type: post
+draft: true
 title: "How Much Does a West Coast Swing Weekend Cost?"
 slug: "how-much-a-wcs-weekend-costs"
 date: "2026-12-09"

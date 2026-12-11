@@ -77,4 +77,3 @@ The Reserve's standard annual fee is $795. I keep it for Hyatt, because its poin
 
 *Disclosure: This post contains credit card referral links. If you apply through these links, I may earn bonus points or a referral credit at no extra cost to you. Card terms, fees, welcome offers, and transfer rates change frequently; confirm current details directly with Chase and Hyatt before applying. This article reflects the author's personal use and terms; it is not financial advice.*
 
-For costs outside the hotel, see the [West Coast Swing weekend budget](/blog/how-much-a-wcs-weekend-costs) and [which purchases may earn 4% if you already have Wells Fargo Attune](/blog/wells-fargo-attune-wcs-card).
