@@ -1,0 +1,15 @@
+[
+  {
+    "tool": "td.verify_scope",
+    "timestamp": "2026-12-11T00:48:55.086Z"
+  },
+  {
+    "tool": "td.audit_worktree",
+    "timestamp": "2026-12-11T00:48:59.213Z"
+  },
+  {
+    "tool": "td.rag",
+    "timestamp": "2026-12-11T00:49:33.483Z",
+    "query": "How are draft posts excluded from listing, search, sitemap, and stubs?"
+  }
+]
