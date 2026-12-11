@@ -119,7 +119,6 @@ export const WCSNavigatorPage = () => {
       <SEO title="WCS Navigator — Local Dance Convention Itinerary Planner" description={description} schema={schema} noindex />
       <PageHeader title="WCS Navigator" as="h1" />
       <p>{description}</p>
-      <p>Plan your trip with the <Link className="underline" to="/blog/west-coast-wcs-event-calendar-2027">2027 West Coast Swing event calendar</Link> and the <Link className="underline" to="/blog/how-much-a-wcs-weekend-costs">WCS weekend cost guide</Link>.</p>
       <p>Picking a Jack &amp; Jill division? Check the <Link className="underline" to="/blog/2026-06-16-wsdc-points-tier-calculation">WSDC points tiers and advancement rules</Link>.</p>
       <Box padding={3} className="rounded border border-line">
         <p role="status">{progress !== undefined && progress < 100 ? 'Downloading Gemma: ' + progress + '%' : busy ? 'Extracting schedule on this device…' : capabilityMessage}</p>

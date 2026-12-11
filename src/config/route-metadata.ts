@@ -78,15 +78,9 @@ const routeMetadata = new Map<string, RouteMetadataOverride>(Object.entries({
     title: "General Health & Home Care for Dancers | BoomTick",
     description: "Build a post-event recovery routine with targeted foam rolling, muscle maintenance, and self-care for active West Coast Swing dancers.",
   },
-  "/blog/how-much-a-wcs-weekend-costs": {
-    title: "How Much Does a West Coast Swing Weekend Cost?",
-  },
   "/blog/2026-06-01-theme-wear-costumes-accessories": {
     title: "West Coast Swing Theme Wear & Costumes | BoomTick",
     description: "Find accessories and props for themed West Coast Swing socials, including space and glow parties.",
-  },
-  "/blog/sharing-a-hotel-room-at-wcs-events": {
-    title: "Sharing a Hotel Room at West Coast Swing Events",
   },
   "/research/ai-devops-pipeline": {
     title: "Stop Asking the LLM to Review Everything | BoomTick",
