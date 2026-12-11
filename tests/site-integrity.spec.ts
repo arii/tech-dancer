@@ -1,13 +1,11 @@
 import { expect, test } from '@playwright/test';
 
 const pointsRoute = '/blog/2026-06-16-wsdc-points-tier-calculation';
-const calendarRoute = '/blog/west-coast-wcs-event-calendar-2027';
 const routes = [
   '/',
   '/about',
   '/blog',
   pointsRoute,
-  calendarRoute,
   '/research',
   '/merch',
   '/wcs-navigator',
@@ -111,15 +109,13 @@ for (const viewport of viewports) {
   });
 }
 
-test('the calendar uses its explicit slug in the sitemap and prerendered HTML', async ({ request }) => {
+test('removed calendar post stays out of the sitemap and renders no article', async ({ request }) => {
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.ok()).toBe(true);
   const xml = await sitemap.text();
-  expect(xml).toContain(`${calendarRoute}</loc>`);
-  expect(xml).not.toContain('/blog/2026-12-09-west-coast-wcs-event-calendar-2027</loc>');
-  const calendar = await request.get(calendarRoute);
-  expect(calendar.ok()).toBe(true);
-  expect(await calendar.text()).toContain('2027 West Coast Swing Event Calendar');
+  expect(xml).not.toContain('west-coast-wcs-event-calendar-2027</loc>');
+  const calendar = await request.get('/blog/west-coast-wcs-event-calendar-2027');
+  expect(await calendar.text()).not.toContain('2027 West Coast Swing Event Calendar');
 });
 
 test('site integrity: rendered internal links resolve to pages and anchors', async ({ browser, baseURL }) => {
