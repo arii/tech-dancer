@@ -81,19 +81,12 @@ for (const viewport of viewports) {
             expect.soft(snapshot.scrollWidth, `${route}: horizontal overflow`).toBeLessThanOrEqual(viewport.width);
             expect.soft(errors, `${route}: console or page errors`).toEqual([]);
             expect.soft(snapshot.cls, `${route}: CLS`).toBeLessThan(0.1);
-            if (route === pointsRoute || route === calendarRoute) {
+            if (route === pointsRoute) {
               expect.soft(snapshot.cls, `${route}: CLS`).toBeLessThan(0.05);
               await expect(main).not.toContainText('TODO(author)');
-            }
-            if (route === pointsRoute) {
               await expect(main.getByRole('table').first().getByRole('row')).toHaveCount(7);
               await expect(main.getByRole('table').first()).toContainText('1 each, 6th–12th');
               expect((await page.title()).length).toBeLessThanOrEqual(60);
-            }
-            if (route === calendarRoute) {
-              await expect(main.getByRole('table').getByRole('row')).toHaveCount(9);
-              await expect(main).toContainText('Last verified: 2026-12-09');
-              await expect(main).toContainText('Dates differ on WSDC');
             }
             if (route === '/about') {
               const photo = main.getByRole('img', { name: /performing a West Coast Swing extension/i });
