@@ -13,6 +13,7 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Search } from 'lucide-react';
 
 import { GEAR_PILLS, ALL_GEAR_FILTER } from "./config";
+import { GEAR_METADATA } from '@/config/route-metadata';
 import { FilterButton } from '@/components/ui/FilterButton';
 import { generateGearCatalogSchema, generateBreadcrumbSchema } from '@/utils/schema';
 
@@ -31,7 +32,7 @@ export default function Toolbox() {
   return (
     <Box paddingX={{ base: 4, md: 8 }} display="flex" justify="center" data-testid="toolbox-feed">
       <SEO
-        title="West Coast Swing Dance Gear & Reviews"
+        title={GEAR_METADATA.title}
         description="Discover top-rated dance shoes, travel steamers, recovery gear, and competition essentials curated for West Coast Swing dancers by Ariel Anders."
         schema={breadcrumbs}
         jsonLd={generateGearCatalogSchema(allFilteredItems)}
@@ -40,7 +41,7 @@ export default function Toolbox() {
       <Stack gap={{ base: 6, md: 12 }} width="full" maxWidth="screen-xl">
         <PageHeader
           label="GEAR & REVIEWS"
-          title="Gear Reviews"
+          title={GEAR_METADATA.heading}
           description="Dance gear notes and product resources for West Coast Swing weekends, practice, travel, recovery, and social dance comfort."
         />
 

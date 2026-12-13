@@ -23,7 +23,6 @@ export function Footer() {
   ];
 
   const appVersion = import.meta.env.VITE_APP_VERSION || '0.0.0';
-  const commitSha = import.meta.env.VITE_COMMIT_SHA || 'dev';
   const isDev = import.meta.env.DEV;
 
   return (
@@ -73,20 +72,9 @@ export function Footer() {
                 © 2026 boomtick.blog
               </Text>
               <Box display={{ base: 'none', md: 'block' }} width="px" height={3} className="bg-white/10" />
-              <Text size="micro" color="dim" opacityVariant="heavy" className="hover:opacity-100 transition-opacity whitespace-nowrap" data-testid="footer-version-info" data-visual-mask>
+              <Text size="micro" color="dim" opacityVariant="heavy" className="whitespace-nowrap" data-testid="footer-version-info" data-visual-mask>
                 <Text variant="mono" tracking="wider" uppercase>
-                  {isDev ? 'dev' : `v${appVersion}`} (
-                  <Box
-                    as="a"
-                    href={`https://github.com/arii/tech-dancer/commit/${commitSha}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    display="inline-block"
-                    className="hover:text-accent transition-colors underline decoration-line/40"
-                  >
-                    {commitSha.substring(0, 7)}
-                  </Box>
-                  )
+                  {isDev ? 'dev' : `v${appVersion}`}
                 </Text>
                 {lastUpdated && ` · Last updated ${lastUpdated}`}
               </Text>

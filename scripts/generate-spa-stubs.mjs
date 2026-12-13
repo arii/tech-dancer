@@ -12,7 +12,7 @@ import rehypeSanitize from 'rehype-sanitize';
 import { AFFILIATE_DISCLOSURE_PATH, rehypeAffiliateLinks } from '../src/lib/affiliateLinks.ts';
 import { getAllRoutes } from '../src/lib/routes-discovery.ts';
 import { routes as ROUTE_CONFIGS, TOP_NAV_ROUTES } from '../src/config/routes.ts';
-import { getRouteMetadataOverride, resolvePageTitle } from '../src/config/route-metadata.ts';
+import { GEAR_METADATA, getRouteMetadataOverride, resolvePageTitle } from '../src/config/route-metadata.ts';
 import { RESEARCH_TOOLS } from '../src/config/research-tools.ts';
 import { parseFrontmatter, resolveContentSlug } from '../src/lib/content/frontmatter.ts';
 
@@ -328,7 +328,7 @@ export function buildVisibleContentHtml(route, meta, listings = {}) {
 
   const LISTING_HEADINGS = {
     '/blog': 'Blog Posts',
-    '/gear': 'Gear',
+    '/gear': GEAR_METADATA.heading,
     '/research': 'Experiments'
   };
   if (LISTING_HEADINGS[route] && (listings[route] || []).length > 0) {
