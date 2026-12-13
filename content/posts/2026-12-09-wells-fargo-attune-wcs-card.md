@@ -35,6 +35,6 @@ The merchant category matters more than the name on the event flyer. If you need
 
 - **Start with the hotel.** For a Hyatt-hosted event, compare the options in [the Hyatt credit card guide](/blog/2026-10-22-my-favorite-credit-cards-for-hyatt-hosted-west-coast-swing-events). Compare the cost after fees with the event room rate or your share of a room.
 - **Use rewards you already have.** A flat-rate cash-back card you already carry can cover spending that doesn't fit a bonus category. If your current card has a transit or entertainment bonus, check its terms before assuming an event registration will count.
-- **Price the weekend before the rewards.** Use the [West Coast Swing weekend cost guide](/blog/how-much-a-wcs-weekend-costs) to add up the pass, room, rides, entries, and meals. Stick to the total you can pay off in full rather than spending more to earn cash back.
+- **Price the weekend before the rewards.** Use the [WCS event survival guide](/blog/2026-06-15-ultimate-wcs-event-survival-guide) to add up the pass, room, rides, entries, and meals. Stick to the total you can pay off in full rather than spending more to earn cash back.
 
 *Not financial advice.*
