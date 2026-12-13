@@ -227,9 +227,11 @@ export function cleanInjectedHtml(html) {
 // Visitors without JavaScript get the readable fallback.
 const PRERENDER_STYLE_TAG = `<style data-prerendered="true">
 .prerender{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+.prerender-footer{display:none}
 </style>
 <noscript data-prerendered="true"><style>
 .prerender{position:static;width:auto;height:auto;overflow:visible;clip:auto;max-width:44rem;margin:0 auto;padding:2rem 1.25rem;color:#e5e7eb;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
+.prerender-footer{display:block;max-width:44rem;margin:0 auto;padding:0 1.25rem 2rem}
 .prerender h1{font-size:1.75rem;line-height:1.25;margin:0 0 .5rem;color:#f9fafb}
 .prerender h2{font-size:1.3rem;margin:1.5rem 0 .5rem;color:#f3f4f6}
 .prerender h3{font-size:1.1rem;margin:1.25rem 0 .5rem;color:#f3f4f6}
@@ -348,15 +350,16 @@ export function buildVisibleContentHtml(route, meta, listings = {}) {
     + (meta.description ? `<p class="prerender-lead">${escapeHtml(meta.description)}</p>` : '');
 }
 
-export function buildStubRootHtml(contentHtml) {
+export function buildStubRootHtml(contentHtml, footerHtml = '') {
   return `<div id="root">`
     + `<a href="#main-content" ${SR_ONLY_ATTRS}>Skip to Content</a>`
     + buildStubNavHtml()
     + `<main id="main-content"><div class="prerender">${contentHtml}</div></main>`
+    + footerHtml
     + `</div>`;
 }
 
-export function buildStubHtml(cleanedIndexContent, route, meta, listings = {}) {
+export function buildStubHtml(cleanedIndexContent, route, meta, listings = {}, footerHtml = '') {
   const metaTags = generateMetadataTags(route, meta);
   const contentHtml = buildVisibleContentHtml(route, meta, listings);
 
@@ -365,7 +368,7 @@ export function buildStubHtml(cleanedIndexContent, route, meta, listings = {}) {
     ? cleanedIndexContent.replace(/<meta name="google-adsense-account"[^>]*>/g, '')
     : cleanedIndexContent;
   let stubContent = indexContent.replace('</head>', () => `    ${PRERENDER_STYLE_TAG}\n    ${metaTags}\n  </head>`);
-  stubContent = stubContent.replace('<div id="root"></div>', buildStubRootHtml(contentHtml));
+  stubContent = stubContent.replace('<div id="root"></div>', () => buildStubRootHtml(contentHtml, footerHtml));
   return stubContent;
 }
 
@@ -560,6 +563,15 @@ async function generateStubs() {
 
   const rawIndexContent = fs.readFileSync(INDEX_HTML, 'utf-8');
   const indexContent = cleanInjectedHtml(rawIndexContent);
+  const buildInfo = JSDOM.fragment(indexContent);
+  const version = buildInfo.querySelector('meta[name="boomtick-build-version"]')?.content;
+  const buildTime = buildInfo.querySelector('meta[name="boomtick-build-time"]')?.content;
+  if (!version || !buildTime || !Number.isFinite(Date.parse(buildTime))) {
+    throw new Error('Built index.html is missing valid footer build metadata');
+  }
+  const date = new Date(buildTime).toISOString();
+  const footerHtml = `<footer class="prerender-footer"><p data-testid="footer-version-info">v${escapeHtml(version)} · Last updated `
+    + `<time datetime="${date}">${date.slice(0, 10)} (UTC)</time></p></footer>`;
 
   // Visible listings for listing routes and the home page, from the same
   // markdown metadata (unlisted/draft posts are already excluded).
@@ -586,7 +598,7 @@ async function generateStubs() {
     if (meta.body) {
       meta.bodyHtml = true;
     }
-    const stubContent = buildStubHtml(indexContent, route, meta, listings);
+    const stubContent = buildStubHtml(indexContent, route, meta, listings, footerHtml);
     verifyPublishedCopy(route, stubContent);
 
     const targetFile = path.join(dirPath, 'index.html');
@@ -596,7 +608,7 @@ async function generateStubs() {
 
   // Inject metadata for root route ('/') into dist/index.html
   const rootMeta = getRouteMetadata('/');
-  const rootStub = buildStubHtml(indexContent, '/', rootMeta, listings);
+  const rootStub = buildStubHtml(indexContent, '/', rootMeta, listings, footerHtml);
   verifyPublishedCopy('/', rootStub);
   fs.writeFileSync(INDEX_HTML, rootStub);
   console.log(`Injected root route metadata into ${INDEX_HTML}`);
