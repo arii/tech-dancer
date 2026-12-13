@@ -284,6 +284,15 @@ test.describe('published SEO without scripts', () => {
       await expect(main.getByText(product.title, { exact: true }).first()).toBeVisible();
     }
   });
+
+  test('gear item HTML serves final BoomTick.blog title and /blog links directly to /merch', async ({ page }) => {
+    expect((await page.goto('./gear/2023-10-01-loop-earplugs/index.html'))?.status()).toBe(200);
+    await expect(page).toHaveTitle('Loop Experience 2 Earplugs | BoomTick.blog');
+
+    expect((await page.goto('./blog/index.html'))?.status()).toBe(200);
+    await expect(page.locator('a[href$="/blog/2026-06-14-the-story-behind-the-merch-page"]')).toHaveCount(0);
+    await expect(page.locator('main a[href$="/merch"]').first()).toBeVisible();
+  });
 });
 
 test('unpublished drafts stay out of the sitemap', async ({ request }) => {
@@ -317,6 +326,14 @@ test('blog filters use the approved categories', async ({ page }) => {
   await expect(page).toHaveURL(/category=Guide/i);
   await expect(main.locator('a[href$="/2026-04-18-why-finals-are-hard"]').first()).toBeVisible();
 });
+
+for (const route of ['./blog', './blog/2026-06-01-event-travel-packing', './blog/2026-06-15-ultimate-wcs-event-survival-guide']) {
+  test(`${route} points merch-story links directly to /merch`, async ({ page }) => {
+    await page.goto(route);
+    await expect(page.locator('a[href*="/blog/2026-06-14-the-story-behind-the-merch-page"]')).toHaveCount(0);
+    await expect(page.locator('main a[href$="/merch"]').first()).toBeVisible();
+  });
+}
 
 for (const route of ['./blog', './research/ai-devops-pipeline', './research/deployment-impact-analyzer']) {
   test(`${route} has one visible H1`, async ({ page }) => {

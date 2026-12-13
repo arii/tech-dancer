@@ -1,5 +1,6 @@
 export interface NavigableItem {
   slug: string;
+  canonicalPath?: string;
   title: string;
   category?: string;
   excerpt?: string;
@@ -23,7 +24,7 @@ export function useArticleNavigation<T extends NavigableItem>(
     if (!item) return undefined;
     return {
       title: item.title,
-      href: `${basePath}/${item.slug}`,
+      href: item.canonicalPath || `${basePath}/${item.slug}`,
       slug: item.slug,
       basePath,
       category: item.category,

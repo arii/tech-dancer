@@ -120,20 +120,19 @@ function loadMarkdownMeta(dirPath, routePrefix) {
     let computedTitle = '';
     if (routePrefix === '/blog') {
       computedTitle = String(data.title || 'Untitled');
+    } else if (routePrefix === '/gear') {
+      computedTitle = String(data.seoTitle || data.title || 'Untitled');
     } else if (data.seoTitle) {
       computedTitle = data.seoTitle.includes('BoomTick') ? data.seoTitle : `${data.seoTitle} | BoomTick`;
     } else if (data.title) {
-      if (routePrefix === '/gear') {
-        computedTitle = `${data.title} | WCS Guide`;
-      } else {
-        computedTitle = `${data.title} | BoomTick`;
-      }
+      computedTitle = `${data.title} | BoomTick`;
     } else {
       computedTitle = 'BoomTick';
     }
 
     markdownMetaMap.set(route, {
       title: computedTitle,
+      canonicalPath: data.canonicalPath ? String(data.canonicalPath) : undefined,
       seoTitle: data.seoTitle ? String(data.seoTitle) : undefined,
       description: data.seoDescription || data.excerpt || data.description || 'BoomTick.blog West Coast Swing & AI research article.',
       image: img,
@@ -192,7 +191,7 @@ function getRouteMetadata(route) {
   if (route.startsWith('/gear/')) {
     const slugName = route.replace('/gear/', '').replace(/-/g, ' ');
     return {
-      title: `${slugName.charAt(0).toUpperCase() + slugName.slice(1)} | WCS Guide`,
+      title: slugName.charAt(0).toUpperCase() + slugName.slice(1),
       description: 'West Coast Swing gear review and dancer recommendation.',
       image: `${BASE_URL}/assets/home/wcs-travel-pack.webp`
     };
@@ -398,7 +397,9 @@ function generateMetadataTags(route, meta) {
   const override = getRouteMetadataOverride(route);
   const renderedTitle = route.startsWith('/blog/')
     ? resolvePageTitle(route, meta.title, meta.seoTitle)
-    : (override?.title ?? meta.title ?? '');
+    : route.startsWith('/gear/')
+      ? resolvePageTitle(route, meta.title)
+      : (override?.title ?? meta.title ?? '');
   const rawDescription = override?.description ?? meta.description ?? '';
   if (renderedTitle.length > 60) throw new Error(`SEO metadata: ${route} rendered title is ${renderedTitle.length} characters (maximum 60)`);
   if (rawDescription.length > 160) throw new Error(`SEO metadata: ${route} description is ${rawDescription.length} characters (maximum 160)`);
@@ -564,7 +565,7 @@ async function generateStubs() {
   // markdown metadata (unlisted/draft posts are already excluded).
   const byPrefix = (prefix) => [...markdownMetaMap.entries()]
     .filter(([r]) => r.startsWith(prefix))
-    .map(([r, m]) => ({ route: r, title: m.rawTitle || m.title, date: m.date, excerpt: m.rawExcerpt }))
+    .map(([r, m]) => ({ route: m.canonicalPath || r, title: m.rawTitle || m.title, date: m.date, excerpt: m.rawExcerpt }))
     .sort((a, b) => String(b.date).localeCompare(String(a.date)));
   const blogItems = byPrefix('/blog/');
   const listings = {
