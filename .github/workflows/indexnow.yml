@@ -1,0 +1,61 @@
+name: Submit IndexNow after Vercel production deploy
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+  deployments: read
+
+jobs:
+  submit:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production' &&
+      github.event.deployment.creator.login == 'vercel[bot]' &&
+      github.event.deployment_status.creator.login == 'vercel[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7 # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
+        with:
+          ref: ${{ github.event.deployment.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify deployment and find previous successful production commit
+        id: deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEPLOYMENT_ID: ${{ github.event.deployment.id }}
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor HEAD origin/main
+          deployments=$(gh api --method GET "repos/$GITHUB_REPOSITORY/deployments" -f environment=Production -F per_page=30)
+          candidates=$(jq -r --argjson id "$DEPLOYMENT_ID" '
+            .[] | select(.id < $id and .creator.login == "vercel[bot]") | [.id, .sha] | @tsv
+          ' <<< "$deployments")
+          while IFS=$'\t' read -r id sha; do
+            [[ -n "$id" && "$sha" != "$(git rev-parse HEAD)" ]] || continue
+            git merge-base --is-ancestor "$sha" HEAD || continue
+            state=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq 'map(select(.creator.login == "vercel[bot]")) | first | .state')
+            if [[ "$state" == success || "$state" == inactive ]]; then
+              echo "base=$sha" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done <<< "$candidates"
+          echo "No earlier successful production ancestor found; submitting the current indexable inventory."
+      - uses: actions/setup-node@v7 # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
+        with:
+          node-version-file: .node-version
+      - name: Install dependencies
+        env:
+          SKIP_BOOMTICK_PKG: 'true'
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+      - name: Verify live key and submit changed URLs
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+          INDEXNOW_BASE_SHA: ${{ steps.deployment.outputs.base }}
+          INDEXNOW_APP_URL: https://boomtick.blog
+        run: pnpm run indexnow:submit
