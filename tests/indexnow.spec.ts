@@ -1,9 +1,19 @@
 import { execFile } from 'node:child_process';
+import { lookup } from 'node:dns/promises';
 import { promisify } from 'node:util';
 import { test, expect } from '@playwright/test';
 
 const run = promisify(execFile);
 const fixtureKey = 'indexnow-integration-fixture-5048';
+
+async function previewOrigin(baseURL: string) {
+  const url = new URL(baseURL);
+  if (url.hostname === 'localhost') {
+    const { address, family } = await lookup(url.hostname);
+    url.hostname = family === 6 ? `[${address}]` : address;
+  }
+  return url.origin;
+}
 
 test('production build serves the exact IndexNow verification file', async ({ request }) => {
   test.skip(process.env.INDEXNOW_TEST_BUILD !== '1', 'Requires a production build with the fixture key.');
@@ -21,7 +31,7 @@ test('IndexNow CLI exits nonzero when the key is missing', async () => {
 
 test('IndexNow CLI exits nonzero and explains when the live key is missing', async ({ baseURL }) => {
   const missingKey = 'indexnow-integration-missing-5048';
-  const origin = new URL(baseURL!).origin;
+  const origin = await previewOrigin(baseURL!);
   await expect(run('pnpm', ['run', 'indexnow:submit'], {
     env: { ...process.env, INDEXNOW_KEY: missingKey, INDEXNOW_APP_URL: origin },
   })).rejects.toMatchObject({
@@ -33,7 +43,7 @@ test('IndexNow CLI exits nonzero and explains when the live key is missing', asy
 for (const status of [200, 202, 403]) {
   test(`IndexNow CLI reports Bing HTTP ${status} without exposing the key`, async ({ baseURL }) => {
     test.skip(process.env.INDEXNOW_TEST_BUILD !== '1', 'Requires a production build with the fixture key.');
-    const origin = new URL(baseURL!).origin;
+    const origin = await previewOrigin(baseURL!);
     const intercept = `
       const realFetch = globalThis.fetch;
       globalThis.fetch = (url, options) => {
