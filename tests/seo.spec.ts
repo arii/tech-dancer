@@ -161,6 +161,33 @@ for (const [route, title, description, hydratedDescription = description] of met
   });
 }
 
+test('#5035 header brand and Home booking link work with and without JavaScript', async ({ browser, baseURL }) => {
+  for (const javaScriptEnabled of [false, true]) {
+    const page = await browser.newPage({ javaScriptEnabled, viewport: { width: 320, height: 740 } });
+    try {
+      for (const route of ['/', '/gear/']) {
+        const path = javaScriptEnabled ? route : `${route}index.html`;
+        const response = await page.goto(new URL(`.${path}`, baseURL).href);
+        expect(response?.status()).toBe(200);
+        const brand = page.getByRole('link', { name: 'BoomTick — West Coast Swing, by Ariel Anders', exact: true });
+        await expect(brand).toBeVisible();
+        expect(new URL(await brand.getAttribute('href') ?? '', page.url()).href).toBe(new URL('./', baseURL).href);
+        const booking = page.getByRole('link', { name: 'Book a call', exact: true });
+        if (route === '/') {
+          await expect(booking).toBeVisible();
+          await expect(booking).toHaveAttribute('href', 'https://boomtick.blog/services');
+          await booking.focus();
+          await expect(booking).toBeFocused();
+        } else {
+          await expect(booking).toHaveCount(0);
+        }
+      }
+    } finally {
+      await page.close();
+    }
+  }
+});
+
 test('homepage has google-site-verification meta tag', async ({ page }) => {
   await page.goto('./');
   const metaTag = page.locator('meta[name="google-site-verification"]').first();
