@@ -48,6 +48,7 @@ function transform<T extends { date?: string; draft?: boolean }>(
         affiliateIds: asArray(data.affiliateIds),
 
         // New SEO & Policy Fields
+        canonicalPath: data.canonicalPath ? String(data.canonicalPath) : undefined,
         seoTitle: data.seoTitle ? String(data.seoTitle) : undefined,
         seoDescription: data.seoDescription ? String(data.seoDescription) : undefined,
         imageAlt: data.imageAlt ? String(data.imageAlt) : undefined,

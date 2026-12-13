@@ -52,7 +52,7 @@ export function BlogPostDetail({ post, onBack, backLabel }: BlogPostDetailProps)
     .slice(0, 3)
     .map(p => ({
       title: p.title,
-      href: `/blog/${p.slug}`,
+      href: p.canonicalPath || `/blog/${p.slug}`,
       category: p.category,
       image: p.image
     }));

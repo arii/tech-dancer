@@ -9,6 +9,7 @@ import { affiliateManager } from '@/lib/affiliateManager';
 
 interface ListRowProps {
   slug: string;
+  canonicalPath?: string;
   title: string;
   category: string;
   excerpt?: string;
@@ -23,6 +24,7 @@ interface ListRowProps {
 export function ListRow(props: ListRowProps) {
   const {
     slug,
+    canonicalPath,
     title,
     category,
     excerpt,
@@ -46,7 +48,7 @@ export function ListRow(props: ListRowProps) {
     : rawImage;
 
   return (
-    <Box as={NavLink} to={`${basePath}/${slug}`}
+    <Box as={NavLink} to={canonicalPath || `${basePath}/${slug}`}
       {...rest}
       display="flex" align="center" border="b"
       className="group hover:bg-surface/50 transition-colors cv-auto-row"

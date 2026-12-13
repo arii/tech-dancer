@@ -7,6 +7,7 @@ export interface Post {
   type: 'post' | 'blog';
   draft?: boolean;
   slug: string;
+  canonicalPath?: string;
   title: string;
   seoTitle?: string;
   date: string;

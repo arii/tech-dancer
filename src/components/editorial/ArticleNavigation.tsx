@@ -49,6 +49,7 @@ export function ArticleNavigation({ previous, next }: ArticleNavigationProps) {
                 excerptClamp={2}
                 title={previous.title}
                 slug={previous.slug}
+                canonicalPath={previous.href}
                 basePath={previous.basePath}
                 category={previous.category || ''}
                 excerpt={previous.excerpt}
@@ -78,6 +79,7 @@ export function ArticleNavigation({ previous, next }: ArticleNavigationProps) {
                 excerptClamp={2}
                 title={next.title}
                 slug={next.slug}
+                canonicalPath={next.href}
                 basePath={next.basePath}
                 category={next.category || ''}
                 excerpt={next.excerpt}

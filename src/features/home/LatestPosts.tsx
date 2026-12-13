@@ -38,7 +38,7 @@ export function LatestPosts() {
           <Box
             key={post.slug}
             as={NavLink}
-            to={`/blog/${post.slug}`}
+            to={post.canonicalPath || `/blog/${post.slug}`}
             display="flex"
             align="start"
             gap={4}

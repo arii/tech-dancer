@@ -6,6 +6,7 @@ import { CONTENT_METADATA_KEYS } from '@/lib/constants';
 
 interface ContentCardProps extends BaseProps, Partial<HTMLMotionProps<"a">> {
   slug: string;
+  canonicalPath?: string;
   title: string;
   category: string;
   excerpt?: string;
@@ -24,6 +25,7 @@ const MotionArticle = motion.article;
 export function ContentCard(props: ContentCardProps) {
   const {
     slug,
+    canonicalPath,
     title,
     category,
     excerpt,
@@ -57,7 +59,7 @@ export function ContentCard(props: ContentCardProps) {
       as={MotionArticle}
       direction="col"
       height="full"
-      to={`${basePath}/${slug}`}
+      to={canonicalPath || `${basePath}/${slug}`}
       ariaLabel={`Read article: ${title}`}
       className="overflow-hidden"
       {...motionProps}

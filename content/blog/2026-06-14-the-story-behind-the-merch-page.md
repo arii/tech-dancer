@@ -1,6 +1,7 @@
 ---
 type: blog
 title: "The Story Behind the Merch: From Jack & Jill Orama to NorCal Pride"
+canonicalPath: "/merch"
 date: "2026-06-14"
 author: "Ariel Anders"
 category: "Merch"
