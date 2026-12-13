@@ -100,6 +100,8 @@ export default defineConfig(({mode}) => {
     }
   }
 
+  const buildTime = new Date().toISOString();
+
   // AdSense site-ownership tag, present in the static HTML (no cookies, so not consent-gated).
   // Stays env-gated like ads.txt: scripts/generate-ads-txt.mjs fails the build if it ships without a client.
   const adsenseClient = process.env.VITE_ADSENSE_CLIENT || env.VITE_ADSENSE_CLIENT || '';
@@ -175,7 +177,7 @@ export default defineConfig(({mode}) => {
       'process.env.APP_URL': JSON.stringify(fullAppUrl),
       'import.meta.env.VITE_APP_URL': JSON.stringify(fullAppUrl),
       'import.meta.env.VITE_APP_VERSION': JSON.stringify(appVersion),
-      'import.meta.env.VITE_BUILD_TIME': JSON.stringify(new Date().toISOString()),
+      'import.meta.env.VITE_BUILD_TIME': JSON.stringify(buildTime),
       'import.meta.env.VITE_IS_VERCEL': JSON.stringify(
         process.env.VERCEL === '1' ? 'true' : 'false'
       ),
@@ -184,6 +186,13 @@ export default defineConfig(({mode}) => {
       ),
     },
     plugins: [
+      {
+        name: 'prerender-build-info',
+        transformIndexHtml: () => [
+          { tag: 'meta', attrs: { name: 'boomtick-build-version', content: appVersion }, injectTo: 'head' },
+          { tag: 'meta', attrs: { name: 'boomtick-build-time', content: buildTime }, injectTo: 'head' },
+        ],
+      },
       {
         name: 'adsense-account-meta',
         transformIndexHtml: () => adsenseAccountMeta

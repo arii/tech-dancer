@@ -207,6 +207,29 @@ test('#5036 the rendered footer keeps the version without linking the build comm
   await page.goto('./');
   await expect(page.getByTestId('footer-version-info')).toContainText(/v[0-9]+[.][0-9]+[.][0-9]+/);
   await expect(page.locator('footer a[href*="/commit/"]')).toHaveCount(0);
+  await expect(page.locator('footer:not(.prerender-footer)').getByTestId('footer-version-info')).toContainText('Last updated');
+  await expect(page.locator('footer')).toHaveCount(1);
+});
+
+test('#5036 the served footer exposes the build version and date without JavaScript', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  try {
+    for (const route of ['./index.html', './gear/index.html']) {
+      const response = await page.goto(new URL(route, baseURL).href);
+      expect(response?.status()).toBe(200);
+      const footer = page.locator('footer');
+      const version = await page.locator('meta[name="boomtick-build-version"]').getAttribute('content');
+      const buildTime = await page.locator('meta[name="boomtick-build-time"]').getAttribute('content');
+      expect(version).toMatch(/^\d+\.\d+\.\d+/);
+      expect(buildTime).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+      await expect(footer.getByTestId('footer-version-info')).toBeVisible();
+      await expect(footer.getByTestId('footer-version-info')).toHaveText(`v${version} · Last updated ${buildTime?.slice(0, 10)} (UTC)`);
+      await expect(footer.locator('time')).toHaveAttribute('datetime', buildTime ?? '');
+      await expect(footer.locator('a[href*="/commit/"]')).toHaveCount(0);
+    }
+  } finally {
+    await page.close();
+  }
 });
 
 test('404 has no canonical and opts out of indexing, with or without JavaScript', async ({ page, browser }) => {
