@@ -167,6 +167,48 @@ test('homepage has google-site-verification meta tag', async ({ page }) => {
   await expect(metaTag).toHaveAttribute('content', 'FGbpuhF_c3YUFon1LzrzqmW1jvVPFygugss24n0wn5k');
 });
 
+const parityCases = [
+  { path: 'gear', title: 'West Coast Swing Dance Gear & Reviews | BoomTick.blog', heading: 'Gear Reviews' },
+  {
+    path: 'research/deployment-impact-analyzer',
+    title: 'Building the Deployment Impact Analyzer | BoomTick.blog',
+    heading: 'Technical Deep-Dive: Building the Deployment Impact Analyzer',
+  },
+];
+
+for (const { path, title, heading } of parityCases) {
+  test(`#5036 ${path} serves the rendered title and heading`, async ({ page, browser, baseURL }) => {
+    const served = await browser.newPage({ javaScriptEnabled: false });
+    try {
+      expect((await served.goto(new URL(`./${path}/index.html`, baseURL).href))?.status()).toBe(200);
+      expect((await page.goto(`./${path}`))?.status()).toBe(200);
+      await expect(page.locator('head title[data-rh]:not([data-prerendered])')).toHaveCount(1);
+      for (const surface of [served, page]) {
+        await expect(surface).toHaveTitle(title);
+        await expect(surface.getByRole('heading', { level: 1 })).toHaveText(heading);
+      }
+    } finally {
+      await served.close();
+    }
+  });
+}
+
+test('#5036 the built static 404 does not navigate to the app', async ({ page, baseURL }) => {
+  const url = new URL('./404.html', baseURL).href;
+  await page.goto(url);
+  await expect(page.locator('script')).toHaveCount(0);
+  await expect(page).toHaveURL(url);
+  await expect(page).toHaveTitle('Page Not Found | BoomTick.blog');
+  await expect(page.locator('head meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  await expect(page.locator('head link[rel="canonical"]')).toHaveCount(0);
+});
+
+test('#5036 the rendered footer keeps the version without linking the build commit', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.getByTestId('footer-version-info')).toContainText(/v[0-9]+[.][0-9]+[.][0-9]+/);
+  await expect(page.locator('footer a[href*="/commit/"]')).toHaveCount(0);
+});
+
 test('404 has no canonical and opts out of indexing, with or without JavaScript', async ({ page, browser }) => {
   await page.goto('./missing-seo-route');
   await expect(page.getByRole('heading', { name: 'Page Not Found' })).toBeVisible();

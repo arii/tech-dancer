@@ -175,11 +175,6 @@ export default defineConfig(({mode}) => {
       'process.env.APP_URL': JSON.stringify(fullAppUrl),
       'import.meta.env.VITE_APP_URL': JSON.stringify(fullAppUrl),
       'import.meta.env.VITE_APP_VERSION': JSON.stringify(appVersion),
-      'import.meta.env.VITE_COMMIT_SHA': JSON.stringify(
-        process.env.VERCEL_GIT_COMMIT_SHA ||
-        process.env.GITHUB_SHA ||
-        'dev'
-      ),
       'import.meta.env.VITE_BUILD_TIME': JSON.stringify(new Date().toISOString()),
       'import.meta.env.VITE_IS_VERCEL': JSON.stringify(
         process.env.VERCEL === '1' ? 'true' : 'false'

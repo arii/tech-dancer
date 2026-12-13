@@ -30,16 +30,6 @@ const getBasename = (): string => {
   return import.meta.env.BASE_URL || '/';
 };
 
-// Restore GitHub Pages SPA redirect
-const redirect = sessionStorage.getItem('ghpages_redirect');
-if (redirect) {
-  sessionStorage.removeItem('ghpages_redirect');
-  // Replace the current history entry with the real path
-  const restoreBase = window.__ROUTER_BASENAME__ || import.meta.env.BASE_URL || '/';
-  const normalizedBase = restoreBase.endsWith('/') ? restoreBase.slice(0, -1) : restoreBase;
-  window.history.replaceState(null, '', `${normalizedBase}${redirect}`);
-}
-
 // Clean trailing slashes from basename (except for root '/')
 const cleanBasename = (base: string): string => {
   return base === '/' ? '/' : base.replace(/\/$/, '');

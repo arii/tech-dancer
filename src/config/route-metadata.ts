@@ -5,6 +5,11 @@ interface RouteMetadataOverride {
 
 export const SITE_NAME = 'BoomTick.blog';
 
+export const GEAR_METADATA = {
+  title: 'West Coast Swing Dance Gear & Reviews',
+  heading: 'Gear Reviews',
+};
+
 const routeMetadata = new Map<string, RouteMetadataOverride>(Object.entries({
   "/": {
     title: "BoomTick – West Coast Swing Guides & Gear by Ariel Anders",
@@ -62,6 +67,9 @@ const routeMetadata = new Map<string, RouteMetadataOverride>(Object.entries({
     title: "Slot Era WCS Canvas Tote Bag, Black 15x15 | BoomTick.blog",
     description: "Durable 15\" x 15\" black canvas tote with the Slot Era dancer graphic. 100% spun polyester, sturdy enough for dance shoes, water bottles and convention gear.",
   },
+  "/gear": {
+    title: `${GEAR_METADATA.title} | ${SITE_NAME}`,
+  },
   "/terms": {
     title: "Terms of Service | BoomTick.blog",
     description: "BoomTick Terms of Service: acceptance of terms, service descriptions, user conduct, intellectual property, limitation of liability, and contact details.",
@@ -85,6 +93,9 @@ const routeMetadata = new Map<string, RouteMetadataOverride>(Object.entries({
   "/research/ai-devops-pipeline": {
     title: "Stop Asking the LLM to Review Everything | BoomTick",
     description: "A hybrid review pipeline with GitHub Actions, Gemini, GitHub Models, and Playwright makes first-pass review repeatable without replacing human review.",
+  },
+  "/research/deployment-impact-analyzer": {
+    title: `Building the Deployment Impact Analyzer | ${SITE_NAME}`,
   },
   "/research/wcs-navigator-architecture": {
     title: "WCS Navigator Architecture Deep Dive | BoomTick",
