@@ -1,6 +1,8 @@
 import type { ProductCatalogItem } from '@/data/products/catalog';
-import type { Resource } from '@/lib/types/content';
-import { ASSET_PREFIX, BASE_URL, SITE_NAME } from '@/config/constants';
+import { BLOG_METADATA } from '../config/route-metadata.ts';
+import { readingTime } from '../lib/content/utils.ts';
+import type { Post, Resource, Study } from '@/lib/types/content';
+import { ASSET_PREFIX, BASE_URL, SITE_NAME } from '../config/constants.ts';
 
 export interface SchemaBrand {
   "@type": "Brand";
@@ -365,7 +367,16 @@ export function generateImageObjectSchema(params: {
   };
 }
 
-export function generateGearCatalogSchema(resources: Resource[]) {
+type GearCatalogEntry = Pick<Resource, 'slug' | 'title' | 'excerpt' | 'image' | 'provider' | 'shopUrl' | 'tags' | 'internalSku'>;
+
+export function generateGearBreadcrumbs() {
+  return generateBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Gear & Reviews', path: '/gear' },
+  ]);
+}
+
+export function generateGearCatalogSchema(resources: GearCatalogEntry[]) {
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -724,4 +735,116 @@ export function generateArticleMediaSchema(params: {
       }
     }
   };
+}
+
+
+export function generateBlogCollectionSchema() {
+  return generateCollectionPageSchema({
+    name: BLOG_METADATA.title,
+    description: BLOG_METADATA.description,
+    url: '/blog',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Journal', path: '/blog' },
+    ],
+  });
+}
+
+type ArticleSchemaInput = Pick<Post,
+  'title' | 'excerpt' | 'image' | 'imageAlt' | 'content' | 'slug' | 'author' | 'date' | 'updated' | 'tags'
+>;
+
+export function isMerchResource(resource: Pick<Resource, 'provider' | 'shopUrl' | 'tags' | 'category'>) {
+  return resource.provider === 'printful' || Boolean(resource.shopUrl) ||
+    Boolean(resource.tags?.includes('merch')) ||
+    ['fashion', 'apparel', 'accessories'].includes(resource.category?.toLowerCase());
+}
+
+export function generateEditorialArticleSchema(
+  item: ArticleSchemaInput,
+  section: 'blog' | 'gear' | 'merch',
+) {
+  const blog = section === 'blog';
+  const path = `/${blog ? 'blog' : 'gear'}/${item.slug}`;
+  const authorName = item.author || 'Ariel Anders';
+  const author = authorName.includes('Ariel') ? AUTHOR_ARIEL_ANDERS : {
+    '@type': 'Person',
+    name: authorName,
+    url: `${BASE_URL}/about`,
+  };
+  const article = {
+    '@context': 'https://schema.org',
+    '@type': blog ? 'BlogPosting' : 'Article',
+    name: item.title,
+    headline: item.title,
+    description: item.excerpt,
+    inLanguage: 'en-US',
+    wordCount: item.content ? item.content.trim().split(/\s+/).length : 0,
+    timeRequired: `PT${readingTime(item.content)}M`,
+    ...(item.tags?.length ? { keywords: item.tags.join(', ') } : {}),
+    author,
+    datePublished: formatIsoDate(item.date),
+    dateModified: formatIsoDate((blog && item.updated) || item.date),
+    ...generateArticleMediaSchema({
+      imageUrl: item.image || `${BASE_URL}/assets/home/wcs-travel-pack.webp`,
+      imageName: (blog && item.imageAlt) || item.title,
+      authorName,
+    }),
+    mainEntityOfPage: { '@type': 'WebPage', name: item.title, '@id': BASE_URL + path },
+  };
+  const breadcrumbs = generateBreadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: blog ? 'Blog' : section === 'merch' ? 'Merch' : 'Gear & Tools', path: '/' + section },
+    { name: item.title, path },
+  ]);
+  return [
+    article,
+    breadcrumbs,
+    extractHowToFromMarkdown(item),
+    extractFaqFromMarkdown(item.content),
+  ].filter(Boolean);
+}
+
+export function generateResearchArticleSchema(study: Pick<Study, 'slug' | 'title' | 'excerpt' | 'date' | 'author' | 'tags'>, authorImage?: string) {
+  const studyImageUrl = authorImage || `${BASE_URL}/assets/home/wcs-travel-pack.webp`;
+
+  const isAriel = !study.author || study.author === 'Ariel Anders' || study.author.includes('Ariel');
+  const authorName = study.author || "Ariel Anders";
+  const authorSchema = isAriel
+    ? AUTHOR_ARIEL_ANDERS
+    : {
+        "@type": "Person" as const,
+        "name": study.author,
+        "url": `${BASE_URL}/about`
+      };
+
+  const techArticleSchema = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "name": study.title,
+    "headline": study.title,
+    "description": study.excerpt,
+    "inLanguage": "en-US",
+    "proficiencyLevel": "Expert",
+    "articleSection": "Technical Deep Dive",
+    "dependencies": study.tags || ["React", "TypeScript", "Playwright", "FastAPI"],
+    "keywords": study.tags?.join(', ') || "DevAI, Playwright, RAG, Software Engineering",
+    "author": authorSchema,
+    "datePublished": formatIsoDate(study.date),
+    "dateModified": formatIsoDate(study.date),
+    ...generateArticleMediaSchema({ imageUrl: studyImageUrl, imageName: study.title, authorName }),
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "name": study.title,
+      "@id": `${BASE_URL}/research/${study.slug}`
+    }
+  };
+
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Research", path: "/research" },
+    { name: study.title, path: `/research/${study.slug}` }
+  ]);
+
+  return [techArticleSchema, breadcrumbSchema];
 }

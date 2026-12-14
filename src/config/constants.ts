@@ -1,7 +1,7 @@
-export { SITE_NAME } from './route-metadata';
+export { SITE_NAME } from './route-metadata.ts';
 
-export const BASE_URL = (import.meta.env.VITE_APP_URL || 'https://boomtick.blog').replace(/\/$/, '');
-export const ASSET_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
+export const BASE_URL = (import.meta.env?.VITE_APP_URL || 'https://boomtick.blog').replace(/\/$/, '');
+export const ASSET_PREFIX = (import.meta.env?.BASE_URL || '/').replace(/\/$/, '');
 
 export const SOCIAL_LINKS = {
   INSTAGRAM: 'https://www.instagram.com/onasafari/',
@@ -9,8 +9,8 @@ export const SOCIAL_LINKS = {
   GITHUB: 'https://github.com/arii',
   PORTFOLIO: 'https://arii.github.io'
 } as const;
-export const GOOGLE_SITE_VERIFICATION = import.meta.env.VITE_GOOGLE_SITE_VERIFICATION || 'FGbpuhF_c3YUFon1LzrzqmW1jvVPFygugss24n0wn5k';
-export const CALENDAR_BOOKING_URL = import.meta.env.VITE_CALENDAR_BOOKING_URL || 'https://cal.com/ariel-anders/20min';
+export const GOOGLE_SITE_VERIFICATION = import.meta.env?.VITE_GOOGLE_SITE_VERIFICATION || 'FGbpuhF_c3YUFon1LzrzqmW1jvVPFygugss24n0wn5k';
+export const CALENDAR_BOOKING_URL = import.meta.env?.VITE_CALENDAR_BOOKING_URL || 'https://cal.com/ariel-anders/20min';
 
 export const PRINTFUL_REFERRAL = {
   URL: 'https://www.printful.com/give-5-get-5/GZB6C4',

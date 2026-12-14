@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { ASSET_PREFIX } from '@/config/constants';
+import { ASSET_PREFIX } from '../../config/constants.ts';
 import type { ContentStatus } from '../types/content';
 
 /**
