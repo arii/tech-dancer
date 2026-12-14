@@ -3,6 +3,13 @@ import { expect, test } from '@playwright/test';
 
 test.use({ launchOptions: { args: ['--disable-blink-features=AIPromptAPI'] } });
 
+test('identifies the historical backend and links to the current Navigator', async ({ page }) => {
+  await page.goto('./research/wcs-navigator-architecture');
+  await expect(page.getByText(/This case study describes the retired Navigator backend/)).toBeVisible();
+  await page.getByRole('link', { name: 'current WCS Navigator' }).click();
+  await expect(page.getByRole('textbox', { name: 'Schedule text' })).toBeVisible();
+});
+
 test('plans a pasted schedule on-device and downloads a valid itinerary', async ({ page }) => {
   const cloudCalls: string[] = [];
   page.on('request', request => {

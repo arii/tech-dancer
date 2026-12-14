@@ -1,5 +1,7 @@
 # WCS Navigator: Two-Pass Intelligent Loop Specification
 
+> Historical reference for the retired Navigator backend, not the current browser-only tool.
+
 This specification defines the **Intelligent Two-Pass Architecture** powering WCS Navigator. By separating the execution loop into a **Pre-Flight Footprint Discovery Pass (Pass 1)** and a **Contextual Schedule & Calendar Synthesis Pass (Pass 2)**, the agent dynamically configures its own questionnaire and venue logistics based on the event's actual timetable footprint before assembling the customized calendar.
 
 ```

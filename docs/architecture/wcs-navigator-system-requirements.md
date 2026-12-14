@@ -1,5 +1,7 @@
 # WCS Navigator: Comprehensive System Requirements & Technical Specification
 
+> Historical reference for the retired Navigator backend, not the current browser-only tool.
+
 **Project:** WCS Navigator (West Coast Swing Event Schedule & Travel Optimizer)  
 **System Scope:** Standalone Intelligent Two-Pass Agentic Scheduling Service  
 **Architecture:** React 19 Frontend + FastAPI Backend (Google Cloud Run / Gemini Flash)  

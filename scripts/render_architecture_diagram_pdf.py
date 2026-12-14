@@ -125,7 +125,7 @@ HTML_CONTENT = """<!DOCTYPE html>
       <h1>WCS Navigator: Two-Pass Dual Gateway Architecture</h1>
       <div class="subtitle">Stage 1 Discovery & Stage 2 Constraint Optimization Sequence Flow</div>
     </div>
-    <div class="meta-tag">FastAPI &bull; Gemini-3.5-Flash &bull; Zero-Latency Fallback</div>
+    <div class="meta-tag">Historical architecture &bull; Retired Navigator backend</div>
   </div>
 
   <div class="diagram-container">

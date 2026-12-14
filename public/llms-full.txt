@@ -33,8 +33,8 @@
 ## 2. DevAI & AI Software Engineering Research Portfolio
 
 ### WCS Navigator (`/wcs-navigator` & `/research/wcs-navigator-architecture`)
-- **Summary**: AI-powered convention schedule parser and custom .ics calendar generator.
-- **Architecture**: Stateless FastAPI backend utilizing Gemini 3.5 Flash. Processes unformatted HTML/PDF event schedules and user preferences into RFC 5545 compliant `.ics` calendar subscriptions.
+- **Current tool**: Parses pasted convention schedules in the browser and exports selected sessions as an iCalendar file. Schedule text is not sent to a server.
+- **Architecture article**: Describes the historical design of the retired FastAPI backend.
 
 ---
 

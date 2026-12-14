@@ -10,6 +10,8 @@ readTime: 8
 status: "published"
 ---
 
+This case study describes the retired Navigator backend. The [current WCS Navigator](/wcs-navigator) processes pasted schedules in the browser, without calling that API.
+
 ## Building a Stateless Multi-Modal Agent
 
 When designing the WCS Navigator API, the primary engineering constraint was straightforward but demanding: the **Stateless In-Memory Guarantee**. We required zero database dependencies (no PostgreSQL, no Redis, no Firestore) and zero disk writes (no `/tmp` scratch files or filesystem container mounts). Every byte of data—from raw multi-page convention PDF schedules and URL scrapings to the generated RFC 5545 `.ics` calendar files—is ingested, processed, and streamed entirely within memory via standard HTTP request/response lifecycles.

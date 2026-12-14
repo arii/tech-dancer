@@ -63,7 +63,9 @@ Based on recent user feedback and design token review, the following features ha
 
 ---
 
-### ⏳ IN PROGRESS / KEEP BUILDING
+### Historical backlog (legacy implementation)
+
+The legacy deployment path is retired; these items are not active work.
 1. **Static Demo Data Alignment with Gemini 3.5 Flash Prompts**:
    - Upgrade fallback static demo datasets to reflect the improved prompt schemas and autonomous chat functions introduced in Gemini 3.5 Flash.
 2. **Dynamic PDF Client-Side Parsing**:

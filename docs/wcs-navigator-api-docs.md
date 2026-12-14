@@ -1,5 +1,7 @@
 # WCS Navigator API: Technical Specification & Reference Manual
 
+> Historical reference for the retired Navigator backend, not the current browser-only tool.
+
 **Document Version:** 2.4.0  
 **Service:** WCS Navigator (West Coast Swing Intelligent Scheduling & Travel Optimizer)  
 **Protocol:** REST / JSON / Multipart-Form / RFC-5545 iCalendar  

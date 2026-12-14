@@ -1,6 +1,8 @@
 # WCS Navigator: Final Consolidated MVP Specification & Developer Blueprint
 ## Track 1: Taskmaster (Bring Your Own Friction) — Hackathon Production Blueprint
 
+> Historical reference for the retired Navigator backend, not the current browser-only tool.
+
 This document defines the consolidated production specification for **WCS Navigator & Schedule Optimizer**. It merges the search-first landing architecture, pre-flight event footprint analysis, fluid auto-advancing card questionnaire, event-based local logistics cards, and minimalist chronological schedule into a single cohesive blueprint.
 
 ---

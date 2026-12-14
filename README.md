@@ -18,7 +18,6 @@ The development server listens at `http://localhost:3000`. To configure optional
 Important optional settings:
 
 - `VITE_APP_URL`: site URL used by the application.
-- `VITE_WCS_API_URL`: WCS Navigator gateway. Failed discovery can fall back to a local synthesized schedule, not a verified extraction.
 - `VITE_MAILING_LIST_DEPLOYMENT_ID` and `VITE_CALENDAR_BOOKING_URL`: mailing-list and consultation integrations.
 - `INDEXNOW_KEY`: set the same **site-verification-only** value in Vercel's **Production** build environment and the GitHub Actions **repository secret**. It is intentionally published as the exact body of `/<key>.txt`; never reuse an API token. Local and preview builds can omit it. The build still recognizes `VITE_INDEXNOW_KEY` as a legacy alias; prefer `INDEXNOW_KEY` to keep the value out of the JavaScript environment.
 - `VITE_ADSENSE_CLIENT` and `VITE_ADSENSE_SLOT_*`: publisher and per-placement ad unit IDs. An empty client disables the ad loader; an invalid or empty slot ID renders no ad unit. The example file includes a publisher client, so clear it for an ads-disabled local configuration. See `.env.example` for the consent behavior and all settings.
@@ -86,11 +85,11 @@ This command does not replace the separate GitHub CI impact-analysis job.
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): contribution notes. References to the former `boomtick-pkg` layout belong to the standalone repository, not this checkout.
 - [AGENTS.md](AGENTS.md): project coding conventions and runtime notes.
-- [WCS Navigator API](wcs_navigator_api/README.md): actual routes, local API/frontend configuration and image-versus-deployment limits.
+- [Historical WCS Navigator API reference](docs/wcs-navigator-api-docs.md): the legacy backend is retired. The current Navigator parses pasted schedules in the browser and does not call a backend.
 - [Boomtick](https://github.com/arii/boomtick): developer automation is maintained upstream. Tech Dancer does not dispatch audits from GitHub Actions.
 - [.env.example](.env.example): optional integration settings.
 
-Root setup references rechecked against repository source on November 21, 2026; API documentation is linked above. This records a documentation check, not a claim that every integration, deployment or CI job is healthy.
+Root setup references rechecked against repository source on November 21, 2026. This records a documentation check, not a claim that every integration, deployment or CI job is healthy.
 
 ## License
 

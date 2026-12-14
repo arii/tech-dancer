@@ -1,5 +1,7 @@
 # WCS Navigator: Epic & Issue Tracking Specification (Agile Roadmap)
 
+> Historical reference for the retired Navigator backend, not the current browser-only tool.
+
 This document tracks the deliverables, implementation epics, and quality gates for the **WCS Navigator** intelligent convention assistant.
 
 ---
