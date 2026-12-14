@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import { AnimatePresence } from 'motion/react';
 import { Box, Stack, Text } from '@/layouts/Primitives';
-import { HEADER_BRAND } from '@/config/site-brand';
+import { Logo } from '@/components/ui/Logo';
 import { TOP_NAV_ROUTES } from '@/config/routes';
 import { useGlobalSearch } from '@/hooks/useGlobalSearch';
 import { MobileBottomNav } from './MobileBottomNav';
@@ -28,15 +28,8 @@ export default function Navigation() {
       <Box as="nav" aria-label="Main Navigation" zIndex="nav" position="fixed" inset="top" height={16} width="full" border="b" isolation="isolate" className="bg-bg/95 backdrop-blur-xl">
         <Box display="flex" align="center" justify="between" paddingX={{ base: 4, lg: 8 }} width="full" maxWidth="full" minWidth={0} height="full">
           <Stack direction="row" align="center" gap={8}>
-            <Box
-              as={NavLink}
-              to="/"
-              onClick={() => setIsOpen(false)}
-              paddingY={2}
-              radius="sm"
-              className="max-w-56 text-sm font-bold leading-tight text-text-main hover:text-accent focus-visible:ring-2 focus-visible:ring-accent"
-            >
-              {HEADER_BRAND}
+            <Box as={NavLink} to="/" onClick={() => setIsOpen(false)} height={{ base: 8, md: 9 }} width="auto" className="group">
+              <Logo className="text-white transition-opacity group-hover:opacity-heavy" />
             </Box>
             <Box as="ul" display={{ base: 'none', lg: 'flex' }} align="center" gap={8}>
               {topRoutes.map((item) => (
