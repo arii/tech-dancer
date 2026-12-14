@@ -2,6 +2,7 @@ import { SEO } from '@/components/SEO';
 import { HeroSection } from '@/components/ui/HeroSection';
 import { PromoStrip } from '@/components/ui/PromoStrip';
 import { STATIC_SCHEMAS } from '@/config/constants';
+import { HOME_METADATA } from '@/config/route-metadata';
 import { FeaturedGuidePanel } from '@/features/home/FeaturedGuidePanel';
 import { GearCallout } from '@/features/home/GearCallout';
 import { GearShelf } from '@/features/home/GearShelf';
@@ -21,8 +22,7 @@ const Home = () => {
       overflowX="hidden"
     >
       <SEO
-        title="West Coast Swing Dance Guides & Gear"
-        description="Discover West Coast Swing dance training tips, competition travel guides, and curated dance gear reviews by Ariel Anders. Level up your dancing today."
+        {...HOME_METADATA}
         schema={STATIC_SCHEMAS.HOME}
       />
 

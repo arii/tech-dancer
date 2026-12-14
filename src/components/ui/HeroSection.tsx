@@ -1,4 +1,5 @@
 import { ActionButton } from '@/components/ui/ActionButton';
+import { HOME_HEADING } from '@/config/route-metadata';
 import { HOME_CALL_TO_ACTION } from '@/config/site-brand';
 import { Stack, Text, Box } from '@/layouts/Primitives';
 
@@ -57,15 +58,16 @@ export function HeroSection() {
             size={{ base: "3xl", md: "5xl", lg: "6xl" }}
             display="block"
           >
-            Pack smart.
+            {HOME_HEADING[0]}
           </Text>
+          {' '}
           <Text
             as="span"
             variant="hero"
             size={{ base: "4xl", md: "6xl", lg: "7xl" }}
             display="block"
           >
-            <span className="hero-accent-color">Dance more.</span>
+            <span className="hero-accent-color">{HOME_HEADING[1]}</span>
           </Text>
         </Stack>
 

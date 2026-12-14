@@ -8,13 +8,24 @@ export const SITE_NAME = 'BoomTick.blog';
 export const GEAR_METADATA = {
   title: 'West Coast Swing Dance Gear & Reviews',
   heading: 'Gear Reviews',
+  description: 'Discover top-rated dance shoes, travel steamers, recovery gear, and competition essentials curated for West Coast Swing dancers by Ariel Anders.',
+};
+
+export const HOME_HEADING = ['Pack smart.', 'Dance more.'] as const;
+
+export const HOME_METADATA = {
+  title: "BoomTick – West Coast Swing Guides & Gear by Ariel Anders",
+  description: "BoomTick is Ariel Anders' West Coast Swing blog: event packing lists, dance shoe DIY, competition notes and the gear she uses, plus dance merch.",
+};
+
+export const BLOG_METADATA = {
+  title: 'West Coast Swing Dance Articles & Tips',
+  description: 'Explore practical West Coast Swing tips, competition travel advice, dance shoe DIY guides, and community insights written by Ariel Anders, PhD.',
+  heading: 'Blog Posts',
 };
 
 const routeMetadata = new Map<string, RouteMetadataOverride>(Object.entries({
-  "/": {
-    title: "BoomTick – West Coast Swing Guides & Gear by Ariel Anders",
-    description: "BoomTick is Ariel Anders' West Coast Swing blog: event packing lists, dance shoe DIY, competition notes and the gear she uses, plus dance merch.",
-  },
+  "/": HOME_METADATA,
   "/about": {
     title: "Ariel Anders, PhD – Roboticist & West Coast Swing Dancer",
     description: "Ariel Anders, PhD is a roboticist and West Coast Swing dancer. Read her dance background, her robotics work and why she writes BoomTick.",
@@ -69,6 +80,7 @@ const routeMetadata = new Map<string, RouteMetadataOverride>(Object.entries({
   },
   "/gear": {
     title: `${GEAR_METADATA.title} | ${SITE_NAME}`,
+    description: GEAR_METADATA.description,
   },
   "/terms": {
     title: "Terms of Service | BoomTick.blog",
@@ -86,10 +98,6 @@ const routeMetadata = new Map<string, RouteMetadataOverride>(Object.entries({
     title: "General Health & Home Care for Dancers | BoomTick",
     description: "Build a post-event recovery routine with targeted foam rolling, muscle maintenance, and self-care for active West Coast Swing dancers.",
   },
-  "/blog/2026-06-01-theme-wear-costumes-accessories": {
-    title: "West Coast Swing Theme Wear & Costumes | BoomTick",
-    description: "Find accessories and props for themed West Coast Swing socials, including space and glow parties.",
-  },
   "/research/ai-devops-pipeline": {
     title: "Stop Asking the LLM to Review Everything | BoomTick",
     description: "A hybrid review pipeline with GitHub Actions, Gemini, GitHub Models, and Playwright makes first-pass review repeatable without replacing human review.",
@@ -102,15 +110,15 @@ const routeMetadata = new Map<string, RouteMetadataOverride>(Object.entries({
     description: "Search-first UI, preflight footprint analysis, auto-advancing cards, dynamic rules, TaskMaker debug telemetry and stateless in-memory calendar streaming.",
   },
   "/gear/2026-11-04-magene-h64-heart-rate-monitor": {
-    title: "Magene H64 Heart Rate Monitor | WCS Guide",
+    title: `Magene H64 Heart Rate Monitor | ${SITE_NAME}`,
     description: "Magene H64 chest-strap monitor with Bluetooth and ANT+. Its standard Bluetooth Heart Rate Profile works with the HRM dashboard and other compliant apps.",
   },
   "/gear/slot-era-mug": {
-    title: "Slot Era Black Ceramic Mug | WCS Guide",
+    title: `Slot Era Black Ceramic Mug | ${SITE_NAME}`,
     description: "11oz black ceramic mug with colorful Slot Era BoomTick branding. A funny WCS gift for birthdays or holidays, from event mornings to late-night reviews.",
   },
   "/gear/slot-era-tank-top": {
-    title: "Slot Era WCS Women's Racerback Tank Top | WCS Guide",
+    title: `Slot Era WCS Women's Racerback Tank Top | ${SITE_NAME}`,
     description: "Fitted racerback tank with colorful retro Slot Era design and BoomTick branding. A funny WCS dancer gift for birthdays, holidays, or summer events.",
   },
 }));

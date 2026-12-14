@@ -2,17 +2,10 @@ import { useMemo } from 'react';
 import { useParams, useNavigate, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Box, Stack, Text } from '@/layouts/Primitives';
-import { getResourceBySlug, readingTime } from '@/lib/content';
+import { getResourceBySlug } from '@/lib/content';
 import { SEO } from '@/components/SEO';
-import { BASE_URL } from '@/config/constants';
+import { generateEditorialArticleSchema, isMerchResource } from '@/utils/schema';
 import { GearPostDetail } from './components/GearPostDetail';
-import {
-  AUTHOR_ARIEL_ANDERS,
-  formatIsoDate,
-  generateBreadcrumbSchema,
-  extractHowToFromMarkdown,
-  extractFaqFromMarkdown,
-} from '@/utils/schema';
 
 export default function GearPost() {
   const { slug } = useParams();
@@ -29,107 +22,12 @@ export default function GearPost() {
     if (!resource) return false;
     const fromState = (location.state as { from?: string } | null)?.from;
     if (fromState === 'merch' || fromState === '/merch') return true;
-    return (
-      resource.provider === 'printful' ||
-      !!resource.shopUrl ||
-      resource.tags?.includes('merch') ||
-      resource.category?.toLowerCase() === 'fashion' ||
-      resource.category?.toLowerCase() === 'apparel' ||
-      resource.category?.toLowerCase() === 'accessories'
-    );
+    return isMerchResource(resource);
   }, [resource, location.state]);
 
-  const structuredData = useMemo(() => {
-    if (!resource) return null;
-
-    const productImageUrl = resource.image
-      ? (resource.image.startsWith('http') ? resource.image : `${BASE_URL}${resource.image}`)
-      : `${BASE_URL}/assets/home/wcs-travel-pack.webp`;
-
-    const breadcrumbSchema = generateBreadcrumbSchema([
-      { name: "Home", path: "/" },
-      { name: isMerch ? "Merch" : "Gear & Tools", path: isMerch ? "/merch" : "/gear" },
-      { name: resource.title, path: `/gear/${resource.slug}` }
-    ]);
-
-    const authorName = resource.author || "Ariel Anders";
-    const isAriel = !resource.author || resource.author === 'Ariel Anders' || resource.author.includes('Ariel');
-    const authorSchema = isAriel
-      ? AUTHOR_ARIEL_ANDERS
-      : {
-          "@type": "Person" as const,
-          "name": resource.author,
-          "url": `${BASE_URL}/about`
-        };
-
-    const words = resource.content ? resource.content.trim().split(/\s+/).length : 0;
-    const estMinutes = readingTime(resource.content || '');
-
-    const articleSchema = {
-      "@context": "https://schema.org",
-      "@type": "Article",
-      "name": resource.title,
-      "headline": resource.title,
-      "description": resource.excerpt,
-      "inLanguage": "en-US",
-      "wordCount": words,
-      "timeRequired": `PT${estMinutes}M`,
-      ...(resource.tags && resource.tags.length > 0 ? { "keywords": resource.tags.join(', ') } : {}),
-      "image": [
-        productImageUrl,
-        {
-          "@type": "ImageObject",
-          "name": resource.title,
-          "url": productImageUrl,
-          "caption": resource.title,
-          "creditText": authorName,
-          "creator": {
-            "@type": "Person",
-            "name": authorName
-          },
-          "copyrightHolder": {
-            "@type": "Person",
-            "name": authorName
-          },
-          "copyrightNotice": `© ${new Date().getFullYear()} ${authorName}. All rights reserved.`,
-          "license": `${BASE_URL}/terms`,
-          "acquireLicensePage": `${BASE_URL}/about`
-        }
-      ],
-      "datePublished": formatIsoDate(resource.date),
-      "dateModified": formatIsoDate(resource.date),
-      "author": authorSchema,
-      "publisher": {
-        "@type": "Organization",
-        "name": "BoomTick.blog",
-        "url": BASE_URL,
-        "logo": {
-          "@type": "ImageObject",
-          "name": "BoomTick.blog Logo",
-          "url": `${BASE_URL}/favicon.ico`
-        }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "name": resource.title,
-        "@id": `${BASE_URL}/gear/${resource.slug}`
-      }
-    };
-
-    const schemas: Array<Record<string, unknown>> = [articleSchema, breadcrumbSchema as unknown as Record<string, unknown>];
-
-    const howToSchema = extractHowToFromMarkdown(resource);
-    if (howToSchema) {
-      schemas.push(howToSchema as unknown as Record<string, unknown>);
-    }
-
-    const faqSchema = extractFaqFromMarkdown(resource.content);
-    if (faqSchema) {
-      schemas.push(faqSchema as unknown as Record<string, unknown>);
-    }
-
-    return schemas;
-  }, [resource, isMerch]);
+  const structuredData = useMemo(() => resource
+    ? generateEditorialArticleSchema(resource, isMerchResource(resource) ? 'merch' : 'gear')
+    : null, [resource]);
 
   const backTarget = isMerch ? '/merch' : '/gear';
   const backLabel = isMerch ? 'Back to Merch' : 'Back to Toolbox';

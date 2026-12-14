@@ -8,7 +8,7 @@ import { SEO } from '@/components/SEO';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { ComponentType } from 'react';
 import { BASE_URL } from '@/config/constants';
-import { AUTHOR_ARIEL_ANDERS, formatIsoDate, generateArticleMediaSchema, generateBreadcrumbSchema } from '@/utils/schema';
+import { generateBreadcrumbSchema, generateResearchArticleSchema } from '@/utils/schema';
 import { EditorialLayout } from '@/components/editorial/EditorialLayout';
 import { EditorialHeader } from '@/components/editorial/EditorialHeader';
 import { MarkdownRenderer } from '@/components/ui/MarkdownRenderer';
@@ -117,49 +117,7 @@ export default function ResearchDetail() {
   const study = id ? getStudy(id) : null;
 
   const structuredData = useMemo(() => {
-    if (study) {
-      const studyImageUrl = study.authorImage || `${BASE_URL}/assets/home/wcs-travel-pack.webp`;
-
-      const isAriel = !study.author || study.author === 'Ariel Anders' || study.author.includes('Ariel');
-      const authorName = study.author || "Ariel Anders";
-      const authorSchema = isAriel
-        ? AUTHOR_ARIEL_ANDERS
-        : {
-            "@type": "Person" as const,
-            "name": study.author,
-            "url": `${BASE_URL}/about`
-          };
-
-      const techArticleSchema = {
-        "@context": "https://schema.org",
-        "@type": "TechArticle",
-        "name": study.title,
-        "headline": study.title,
-        "description": study.excerpt,
-        "inLanguage": "en-US",
-        "proficiencyLevel": "Expert",
-        "articleSection": "Technical Deep Dive",
-        "dependencies": study.tags || ["React", "TypeScript", "Playwright", "FastAPI"],
-        "keywords": study.tags?.join(', ') || "DevAI, Playwright, RAG, Software Engineering",
-        "author": authorSchema,
-        "datePublished": formatIsoDate(study.date),
-        "dateModified": formatIsoDate(study.date),
-        ...generateArticleMediaSchema({ imageUrl: studyImageUrl, imageName: study.title, authorName }),
-        "mainEntityOfPage": {
-          "@type": "WebPage",
-          "name": study.title,
-          "@id": `${BASE_URL}/research/${study.slug}`
-        }
-      };
-
-      const breadcrumbSchema = generateBreadcrumbSchema([
-        { name: "Home", path: "/" },
-        { name: "Research", path: "/research" },
-        { name: study.title, path: `/research/${study.slug}` }
-      ]);
-
-      return [techArticleSchema, breadcrumbSchema];
-    }
+    if (study) return generateResearchArticleSchema(study, study.authorImage);
     if (tool) {
       const toolSchema = {
         "@context": "https://schema.org",

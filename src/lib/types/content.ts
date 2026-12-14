@@ -10,6 +10,7 @@ export interface Post {
   canonicalPath?: string;
   title: string;
   seoTitle?: string;
+  seoDescription?: string;
   date: string;
   author: string;
   authorAvatar?: string;

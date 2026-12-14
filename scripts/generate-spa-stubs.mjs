@@ -12,9 +12,12 @@ import rehypeSanitize from 'rehype-sanitize';
 import { AFFILIATE_DISCLOSURE_PATH, rehypeAffiliateLinks } from '../src/lib/affiliateLinks.ts';
 import { getAllRoutes } from '../src/lib/routes-discovery.ts';
 import { routes as ROUTE_CONFIGS, TOP_NAV_ROUTES } from '../src/config/routes.ts';
-import { GEAR_METADATA, getRouteMetadataOverride, resolvePageTitle } from '../src/config/route-metadata.ts';
+import { BLOG_METADATA, GEAR_METADATA, HOME_HEADING, HOME_METADATA, getRouteMetadataOverride, resolvePageTitle } from '../src/config/route-metadata.ts';
 import { RESEARCH_TOOLS } from '../src/config/research-tools.ts';
 import { HEADER_BRAND, HOME_CALL_TO_ACTION } from '../src/config/site-brand.ts';
+import { STATIC_SCHEMAS } from '../src/config/constants.ts';
+import { generateBlogCollectionSchema, generateEditorialArticleSchema, generateGearBreadcrumbs, generateGearCatalogSchema, generateResearchArticleSchema, isMerchResource } from '../src/utils/schema.ts';
+import { normalizeAsset } from '../src/lib/content/assets.ts';
 import { parseFrontmatter, resolveContentSlug } from '../src/lib/content/frontmatter.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -68,8 +71,9 @@ RESEARCH_TOOLS.forEach(tool => {
 // Title, description and h1 the React pages render, applied so the raw HTML
 // Googlebot fetches matches the hydrated DOM (#4989). Update when a page changes.
 const STATIC_SEO_OVERRIDES = {
-  "/": {"title": "West Coast Swing Dance Guides & Gear | BoomTick.blog", "description": "Discover West Coast Swing dance training tips, competition travel guides, and curated dance gear reviews by Ariel Anders. Level up your dancing today.", "heading": "Pack smart. Dance more."},
-  "/blog": {"title": "West Coast Swing Dance Articles & Tips | BoomTick.blog", "description": "Explore practical West Coast Swing tips, competition travel advice, dance shoe DIY guides, and community insights written by Ariel Anders, PhD."},
+  "/": { ...HOME_METADATA, heading: HOME_HEADING.join(' ') },
+  "/blog": BLOG_METADATA,
+  "/gear": { ...GEAR_METADATA, title: resolvePageTitle("/gear", GEAR_METADATA.title) },
   "/about": {"title": "About Ariel Anders | Roboticist & WCS Dancer | BoomTick.blog", "description": "Learn about Ariel Anders, PhD: West Coast Swing dancer, roboticist, and creator of BoomTick. Discover dance lifestyle insights and robotics projects.", "heading": "Ariel Anders, PhD"},
   "/merch": {"title": "West Coast Swing Dance Merch & Shirts | BoomTick.blog", "description": "Shop official BoomTick apparel for West Coast Swing dancers. Explore premium tees, crop hoodies, tanks, and accessories for leads, follows, and switch dancers.", "heading": "West Coast Swing Dance Merch"},
   "/privacy": {"description": "BoomTick Privacy Policy detailing data collection, authentication usage, non-sharing guarantees, security measures, and developer contact information."},
@@ -87,6 +91,7 @@ Object.entries(STATIC_SEO_OVERRIDES).forEach(([route, override]) => {
 
 // Load markdown metadata
 const markdownMetaMap = new Map();
+const gearCatalog = [];
 const BLOG_CATEGORIES = new Set(['Gear', 'Travel', 'Guide', 'Event', 'Merch', 'Resources', 'Opinion']);
 const BANNED_PHRASES = /seamless|deep dive|unlock|important to note|fast-paced|elevate|game.changer|in conclusion/i;
 const AUTHOR_TODO = /\bTODO\(author\)/i;
@@ -131,11 +136,34 @@ function loadMarkdownMeta(dirPath, routePrefix) {
       computedTitle = 'BoomTick';
     }
 
+    const article = {
+      slug,
+      title: String(data.title || 'Untitled'),
+      excerpt: String(data.excerpt || data.description || ''),
+      content: body || '',
+      image: normalizeAsset(data.image),
+      imageAlt: data.imageAlt ? String(data.imageAlt) : undefined,
+      date: String(data.date || ''),
+      updated: data.updated,
+      author: String(data.author || 'Ariel Anders').replace(/,?\s*PhD/i, '').trim(),
+      tags: Array.isArray(data.tags) ? data.tags : [],
+    };
+    const section = routePrefix === '/blog' ? 'blog' : routePrefix === '/gear'
+      ? (isMerchResource({ ...data, tags: article.tags }) ? 'merch' : 'gear') : null;
+
+    if (routePrefix === '/gear' && !data.shopUrl) {
+      gearCatalog.push({ ...data, ...article });
+    }
     markdownMetaMap.set(route, {
+      schema: section ? generateEditorialArticleSchema(article, section)
+        : routePrefix === '/research' ? generateResearchArticleSchema({
+          ...article,
+          tags: Array.isArray(data.tags) ? data.tags : undefined,
+        }, data.authorImage) : undefined,
       title: computedTitle,
       canonicalPath: data.canonicalPath ? String(data.canonicalPath) : undefined,
       seoTitle: data.seoTitle ? String(data.seoTitle) : undefined,
-      description: data.seoDescription || data.excerpt || data.description || 'BoomTick.blog West Coast Swing & AI research article.',
+      description: section ? String(data.seoDescription || article.excerpt) : (data.seoDescription || data.excerpt || data.description || 'BoomTick.blog West Coast Swing & AI research article.'),
       image: img,
       rawTitle: data.title || slug,
       rawExcerpt: data.excerpt || data.description || '',
@@ -152,6 +180,7 @@ loadMarkdownMeta('content/posts', '/blog');
 loadMarkdownMeta('content/blog', '/blog');
 loadMarkdownMeta('content/resources', '/gear');
 loadMarkdownMeta('content/studies', '/research');
+gearCatalog.sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
 
 // Page text for the static pages, saved from the rendered pages so the raw
 // HTML carries the real sections (#4990). Files live in scripts/prerender-static/.
@@ -227,8 +256,7 @@ export function cleanInjectedHtml(html) {
 // Keep the stub in the HTML without flashing it before React replaces #root.
 // Visitors without JavaScript get the readable fallback.
 const PRERENDER_STYLE_TAG = `<style data-prerendered="true">
-.prerender{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-.prerender-brand,.prerender-footer{display:none}
+@media (scripting: enabled){.prerender,.prerender-brand,.prerender-footer{display:none}}
 </style>
 <noscript data-prerendered="true"><style>
 .prerender-brand{display:block}
@@ -332,7 +360,7 @@ export function buildVisibleContentHtml(route, meta, listings = {}) {
   }
 
   const LISTING_HEADINGS = {
-    '/blog': 'Blog Posts',
+    '/blog': BLOG_METADATA.heading,
     '/gear': GEAR_METADATA.heading,
     '/research': 'Experiments'
   };
@@ -408,7 +436,7 @@ function generateMetadataTags(route, meta) {
     ? resolvePageTitle(route, meta.title, meta.seoTitle)
     : route.startsWith('/gear/')
       ? resolvePageTitle(route, meta.title)
-      : (override?.title ?? meta.title ?? '');
+      : route === '/blog' ? resolvePageTitle(route, meta.title) : (override?.title ?? meta.title ?? '');
   const rawDescription = override?.description ?? meta.description ?? '';
   if (renderedTitle.length > 60) throw new Error(`SEO metadata: ${route} rendered title is ${renderedTitle.length} characters (maximum 60)`);
   if (rawDescription.length > 160) throw new Error(`SEO metadata: ${route} description is ${rawDescription.length} characters (maximum 160)`);
@@ -464,21 +492,6 @@ function generateMetadataTags(route, meta) {
 
   const schemas = [{ "@context": "https://schema.org", ...publisherOrganization }];
 
-  if (route === '/') {
-    schemas.push({
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": "BoomTick.blog",
-      "url": BASE_URL,
-      "description": "West Coast Swing dance resources, custom apparel, gear guides, WCS Navigator event scheduling, and creator digital operations.",
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": `${BASE_URL}/blog?q={search_term_string}`,
-        "query-input": "required name=search_term_string"
-      }
-    });
-  }
-
   if (meta.rawTitle) {
     const articleLd = {
       "@context": "https://schema.org",
@@ -510,7 +523,11 @@ function generateMetadataTags(route, meta) {
     });
   }
 
-  const schemaJson = `<script data-rh="true" data-prerendered="true" type="application/ld+json">${JSON.stringify(schemas)}</script>`;
+  const schema = route === '/' ? STATIC_SCHEMAS.HOME
+    : route === '/blog' ? generateBlogCollectionSchema()
+    : route === '/gear' ? [generateGearBreadcrumbs(), generateGearCatalogSchema(gearCatalog)]
+    : meta.schema ?? schemas;
+  const schemaJson = `<script data-rh="true" data-prerendered="true" type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`;
 
   const tags = [
     `<title data-rh="true" data-prerendered="true">${title}</title>`,

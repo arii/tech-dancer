@@ -119,17 +119,17 @@ const metadataCases = [
   ],
   [
     "/gear/2026-11-04-magene-h64-heart-rate-monitor",
-    "Magene H64 Heart Rate Monitor | WCS Guide",
+    "Magene H64 Heart Rate Monitor | BoomTick.blog",
     "Magene H64 chest-strap monitor with Bluetooth and ANT+. Its standard Bluetooth Heart Rate Profile works with the HRM dashboard and other compliant apps.",
   ],
   [
     "/gear/slot-era-mug",
-    "Slot Era Black Ceramic Mug | WCS Guide",
+    "Slot Era Black Ceramic Mug | BoomTick.blog",
     "11oz black ceramic mug with colorful Slot Era BoomTick branding. A funny WCS gift for birthdays or holidays, from event mornings to late-night reviews.",
   ],
   [
     "/gear/slot-era-tank-top",
-    "Slot Era WCS Women's Racerback Tank Top | WCS Guide",
+    "Slot Era WCS Women's Racerback Tank Top | BoomTick.blog",
     "Fitted racerback tank with colorful retro Slot Era design and BoomTick branding. A funny WCS dancer gift for birthdays, holidays, or summer events.",
   ],
 ] as const;
@@ -157,6 +157,38 @@ for (const [route, title, description, hydratedDescription = description] of met
       }
     } finally {
       await prerendered.close();
+    }
+  });
+}
+
+const editorialParityCases = [
+  ['/', 'Pack smart. Dance more.'],
+  ['/blog', 'Blog Posts'],
+  ['/gear', 'Gear Reviews'],
+  ['/research/deployment-impact-analyzer', 'Technical Deep-Dive: Building the Deployment Impact Analyzer'],
+  ['/blog/2026-06-01-theme-wear-costumes-accessories', 'Theme Wear, Costumes & Accessories'],
+  ['/gear/2026-11-04-magene-h64-heart-rate-monitor', 'Magene H64 Heart Rate Monitor'],
+  ['/gear/slot-era-mug', 'Slot Era Black Ceramic Mug'],
+  ['/gear/slot-era-tank-top', "Slot Era WCS Women's Racerback Tank Top"],
+] as const;
+
+for (const [route, heading] of editorialParityCases) {
+  test(`#5031 ${route} shares the heading and JSON-LD in served and client HTML`, async ({ browser, page, baseURL }) => {
+    const served = await browser.newPage({ javaScriptEnabled: false });
+    try {
+      const stub = new URL(route === '/' ? './index.html' : `.${route}/index.html`, baseURL);
+      expect((await served.goto(stub.href))?.status()).toBe(200);
+      await page.goto(new URL(`.${route}`, baseURL).href);
+      await expect(page.locator('head title[data-rh]:not([data-prerendered])')).toHaveCount(1);
+      for (const surface of [served, page]) {
+        await expect(surface.getByRole('heading', { level: 1 })).toHaveText(heading);
+      }
+      const structuredData = async (surface: typeof page) => (await surface
+        .locator('script[type="application/ld+json"]').allTextContents())
+        .flatMap(text => JSON.parse(text));
+      await expect.poll(() => structuredData(page)).toEqual(await structuredData(served));
+    } finally {
+      await served.close();
     }
   });
 }
