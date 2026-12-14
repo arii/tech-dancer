@@ -41,6 +41,7 @@
     "knip": "knip",
     "type-check": "node scripts/check-types.mjs",
     "audit:inventory": "node scripts/audit/check-suppression-inventory.mjs",
+    "review:issue": "td review-issue",
     "review:ux:prep": "pnpm run setup:playwright && node scripts/audit/detect-antipatterns.mjs",
     "review:ux:desktop": "playwright open http://localhost:3000/ --device=\"Desktop Chrome\"",
     "review:ux:mobile": "playwright open http://localhost:3000/ --device=\"iPhone 12\"",

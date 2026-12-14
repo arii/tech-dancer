@@ -27,7 +27,7 @@ This script installs and configures:
 | :--- | :--- | :--- |
 | `GITHUB_TOKEN` | **Required** | Auth for GitHub CLI and PR audits. |
 | `GITHUB_REPOSITORY` | Recommended | Ensures deterministic `origin` remote configuration (e.g. `owner/repo`). |
-| `GEMINI_API_KEY` | Optional | Enables Gemini-backed audit and review workflows. |
+| `GEMINI_API_KEY` | Optional | Used by the separate CI impact-analysis workflow; not needed for the [developer issue review](../../README.md#developer-issue-review). |
 
 ---
 
