@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-09T04:05:20.764Z",
+  "updatedAt": "2026-12-14T07:46:40.736Z",
   "note": "Ratchet baseline for scripts/check-types.mjs. Shrink-only: fix errors, then regenerate with node scripts/check-types.mjs --update-baseline. Do not add entries to absorb new errors.",
   "projects": {
     "tsconfig.app.json": [
@@ -77,15 +77,15 @@
       "src/features/services/IntakeForm.tsx|TS2322|Type '{ children: Element; as: \"a\"; href: any; target: string; rel: string; variant: \"primary\"; size: \"lg\"; width: string; className: string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
       "src/hooks/useScrollManagement.ts|TS18047|'container' is possibly 'null'.",
       "src/hooks/useScrollManagement.ts|TS2345|Argument of type 'HTMLElement | null' is not assignable to parameter of type 'Element'.",
+      "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"auto\" | \"hidden\" | \"scroll\" | \"visible\" | undefined'.",
+      "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"auto\" | \"hidden\" | \"scroll\" | \"visible\" | undefined'.",
+      "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"auto\" | \"hidden\" | \"scroll\" | \"x-auto\" | \"y-auto\" | \"y-hidden\" | \"visible\" | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"auto\" | \"isolate\" | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"auto\" | \"none\" | \"contain\" | \"x-contain\" | \"y-contain\" | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"auto\" | \"none\" | \"initial\" | \"inherit\" | \"revert\" | \"unset\" | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"auto\" | \"smooth\" | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"auto\" | \"start\" | \"center\" | \"end\" | \"stretch\" | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"glow\" | \"topOverlay\" | \"standard\" | undefined'.",
-      "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"hidden\" | \"visible\" | \"auto\" | \"scroll\" | \"x-auto\" | \"y-auto\" | \"y-hidden\" | undefined'.",
-      "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"hidden\" | \"visible\" | \"auto\" | \"scroll\" | undefined'.",
-      "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"hidden\" | \"visible\" | \"auto\" | \"scroll\" | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"primary\" | \"solid\" | \"outline\" | \"ghost\" | \"professional\" | \"fab\" | \"reminder\" | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"sm\" | \"md\" | \"lg\" | \"none\" | \"xl\" | \"industrial\" | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"solid\" | \"ghost\" | \"none\" | \"full\" | \"muted\" | \"low\" | \"medium\" | \"subtle\" | \"dim\" | \"high\" | \"heavy\" | undefined'.",
@@ -94,7 +94,7 @@
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"sticky\" | \"fixed\" | \"absolute\" | \"relative\" | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type 'ResponsiveProp<\"justify\" | \"right\" | \"left\" | \"center\"> | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type 'ResponsiveProp<\"none\" | \"flex\" | \"block\" | \"grid\" | \"inline\" | \"inline-block\"> | undefined'.",
-      "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type 'ResponsiveProp<\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\" | \"2xl\" | \"3xl\" | \"full\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"prose\" | \"screen-sm\" | \"screen-md\" | \"screen-lg\" | \"screen-xl\" | \"screen-2xl\"> | undefined'.",
+      "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type 'ResponsiveProp<\"sm\" | \"md\" | \"lg\" | \"xl\" | \"2xl\" | \"3xl\" | \"full\" | \"xs\" | \"4xl\" | \"5xl\" | \"6xl\" | \"7xl\" | \"prose\" | \"screen-sm\" | \"screen-md\" | \"screen-lg\" | \"screen-xl\" | \"screen-2xl\"> | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type 'ResponsiveProp<string | number> | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type 'ResponsiveProp<string | number> | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type 'ResponsiveProp<string | number> | undefined'.",
@@ -175,8 +175,7 @@
       "src/pages/Merch.tsx|TS2322|Type '{ children: string; as: \"a\"; href: string; target: string; rel: string; variant: \"primary\"; width: { base: string; sm: string; }; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
       "src/pages/NotFound.tsx|TS2322|Type '\"none\"' is not assignable to type 'boolean | \"t\" | \"b\" | \"l\" | \"r\" | \"x\" | \"y\" | undefined'.",
       "src/pages/RemovedPage.tsx|TS2322|Type '\"primary\"' is not assignable to type 'boolean | \"default\" | \"success\" | \"warning\" | \"muted\" | \"accent\" | \"alt\" | \"card\" | \"contrast\" | \"error\" | \"bg\" | undefined'.",
-      "src/pages/RemovedPage.tsx|TS2322|Type '\"secondary\"' is not assignable to type 'boolean | \"default\" | \"success\" | \"warning\" | \"muted\" | \"accent\" | \"alt\" | \"card\" | \"contrast\" | \"error\" | \"bg\" | undefined'.",
-      "src/pages/VersionTruth.tsx|TS2322|Type '{ method: \"POST\"; path: string; description: string; exampleCall: string; \"https:exampleResponse\": string; }' is not assignable to type 'IntrinsicAttributes & EndpointCardProps'."
+      "src/pages/RemovedPage.tsx|TS2322|Type '\"secondary\"' is not assignable to type 'boolean | \"default\" | \"success\" | \"warning\" | \"muted\" | \"accent\" | \"alt\" | \"card\" | \"contrast\" | \"error\" | \"bg\" | undefined'."
     ],
     "tsconfig.node.json": [
       "playwright.config.ts|TS7016|Could not find a declaration file for module 'scripts/base-path.js'. 'scripts/base-path.js' implicitly has an 'any' type.",

@@ -23,16 +23,6 @@ export const interaction = {
   journalCard: "hover:border-accent/50 hover:bg-surface/50 group cursor-pointer",
 } as const;
 
-export const typographyUtils = {
-  labelSmall: "text-tiny font-mono font-bold uppercase tracking-widest",
-  h1: "font-display font-black tracking-tighter leading-tightest",
-  h2: "font-display font-bold tracking-tight leading-tight",
-  h3: "font-display font-semibold tracking-tight leading-snug",
-  body: "font-sans leading-relaxed text-text-body",
-  mono: "font-mono tracking-widest uppercase",
-  utility: "font-semibold uppercase tracking-wider",
-} as const;
-
 export const layouts = {
   flexCenter: "flex items-center justify-center",
   inlineFlexCenter: "inline-flex items-center justify-center",
@@ -59,8 +49,4 @@ export const journal = {
   share: "text-text-dim hover:text-accent group",
   tag: "border-line/50 hover:border-accent cursor-default",
   nav: "group cursor-pointer",
-} as const;
-
-export const lists = {
-  row: "text-left border-l-4 w-full",
 } as const;

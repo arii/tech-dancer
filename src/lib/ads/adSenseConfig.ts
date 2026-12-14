@@ -36,10 +36,5 @@ export const getAdUnit = (placement: AdPlacement): AdUnit | undefined => {
   return client && typeof slot === 'string' && SLOT_ID_PATTERN.test(slot) ? { client, slot } : undefined;
 };
 
-export const getAdSensePublisherId = (): string | undefined => {
-  const client = getAdSenseClient();
-  return client?.replace(/^ca-/, '');
-};
-
 export const adsenseLoaderUrl = (client: string): string =>
   `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;

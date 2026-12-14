@@ -66,10 +66,6 @@ export const SLOT_ERA_ITEMS: MerchItem[] = MERCH_PRODUCTS
     description: p.description
   }));
 
-export const getMerchItems = (): MerchItem[] => {
-  return SLOT_ERA_ITEMS;
-};
-
 const SLOT_ERA_MAP = new Map<string, MerchItem>(
   SLOT_ERA_ITEMS.map(item => [item.id, item])
 );

@@ -212,15 +212,6 @@ export const AUTHOR_ARIEL_ANDERS = {
   ]
 };
 
-export const PUBLISHER_BOOMTICK = {
-  "@id": `${BASE_URL}/#organization`,
-  "@type": "Organization" as const,
-  "name": "BoomTick",
-  "url": BASE_URL,
-  "logo": `${BASE_URL}/assets/boomtick-logo.png`,
-  "image": `${BASE_URL}/assets/boomtick-og-banner.jpg`
-};
-
 export function generateCollectionPageSchema(params: {
   name: string;
   description: string;
