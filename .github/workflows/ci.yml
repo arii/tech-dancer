@@ -46,7 +46,6 @@ concurrency:
 env:
   CI: true
   MAX_AI_REVIEWS: ${{ vars.MAX_AI_REVIEWS }}
-  GITHUB_MODELS_MODEL: gpt-4o-mini
   ANY_COUNT_BASELINE: ${{ vars.ANY_COUNT_BASELINE }}
   BUNDLE_BASELINE_KB: ${{ vars.BUNDLE_BASELINE_KB }}
   AUDIT_BASELINE: ${{ vars.AUDIT_BASELINE }}
@@ -246,7 +245,6 @@ jobs:
       MAX_AI_REVIEWS: ${{ vars.MAX_AI_REVIEWS }}
       GITHUB_REPOSITORY: ${{ github.repository }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
-      GITHUB_MODELS_MODEL: gpt-4o-mini
     steps:
       - name: Checkout
         uses: actions/checkout@v7 # nosemgrep

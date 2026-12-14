@@ -61,6 +61,22 @@ td preflight
 
 See the [Boomtick onboarding guide](https://github.com/arii/boomtick/blob/main/docs/onboarding.md) for supported runtime requirements and the separate `@arii/boomtick-mcp` server. This repository's `setup-agent.sh` installs the CLI, registers MCP integrations, runs `td doctor` and primes repository context; review it before running because it changes the local automation environment.
 
+### Developer issue review
+
+From a managed issue worktree with passing exact-head check and scope receipts,
+invoke the Boomtick issue-review gate:
+
+```bash
+pnpm review:issue 123 --session-id "$TWT_SESSION_ID" --max-cost-usd "$REVIEW_MAX_COST_USD"
+```
+
+The MCP `review_issue` tool invokes the same `td review-issue` command. Supply a
+session ID and an approved ceiling no higher than the remaining $5 per-issue
+and $5 daily budgets. Tokens with Taste selects from its live catalog and
+available credit; Tech Dancer does not select a model or configure fallbacks.
+The gate records settled costs and trace IDs for the exact checked commit.
+This command does not replace the separate GitHub CI impact-analysis job.
+
 ## Documentation
 
 - Manual UX capture: `pnpm ux:capture <url> [mobile|tablet|desktop]` writes screenshots to `public/ux-audits/`.
