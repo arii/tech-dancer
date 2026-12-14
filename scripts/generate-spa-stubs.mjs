@@ -9,7 +9,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
-import { AFFILIATE_DISCLOSURE_PATH, rehypeAffiliateLinks } from '../src/lib/affiliateLinks.ts';
+import { AFFILIATE_DISCLOSURE_PATH, DISCLOSURE_TEXT, rehypeAffiliateLinks } from '../src/lib/affiliateLinks.ts';
 import { getAllRoutes } from '../src/lib/routes-discovery.ts';
 import { routes as ROUTE_CONFIGS, TOP_NAV_ROUTES } from '../src/config/routes.ts';
 import { BLOG_METADATA, GEAR_METADATA, HOME_HEADING, HOME_METADATA, getRouteMetadataOverride, resolvePageTitle } from '../src/config/route-metadata.ts';
@@ -18,6 +18,8 @@ import { STATIC_SCHEMAS } from '../src/config/constants.ts';
 import { generateBlogCollectionSchema, generateEditorialArticleSchema, generateGearBreadcrumbs, generateGearCatalogSchema, generateResearchArticleSchema, isMerchResource } from '../src/utils/schema.ts';
 import { normalizeAsset } from '../src/lib/content/assets.ts';
 import { parseFrontmatter, resolveContentSlug } from '../src/lib/content/frontmatter.ts';
+
+import { FOOTER_LINKS } from '../src/config/footer.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -259,7 +261,10 @@ const PRERENDER_STYLE_TAG = `<style data-prerendered="true">
 </style>
 <noscript data-prerendered="true"><style>
 .prerender{position:static;width:auto;height:auto;overflow:visible;clip:auto;max-width:44rem;margin:0 auto;padding:2rem 1.25rem;color:#e5e7eb;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
-.prerender-footer{display:block;max-width:44rem;margin:0 auto;padding:0 1.25rem 2rem}
+.prerender-footer{display:block;max-width:44rem;margin:0 auto;padding:1.25rem;font-size:.875rem}
+.prerender-footer nav{display:flex;flex-wrap:wrap;gap:1rem}
+.prerender-footer a{text-decoration:underline}
+.prerender-footer p{margin:.5rem 0 0}
 .prerender h1{font-size:1.75rem;line-height:1.25;margin:0 0 .5rem;color:#f9fafb}
 .prerender h2{font-size:1.3rem;margin:1.5rem 0 .5rem;color:#f3f4f6}
 .prerender h3{font-size:1.1rem;margin:1.25rem 0 .5rem;color:#f3f4f6}
@@ -580,15 +585,10 @@ async function generateStubs() {
 
   const rawIndexContent = fs.readFileSync(INDEX_HTML, 'utf-8');
   const indexContent = cleanInjectedHtml(rawIndexContent);
-  const buildInfo = JSDOM.fragment(indexContent);
-  const version = buildInfo.querySelector('meta[name="boomtick-build-version"]')?.content;
-  const buildTime = buildInfo.querySelector('meta[name="boomtick-build-time"]')?.content;
-  if (!version || !buildTime || !Number.isFinite(Date.parse(buildTime))) {
-    throw new Error('Built index.html is missing valid footer build metadata');
-  }
-  const date = new Date(buildTime).toISOString();
-  const footerHtml = `<footer class="prerender-footer"><p data-testid="footer-version-info">v${escapeHtml(version)} · Last updated `
-    + `<time datetime="${date}">${date.slice(0, 10)} (UTC)</time></p></footer>`;
+  const footerLinks = FOOTER_LINKS.map(({ label, path: linkPath }) =>
+    `<a href="${escapeHtml(getBasePath() + linkPath.slice(1))}">${escapeHtml(label)}</a>`).join(' ');
+  const footerHtml = `<footer class="prerender-footer"><nav aria-label="Footer">${footerLinks}</nav>`
+    + `<p>${escapeHtml(DISCLOSURE_TEXT)}</p></footer>`;
 
   // Visible listings for listing routes and the home page, from the same
   // markdown metadata (unlisted/draft posts are already excluded).
