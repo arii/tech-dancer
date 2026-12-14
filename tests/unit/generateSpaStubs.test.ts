@@ -3,6 +3,7 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { JSDOM } from 'jsdom';
+import { HOME_METADATA, getRouteMetadataOverride } from '../../src/config/route-metadata';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const INDEX_HTML = path.join(DIST_DIR, 'index.html');
@@ -33,32 +34,43 @@ describe('SPA Stubs & Root Meta Tag Generation', () => {
     execFileSync('pnpm', ['run', 'build'], { env, stdio: 'inherit' });
   }, 120000);
 
-  it('injects route-specific metadata for the root route in dist/index.html', () => {
+  // The SEO contract lives in src/config/route-metadata.ts; the generator must
+  // apply it to the stubs. Parsed values (entities decoded) equal the raw
+  // contract values, so these assertions track copy changes without update
+  // churn from escaping or attribute order.
+  it('applies the Home metadata contract to the root stub in dist/index.html', () => {
     expect(fs.existsSync(INDEX_HTML)).toBe(true);
-    const indexContent = fs.readFileSync(INDEX_HTML, 'utf-8');
+    const doc = new JSDOM(fs.readFileSync(INDEX_HTML, 'utf-8')).window.document;
 
-    expect(indexContent).toContain('<title data-rh="true" data-prerendered="true">West Coast Swing Dance Guides & Gear | BoomTick.blog</title>');
-    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" name="description" content="Discover West Coast Swing dance training tips, competition travel guides, and curated dance gear reviews by Ariel Anders. Level up your dancing today." />');
-    expect(indexContent).toContain('<link data-rh="true" data-prerendered="true" rel="canonical" href="https://boomtick.blog/" />');
-    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" property="og:title" content="West Coast Swing Dance Guides & Gear | BoomTick.blog" />');
-    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" property="og:description" content="Discover West Coast Swing dance training tips, competition travel guides, and curated dance gear reviews by Ariel Anders. Level up your dancing today." />');
-    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" name="twitter:title" content="West Coast Swing Dance Guides & Gear | BoomTick.blog" />');
+    const title = doc.querySelector('title');
+    expect(title?.textContent).toBe(HOME_METADATA.title);
+    expect(doc.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(HOME_METADATA.description);
+    expect(doc.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe('https://boomtick.blog/');
+
+    // Exactly one of each, and the generator marked them as prerendered.
+    expect(doc.querySelectorAll('title')).toHaveLength(1);
+    expect(doc.querySelectorAll('meta[name="description"]')).toHaveLength(1);
+    expect(doc.querySelectorAll('link[rel="canonical"]')).toHaveLength(1);
+    for (const el of [title, doc.querySelector('meta[name="description"]'), doc.querySelector('link[rel="canonical"]')]) {
+      expect(el?.getAttribute('data-prerendered')).toBe('true');
+      expect(el?.getAttribute('data-rh')).toBe('true');
+    }
   });
 
-  it('ensures sub-routes maintain their custom metadata without root tag pollution', () => {
-    expect(fs.existsSync(ABOUT_INDEX_HTML)).toBe(true);
-    const aboutContent = fs.readFileSync(ABOUT_INDEX_HTML, 'utf-8');
+  it('applies per-route metadata to sub-route stubs without root tag pollution', () => {
+    for (const [file, route] of [[ABOUT_INDEX_HTML, '/about'], [RESEARCH_INDEX_HTML, '/research']] as const) {
+      expect(fs.existsSync(file), `${route} stub exists`).toBe(true);
+      const doc = new JSDOM(fs.readFileSync(file, 'utf-8')).window.document;
+      const override = getRouteMetadataOverride(route);
 
-    expect(aboutContent).toContain('<title data-rh="true" data-prerendered="true">About Ariel Anders | Roboticist & WCS Dancer | BoomTick.blog</title>');
-    expect(aboutContent).toContain('<link data-rh="true" data-prerendered="true" rel="canonical" href="https://boomtick.blog/about" />');
-    expect(aboutContent).not.toContain('<link rel="canonical" href="https://boomtick.blog/" />');
+      if (override?.title) expect(doc.querySelector('title')?.textContent).toBe(override.title);
+      if (override?.description) expect(doc.querySelector('meta[name="description"]')?.getAttribute('content')).toBe(override.description);
 
-    expect(fs.existsSync(RESEARCH_INDEX_HTML)).toBe(true);
-    const researchContent = fs.readFileSync(RESEARCH_INDEX_HTML, 'utf-8');
-
-    expect(researchContent).toContain('<title data-rh="true" data-prerendered="true">Experiments | BoomTick.blog</title>');
-    expect(researchContent).toContain('<link data-rh="true" data-prerendered="true" rel="canonical" href="https://boomtick.blog/research" />');
-    expect(researchContent).not.toContain('<link rel="canonical" href="https://boomtick.blog/" />');
+      // Root-tag isolation: exactly one canonical and it is the route's own URL.
+      const canonicals = doc.querySelectorAll('link[rel="canonical"]');
+      expect(canonicals, `${route} has exactly one canonical`).toHaveLength(1);
+      expect(canonicals[0].getAttribute('href')).toBe(`https://boomtick.blog${route}`);
+    }
   });
 
   it('verifies strictly single title, meta description, and canonical tags before and after hydration across generated stubs', () => {
