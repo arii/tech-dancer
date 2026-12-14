@@ -28,8 +28,6 @@ export function getVisualTestMasks(page: Page) {
   return [
     page.getByTestId('content-date'),
     page.getByTestId('detail-metadata'),
-    page.getByTestId('footer-copyright'),
-    page.getByTestId('footer-version-info'),
     // Targeted masking for dynamic analysis snapshots
     page.getByTestId('ux-analysis-snapshot'),
     // Mask generic dynamic content explicitly tagged

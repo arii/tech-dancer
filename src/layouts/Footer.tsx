@@ -1,104 +1,21 @@
-import { Box, Stack, Text } from '@/layouts/Primitives';
-import { ActionButton } from '@/components/ui/ActionButton';
-import { NavLink } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { DISCLOSURE_TEXT } from '@/lib/affiliateLinks';
-import { formatRelativeTime } from '@/lib/utils';
-import { useEffect, useState } from 'react';
+import { FOOTER_LINKS } from '@/config/footer';
+import { Box, Stack, Text } from '@/layouts/Primitives';
 
 export function Footer() {
-  const [lastUpdated, setLastUpdated] = useState<string>('');
-
-  useEffect(() => {
-    // Only set on client to avoid hydration mismatch
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLastUpdated(formatRelativeTime(import.meta.env.VITE_BUILD_TIME));
-  }, []);
-
-  const policyLinks = [
-    { label: 'Shipping', to: '/shipping' },
-    { label: 'Returns', to: '/return-policy' },
-    { label: 'Privacy', to: '/privacy' },
-    { label: 'Terms', to: '/terms' },
-    { label: 'Contact', to: '/about#contact' },
-  ];
-
-  const appVersion = import.meta.env.VITE_APP_VERSION || '0.0.0';
-  const isDev = import.meta.env.DEV;
-
   return (
-    <Box as="footer" marginTop="auto" width="full">
-      <Box paddingTop={{ base: 8, md: 12 }} paddingBottom={{ base: 8, md: 16 }} surface="bg" border="t" opacityVariant="heavy">
-        <Stack gap={6}>
-          {/* Contact & Business Info */}
-          <Stack direction={{ base: 'col', md: 'row' }} justify="between" align={{ base: 'start', md: 'center' }} gap={4} id="footer-contact" scrollMarginTop={24}>
-            <Stack gap={1}>
-              <Text variant="mono" size="xs" color="main" weight="font-bold" tracking="wider">
-                boomtick.blog
-              </Text>
-              <Text variant="body" size="xs" color="dim">
-                San Francisco, CA, USA · Official Support:{' '}
-                ari@boomtick.blog
-              </Text>
-            </Stack>
-
-            {/* Mandated Standalone Footer Policy Pages */}
-            <Stack direction="row" gap={{ base: 1, md: 2 }} align="center" wrap>
-              {policyLinks.map((link) => (
-                <ActionButton
-                  key={link.label}
-                  as={NavLink}
-                  to={link.to}
-                  variant="ghost"
-                  paddingX={{ base: 2, md: 3 }}
-                  paddingY={2}
-                >
-                  <Text
-                    variant="mono"
-                    size="xs"
-                    uppercase
-                    weight="font-bold"
-                    tracking="widest"
-                  >
-                    {link.label}
-                  </Text>
-                </ActionButton>
-              ))}
-            </Stack>
-          </Stack>
-
-          <Stack direction={{ base: 'col', sm: 'row' }} justify="between" align="center" gap={4}>
-            <Stack direction="row" align="center" gap={3} wrap>
-              <Text variant="mono" size="tiny" color="dim" weight="font-semibold" tracking="widest" shrink={0} data-testid="footer-copyright">
-                © 2026 boomtick.blog
-              </Text>
-              <Box display={{ base: 'none', md: 'block' }} width="px" height={3} className="bg-white/10" />
-              <Text size="micro" color="dim" opacityVariant="heavy" className="whitespace-nowrap" data-testid="footer-version-info" data-visual-mask>
-                <Text variant="mono" tracking="wider" uppercase>
-                  {isDev ? 'dev' : `v${appVersion}`}
-                </Text>
-                {lastUpdated && ` · Last updated ${lastUpdated}`}
-              </Text>
-            </Stack>
-
-            <Box
-              paddingX={4}
-              paddingY={2}
-              radius="md"
-              border
-              className="border-line/20 bg-surface-alt/10"
-            >
-              <Stack gap={2}>
-                <Text variant="body" size="xs" color="dim" weight="font-semibold" opacityVariant="solid" italic={false}>
-                  {DISCLOSURE_TEXT}
-                </Text>
-                <Text variant="body" size="xs" color="dim" weight="font-semibold" opacityVariant="solid" italic={false}>
-                  BoomTick Merch and Ariel Anders Consulting are independently operated by Ariel Anders.
-                </Text>
-              </Stack>
-            </Box>
-          </Stack>
+    <Box as="footer" marginTop="auto" width="full" paddingY={6} border="t">
+      <Stack gap={2}>
+        <Stack as="nav" aria-label="Footer" direction="row" gap={4} wrap>
+          {FOOTER_LINKS.map(({ label, path }) => (
+            <Text key={path} as={Link} to={path} size="sm" color="main" className="underline">
+              {label}
+            </Text>
+          ))}
         </Stack>
-      </Box>
+        <Text as="p" size="xs" color="dim">{DISCLOSURE_TEXT}</Text>
+      </Stack>
     </Box>
   );
 }

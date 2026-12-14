@@ -257,32 +257,34 @@ test('#5036 the built static 404 does not navigate to the app', async ({ page, b
   await expect(page.locator('head link[rel="canonical"]')).toHaveCount(0);
 });
 
-test('#5036 the rendered footer keeps the version without linking the build commit', async ({ page }) => {
-  await page.goto('./');
-  await expect(page.getByTestId('footer-version-info')).toContainText(/v[0-9]+[.][0-9]+[.][0-9]+/);
-  await expect(page.locator('footer a[href*="/commit/"]')).toHaveCount(0);
-  await expect(page.locator('footer:not(.prerender-footer)').getByTestId('footer-version-info')).toContainText('Last updated');
-  await expect(page.locator('footer')).toHaveCount(1);
-});
-
-test('#5036 the served footer exposes the build version and date without JavaScript', async ({ browser, baseURL }) => {
-  const page = await browser.newPage({ javaScriptEnabled: false });
-  try {
-    for (const route of ['./index.html', './gear/index.html']) {
-      const response = await page.goto(new URL(route, baseURL).href);
-      expect(response?.status()).toBe(200);
-      const footer = page.locator('footer');
-      const version = await page.locator('meta[name="boomtick-build-version"]').getAttribute('content');
-      const buildTime = await page.locator('meta[name="boomtick-build-time"]').getAttribute('content');
-      expect(version).toMatch(/^\d+\.\d+\.\d+/);
-      expect(buildTime).toMatch(/^\d{4}-\d{2}-\d{2}T/);
-      await expect(footer.getByTestId('footer-version-info')).toBeVisible();
-      await expect(footer.getByTestId('footer-version-info')).toHaveText(`v${version} · Last updated ${buildTime?.slice(0, 10)} (UTC)`);
-      await expect(footer.locator('time')).toHaveAttribute('datetime', buildTime ?? '');
-      await expect(footer.locator('a[href*="/commit/"]')).toHaveCount(0);
+test('#5060 the compact footer keeps policy links and disclosure with or without JavaScript', async ({ browser, baseURL }) => {
+  for (const javaScriptEnabled of [true, false]) {
+    const page = await browser.newPage({ javaScriptEnabled, viewport: { width: 390, height: 844 } });
+    try {
+      for (const route of ['./', './research/']) {
+        const path = javaScriptEnabled ? route : route + 'index.html';
+        const response = await page.goto(new URL(path, baseURL).href);
+        expect(response?.status()).toBe(200);
+        const footer = page.locator('footer');
+        await expect(footer).toHaveCount(1);
+        await expect(footer).not.toContainText(/Last updated|independently operated/);
+        await expect(footer.getByText(/As an Amazon Associate.*referral bonus from Chase links/)).toBeVisible();
+        for (const [label, href] of [
+          ['Shipping', 'shipping'], ['Returns', 'return-policy'], ['Privacy', 'privacy'],
+          ['Terms', 'terms'], ['Contact', 'about#contact'],
+        ]) {
+          const link = footer.getByRole('link', { name: label, exact: true });
+          await expect(link).toBeVisible();
+          expect(new URL(await link.getAttribute('href') ?? '', page.url()).href).toBe(new URL(href, baseURL).href);
+          expect(await link.evaluate(el => getComputedStyle(el).textTransform)).not.toBe('uppercase');
+        }
+        await expect(footer.locator('time, a[href*="/commit/"]')).toHaveCount(0);
+        await expect(page.locator('meta[name="boomtick-build-version"]')).toHaveAttribute('content', /^\d+\.\d+\.\d+/);
+        await expect(page.locator('meta[name="boomtick-build-time"]')).toHaveAttribute('content', /^\d{4}-\d{2}-\d{2}T/);
+      }
+    } finally {
+      await page.close();
     }
-  } finally {
-    await page.close();
   }
 });
 
