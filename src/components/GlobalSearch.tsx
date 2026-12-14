@@ -259,16 +259,13 @@ export function GlobalSearch() {
                     display="flex"
                     align="center"
                     gap={4}
-                    radius="md"
                     cursor="pointer"
-                    className="hover:bg-accent/10 group transition-colors text-left"
+                    className="hover:bg-line/10 group transition-colors text-left"
                   >
                      <Stack gap={0.5} flex className="min-w-0">
                         <Box display="flex" align="center" gap={3}>
                            <Text size="base" weight="font-bold" className="group-hover:text-accent truncate">{highlight(res.title)}</Text>
-                           <Box border paddingX={2} paddingY={1} radius="none" className="border-accent/30 bg-accent/10 shrink-0">
-                              <Text variant="mono" size="micro" color="accent" uppercase weight="font-bold" tracking="widest">{res.type}</Text>
-                           </Box>
+                           <Text size="xs" color="dim" className="shrink-0 capitalize">{res.type}</Text>
                         </Box>
                         <Text variant="body" size="xs" color="dim" opacityVariant="heavy" className="line-clamp-1 truncate">{highlight(res.excerpt)}</Text>
                      </Stack>
@@ -289,11 +286,9 @@ export function GlobalSearch() {
 
           <Box border="t" paddingX={5} paddingY={3} surface="alt" display="flex" justify="between" align="center" shrink={false} wrap gap={3}>
             <Box display="flex" align="center" gap={4}>
-              {[ { key: 'ESC', label: 'CLOSE' }, { key: 'TAB', label: 'RESULTS' }, { key: '↵', label: 'OPEN', bold: true } ].map(hint => (
+              {[ { key: 'Esc', label: 'Close' }, { key: 'Tab', label: 'Results' }, { key: '↵', label: 'Open', bold: true } ].map(hint => (
                 <Box key={hint.key} display="flex" align="center" gap={2}>
-                  <Box border paddingX={1.5} paddingY={0.5} radius="sm" surface="default" display="flex" align="center" justify="center" className="border-line">
-                    <Text variant="mono" size="tiny" color="dim" className={`leading-none ${hint.bold ? 'font-bold' : ''}`}>{hint.key}</Text>
-                  </Box>
+                  <Text variant="mono" size="tiny" color="dim" className={`leading-none ${hint.bold ? 'font-bold' : ''}`}>{hint.key}</Text>
                   <Text variant="mono" size="micro" color="dim" opacityVariant="high" className="leading-none">{hint.label}</Text>
                 </Box>
               ))}
@@ -303,12 +298,11 @@ export function GlobalSearch() {
               size="micro"
               color="dim"
               weight="font-bold"
-              tracking="widest"
               opacityVariant="high"
               className="whitespace-nowrap"
               data-testid="search-results-count"
             >
-              {results.length} RESULTS FOUND
+              {results.length} results found
             </Text>
           </Box>
         </Stack>

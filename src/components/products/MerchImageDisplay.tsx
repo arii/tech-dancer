@@ -44,7 +44,7 @@ function MerchImage({ image, label, loading }: { image: MerchProductImage; label
       <Box flex width="full" minHeight="0">
         {imgWell}
       </Box>
-      <Text variant="mono" size="micro" weight="font-bold" color="dim" uppercase tracking="wide" align="center">
+      <Text variant="mono" size="micro" weight="font-bold" color="dim" align="center">
         {image.side === 'front' ? 'Front' : 'Back'}
       </Text>
     </Stack>

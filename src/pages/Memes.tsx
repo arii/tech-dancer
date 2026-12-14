@@ -71,8 +71,6 @@ const Memes = () => {
                 size="tiny"
                 weight="font-bold"
                 intent="success"
-                tracking="widest"
-                uppercase
               >
                 Under Construction / Work In Progress
               </Text>
@@ -89,7 +87,7 @@ const Memes = () => {
             <Text variant="subheading" size="xl" weight="font-bold" color="main">
               Featured Memes
             </Text>
-            <Text variant="mono" size="tiny" color="dim" uppercase tracking="wider">
+            <Text variant="mono" size="tiny" color="dim">
               {MEMES_DATA.length} Available
             </Text>
           </Box>

@@ -12,7 +12,6 @@ interface EditorialHeaderProps {
   dek?: string;
   author: string;
   authorAvatarSrc?: string;
-  tags?: string[];
   onShare?: () => void;
   isShared?: boolean;
   hero?: ReactNode;
@@ -26,7 +25,6 @@ export function EditorialHeader({
   dek,
   author,
   authorAvatarSrc,
-  tags,
   onShare,
   isShared,
   hero,
@@ -57,7 +55,7 @@ export function EditorialHeader({
           <Stack direction="row" align="center" gap={3} flex={1} minWidth="min-content">
              <AuthorAvatar src={authorAvatarSrc} name={author} />
              <Stack gap={0.5}>
-               <Text variant="mono" size="xs" weight="font-black" tracking="wide">BY {author.toUpperCase()}</Text>
+               <Text variant="mono" size="xs" weight="font-black">By {author}</Text>
                <Text variant="mono" size="xs" color="dim" weight="font-bold">
                  <Text as="span" color="accent">{category}</Text> <Text as="span" marginX={1.5} color="line" opacityVariant="subtle">•</Text> {date} <Text as="span" marginX={1.5} color="line" opacityVariant="subtle">•</Text> {readTime}
                </Text>
@@ -74,42 +72,13 @@ export function EditorialHeader({
                  >
                    <Share2 className="w-3.5 h-3.5" />
                    <Text variant="mono" size="xs" weight="font-black" color={isShared ? "accent" : "inherit"}>
-                     {isShared ? "COPIED!" : "SHARE"}
+                     {isShared ? "Copied" : "Share"}
                    </Text>
                  </Stack>
                )}
              </Stack>
           </Stack>
 
-          {tags && tags.length > 0 && (
-            <Stack direction="row" align="center" gap={1.5} wrap="wrap" className="max-w-full">
-              <Text variant="mono" size="xs" color="dim" weight="font-bold" marginRight={1}>TAGS:</Text>
-              {tags.map((tag) => (
-                <Box
-                  key={tag}
-                  paddingX={3}
-                  paddingY={1}
-                  display="inline-flex"
-                  align="center"
-                  justify="center"
-                  radius="full"
-                  surface="alt"
-                  border
-                  className="border-line/20 hover:border-accent/40 transition-colors cursor-default"
-                >
-                  <Text
-                    variant="mono"
-                    size="xs"
-                    color="dim"
-                    weight="font-medium"
-                    className="whitespace-nowrap"
-                  >
-                    {tag.toUpperCase()}
-                  </Text>
-                </Box>
-              ))}
-            </Stack>
-          )}
         </Stack>
       </Box>
 

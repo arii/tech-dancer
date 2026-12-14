@@ -28,7 +28,7 @@ export function SpecsTable({ specs }: { specs?: Record<string, string> }) {
             gap={{ base: 1, sm: 4 }}
             className="border-b border-line/10"
           >
-            <Text as="dt" variant="mono" size="xs" color="dim" uppercase tracking="wider">
+            <Text as="dt" variant="mono" size="xs" color="dim">
               {key}
             </Text>
             <Text as="dd" variant="mono" size="xs" weight="font-bold" color="main" className="sm:text-right">

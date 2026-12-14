@@ -137,7 +137,7 @@ export default function Merch() {
               <Box padding={2} radius="md" className="bg-accent/10 text-accent">
                 <RotateCcw className="w-5 h-5" />
               </Box>
-              <Text variant="headline" size="xl" weight="font-bold" uppercase tracking="tight">
+              <Text variant="headline" size="xl" weight="font-bold" tracking="tight">
                 Fulfillment, Shipping & Return Disclosures
               </Text>
             </Stack>
@@ -159,7 +159,7 @@ export default function Merch() {
         {/* Footer Callouts */}
         <Box padding={{ base: 6, md: 8 }} radius="md" border surface="card" width="full">
            <Stack gap={6}>
-              <Text variant="headline" size="xl" weight="font-bold" uppercase tracking="tight">
+              <Text variant="headline" size="xl" weight="font-bold" tracking="tight">
                 Referral Discount
               </Text>
               <ReferralBanner layout="expanded" />

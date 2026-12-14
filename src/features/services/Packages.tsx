@@ -120,13 +120,13 @@ export const ModularPackages = () => {
             </Stack>
 
             <Box className="text-left sm:text-right shrink-0">
-              <Text variant="body" size="tiny" weight="font-semibold" tracking="wider" marginBottom={1} className="text-dim/80 uppercase font-sans block">
+              <Text variant="body" size="tiny" weight="font-semibold" marginBottom={1} className="text-dim/80 font-sans block">
                 Starting Setup
               </Text>
               <Text variant="headline" size="3xl" weight="font-bold" tracking="wordmark" className="text-main">
                 $1,500
               </Text>
-              <Text variant="mono" size="xs" weight="font-bold" tracking="widest" marginTop={1} className="text-dim/80 uppercase block">
+              <Text variant="mono" size="xs" weight="font-bold" marginTop={1} className="text-dim/80 block">
                 CONSULTANT: ARIEL ANDERS
               </Text>
             </Box>
@@ -196,7 +196,7 @@ export const ModularPackages = () => {
                   <Stack gap={3} paddingTop={2} className="border-t border-line/20">
                     {cat.features.map((feature) => (
                       <Box key={feature} display="flex" align="start" className="text-xs">
-                        <Box as="span" width={1.5} height={1.5} marginRight={2.5} marginTop={1.5} shrink={0} className="rounded-full bg-accent/60" />
+                        <Box as="span" width={1.5} height={1.5} marginRight={2.5} marginTop={1.5} shrink={0} className="rounded-sm bg-accent/60" />
                         <Text variant="body" size="xs" color="main" leading="relaxed">
                           {feature}
                         </Text>

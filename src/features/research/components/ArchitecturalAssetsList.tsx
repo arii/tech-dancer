@@ -28,7 +28,7 @@ function getIconForPath(path: string): LucideIcon {
 export function ArchitecturalAssetsList({ assets }: ArchitecturalAssetsListProps) {
   return (
     <Stack gap={4}>
-      <Text variant="mono" size="micro" color="main" uppercase tracking="widest">
+      <Text variant="mono" size="micro" color="main">
         Core Architectural Assets
       </Text>
       <Stack as="ul" gap={3}>
@@ -67,7 +67,7 @@ export function ArchitecturalAssetsList({ assets }: ArchitecturalAssetsListProps
                       variant="mono"
                       size="micro"
                       color="body"
-                      className="shrink-0 uppercase tracking-tighter whitespace-nowrap"
+                      className="shrink-0 tracking-tighter whitespace-nowrap"
                     >
                       {asset.label}
                     </Text>

@@ -127,13 +127,12 @@ export function MerchImageGallery({
               const label = getSideLabel(img.side);
               return (
                 <Box
-                  key={`pill-${img.side}-${idx}`}
+                  key={`view-${img.side}-${idx}`}
                   as="button"
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   paddingX={4}
                   paddingY={2.5}
-                  radius="full"
                   display="inline-flex"
                   align="center"
                   gap={2}

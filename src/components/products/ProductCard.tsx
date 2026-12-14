@@ -140,11 +140,7 @@ export function ProductCard({
       <Stack marginTop="auto" paddingTop={isFeatured ? 5 : 3} border="t" gap={isFeatured ? 4 : 3} className="border-line/30">
         <Stack direction="row" gap={1.5} wrap="wrap">
           {item.tags.slice(0, 3).map((tag) => (
-            <Box key={tag} paddingX={2} paddingY={0.5} radius="md" surface="alt" className="border border-line/20">
-              <Text variant="mono" size="xs" color="dim" uppercase tracking="tighter">
-                {tag}
-              </Text>
-            </Box>
+            <Text key={tag} size="xs" color="dim">{tag}</Text>
           ))}
         </Stack>
 

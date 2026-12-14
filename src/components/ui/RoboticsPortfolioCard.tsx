@@ -16,21 +16,7 @@ export function RoboticsPortfolioCard() {
     >
       <Grid cols={{ base: 1, lg: 3 }} gap={{ base: 6, lg: 8 }} align="center" width="full">
         <Stack gap={3} position="relative" zIndex={10} className="lg:col-span-2">
-          <Box
-            display="flex"
-            align="center"
-            gap={2}
-            width="fit"
-            paddingX={3}
-            paddingY={1}
-            radius="full"
-            className="bg-accent/10 border border-accent/30 text-accent"
-          >
-            <span className="w-2 h-2 rounded-full bg-accent animate-pulse shrink-0" />
-            <span className="font-mono text-xs font-bold uppercase tracking-wider">
-              Production Software &amp; Case Studies
-            </span>
-          </Box>
+          <Text size="xs" color="dim">Production Software &amp; Case Studies</Text>
           <Text as="h3" variant="display" size="xl" weight="font-bold" color="main" className="text-xl sm:text-2xl tracking-tight">
             Robotics &amp; Autonomous Systems Portfolio
           </Text>
@@ -39,18 +25,7 @@ export function RoboticsPortfolioCard() {
           </Text>
           <Box display="flex" wrap gap={2} paddingTop={1}>
             {['ROS 2', 'Motion Planning', 'State Estimation', 'Consulting'].map((tech) => (
-              <Box
-                as="span"
-                key={tech}
-                display="flex"
-                align="center"
-                paddingX={3}
-                paddingY={1}
-                radius="full"
-                className="text-xs font-mono tracking-wider bg-surface-alt/90 border border-line text-text-dim hover:text-text-main hover:border-accent/40 transition-colors"
-              >
-                {tech}
-              </Box>
+              <Text key={tech} size="xs" color="dim">{tech}</Text>
             ))}
           </Box>
         </Stack>
@@ -68,7 +43,7 @@ export function RoboticsPortfolioCard() {
             height="fit"
             radius="sm"
             cursor="pointer"
-            className="disabled:opacity-muted disabled:cursor-not-allowed hover:border-accent/50 bg-transparent hover:bg-accent/10 text-accent border border-accent font-mono font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-all duration-300 shadow-md hover:shadow-lg"
+            className="disabled:opacity-muted disabled:cursor-not-allowed hover:border-accent/50 bg-transparent hover:bg-accent/10 text-accent border border-accent font-mono font-bold text-xs whitespace-nowrap transition-all duration-300 shadow-md hover:shadow-lg"
           >
             <Box display="flex" align="center" justify="center" gap={2}>
               <span>View Robotics Portfolio</span>

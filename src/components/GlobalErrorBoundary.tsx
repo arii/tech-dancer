@@ -48,7 +48,7 @@ export function GlobalErrorBoundary() {
       <Stack gap={8} align="center" maxWidth="2xl" textAlign="center">
         <Box
           padding={4}
-          radius="full"
+          radius="sm"
           emphasis="low"
           className="bg-error/10 text-error"
         >

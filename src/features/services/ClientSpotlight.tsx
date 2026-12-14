@@ -90,7 +90,7 @@ export const ClientSpotlight = () => {
         {/* Section Header with Tabs */}
         <Box display="flex" justify="between" align={{ base: 'start', md: 'end' }} wrap gap={4} paddingBottom={6} className="border-b border-line/20">
           <Stack gap={2} className="max-w-2xl">
-            <Text variant="mono" size="xs" weight="font-bold" tracking="widest" className="text-accent uppercase">
+            <Text variant="mono" size="xs" weight="font-bold" color="dim">
               Portfolio & Case Studies
             </Text>
             <Text as="h2" variant="headline" size="2xl" weight="font-bold" tracking="wordmark" className="text-main">
@@ -141,18 +141,8 @@ export const ClientSpotlight = () => {
             <Stack gap={5}>
               <Stack gap={2}>
                 <Box display="flex" align="center" gap={2}>
-                  <Box
-                    paddingX={2.5}
-                    paddingY={0.5}
-                    radius="full"
-                    display="inline-flex"
-                    align="center"
-                    gap={1.5}
-                    className="bg-accent/10 text-accent text-xs font-semibold uppercase tracking-wider"
-                  >
-                    <ActiveIcon size={13} />
-                    <span>{activeClient.category}</span>
-                  </Box>
+                  <ActiveIcon size={13} />
+                  <Text size="xs" color="dim">{activeClient.category}</Text>
                 </Box>
 
                 <Text as="h3" variant="headline" size="xl" weight="font-bold" tracking="wordmark" className="text-main">
@@ -172,7 +162,7 @@ export const ClientSpotlight = () => {
                 surface="default"
                 className="border-line/20 bg-surface/80 shadow-xs"
               >
-                <Text variant="body" size="tiny" weight="font-semibold" tracking="wider" marginBottom={2.5} className="font-sans uppercase block text-dim">
+                <Text variant="body" size="tiny" weight="font-semibold" marginBottom={2.5} className="font-sans block text-dim">
                   How customers interact:
                 </Text>
                 <Box display="flex" wrap align="center" gap={1.5} className="text-xs font-medium text-main">

@@ -81,7 +81,7 @@ export function ListRow(props: ListRowProps) {
       </Box>
       <Stack gap={1} flex paddingY={3} className="min-w-0">
         <Box display="flex" align="center" gap={3} className="min-w-0">
-          <Text variant="mono" size="micro" color="brand" className="uppercase shrink-0 whitespace-nowrap">{category}</Text>
+          <Text variant="mono" size="micro" color="dim" className="shrink-0 whitespace-nowrap">{category}</Text>
           <Text variant="mono" size="micro" color="dim" className="whitespace-nowrap shrink-0">{date}</Text>
         </Box>
         <Text variant="display" size="sm" weight="font-bold" className="line-clamp-2 sm:line-clamp-1">{title}</Text>

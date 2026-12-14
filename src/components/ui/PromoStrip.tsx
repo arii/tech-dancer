@@ -81,7 +81,7 @@ export function PromoStrip({
             size={{ base: 'micro', sm: 'tiny' }}
             weight="font-bold"
             color="accent"
-            className="group-hover:underline underline-offset-4 uppercase transition-all"
+            className="group-hover:underline underline-offset-4 transition-all"
           >
             {ctaLabel}
           </Text>
