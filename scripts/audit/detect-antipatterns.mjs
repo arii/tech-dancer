@@ -394,6 +394,11 @@ async function runAudit() {
     }
   } else {
     const files = collectAuditFiles(targets);
+    if (targets.length === 0 && files.length === 0) {
+      console.error(`Anti-pattern audit failed: no files matched the default scan in ${ROOT}.`);
+      process.exitCode = 1;
+      return;
+    }
 
     files.forEach(filepath => {
       if (AUDIT_EXTENSIONS.some(ext => filepath.endsWith(ext))) {
