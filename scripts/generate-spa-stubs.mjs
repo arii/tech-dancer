@@ -272,7 +272,7 @@ const PRERENDER_STYLE_TAG = `<style data-prerendered="true">
 .prerender-lead{font-size:1.1rem;color:#d1d5db}
 .prerender pre{background:#111827;padding:1rem;overflow-x:auto;border-radius:.5rem}
 .prerender code{font-family:ui-monospace,SFMono-Regular,monospace;font-size:.875em}
-.prerender table{border-collapse:collapse}
+.prerender table{display:block;max-width:100%;overflow-x:auto;border-collapse:collapse}
 .prerender th,.prerender td{border:1px solid #374151;padding:.375rem .75rem}
 .prerender-list{list-style:none;padding:0}
 .prerender-list li{margin:0 0 1.25rem}

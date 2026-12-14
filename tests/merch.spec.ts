@@ -39,6 +39,39 @@ test('Chase affiliate link is disclosed in static HTML and the rendered article'
   expect(await sitemap.text()).not.toMatch(/\/affiliate-disclosure\/?<\/loc>/);
 });
 
+test('#5057 mobile blog article does not show header tags or overflow at 390px', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./blog/2026-10-22-my-favorite-credit-cards-for-hyatt-hosted-west-coast-swing-events');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('button', { name: 'Share article' })).toBeVisible();
+  await expect(main.getByText('TAGS:', { exact: true })).toHaveCount(0);
+  await expect(main.getByText('HOTEL-REWARDS', { exact: true })).toHaveCount(0);
+  const table = main.getByRole('table');
+  await expect(table).toBeVisible();
+  expect(await table.evaluate(el => el.getBoundingClientRect().right)).toBeLessThanOrEqual(390);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+});
+
+test('#5057 narrow prerendered article table can scroll to its last column', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({
+    javaScriptEnabled: false,
+    viewport: { width: 320, height: 740 },
+  });
+  try {
+    await page.goto(new URL('./blog/2026-10-22-my-favorite-credit-cards-for-hyatt-hosted-west-coast-swing-events/index.html', baseURL).href);
+    const table = page.getByRole('table');
+    await expect(table).toBeVisible();
+    const bounds = await table.evaluate(el => {
+      el.scrollLeft = el.scrollWidth;
+      return { right: el.getBoundingClientRect().right, scrolled: el.scrollLeft };
+    });
+    expect(bounds.right).toBeLessThanOrEqual(320);
+    expect(bounds.scrolled).toBeGreaterThan(0);
+  } finally {
+    await page.close();
+  }
+});
+
 test('configured AdSense loads on the blog but not on a noindex merch detail page', async ({ page, request }) => {
   await page.route('https://pagead2.googlesyndication.com/**', route => route.abort());
   await page.goto('./blog');
