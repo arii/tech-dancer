@@ -14,6 +14,7 @@ import { getAllRoutes } from '../src/lib/routes-discovery.ts';
 import { routes as ROUTE_CONFIGS, TOP_NAV_ROUTES } from '../src/config/routes.ts';
 import { GEAR_METADATA, getRouteMetadataOverride, resolvePageTitle } from '../src/config/route-metadata.ts';
 import { RESEARCH_TOOLS } from '../src/config/research-tools.ts';
+import { HEADER_BRAND, HOME_CALL_TO_ACTION } from '../src/config/site-brand.ts';
 import { parseFrontmatter, resolveContentSlug } from '../src/lib/content/frontmatter.ts';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -227,9 +228,10 @@ export function cleanInjectedHtml(html) {
 // Visitors without JavaScript get the readable fallback.
 const PRERENDER_STYLE_TAG = `<style data-prerendered="true">
 .prerender{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-.prerender-footer{display:none}
+.prerender-brand,.prerender-footer{display:none}
 </style>
 <noscript data-prerendered="true"><style>
+.prerender-brand{display:block}
 .prerender{position:static;width:auto;height:auto;overflow:visible;clip:auto;max-width:44rem;margin:0 auto;padding:2rem 1.25rem;color:#e5e7eb;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.65}
 .prerender-footer{display:block;max-width:44rem;margin:0 auto;padding:0 1.25rem 2rem}
 .prerender h1{font-size:1.75rem;line-height:1.25;margin:0 0 .5rem;color:#f9fafb}
@@ -239,6 +241,7 @@ const PRERENDER_STYLE_TAG = `<style data-prerendered="true">
 .prerender ul,.prerender ol{padding-left:1.25rem;margin:.75rem 0}
 .prerender li{margin:.5rem 0}
 .prerender a{color:#7dd3fc}
+.prerender a.prerender-booking{display:inline-block;padding:.75rem 1rem;border-radius:.375rem;background:var(--raw-color-accent);color:var(--raw-color-bg);font-weight:bold}
 .prerender img{max-width:100%;height:auto;border-radius:.5rem}
 .prerender-byline{color:#9ca3af;font-size:.875rem;margin:0 0 1rem}
 .prerender-lead{font-size:1.1rem;color:#d1d5db}
@@ -293,7 +296,7 @@ export function buildArticleHtml(meta) {
 
 // Visible list of content entries for a listing route (/blog, /gear,
 // /research) or the home page.
-export function buildListingHtml(headingText, description, items) {
+export function buildListingHtml(headingText, description, items, introAction = '') {
   const lis = items.map(item => {
     const date = item.date ? ` <span class="prerender-byline">${escapeHtml(String(item.date).slice(0, 10))}</span>` : '';
     const excerpt = item.excerpt ? `<p>${escapeHtml(item.excerpt)}</p>` : '';
@@ -301,6 +304,7 @@ export function buildListingHtml(headingText, description, items) {
   }).join('\n');
   return `<h1>${escapeHtml(headingText)}</h1>`
     + (description ? `<p class="prerender-lead">${escapeHtml(description)}</p>` : '')
+    + introAction
     + `<ul class="prerender-list">${lis}</ul>`;
 }
 
@@ -335,10 +339,11 @@ export function buildVisibleContentHtml(route, meta, listings = {}) {
   if (LISTING_HEADINGS[route] && (listings[route] || []).length > 0) {
     return buildListingHtml(LISTING_HEADINGS[route], meta.description, listings[route]);
   }
-  if (route === '/' && (listings['/'] || []).length > 0) {
+  if (route === '/') {
     // buildListingHtml escapes the heading itself; pass the raw title so a
     // pre-escaped heading is not double-escaped.
-    return buildListingHtml(meta.heading || meta.rawTitle || meta.title || '', meta.description, listings['/']);
+    const bookingLink = `<p><a class="prerender-booking" href="${escapeHtml(HOME_CALL_TO_ACTION.href)}">${escapeHtml(HOME_CALL_TO_ACTION.label)}</a></p>`;
+    return buildListingHtml(meta.heading || meta.rawTitle || meta.title || '', meta.description, listings['/'] || [], bookingLink);
   }
 
   if (staticBodyHtmlMap.has(route)) {
@@ -353,6 +358,7 @@ export function buildVisibleContentHtml(route, meta, listings = {}) {
 export function buildStubRootHtml(contentHtml, footerHtml = '') {
   return `<div id="root">`
     + `<a href="#main-content" ${SR_ONLY_ATTRS}>Skip to Content</a>`
+    + `<header class="prerender-brand border-b border-line px-5 py-4"><a class="font-bold" href="${escapeHtml(getBasePath())}">${escapeHtml(HEADER_BRAND)}</a></header>`
     + buildStubNavHtml()
     + `<main id="main-content"><div class="prerender">${contentHtml}</div></main>`
     + footerHtml

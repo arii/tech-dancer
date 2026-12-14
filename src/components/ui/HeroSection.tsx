@@ -1,3 +1,5 @@
+import { ActionButton } from '@/components/ui/ActionButton';
+import { HOME_CALL_TO_ACTION } from '@/config/site-brand';
 import { Stack, Text, Box } from '@/layouts/Primitives';
 
 export function HeroSection() {
@@ -93,6 +95,17 @@ export function HeroSection() {
             The west coast swing dancer's guide to gear, travel, and better dance weekends.
           </Text>
         </Stack>
+        <ActionButton
+          as="a"
+          href={HOME_CALL_TO_ACTION.href}
+          marginTop={5}
+          paddingX={4}
+          paddingY={3}
+          radius="md"
+          className="normal-case focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
+        >
+          {HOME_CALL_TO_ACTION.label}
+        </ActionButton>
       </Stack>
     </Stack>
   );
