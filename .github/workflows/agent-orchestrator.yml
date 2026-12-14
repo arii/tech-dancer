@@ -8,32 +8,8 @@ on:
         required: true
         type: choice
         options:
-          - audit
           - repair
           - dependabot
-      audit_type:
-        description: 'Type of Audit to run (for audit task)'
-        required: false
-        default: 'codebase-integrity-audit'
-        type: choice
-        options:
-          - codebase-integrity-audit
-          - issue-audit
-          - review-ux
-          - review-pr
-          - review-all-prs
-      execution_mode:
-        description: 'Agent execution mode (for audit task)'
-        required: false
-        default: 'remote-dispatch'
-        type: choice
-        options:
-          - remote-dispatch
-          - local-orchestrator
-      pr_number:
-        description: 'Optional PR Number for local orchestration (for audit task)'
-        required: false
-        type: string
       issue_number:
         description: 'Issue number for manual fix (for repair task)'
         required: false
@@ -71,7 +47,7 @@ on:
     workflows: ["CI"]
     types: [completed]
   repository_dispatch:
-    types: [audit, repair, dependabot]
+    types: [repair, dependabot]
 
 permissions:
   contents: write
@@ -80,88 +56,6 @@ permissions:
   actions: write
 
 jobs:
-  audit:
-    name: Audit Task
-    runs-on: ubuntu-latest
-    if: |
-      (github.event_name == 'workflow_dispatch' && github.event.inputs.task_type == 'audit') ||
-      (github.event_name == 'repository_dispatch' && github.event.action == 'audit')
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-
-      - name: Setup Workspace
-        uses: arii/boomtick/.github/actions/setup-workspace@c8e6a3fe0697db1f3cc0272202dcecc4b0e06586 # boomtick main (includes container-safe setup-workspace)
-
-      - name: Resolve Environment
-        id: resolve_env
-        env:
-          AUDIT_TYPE_INPUT: ${{ github.event.inputs.audit_type || github.event.client_payload.audit_type || 'codebase-integrity-audit' }}
-          EXECUTION_MODE_INPUT: ${{ github.event.inputs.execution_mode || github.event.client_payload.execution_mode || 'remote-dispatch' }}
-          PR_NUMBER_INPUT: ${{ github.event.inputs.pr_number || github.event.client_payload.pr_number }}
-        run: |
-          # Strictly validate choices to completely eliminate injection or path traversal risks
-          case "$AUDIT_TYPE_INPUT" in
-            "codebase-integrity-audit"|"issue-audit"|"review-ux"|"review-pr"|"review-all-prs")
-              echo "AUDIT_TYPE=$AUDIT_TYPE_INPUT" >> "$GITHUB_ENV"
-              ;;
-            *)
-              echo "Error: Invalid audit_type format or value: $AUDIT_TYPE_INPUT"
-              exit 1
-              ;;
-          esac
-
-          case "$EXECUTION_MODE_INPUT" in
-            "remote-dispatch"|"local-orchestrator")
-              echo "EXECUTION_MODE=$EXECUTION_MODE_INPUT" >> "$GITHUB_ENV"
-              ;;
-            *)
-              echo "Error: Invalid execution_mode format or value: $EXECUTION_MODE_INPUT"
-              exit 1
-              ;;
-          esac
-
-          if [ -n "$PR_NUMBER_INPUT" ]; then
-            if [[ ! "$PR_NUMBER_INPUT" =~ ^[0-9]+$ ]]; then
-              echo "Error: Invalid pr_number: must be numeric."
-              exit 1
-            fi
-            echo "PR_NUMBER=$PR_NUMBER_INPUT" >> "$GITHUB_ENV"
-          fi
-        shell: bash
-
-      - name: Resolve Audit Content
-        if: ${{ env.EXECUTION_MODE == 'remote-dispatch' }}
-        id: resolve-content
-        run: |
-          if [ -f ".agents/workflows/${AUDIT_TYPE}.md" ]; then
-            EOF_DELIMITER=$(openssl rand -hex 16)
-            {
-              echo "AUDIT_PROMPT<<$EOF_DELIMITER"
-              cat ".agents/workflows/${AUDIT_TYPE}.md"
-              echo "$EOF_DELIMITER"
-            } >> "$GITHUB_ENV"
-          else
-            echo "Error: Audit template not found at .agents/workflows/${AUDIT_TYPE}.md."
-            false
-          fi
-        shell: bash
-
-      - name: Run Local Orchestrator
-        if: ${{ env.EXECUTION_MODE == 'local-orchestrator' }}
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          if [ -z "$PR_NUMBER" ]; then
-            echo "No PR number provided. Running local orchestrator for all open PRs..."
-            td agent run-local
-          else
-            echo "Running local orchestrator for PR #$PR_NUMBER..."
-            td agent run-local --pr "$PR_NUMBER"
-          fi
-        shell: bash
-
   repair:
     name: CI Repair Task
     runs-on: ubuntu-latest
