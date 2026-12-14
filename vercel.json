@@ -133,6 +133,11 @@
       "permanent": true
     },
     {
+      "source": "/WSDC",
+      "destination": "/blog/2026-06-16-wsdc-points-tier-calculation",
+      "statusCode": 301
+    },
+    {
       "source": "/research/wcs-scraper-initial-sync",
       "destination": "/research",
       "permanent": true
