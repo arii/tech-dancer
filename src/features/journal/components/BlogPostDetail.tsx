@@ -78,7 +78,13 @@ export function BlogPostDetail({ post, onBack, backLabel }: BlogPostDetailProps)
           </Stack>
         </Stack>
       ) : (
-        <EditorialHero src={post.image} alt={post.imageAlt || post.title} objectFit={post.imageFit || 'cover'} objectPosition={post.imagePosition || 'top'} />
+        <EditorialHero
+          src={post.image}
+          alt={post.imageAlt || post.title}
+          aspectRatio={post.imageFit === 'contain' ? undefined : 'video'}
+          objectFit={post.imageFit || 'cover'}
+          objectPosition={post.imagePosition || 'top'}
+        />
       )}
       {post.image?.includes('/sketches/') && (
         <Text variant="mono" size="xs" color="dim" className="italic">

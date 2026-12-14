@@ -52,11 +52,11 @@ export function EditorialHeader({
 
       <Box border="y" borderColor="line" paddingY={3} className="border-opacity-medium">
         <Stack direction={{ base: "column", md: "row" }} justify="between" align={{ base: "start", md: "center" }} gap={3} wrap="wrap">
-          <Stack direction="row" align="center" gap={3} flex={1} minWidth="min-content">
+          <Stack direction="row" align="center" gap={3} flex={1} className="min-w-0 max-w-full">
              <AuthorAvatar src={authorAvatarSrc} name={author} />
-             <Stack gap={0.5}>
-               <Text variant="mono" size="xs" weight="font-black">By {author}</Text>
-               <Text variant="mono" size="xs" color="dim" weight="font-bold">
+            <Stack gap={0.5} className="min-w-0">
+              <Text variant="mono" size="xs" weight="font-black">By {author}</Text>
+              <Text variant="mono" size="xs" color="dim" weight="font-bold" className="break-words">
                  <Text as="span" color="accent">{category}</Text> <Text as="span" marginX={1.5} color="line" opacityVariant="subtle">•</Text> {date} <Text as="span" marginX={1.5} color="line" opacityVariant="subtle">•</Text> {readTime}
                </Text>
                {onShare && (
@@ -78,7 +78,6 @@ export function EditorialHeader({
                )}
              </Stack>
           </Stack>
-
         </Stack>
       </Box>
 
