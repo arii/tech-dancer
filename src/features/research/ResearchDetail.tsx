@@ -64,17 +64,17 @@ const ResearchToolContent = ({ tool, id, embedded = false }: ResearchToolContent
 
       <Grid cols={{ base: 1, md: 2 }} gap={12}>
         <Stack gap={4}>
-          <Text variant="mono" size="micro" color="dim" uppercase tracking="widest">Status</Text>
+          <Text variant="mono" size="micro" color="dim">Status</Text>
           <Box border radius="md" padding="compact" display="flex" align="center" gap={3}>
             <Activity className="w-4 h-4 text-accent" />
             <StatusBadge label={tool.status} />
           </Box>
         </Stack>
         <Stack gap={4}>
-          <Text variant="mono" size="micro" color="dim" uppercase tracking="widest">Source</Text>
+          <Text variant="mono" size="micro" color="dim">Source</Text>
           <Box border radius="md" padding="compact" display="flex" align="center" gap={3}>
             <Database className="w-4 h-4 text-accent" />
-            <Text variant="mono" size="xs">WSDC REGISTRY // PUBLIC</Text>
+            <Text variant="mono" size="xs">Public WSDC registry</Text>
           </Box>
         </Stack>
       </Grid>
@@ -232,7 +232,7 @@ export default function ResearchDetail() {
           noindex
         />
         <Stack gap={8} align="center">
-          <Box width={16} height={16} surface="muted" radius="full" display="flex" align="center" justify="center">
+          <Box width={16} height={16} surface="muted" radius="sm" display="flex" align="center" justify="center">
             <Database size={32} className="text-accent" />
           </Box>
           <Stack gap={2}>

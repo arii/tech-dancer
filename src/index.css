@@ -582,8 +582,6 @@
 
 .why-this-matters .label {
   font-size: 0.6875rem !important;
-  letter-spacing: 0.08em !important;
-  text-transform: uppercase !important;
   color: var(--color-text-tertiary) !important;
   margin-bottom: 0.5rem !important;
   font-family: var(--font-mono) !important;

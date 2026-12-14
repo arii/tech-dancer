@@ -104,7 +104,7 @@ export const ResponsiveDiagram: React.FC<ResponsiveDiagramProps> = ({
     <Box marginY={6} radius="xl" border borderColor="line" surface="surface" padding={4} shadow="lg" className={className}>
       {/* Header Bar */}
       <Stack direction="row" align="center" justify="between" marginBottom={3} paddingBottom={2} border="b" borderColor="line">
-        <Text size="xs" weight="font-semibold" uppercase color="dim" tracking="wider">
+        <Text size="xs" weight="font-semibold" color="dim">
           {title ?? 'Workflow Diagram'}
         </Text>
         <Button

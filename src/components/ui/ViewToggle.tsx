@@ -11,7 +11,7 @@ interface ViewToggleProps {
 
 export function ViewToggle({ view, onChange }: ViewToggleProps) {
   return (
-    <Box display="flex" border radius="md" overflow="hidden">
+    <Box display="flex" gap={1}>
       {(['card', 'list'] as ViewMode[]).map((v) => (
         <Box
           as="button"
@@ -23,12 +23,12 @@ export function ViewToggle({ view, onChange }: ViewToggleProps) {
           justify="center"
           minWidth={11}
           minHeight={11}
-          border={v === 'card' ? 'r' : false}
+          border="b"
           className={cn(
             'transition-colors cursor-pointer',
             view === v 
-              ? 'bg-accent-navy text-bg shadow-inner' 
-              : 'bg-bg text-text-dim hover:text-text-main hover:bg-surface transition-colors'
+              ? 'border-text-main text-text-main'
+              : 'border-transparent text-text-dim hover:text-text-main'
           )}
           aria-label={v === 'card' ? 'Grid view' : 'List view'}
           aria-pressed={view === v}

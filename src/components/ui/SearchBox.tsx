@@ -20,14 +20,12 @@ export function SearchBox({
       display="flex"
       align="center"
       gap={2}
-      surface="default"
-      border
+      border="b"
       paddingX={4}
       paddingY={1}
       maxWidth={maxWidth}
       flex={1}
       minHeight={11}
-      radius="lg"
       className="focus-within:ring-2 focus-within:ring-accent transition-all w-full sm:w-auto"
     >
       {/* Icon lives in the flex flow so the input's text always clears it by
@@ -44,7 +42,6 @@ export function SearchBox({
         as="input"
         type="text"
         placeholder={placeholder}
-        variant="mono"
         size="sm"
         width="full"
         className="bg-transparent border-none outline-none focus:ring-0"

@@ -159,7 +159,7 @@ test.describe('Search and Filter URL Persistence', () => {
 
     const resultsCount = page.getByTestId('search-dialog').getByTestId('search-results-count');
     await expect(resultsCount).toBeVisible({ timeout: 10000 });
-    await expect(resultsCount).not.toHaveText('0 RESULTS FOUND', { timeout: 10000 });
+    await expect(resultsCount).toHaveText(/^[1-9]\d* results found$/, { timeout: 10000 });
   });
 
   test('Blog category filter should persist after reload', async ({ page }) => {

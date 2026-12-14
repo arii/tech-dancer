@@ -24,8 +24,6 @@ export function LatestPosts() {
           weight="font-bold"
           paddingY={{ base: 4, sm: 0 }}
           shrink={0}
-          uppercase
-          tracking="widest"
           className="transition-colors hover:text-accent"
         >
           View all →

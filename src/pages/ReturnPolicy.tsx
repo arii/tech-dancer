@@ -22,7 +22,7 @@ export default function ReturnPolicy() {
 
       <Stack gap={12} width="full" maxWidth="screen-xl">
         <PageHeader
-          label="STORE POLICIES"
+          label="Store policies"
           title="Return & Refund Policy"
           description="Because BoomTick items are custom made to order via Printful, specific policies apply for damaged items, size exchanges, and quality claims."
         />

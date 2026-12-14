@@ -70,17 +70,7 @@ export function ResourceSidebar({ slug, affiliateIds, affiliateLink, shopUrl, pr
               </Stack>
               <Stack direction="row" wrap gap={1.5}>
                 {matchedMerch.color.split('/').map((c) => (
-                  <Box
-                    key={c}
-                    paddingX={2}
-                    paddingY={0.5}
-                    surface="alt"
-                    border
-                    radius="full"
-                    className="border-line/20"
-                  >
-                    <Text variant="mono" size="micro" weight="font-medium" color="dim">{c.trim()}</Text>
-                  </Box>
+                  <Text key={c} size="xs" color="dim">{c.trim()}</Text>
                 ))}
               </Stack>
             </Stack>

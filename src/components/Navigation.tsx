@@ -36,7 +36,7 @@ export default function Navigation() {
                 <Box as="li" key={item.path}>
                   <NavLink
                     to={item.path}
-                    className={({ isActive }) => cn('relative text-xs font-semibold uppercase tracking-wide transition-colors hover:text-accent px-3 py-2 inline-block', isActive ? 'text-accent' : 'text-text-dim')}
+                    className={({ isActive }) => cn('relative text-xs font-semibold transition-colors hover:text-accent px-3 py-2 inline-block', isActive ? 'text-accent' : 'text-text-dim')}
                   >
                     {item.label}
                   </NavLink>
@@ -59,7 +59,7 @@ export default function Navigation() {
               padding={3}
               align="center"
               justify="center"
-              radius="full"
+              radius="sm"
               className="hover:bg-bg/50 active:bg-accent/10 transition-colors"
               aria-label={isOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={isOpen}

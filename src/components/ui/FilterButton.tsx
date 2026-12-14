@@ -31,7 +31,6 @@ export const FilterButton = ({
       type={type}
       onClick={onClick}
       aria-pressed={isActive || undefined}
-      radius="md"
       cursor="pointer"
       className={cn(variantClasses, className)}
       {...props}

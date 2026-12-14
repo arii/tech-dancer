@@ -62,7 +62,7 @@ const ResearchAnalytics = () => {
         {/* Full-width Hero Section */}
         <Stack gap={4} width="full">
           <PageHeader
-            label="LABORATORY"
+            label="Laboratory"
             title="Experiments"
             description="WCS Navigator turns West Coast Swing convention schedules into a personal calendar."
             as="h1"
@@ -105,7 +105,7 @@ const ResearchAnalytics = () => {
                         {tool.title}
                       </Text>
                       {tool.subtitle && (
-                        <Text size="sm" color="accent" weight="font-semibold" uppercase tracking="tighter" marginBottom={2}>
+                        <Text size="sm" color="accent" weight="font-semibold" tracking="tighter" marginBottom={2}>
                           {tool.subtitle}
                         </Text>
                       )}
@@ -115,14 +115,14 @@ const ResearchAnalytics = () => {
 
                       <Box display="flex" wrap align="center" gap={1.5} marginBottom={5}>
                         {tool.tags.map(tag => (
-                          <Text key={tag} className="flagship-tag">{tag}</Text>
+                          <Text key={tag} size="xs" color="dim">{tag}</Text>
                         ))}
                       </Box>
 
                       <Stack gap={2.5} marginTop="auto" width="full">
                         {tool.canonicalPath && (
                           <ActionButton as={Link} to={tool.canonicalPath} variant="primary" paddingX={4} paddingY={3} width="full" className="bg-brand-cyan hover:opacity-95 text-black border-brand-cyan font-bold">
-                            OPEN LIVE TOOL →
+                            Open live tool
                           </ActionButton>
                         )}
                         {tool.deepDivePath && (

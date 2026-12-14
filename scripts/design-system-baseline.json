@@ -1,10 +1,10 @@
 {
   "raw-font-family": {
     "src/components/GlobalErrorBoundary.tsx": 1,
-    "src/components/products/MerchCollectionCrossLinks.tsx": 3,
+    "src/components/products/MerchCollectionCrossLinks.tsx": 2,
     "src/components/products/MerchImageGallery.tsx": 1,
-    "src/components/ui/RoboticsPortfolioCard.tsx": 3,
-    "src/features/lab/components/GearPostDetail.tsx": 3,
+    "src/components/ui/RoboticsPortfolioCard.tsx": 1,
+    "src/features/lab/components/GearPostDetail.tsx": 2,
     "src/features/profile/components/ProfileLegalAndSocial.tsx": 3,
     "src/features/services/ClientSpotlight.tsx": 1,
     "src/features/services/IntakeForm.tsx": 4,
@@ -13,13 +13,12 @@
     "src/styles/utilities.ts": 2
   },
   "off-spec-weight": {
-    "src/components/editorial/EditorialHeader.tsx": 5,
+    "src/components/editorial/EditorialHeader.tsx": 4,
     "src/components/layout/DetailElements.tsx": 2,
     "src/components/Navigation.tsx": 1,
     "src/components/navigation/NavItem.tsx": 1,
     "src/components/products/MerchImageGallery.tsx": 1,
     "src/components/ui/AffiliateDisclosure.tsx": 1,
-    "src/components/ui/ContentCard.tsx": 1,
     "src/components/ui/EmptyState.tsx": 1,
     "src/components/ui/MarkdownRenderer.tsx": 1,
     "src/components/ui/PageHeader.tsx": 2,
@@ -28,8 +27,8 @@
     "src/features/home/GearShelf.tsx": 1,
     "src/features/home/LatestPosts.tsx": 1,
     "src/features/home/TopicGrid.tsx": 1,
-    "src/features/lab/components/GearPostDetail.tsx": 4,
-    "src/features/lab/components/sidebar/ResourceSidebar.tsx": 6,
+    "src/features/lab/components/GearPostDetail.tsx": 3,
+    "src/features/lab/components/sidebar/ResourceSidebar.tsx": 5,
     "src/features/profile/components/ProfileLegalAndSocial.tsx": 6,
     "src/features/profile/components/ProfileStoryRow.tsx": 1,
     "src/features/research/components/DeploymentImpactAnalyzerTool.tsx": 1,
@@ -37,7 +36,7 @@
     "src/features/research/ResearchAnalytics.tsx": 3,
     "src/features/research/ResearchDetail.tsx": 1,
     "src/features/services/BookingModal.tsx": 1,
-    "src/features/services/ClientSpotlight.tsx": 6,
+    "src/features/services/ClientSpotlight.tsx": 5,
     "src/features/services/IntakeForm.tsx": 8,
     "src/features/services/Packages.tsx": 1,
     "src/features/wcs-navigator/components/ScheduleResults.tsx": 2,
@@ -55,20 +54,16 @@
     "src/styles/safelist.ts": 1
   },
   "raw-tracking": {
-    "src/components/Navigation.tsx": 1,
-    "src/components/ui/ActionButton.tsx": 1,
     "src/components/ui/GearCard.tsx": 1,
-    "src/components/ui/RoboticsPortfolioCard.tsx": 4,
-    "src/features/lab/components/GearPostDetail.tsx": 1,
+    "src/components/ui/RoboticsPortfolioCard.tsx": 1,
     "src/features/research/components/ArchitecturalAssetsList.tsx": 1,
-    "src/features/services/ClientSpotlight.tsx": 1,
     "src/lib/variants.ts": 1,
-    "src/styles/design-tokens.ts": 18,
-    "src/styles/utilities.ts": 5
+    "src/styles/design-tokens.ts": 17,
+    "src/styles/utilities.ts": 4
   },
   "important": {
-    "src/index.css": 70,
-    "src/styles/tokens.css": 17
+    "src/index.css": 68,
+    "src/styles/tokens.css": 9
   },
   "inline-font-family": {
     "index.html": 1,

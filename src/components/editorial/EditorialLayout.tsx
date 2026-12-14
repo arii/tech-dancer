@@ -147,7 +147,7 @@ export function EditorialLayout({
           padding={3}
           minHeight={11}
           minWidth={11}
-          radius="full"
+          radius="sm"
           surface="surface"
           border
           className="shadow-glow hover:text-accent transition-colors"

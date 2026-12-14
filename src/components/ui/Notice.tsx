@@ -33,7 +33,6 @@ export function Notice({ type = 'info', children }: NoticeProps) {
         size="tiny"
         weight="font-bold"
         intent={type === 'warning' ? 'warning' : 'success'}
-        tracking="widest"
         marginBottom={2}
         display="block"
       >

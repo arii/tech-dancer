@@ -22,7 +22,6 @@ export function ReferralBanner({ layout = 'expanded', className }: ReferralBanne
     surface: 'accent' as const,
     iconBg: 'bg-accent/20 text-accent',
     headingSize: 'lg' as const,
-    uppercase: false,
     tracking: 'normal' as const
   } : {
     heading: PRINTFUL_REFERRAL.FOOTER_HEADING,
@@ -31,7 +30,6 @@ export function ReferralBanner({ layout = 'expanded', className }: ReferralBanne
     surface: 'card' as const,
     iconBg: 'bg-accent-purple/10 text-accent-purple',
     headingSize: 'xl' as const,
-    uppercase: true,
     tracking: 'tight' as const
   };
 
@@ -57,7 +55,7 @@ export function ReferralBanner({ layout = 'expanded', className }: ReferralBanne
         >
           <Box
             padding={3}
-            radius="full"
+            radius="sm"
             width="fit"
             className={config.iconBg}
           >
@@ -69,7 +67,6 @@ export function ReferralBanner({ layout = 'expanded', className }: ReferralBanne
               variant="headline"
               size={config.headingSize}
               weight="font-bold"
-              uppercase={config.uppercase}
               tracking={config.tracking}
             >
               {config.heading}
