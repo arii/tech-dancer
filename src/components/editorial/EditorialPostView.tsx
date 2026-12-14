@@ -43,7 +43,6 @@ export function EditorialPostView({
           dek={post.excerpt}
           author={post.author}
           authorAvatarSrc={post.authorImage}
-          tags={post.tags}
           onShare={onShare}
           isShared={isShared}
           hero={hero}
