@@ -73,7 +73,7 @@ export function EditorialLayout({
         </Stack>
 
         {/* Header */}
-        <Box width="full" marginX={!sidebar ? "auto" : undefined} maxWidth={!sidebar ? "3xl" : "full"}>
+        <Box width="full" marginX={!sidebar ? "auto" : undefined} maxWidth={!sidebar ? "3xl" : "full"} className="min-w-0">
           {header}
         </Box>
 
@@ -85,7 +85,7 @@ export function EditorialLayout({
               as="aside"
               span={{ base: 1, lg: 4 }}
               width="full"
-              className="order-1 lg:order-2"
+              className="order-1 lg:order-2 min-w-0"
               aria-label="Article resources and shop items"
             >
               <Stack gap={8} position={{ lg: "sticky" }} top={24}>
@@ -99,7 +99,7 @@ export function EditorialLayout({
               span={{ base: 1, lg: 8 }}
               width="full"
               maxWidth="2xl"
-              className="article-content-wrapper order-2 lg:order-1"
+              className="article-content-wrapper order-2 lg:order-1 min-w-0"
             >
               {children}
             </Box>
@@ -110,19 +110,19 @@ export function EditorialLayout({
                 span={{ base: 1, lg: 8 }}
                 width="full"
                 marginTop={{ base: 10, lg: 4 }}
-                className="order-3"
+                className="order-3 min-w-0"
               >
                 {footer}
               </Box>
             )}
           </Grid>
         ) : (
-          <Stack gap={{ base: 10, md: 14 }} width="full" marginX="auto" maxWidth="2xl">
-            <Box as="article" className="article-content-wrapper" width="full">
+          <Stack gap={{ base: 10, md: 14 }} width="full" marginX="auto" maxWidth="2xl" className="min-w-0">
+            <Box as="article" className="article-content-wrapper min-w-0" width="full">
               {children}
             </Box>
             {footer && (
-              <Box width="full" marginTop={12}>
+              <Box width="full" marginTop={12} className="min-w-0">
                 {footer}
               </Box>
             )}

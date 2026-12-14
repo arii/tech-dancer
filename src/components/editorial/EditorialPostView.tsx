@@ -51,7 +51,7 @@ export function EditorialPostView({
       sidebar={sidebar}
       footer={footer}
     >
-      <Box className="prose-editorial prose prose-invert max-w-none">
+      <Box className="prose-editorial prose prose-invert max-w-none min-w-0">
         <MarkdownRenderer content={post.content} />
       </Box>
       {children}

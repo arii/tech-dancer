@@ -465,3 +465,28 @@ for (const route of ['./blog', './research/ai-devops-pipeline', './research/depl
     await expect(heading).toBeVisible();
   });
 }
+
+test('#5057 blog post header has no tag pills and no mobile horizontal overflow', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('./blog/2026-10-22-my-favorite-credit-cards-for-hyatt-hosted-west-coast-swing-events');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(main).not.toContainText('TAGS:');
+  const layout = await page.evaluate(() => {
+    const table = document.querySelector('article table');
+    const tableWrap = table?.parentElement;
+    return {
+      vw: window.innerWidth,
+      htmlSW: document.documentElement.scrollWidth,
+      bodySW: document.body.scrollWidth,
+      articleRight: Math.round(document.querySelector('article')?.getBoundingClientRect().right ?? 0),
+      tableWrapOverflowX: tableWrap ? getComputedStyle(tableWrap).overflowX : null,
+      tableWrapRight: tableWrap ? Math.round(tableWrap.getBoundingClientRect().right) : 0,
+    };
+  });
+  expect(layout.htmlSW).toBeLessThanOrEqual(layout.vw);
+  expect(layout.bodySW).toBeLessThanOrEqual(layout.vw);
+  expect(layout.articleRight).toBeLessThanOrEqual(layout.vw);
+  expect(layout.tableWrapOverflowX).toBe('auto');
+  expect(layout.tableWrapRight).toBeLessThanOrEqual(layout.vw);
+});

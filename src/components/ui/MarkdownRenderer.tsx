@@ -357,7 +357,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
             </Box>
           ),
           table: ({node: _node, ...props}) => (
-            <Box width="full" overflowX="auto" marginY={6} radius="lg" border className="overflow-hidden">
+            <Box width="full" overflowX="auto" marginY={6} radius="lg" border className="max-w-full min-w-0">
               <Box as="table" width="full" className="border-collapse" {...props} />
             </Box>
           ),
