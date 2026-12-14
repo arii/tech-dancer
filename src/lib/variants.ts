@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { transitions, interaction, typographyUtils, layouts, buttons, journal, lists } from "@/styles/utilities";
+import { transitions, interaction, layouts, buttons, journal } from "@/styles/utilities";
 
 /**
  * Enhanced CVA factory that injects default accessibility-compliant transitions.
@@ -102,53 +102,6 @@ export const buttonVariants = createTransitionVariants(
 export type ButtonVariants = VariantProps<typeof buttonVariants>;
 
 /**
- * Shared variants for Console-style action buttons (compact, high-contrast)
- */
-export const actionButtonVariants = createTransitionVariants(
-  buttons.action,
-  {
-    variants: {
-      variant: {
-        default: "hover:text-text-main",
-        primary: "bg-accent text-bg hover:opacity-90 shadow-md",
-        ghost: "hover:bg-line/10 text-text-dim hover:text-text-main",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  }
-);
-
-/**
- * Card variants for reports, tools, and callout blocks
- */
-export const cardVariants = createTransitionVariants(
-  layouts.cardBase,
-  {
-    variants: {
-      interactive: {
-        true: "hover:border-accent cursor-pointer",
-        false: "",
-      },
-      overflow: {
-        hidden: "overflow-hidden",
-        visible: "overflow-visible",
-      },
-      span: {
-        1: "col-span-1",
-        2: "col-span-2",
-        3: "col-span-3",
-      }
-    },
-    defaultVariants: {
-      interactive: false,
-      overflow: "visible",
-    }
-  }
-);
-
-/**
  * FilterButton variants for collection and category filtering.
  * Separates structural styles from state-specific styles.
  */
@@ -199,31 +152,6 @@ export const filterButtonVariants = createTransitionVariants(
 export type FilterButtonVariants = VariantProps<typeof filterButtonVariants>;
 
 /**
- * Tag variants for categorizing content highlights (e.g. Robotics, AI, Infra)
- */
-export const tagVariants = createTransitionVariants(
-  `${layouts.inlineFlexCenter} ${layouts.tagBase} ${typographyUtils.utility}`,
-  {
-    variants: {
-      variant: {
-        sky: "bg-accent-sky/10 text-accent-sky border-accent-sky/20",
-        purple: "bg-accent-purple/10 text-accent-purple border-accent-purple/20",
-        cyan: "bg-accent/10 text-accent border-accent/20",
-        default: "bg-surface-alt/50 text-text-dim border-line/30",
-      },
-      size: {
-        xs: "px-2 py-0.5 text-micro",
-        sm: "px-3 py-1 text-xs",
-      }
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "sm",
-    }
-  }
-);
-
-/**
  * Journal/Blog specific variants for editorial consistency.
  */
 export const journalVariants = {
@@ -258,22 +186,4 @@ export const journalVariants = {
     }
   })
 };
-
-/**
- * List row variants for interactive lists (e.g., Audit History)
- */
-export const listRowVariants = createTransitionVariants(
-  lists.row,
-  {
-    variants: {
-      active: {
-        true: "bg-bg border-accent",
-        false: "border-transparent hover:bg-surface",
-      },
-    },
-    defaultVariants: {
-      active: false,
-    }
-  }
-);
 
