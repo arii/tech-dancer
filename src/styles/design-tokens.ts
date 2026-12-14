@@ -90,7 +90,7 @@ export const typography = {
   display: "font-display font-bold tracking-tight leading-none",
   hero: "font-serif font-black tracking-tight leading-tight break-words",
   body: "font-sans leading-relaxed text-text-body break-words",
-  mono: "font-mono tracking-widest uppercase",
+  mono: "font-mono",
   sans: "font-sans",
 } as const;
 

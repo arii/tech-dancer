@@ -99,20 +99,12 @@ function MerchPostDetail({ post, matchedMerch, onBack, backLabel }: MerchPostDet
                     {matchedMerch?.roles && matchedMerch.roles.length > 0 && (
                       <Stack direction="row" gap={1.5}>
                         {matchedMerch.roles.map((r) => (
-                          <Box
-                            key={r}
-                            paddingX={2.5}
-                            paddingY={1}
-                            radius="full"
-                            className="bg-accent/15 border border-accent/40 text-accent font-sans text-xs font-semibold tracking-wide uppercase"
-                          >
-                            {r}
-                          </Box>
+                          <Text key={r} size="xs" color="dim">{r}</Text>
                         ))}
                       </Stack>
                     )}
                     {post.category && post.category !== 'Accessories' && post.category !== 'Apparel' && !post.title.includes(post.category) && (
-                      <Text variant="mono" size="xs" color="dim" uppercase tracking="wider">
+                      <Text variant="mono" size="xs" color="dim">
                         {post.category}
                       </Text>
                     )}
@@ -200,7 +192,7 @@ function MerchPostDetail({ post, matchedMerch, onBack, backLabel }: MerchPostDet
 
               {/* Markdown Content Overview */}
               <Stack gap={4} paddingTop={6} className="border-t border-line/20">
-                <Text variant="mono" size="xs" weight="font-bold" color="accent" uppercase tracking="wider">
+                <Text variant="mono" size="xs" weight="font-bold" color="accent">
                   Design & Overview
                 </Text>
 
@@ -247,7 +239,6 @@ function EditorialPostDetail({ post, onBack, backLabel }: EditorialPostDetailPro
           dek={post.excerpt}
           author={post.author}
           authorAvatarSrc={post.authorImage}
-          tags={post.tags}
           hero={
             post.image ? (
               <Stack gap={4}>

@@ -20,7 +20,7 @@ export default function BlogFeed() {
         items={posts}
         categoryTitle={BLOG_METADATA.heading}
         as="h1"
-        label="INSIGHTS"
+        label="Insights"
         description="A searchable, categorized folio of posts covering travel, lifestyle, practical tools, technical portfolio pieces, and everything about West Coast Swing."
         basePath="/blog"
         searchPlaceholder="Search posts..."

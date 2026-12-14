@@ -22,8 +22,6 @@ const ProfileLegalAndSocial = () => {
             variant="mono"
             size="xs"
             weight="font-bold"
-            uppercase
-            tracking="widest"
             className="text-brand-cyan"
           >
             Connect &amp; Social
@@ -86,8 +84,6 @@ const ProfileLegalAndSocial = () => {
                 variant="mono"
                 size="xs"
                 weight="font-semibold"
-                uppercase
-                tracking="wider"
                 className="text-text-main"
               >
                 Contact
@@ -104,8 +100,6 @@ const ProfileLegalAndSocial = () => {
                 variant="mono"
                 size="xs"
                 weight="font-semibold"
-                uppercase
-                tracking="wider"
                 className="text-text-main"
               >
                 Privacy Policy
@@ -125,8 +119,6 @@ const ProfileLegalAndSocial = () => {
                 variant="mono"
                 size="xs"
                 weight="font-semibold"
-                uppercase
-                tracking="wider"
                 className="text-text-main"
               >
                 Terms of Service

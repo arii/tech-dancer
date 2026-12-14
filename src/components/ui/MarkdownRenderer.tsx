@@ -197,7 +197,7 @@ const RenderBlockquote = ({ children, node: _node, ...props }: { children: React
   return (
     <BlockquoteDepthContext.Provider value={depth + 1}>
       <Box border surface="warning" padding={6} marginY={12} radius="lg">
-        <Text variant="mono" size="micro" weight="font-bold" intent="warning" tracking="widest" uppercase marginBottom={3} display="block">
+        <Text variant="mono" size="micro" weight="font-bold" intent="warning" marginBottom={3} display="block">
           {label}
         </Text>
         <blockquote className="italic font-medium text-text-main" {...props}>
@@ -234,7 +234,7 @@ const RenderCode = ({ className, children, node: _node, ...props }: { className?
             border="b"
             borderColor="line"
           >
-            <Text variant="mono" size="micro" color="dim" uppercase tracking="widest">
+            <Text variant="mono" size="micro" color="dim">
               {language}
             </Text>
           </Stack>
@@ -367,7 +367,6 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
               variant="mono"
               size="xs"
               color="dim"
-              uppercase
               weight="font-bold"
               padding={4}
               textAlign="left"

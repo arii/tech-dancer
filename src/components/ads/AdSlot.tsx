@@ -46,7 +46,7 @@ export function AdSlot({ placement }: AdSlotProps) {
       radius="sm"
       className="overflow-hidden hide-when-ad-unfilled"
     >
-      <Text variant="mono" size="tiny" weight="font-bold" color="dim" tracking="widest" marginBottom={2} display="block">
+      <Text variant="mono" size="tiny" weight="font-bold" color="dim" marginBottom={2} display="block">
         ADVERTISEMENT
       </Text>
       <ins

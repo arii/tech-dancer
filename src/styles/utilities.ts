@@ -28,7 +28,7 @@ export const layouts = {
   inlineFlexCenter: "inline-flex items-center justify-center",
   stack: "flex flex-col",
   cardBase: "bg-surface rounded-md shadow-sm card-border",
-  filterBase: "border whitespace-nowrap font-semibold uppercase tracking-emphasized text-xs",
+  filterBase: "border-b-2 whitespace-nowrap font-semibold text-sm",
   tagBase: "rounded border",
 } as const;
 

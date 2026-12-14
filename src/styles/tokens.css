@@ -129,16 +129,6 @@
   to { opacity: 1; }
 }
 
-.flagship-tag {
-  font-size: 0.6875rem !important;
-  padding: 0.125rem 0.5rem !important;
-  border-radius: 0.25rem !important;
-  background: rgba(255, 255, 255, 0.06) !important;
-  color: var(--color-text-secondary) !important;
-  border: 0.03125rem solid rgba(255, 255, 255, 0.1) !important;
-  display: inline-flex !important;
-  align-items: center !important;
-}
 
 .card-border { border: 0.03125rem solid rgba(255, 255, 255, 0.08) !important; }
 .card-border-t { border-top: 0.03125rem solid rgba(255, 255, 255, 0.08) !important; }

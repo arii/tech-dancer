@@ -16,7 +16,6 @@ interface ContentCardProps extends BaseProps, Partial<HTMLMotionProps<"a">> {
   image?: string;
   imageAlt?: string;
   excerptClamp?: number;
-  showCategoryPill?: boolean;
   [key: string]: unknown;
 }
 
@@ -35,7 +34,6 @@ export function ContentCard(props: ContentCardProps) {
     image,
     imageAlt,
     excerptClamp = 3,
-    showCategoryPill = false,
   } = props;
 
   const motionProps = pickRest(props, [
@@ -43,16 +41,7 @@ export function ContentCard(props: ContentCardProps) {
     'readingTime',
     'basePath',
     'excerptClamp',
-    'showCategoryPill',
   ] as (keyof ContentCardProps)[]);
-
-  const getTagColorClass = (cat: string) => {
-    const c = cat.toLowerCase();
-    if (c.includes('travel')) return 'text-accent-purple';
-    if (c.includes('tech')) return 'text-accent';
-    if (c.includes('data') || c.includes('research')) return 'text-accent-magenta';
-    return 'text-accent';
-  };
 
   return (
     <BaseCard
@@ -79,26 +68,6 @@ export function ContentCard(props: ContentCardProps) {
       )}
 
       <Stack gap={4} padding={6} flex={true}>
-        {showCategoryPill && (
-          <Box
-            paddingX={2}
-            paddingY={1}
-            radius="full"
-            border
-            className="border-line w-fit"
-          >
-            <Text
-              variant="mono"
-              size="xs"
-              weight="font-black"
-              tracking="wide"
-              className={getTagColorClass(category)}
-            >
-              {category}
-            </Text>
-          </Box>
-        )}
-
         <Stack gap={2}>
           <Text
             as="h2"

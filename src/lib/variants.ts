@@ -115,32 +115,10 @@ export const filterButtonVariants = createTransitionVariants(
         quiet: "px-3.5 py-2 font-medium tracking-normal",
       },
       isActive: {
-        true: "",
-        false: "",
+        true: "border-text-main text-text-main",
+        false: "border-transparent text-text-dim hover:text-text-main",
       },
     },
-    compoundVariants: [
-      {
-        variant: ["default", "compact"],
-        isActive: true,
-        className: "bg-accent text-bg border-transparent hover:bg-accent/10",
-      },
-      {
-        variant: ["default", "compact"],
-        isActive: false,
-        className: "border-line text-text-dim hover:border-accent hover:text-accent hover:bg-accent/5 transition-colors",
-      },
-      {
-        variant: "quiet",
-        isActive: true,
-        className: "bg-surface border-line text-text-main hover:bg-surface/80",
-      },
-      {
-        variant: "quiet",
-        isActive: false,
-        className: "bg-transparent border-transparent text-text-dim hover:text-text-main hover:bg-line/10",
-      },
-    ],
     defaultVariants: {
       variant: "default",
       isActive: false,
