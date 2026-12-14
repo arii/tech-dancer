@@ -203,7 +203,10 @@
     letter-spacing: var(--brand-logo-tracking);
   }
   .brand-text-accent { fill: var(--raw-color-accent-brand); }
-  .brand-text-muted { fill: var(--logo-muted-text); }
+  .brand-text-muted {
+    fill: var(--logo-muted-text);
+    font-weight: 300;
+  }
 
   /* Wordmark Utilities */
   .wordmark-base {

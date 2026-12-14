@@ -193,7 +193,7 @@ for (const [route, heading] of editorialParityCases) {
   });
 }
 
-test('#5035 header brand and Home booking link work with and without JavaScript', async ({ browser, baseURL }) => {
+test('#5056 restores the header wordmark and removes the Home booking link', async ({ browser, baseURL }) => {
   for (const javaScriptEnabled of [false, true]) {
     const page = await browser.newPage({ javaScriptEnabled, viewport: { width: 320, height: 740 } });
     try {
@@ -201,18 +201,13 @@ test('#5035 header brand and Home booking link work with and without JavaScript'
         const path = javaScriptEnabled ? route : `${route}index.html`;
         const response = await page.goto(new URL(`.${path}`, baseURL).href);
         expect(response?.status()).toBe(200);
-        const brand = page.getByRole('link', { name: 'BoomTick — West Coast Swing, by Ariel Anders', exact: true });
-        await expect(brand).toBeVisible();
-        expect(new URL(await brand.getAttribute('href') ?? '', page.url()).href).toBe(new URL('./', baseURL).href);
-        const booking = page.getByRole('link', { name: 'Book a call', exact: true });
-        if (route === '/') {
-          await expect(booking).toBeVisible();
-          await expect(booking).toHaveAttribute('href', 'https://boomtick.blog/services');
-          await booking.focus();
-          await expect(booking).toBeFocused();
-        } else {
-          await expect(booking).toHaveCount(0);
+        if (javaScriptEnabled) {
+          const wordmark = page.getByRole('link', { name: 'BoomTick Logo', exact: true });
+          await expect(wordmark).toBeVisible();
+          expect(new URL(await wordmark.getAttribute('href') ?? '', page.url()).href).toBe(new URL('./', baseURL).href);
         }
+        await expect(page.getByRole('link', { name: 'BoomTick — West Coast Swing, by Ariel Anders', exact: true })).toHaveCount(0);
+        await expect(page.getByRole('link', { name: 'Book a call', exact: true })).toHaveCount(0);
       }
     } finally {
       await page.close();
