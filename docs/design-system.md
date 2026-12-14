@@ -64,7 +64,7 @@ Components choose a role, never a font, size or weight.
 - The rewrites go in their own PR.
 
 ## Prevention (in CI)
-1. **Pattern-audit check.** Extend `scripts/detect-antipatterns.mjs`, which is already a required check, to fail on:
+1. **Pattern-audit check.** Extend `scripts/audit/detect-antipatterns.mjs`, which is already a required check, to fail on:
    - raw `font-mono`, `font-serif`, `font-display` and `font-sans` classes;
    - weights other than `font-normal` and `font-bold`;
    - `text-*` sizes outside the 6 steps, and arbitrary `text-[...]` values;
