@@ -7,7 +7,7 @@ import { BLOG_METADATA } from '@/config/route-metadata';
 import { generateBlogCollectionSchema } from '@/utils/schema';
 
 export default function BlogFeed() {
-  const { posts, categories, view, setView } = useBlog();
+  const { posts, categories, activeCategory, view, setView } = useBlog();
 
   return (
     <>
@@ -30,6 +30,7 @@ export default function BlogFeed() {
         <Box marginTop={8}>
           <FilterBar
             categories={categories}
+            activeCategory={activeCategory}
           />
         </Box>
       </FolioGrid>

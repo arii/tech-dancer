@@ -404,6 +404,49 @@ test('blog filters use the approved categories', async ({ page }) => {
   await expect(main.locator('a[href$="/2026-04-18-why-finals-are-hard"]').first()).toBeVisible();
 });
 
+test('#5059 mobile blog categories filter posts and All Posts resets the list', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./blog?category=travel');
+  const main = page.getByRole('main');
+  const button = (name: string) => main.getByRole('button', { name, exact: true });
+  const heading = (name: string) => main.getByRole('heading', { name, exact: true });
+  const cases = [
+    ['Gear', 'The Heart Rate Monitor Behind My Remote Workouts'],
+    ['Travel', 'My Favorite Credit Cards for Hyatt-Hosted West Coast Swing Events'],
+    ['Guide', 'WSDC Points by Tier'],
+    ['Merch', 'The Story Behind the Merch: From Jack & Jill Orama to NorCal Pride'],
+  ] as const;
+
+  await expect(button('Travel')).toHaveAttribute('aria-pressed', 'true');
+  await expect(heading(cases[1][1])).toBeVisible();
+
+  for (const [category, title] of cases) {
+    await button(category).click();
+    await expect(button(category)).toHaveAttribute('aria-pressed', 'true');
+    await expect(heading(title)).toBeVisible();
+    for (const [otherCategory, otherTitle] of cases) {
+      if (otherCategory !== category) await expect(heading(otherTitle)).toHaveCount(0);
+    }
+  }
+
+  await button('All Posts').click();
+  await expect(page).toHaveURL(/\/blog\/?$/);
+  for (const [, title] of cases) await expect(heading(title)).toBeVisible();
+});
+
+test('#5059 Home topic links lead to relevant posts on mobile', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const [topic, title] of [
+    ['Travel & packing', 'Event Travel & Packing'],
+    ['Costumes & themes', 'Theme Wear, Costumes & Accessories'],
+    ['Health & recovery', 'General Health & Home Care for Dancers'],
+  ]) {
+    await page.goto('./');
+    await page.getByRole('link', { name: topic, exact: true }).click();
+    await expect(page.getByRole('main').getByRole('heading', { name: title, exact: true })).toBeVisible();
+  }
+});
+
 for (const route of ['./blog', './blog/2026-06-01-event-travel-packing', './blog/2026-06-15-ultimate-wcs-event-survival-guide']) {
   test(`${route} points merch-story links directly to /merch`, async ({ page }) => {
     await page.goto(route);

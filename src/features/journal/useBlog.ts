@@ -12,7 +12,7 @@ export function useBlog() {
     queryFn: getPosts,
     initialData: getPosts,
   });
-  const [activeCategory] = useSearchParam('category', 'All');
+  const [categoryParam] = useSearchParam('category', 'All');
   const [searchTerm, setSearchTerm] = useSearchParam('search');
   const [viewParam, setViewParam] = useSearchParam('view', 'card');
 
@@ -23,6 +23,9 @@ export function useBlog() {
     const cats = posts.map(p => p.category);
     return ['All', ...new Set(cats)];
   }, [posts]);
+  const activeCategory = categories.find(
+    category => category.toLowerCase() === categoryParam.trim().toLowerCase(),
+  ) ?? categoryParam;
 
   const filteredPosts = useMemo(() => {
     let result = posts;

@@ -5,10 +5,11 @@ import { FilterButton } from './FilterButton';
 
 interface FilterBarProps {
   categories: string[];
+  activeCategory: string;
 }
 
-export function FilterBar({ categories }: FilterBarProps) {
-  const [activeCategory, setActiveCategory] = useSearchParam('category', 'All');
+export function FilterBar({ categories, activeCategory }: FilterBarProps) {
+  const [, setActiveCategory] = useSearchParam('category', 'All');
 
   return (
     <Box
