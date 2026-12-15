@@ -86,7 +86,6 @@ This command does not replace the separate GitHub CI impact-analysis job.
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): contribution notes. References to the former `boomtick-pkg` layout belong to the standalone repository, not this checkout.
 - [AGENTS.md](AGENTS.md): project coding conventions and runtime notes.
-- [WCS Navigator API](wcs_navigator_api/README.md): actual routes, local API/frontend configuration and image-versus-deployment limits.
 - [Boomtick](https://github.com/arii/boomtick): developer automation is maintained upstream. Tech Dancer does not dispatch audits from GitHub Actions.
 - [.env.example](.env.example): optional integration settings.
 
