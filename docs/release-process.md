@@ -1,75 +1,31 @@
-# Release Process for boomtick-pkg
+# Release Process
 
-This document standardizes the official release process for `boomtick-pkg` to ensure version bumps, schema synchronizations, asset builds, and GitHub releases are performed consistently.
+This repository releases with [Release Please](https://github.com/googleapis/release-please).
+There is no manual version-bump, asset-build, or draft-release step, and no
+`boomtick-pkg/` tree in this repository: the `td` CLI and MCP server live in
+the standalone [arii/boomtick](https://github.com/arii/boomtick) package
+(see `README.md`). Boomtick releases follow that repository's own process.
 
-## Step-by-Step Release Process
+## How a release happens
 
-### 1. Version Bump & Preparation
-Update the version string (e.g., `0.3.0`) in the following files:
+1. Land changes on `main` with Conventional Commit messages
+   (`fix:`, `feat:`, `chore:` …). Release Please reads these to compute the
+   next version and changelog entries.
+2. The `Release Please` workflow (`.github/workflows/release-please.yml`,
+   config `release-please-config.json`, state `.release-please-manifest.json`)
+   maintains an open release PR titled `chore(main): release tech-dancer <VERSION>`
+   with the version bump and `CHANGELOG.md` update.
+3. Reviewing and merging that release PR creates the GitHub release and tag.
+   That is the whole release: nothing to build, attach, or publish by hand.
 
-- `package.json` (Root)
-- `boomtick-pkg/cli/pyproject.toml`
-- `boomtick-pkg/mcp/package.json`
+## Before merging a release PR
 
-Verify packages, synchronize schema contracts, and confirm runtime consistency by running:
+- Confirm the version bump matches the changes since the last release
+  (Release Please derives it from commit types).
+- Confirm CI is green on the release PR.
 
-```bash
-pnpm run verify:schemas
-pnpm run doctor
-```
+## Non-goals
 
-### 2. Commit & Pull Request
-
-Create a release branch locally:
-```bash
-git checkout -b release/v<VERSION>
-git commit -am "chore: release v<VERSION>"
-```
-
-Push the branch to origin:
-```bash
-git push origin release/v<VERSION>
-```
-
-Open a Pull Request to merge the branch into `main`.
-
-### 3. Build Release Assets
-Once the PR is reviewed and ready:
-
-**Build the Python CLI Wheel package:**
-```bash
-cd boomtick-pkg/cli
-python3 -m build --wheel
-```
-
-**Create tarball and zip archives of the compiled packages:**
-```bash
-# From the repository root
-tar -czf boomtick-pkg-<VERSION>.tar.gz boomtick-pkg
-zip -r boomtick-pkg-<VERSION>.zip boomtick-pkg
-```
-
-### 4. GitHub Release Creation
-Create the tag and official release on GitHub using the `gh` CLI or the GitHub UI.
-
-The repository uses **Release Drafter** to automatically maintain a draft release. When you are ready to release:
-
-1.  Review the auto-generated draft in the GitHub "Releases" section.
-2.  Ensure built assets are attached if performing a manual release via `gh` CLI:
-
-```bash
-gh release create v<VERSION> \
-  --title "v<VERSION>" \
-  --notes "Release notes detailing CLI updates, schema syncs, and bug fixes." \
-  boomtick-pkg/cli/dist/boomtick_cli-<VERSION>-py3-none-any.whl \
-  boomtick-pkg-<VERSION>.tar.gz \
-  boomtick-pkg-<VERSION>.zip
-```
-
-3.  Once published, the **Update Changelog on Release** workflow will automatically update the root `CHANGELOG.md`.
-
----
-
-## Non-Goals
-- Automating npm registry publishing (this is an internal TypeScript MCP server).
-- Automating PyPI index deployment.
+- Automating npm registry publishing (this is an internal site).
+- Automating PyPI index deployment (the Boomtick CLI is released from its
+  own repository).
