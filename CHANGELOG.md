@@ -1,5 +1,44 @@
 # Changelog
 
+## [0.12.0](https://github.com/arii/tech-dancer/compare/tech-dancer-v0.11.2...tech-dancer-v0.12.0) (2026-12-16)
+
+
+### Features
+
+* **brand:** header reads "BoomTick — West Coast Swing, by Ariel Anders"; Home adds Book a call ([#5035](https://github.com/arii/tech-dancer/issues/5035) item 5) ([#5041](https://github.com/arii/tech-dancer/issues/5041)) ([77f8edc](https://github.com/arii/tech-dancer/commit/77f8edc115409829dba6386fe697232be27af987))
+* **compliance:** affiliate rel/disclosure, /affiliate-disclosure, Privacy updates, AdSense noindex guard ([#5008](https://github.com/arii/tech-dancer/issues/5008)) ([#5012](https://github.com/arii/tech-dancer/issues/5012)) ([2811f58](https://github.com/arii/tech-dancer/commit/2811f58a2a5706911e122dfe72aa777f1f4d81d3))
+* **content:** official WSDC tier table + verified 2027 WCS event calendar ([#5018](https://github.com/arii/tech-dancer/issues/5018)) ([#5019](https://github.com/arii/tech-dancer/issues/5019)) ([435d247](https://github.com/arii/tech-dancer/commit/435d24799aa11b1dbd03809ee29e85ba5cc8b601))
+* **content:** WCS weekend cost + sharing a hotel room posts (Compass Wave 1 Items 4–5, [#5020](https://github.com/arii/tech-dancer/issues/5020)) ([#5021](https://github.com/arii/tech-dancer/issues/5021)) ([dd98baf](https://github.com/arii/tech-dancer/commit/dd98baf8c4265650df53c4a6ee50d0cb5e031fda))
+* **content:** Wells Fargo Attune for WCS, existing cardholders + alternatives ([#5023](https://github.com/arii/tech-dancer/issues/5023)) ([#5024](https://github.com/arii/tech-dancer/issues/5024)) ([a265f0e](https://github.com/arii/tech-dancer/commit/a265f0e58555dffabf7c0ab79756337e487cfa34))
+* **wcs-navigator:** on-device parsing + Chrome Prompt API, zero Cloud Run calls, working .ics export ([#5014](https://github.com/arii/tech-dancer/issues/5014)) ([#5015](https://github.com/arii/tech-dancer/issues/5015)) ([2bb32ed](https://github.com/arii/tech-dancer/commit/2bb32ed5eaf8281036dfcbbb2f012ca4dc68873f))
+* **wcs-navigator:** verified 2027 presets with .ics export + async related thumbnails ([#5025](https://github.com/arii/tech-dancer/issues/5025)) ([#5026](https://github.com/arii/tech-dancer/issues/5026)) ([05ea997](https://github.com/arii/tech-dancer/commit/05ea99768dd451d39c1a33d76b37d354152e2efe))
+
+
+### Bug Fixes
+
+* **adsense:** clarify affiliate/Printful/cookie disclosures and drop the AdSense account tag on noindex routes ([#5008](https://github.com/arii/tech-dancer/issues/5008) partial) ([#5030](https://github.com/arii/tech-dancer/issues/5030)) ([b6196a9](https://github.com/arii/tech-dancer/commit/b6196a9b47be5fb6b8f531acf11c3aeef10c957d))
+* **blog:** category filters return posts; Home topics link to existing search ([#5059](https://github.com/arii/tech-dancer/issues/5059)) ([#5062](https://github.com/arii/tech-dancer/issues/5062)) ([08aff05](https://github.com/arii/tech-dancer/commit/08aff0549b69964a2e07ae1ceefd4cd65dbcfe4e))
+* **blog:** remove header tag pills and prevent mobile horizontal overflow ([#5057](https://github.com/arii/tech-dancer/issues/5057)) ([#5065](https://github.com/arii/tech-dancer/issues/5065)) ([bb95898](https://github.com/arii/tech-dancer/commit/bb95898491a51bc99a3a8cae9f8d9a3ae0371157))
+* **content:** Content Compass taxonomy + slop gate, disclosure folded into /privacy, Vercel mirror redirect ([#5007](https://github.com/arii/tech-dancer/issues/5007), [#5008](https://github.com/arii/tech-dancer/issues/5008)) ([#5013](https://github.com/arii/tech-dancer/issues/5013)) ([3475672](https://github.com/arii/tech-dancer/commit/3475672056907f97f383fcf6dd120881092dc4e5))
+* **content:** update dead Dec cleanup links ([#5038](https://github.com/arii/tech-dancer/issues/5038)) ([bdc7777](https://github.com/arii/tech-dancer/commit/bdc7777ad6da62f610ea97ba81e178348ce45044))
+* **footer:** plain policy links and disclosure only ([#5060](https://github.com/arii/tech-dancer/issues/5060)) ([#5063](https://github.com/arii/tech-dancer/issues/5063)) ([dff33b0](https://github.com/arii/tech-dancer/commit/dff33b05c55be129efda3ebaa380f034bd11e765))
+* replace raw warning/input colours with design tokens ([#4997](https://github.com/arii/tech-dancer/issues/4997), partial) ([#5000](https://github.com/arii/tech-dancer/issues/5000)) ([a902898](https://github.com/arii/tech-dancer/commit/a902898330947158ece9e09b6ccd29ea874d9cc4))
+* **seo:** 404 noindex without Home canonical, mirror-host redirects, dedupe Home image, WSDC description, /merch no-JS check ([#4945](https://github.com/arii/tech-dancer/issues/4945) [#5007](https://github.com/arii/tech-dancer/issues/5007) [#5008](https://github.com/arii/tech-dancer/issues/5008) partial) ([#5029](https://github.com/arii/tech-dancer/issues/5029)) ([e33a463](https://github.com/arii/tech-dancer/commit/e33a4636f0751a28c68ce09c692b0a07083cd473))
+* **seo:** direct merch-story links, gear item title parity, and www 301 config ([#5036](https://github.com/arii/tech-dancer/issues/5036)) ([#5039](https://github.com/arii/tech-dancer/issues/5039)) ([681fe60](https://github.com/arii/tech-dancer/commit/681fe60391bf5bf5da0397905689efb99dc51f0c))
+* **seo:** keep rendered post titles ≤60 chars incl. suffix; build guard on final title ([#5020](https://github.com/arii/tech-dancer/issues/5020)) ([#5022](https://github.com/arii/tech-dancer/issues/5022)) ([9bac7ab](https://github.com/arii/tech-dancer/commit/9bac7abfb6a013b722e5eb97c0fd6344fa49bf4c))
+* **seo:** not-found script keeps the URL, drop footer commit link, served/rendered title parity on /gear and the Analyzer post ([#5036](https://github.com/arii/tech-dancer/issues/5036) partial) ([#5037](https://github.com/arii/tech-dancer/issues/5037)) ([8821b08](https://github.com/arii/tech-dancer/commit/8821b088624eea6d4dfeb002c815ef3a13d108ef))
+* **seo:** restore WSDC points post, sitemap guard, heading hierarchy, gear schema ([#5007](https://github.com/arii/tech-dancer/issues/5007)) ([#5011](https://github.com/arii/tech-dancer/issues/5011)) ([ea48d5a](https://github.com/arii/tech-dancer/commit/ea48d5af888ebdab7f5f4834141b775210f64d32))
+* **seo:** serve IndexNow key file and ping after Vercel deploy ([#5048](https://github.com/arii/tech-dancer/issues/5048)) ([67d7352](https://github.com/arii/tech-dancer/commit/67d7352975438f2d85027266a522eafda3f23548))
+* **seo:** served/rendered JSON-LD and heading parity, readable no-JS summary, BoomTick.blog titles ([#5031](https://github.com/arii/tech-dancer/issues/5031) partial) ([#5051](https://github.com/arii/tech-dancer/issues/5051)) ([5a834e3](https://github.com/arii/tech-dancer/commit/5a834e3b00ac15e0f7ecacad16fc7456fefe7ac2))
+* stable React keys in AgentMindTrace and ThemeDressCodeCard ([#4998](https://github.com/arii/tech-dancer/issues/4998)) ([#4999](https://github.com/arii/tech-dancer/issues/4999)) ([7a56ddc](https://github.com/arii/tech-dancer/commit/7a56ddcfc117d59e947bc9223f237be6c00f7226))
+* **ux:** restore About photo 4:5 ratio (CLS) + full-site integrity Playwright sweep ([#5016](https://github.com/arii/tech-dancer/issues/5016)) ([#5017](https://github.com/arii/tech-dancer/issues/5017)) ([a7e9673](https://github.com/arii/tech-dancer/commit/a7e967310b525569821a2a0994954a3c88b18175))
+* **wcs-navigator:** treat Chromium's unavailable/echoing Prompt API as no local AI and parse locally ([#5027](https://github.com/arii/tech-dancer/issues/5027)) ([#5028](https://github.com/arii/tech-dancer/issues/5028)) ([99ba69a](https://github.com/arii/tech-dancer/commit/99ba69adaa6895b07ddc71b4947d81a819b91d6b))
+
+
+### Reverts
+
+* **brand:** restore pre-[#5041](https://github.com/arii/tech-dancer/issues/5041) wordmark and drop Home "Book a call" ([#5056](https://github.com/arii/tech-dancer/issues/5056)) ([#5058](https://github.com/arii/tech-dancer/issues/5058)) ([62c3d81](https://github.com/arii/tech-dancer/commit/62c3d8155bdf21d9f0a10150c46f2cf933f82f61))
+
 ## [0.11.2](https://github.com/arii/tech-dancer/compare/tech-dancer-v0.11.1...tech-dancer-v0.11.2) (2026-11-22)
 
 
