@@ -55,8 +55,7 @@
     "affiliate:image": "tsx scripts/affiliate/image-helper.ts",
     "affiliate:audit": "tsx scripts/affiliate/audit.ts",
     "affiliate:audit:links": "tsx scripts/affiliate/audit-links.ts",
-    "audit:semantic": "node scripts/audit/detect-semantic-duplicates.mjs",
-    "type-check:full": "tsc --noEmit --pretty false -p tsconfig.app.json; tsc --noEmit --pretty false -p tsconfig.node.json"
+    "audit:semantic": "node scripts/audit/detect-semantic-duplicates.mjs"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.19",
