@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T07:23:56.533Z",
+  "updatedAt": "2026-12-17T07:33:34.491Z",
   "note": "Ratchet baseline for scripts/check-types.mjs. Shrink-only: fix errors, then regenerate with node scripts/check-types.mjs --update-baseline. Do not add entries to absorb new errors.",
   "projects": {
     "tsconfig.app.json": [
@@ -15,6 +15,12 @@
       "src/components/ui/ActionButton.tsx|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'ClassValue'.",
       "src/components/ui/ContentCard.tsx|TS2320|Interface 'ContentCardProps' cannot simultaneously extend types 'BaseProps' and 'Partial<HTMLMotionProps<\"a\">>'.",
       "src/components/ui/ContentCard.tsx|TS2322|Type '{ children: (\"\" | Element | undefined)[]; as: ForwardRefComponent<HTMLElement, HTMLMotionProps<\"article\">>; direction: string; height: string; to: string; ariaLabel: string; className: string; }' is not assignable to type 'IntrinsicAttributes & BaseCardProps'.",
+      "src/components/ui/DiagramOverlay.tsx|TS2322|Type '\"secondary\"' is not assignable to type '\"primary\" | \"solid\" | \"outline\" | \"ghost\" | \"professional\" | \"fab\" | \"reminder\" | null | undefined'.",
+      "src/components/ui/DiagramOverlay.tsx|TS2322|Type '\"secondary\"' is not assignable to type '\"primary\" | \"solid\" | \"outline\" | \"ghost\" | \"professional\" | \"fab\" | \"reminder\" | null | undefined'.",
+      "src/components/ui/DiagramOverlay.tsx|TS2322|Type '\"secondary\"' is not assignable to type '\"primary\" | \"solid\" | \"outline\" | \"ghost\" | \"professional\" | \"fab\" | \"reminder\" | null | undefined'.",
+      "src/components/ui/DiagramOverlay.tsx|TS2322|Type '\"secondary\"' is not assignable to type '\"primary\" | \"solid\" | \"outline\" | \"ghost\" | \"professional\" | \"fab\" | \"reminder\" | null | undefined'.",
+      "src/components/ui/DiagramOverlay.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
+      "src/components/ui/DiagramOverlay.tsx|TS7016|Could not find a declaration file for module 'react-dom'. 'node_modules/react-dom/index.js' implicitly has an 'any' type.",
       "src/components/ui/FilterBar.tsx|TS2345|Argument of type 'string' is not assignable to parameter of type '\"All\"'.",
       "src/components/ui/FolioGrid.tsx|TS2503|Cannot find namespace 'JSX'.",
       "src/components/ui/GearCard.tsx|TS2345|Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
@@ -43,12 +49,6 @@
       "src/components/ui/MarkdownRenderer.tsx|TS7006|Parameter 'props' implicitly has an 'any' type.",
       "src/components/ui/PageHeader.tsx|TS2503|Cannot find namespace 'JSX'.",
       "src/components/ui/ResponsiveDiagram.tsx|TS2322|Type '\"secondary\"' is not assignable to type '\"primary\" | \"solid\" | \"outline\" | \"ghost\" | \"professional\" | \"fab\" | \"reminder\" | null | undefined'.",
-      "src/components/ui/ResponsiveDiagram.tsx|TS2322|Type '\"secondary\"' is not assignable to type '\"primary\" | \"solid\" | \"outline\" | \"ghost\" | \"professional\" | \"fab\" | \"reminder\" | null | undefined'.",
-      "src/components/ui/ResponsiveDiagram.tsx|TS2322|Type '\"secondary\"' is not assignable to type '\"primary\" | \"solid\" | \"outline\" | \"ghost\" | \"professional\" | \"fab\" | \"reminder\" | null | undefined'.",
-      "src/components/ui/ResponsiveDiagram.tsx|TS2322|Type '\"secondary\"' is not assignable to type '\"primary\" | \"solid\" | \"outline\" | \"ghost\" | \"professional\" | \"fab\" | \"reminder\" | null | undefined'.",
-      "src/components/ui/ResponsiveDiagram.tsx|TS2322|Type '\"secondary\"' is not assignable to type '\"primary\" | \"solid\" | \"outline\" | \"ghost\" | \"professional\" | \"fab\" | \"reminder\" | null | undefined'.",
-      "src/components/ui/ResponsiveDiagram.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
-      "src/components/ui/ResponsiveDiagram.tsx|TS7016|Could not find a declaration file for module 'react-dom'. 'node_modules/react-dom/index.js' implicitly has an 'any' type.",
       "src/components/ui/ScrollToTopButton.tsx|TS2322|Type '{ children: Element; as: ForwardRefComponent<HTMLButtonElement, HTMLMotionProps<\"button\">>; onClick: () => void; ... 13 more ...; \"data-testid\": string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
       "src/features/journal/components/BlogPostDetail.tsx|TS18048|'p.tags' is possibly 'undefined'.",
       "src/features/journal/components/BlogPostDetail.tsx|TS18048|'post.tags' is possibly 'undefined'.",
