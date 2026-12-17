@@ -52,7 +52,7 @@ Prevent configuration and schema drift:
    ```
 2. Verify MCP tool schemas and TypeScript contract alignment by running:
    ```bash
-   pnpm run verify:schemas
+   td schema
    ```
 3. Run project build and the functional integration suite to verify that no layout, component, or config files were broken by cleanups:
    ```bash

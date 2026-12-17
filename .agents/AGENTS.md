@@ -192,8 +192,9 @@ This is what `@arii/boomtick-mcp` handles automatically on tool invocation.
 To prevent schema drift (e.g., outdated parameters or case mismatches), MCP tool schemas are automatically resolved directly by the standalone `@arii/boomtick-mcp` package or `td` CLI tools (`td schema <path>` / `repo.get_command_schema`).
 
 Synchronization and verification occur automatically during:
-- `pnpm run verify:schemas` (pre-build gate)
 - `td mcp install` (registered across agent hosts)
+- `td schema <path>` verifies a tool contract when one changes; this repo
+  has no local schema-verification script.
 
 ## 🧠 Repository Agnosticism & Config Enforcement
 

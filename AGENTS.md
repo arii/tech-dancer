@@ -188,11 +188,8 @@ Agents invoking `orchestrateCodeReview` must respect the optimization pipeline:
 When validating visual changes on specific routes across multiple viewports (`Desktop`, `Laptop`, `Tablet`, `Mobile`, `Ultrawide`):
 
 ```bash
-# Capture screenshots and visual diffs for a specific route
-pnpm exec tsx boomtick-pkg/scripts/impact-visual-diff.ts --route /blog/2026-06-01-event-travel-packing --force
-
-# Or run the multimodal Gemini visual review orchestrator
-pnpm exec tsx boomtick-pkg/scripts/impact-ai-review.ts --route /blog/2026-06-01-event-travel-packing --force
+# Compare already-served revisions of a route (screenshots, UX/SEO checks)
+td diff-ux --base <base-url> --head <head-url> --routes /blog/2026-06-01-event-travel-packing
 ```
 
 ### Issue Lifecycle
