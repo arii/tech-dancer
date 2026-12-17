@@ -76,10 +76,11 @@ function run() {
   }
 
   if (!fs.existsSync(BASELINE_FILE)) {
-    console.warn('\n\x1b[33m⚠️  No baseline file found at audit-baseline.json.\x1b[0m');
-    console.log('Run with --update-baseline to create one.');
-    // We don't fail here if no baseline exists, but it's recommended
-    process.exit(0);
+    console.error('\n\x1b[31m❌ Error: No baseline file found at audit-baseline.json.\x1b[0m');
+    console.error('Run with --update-baseline to create one.');
+    // Missing baseline must fail loudly (#5073): a warning + exit 0 let
+    // the tracked baseline disappear while CI stayed green.
+    process.exit(1);
   }
 
   const baseline = JSON.parse(fs.readFileSync(BASELINE_FILE, 'utf8'));
