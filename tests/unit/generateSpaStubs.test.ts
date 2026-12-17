@@ -3,6 +3,21 @@ import fs from 'fs';
 import path from 'path';
 import { execFileSync } from 'child_process';
 import { JSDOM } from 'jsdom';
+import { HOME_METADATA, getRouteMetadataOverride } from '../../src/config/route-metadata';
+
+const BASE_URL = 'https://boomtick.blog';
+
+function parseHead(html: string) {
+  const doc = new JSDOM(html).window.document;
+  return {
+    title: doc.querySelector('title'),
+    description: doc.querySelector('meta[name="description"]'),
+    canonicals: [...doc.querySelectorAll('link[rel="canonical"]')],
+    ogTitle: doc.querySelector('meta[property="og:title"]'),
+    ogDescription: doc.querySelector('meta[property="og:description"]'),
+    twitterTitle: doc.querySelector('meta[name="twitter:title"]'),
+  };
+}
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const INDEX_HTML = path.join(DIST_DIR, 'index.html');
@@ -35,30 +50,38 @@ describe('SPA Stubs & Root Meta Tag Generation', () => {
 
   it('injects route-specific metadata for the root route in dist/index.html', () => {
     expect(fs.existsSync(INDEX_HTML)).toBe(true);
-    const indexContent = fs.readFileSync(INDEX_HTML, 'utf-8');
+    const head = parseHead(fs.readFileSync(INDEX_HTML, 'utf-8'));
 
-    expect(indexContent).toContain('<title data-rh="true" data-prerendered="true">West Coast Swing Dance Guides & Gear | BoomTick.blog</title>');
-    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" name="description" content="Discover West Coast Swing dance training tips, competition travel guides, and curated dance gear reviews by Ariel Anders. Level up your dancing today." />');
-    expect(indexContent).toContain('<link data-rh="true" data-prerendered="true" rel="canonical" href="https://boomtick.blog/" />');
-    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" property="og:title" content="West Coast Swing Dance Guides & Gear | BoomTick.blog" />');
-    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" property="og:description" content="Discover West Coast Swing dance training tips, competition travel guides, and curated dance gear reviews by Ariel Anders. Level up your dancing today." />');
-    expect(indexContent).toContain('<meta data-rh="true" data-prerendered="true" name="twitter:title" content="West Coast Swing Dance Guides & Gear | BoomTick.blog" />');
+    // Parsed values must equal the Home contract in route-metadata.ts, so a
+    // copy change updates one source instead of breaking stale literals here.
+    expect(head.title?.getAttribute('data-rh')).toBe('true');
+    expect(head.title?.getAttribute('data-prerendered')).toBe('true');
+    expect(head.title?.textContent).toBe(HOME_METADATA.title);
+    expect(head.description?.getAttribute('content')).toBe(HOME_METADATA.description);
+    expect(head.canonicals).toHaveLength(1);
+    expect(head.canonicals[0]?.getAttribute('href')).toBe(`${BASE_URL}/`);
+    expect(head.ogTitle?.getAttribute('content')).toBe(HOME_METADATA.title);
+    expect(head.ogDescription?.getAttribute('content')).toBe(HOME_METADATA.description);
+    expect(head.twitterTitle?.getAttribute('content')).toBe(HOME_METADATA.title);
   });
 
   it('ensures sub-routes maintain their custom metadata without root tag pollution', () => {
     expect(fs.existsSync(ABOUT_INDEX_HTML)).toBe(true);
-    const aboutContent = fs.readFileSync(ABOUT_INDEX_HTML, 'utf-8');
+    const about = parseHead(fs.readFileSync(ABOUT_INDEX_HTML, 'utf-8'));
+    const aboutMeta = getRouteMetadataOverride('/about');
 
-    expect(aboutContent).toContain('<title data-rh="true" data-prerendered="true">About Ariel Anders | Roboticist & WCS Dancer | BoomTick.blog</title>');
-    expect(aboutContent).toContain('<link data-rh="true" data-prerendered="true" rel="canonical" href="https://boomtick.blog/about" />');
-    expect(aboutContent).not.toContain('<link rel="canonical" href="https://boomtick.blog/" />');
+    expect(aboutMeta).toBeDefined();
+    expect(about.title?.textContent).toBe(aboutMeta?.title);
+    expect(about.description?.getAttribute('content')).toBe(aboutMeta?.description);
+    expect(about.canonicals).toHaveLength(1);
+    expect(about.canonicals[0]?.getAttribute('href')).toBe(`${BASE_URL}/about`);
 
     expect(fs.existsSync(RESEARCH_INDEX_HTML)).toBe(true);
-    const researchContent = fs.readFileSync(RESEARCH_INDEX_HTML, 'utf-8');
+    const research = parseHead(fs.readFileSync(RESEARCH_INDEX_HTML, 'utf-8'));
 
-    expect(researchContent).toContain('<title data-rh="true" data-prerendered="true">Experiments | BoomTick.blog</title>');
-    expect(researchContent).toContain('<link data-rh="true" data-prerendered="true" rel="canonical" href="https://boomtick.blog/research" />');
-    expect(researchContent).not.toContain('<link rel="canonical" href="https://boomtick.blog/" />');
+    expect(research.title?.textContent).toBe('Experiments | BoomTick.blog');
+    expect(research.canonicals).toHaveLength(1);
+    expect(research.canonicals[0]?.getAttribute('href')).toBe(`${BASE_URL}/research`);
   });
 
   it('verifies strictly single title, meta description, and canonical tags before and after hydration across generated stubs', () => {
