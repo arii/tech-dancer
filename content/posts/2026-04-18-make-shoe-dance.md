@@ -5,6 +5,7 @@ date: "2026-04-18"
 author: "Ariel Anders"
 category: "Gear"
 excerpt: "Turn your favorite sneakers or flats into dance shoes with adhesive suede. A DIY modification that improves spins, reduces joint strain, and survives long social dance weekends."
+seoDescription: "Turn sneakers or flats into dance shoes with adhesive suede. A DIY change that improves spins, reduces joint strain, and survives long social dance weekends."
 image: "/images/gear/diy/hero.webp"
 affiliateIds:
   - suede-sheets

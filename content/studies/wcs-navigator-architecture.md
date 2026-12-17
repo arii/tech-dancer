@@ -6,6 +6,7 @@ author: "Ariel Anders"
 category: "DevAI"
 tags: ["DevAI", "FastAPI", "Gemini", "React", "WCS", "Automation"]
 excerpt: "Explore how WCS Navigator uses a search-first UI, pre-flight footprint analysis, auto-advancing card questionnaires, dynamic rule engines, taskmaker debug telemetry, and stateless in-memory calendar streaming to deliver personalized convention itineraries."
+seoDescription: "How WCS Navigator uses a search-first UI, pre-flight footprint analysis, card questionnaires, and rule engines to build personalized convention itineraries."
 readTime: 8
 status: "published"
 ---

@@ -2,6 +2,7 @@
 type: resource
 id: "slot-era-tote-bag"
 title: "Slot Era WCS Tote Bag - Canvas West Coast Swing Dance Bag, Black 15x15"
+seoTitle: "Slot Era WCS Tote Bag | BoomTick"
 category: "Accessories"
 badge: "Merch"
 price: "$27.00"

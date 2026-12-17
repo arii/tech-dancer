@@ -12,6 +12,7 @@ date: "2024-06-01"
 tags: ["merch", "slot-era", "apparel", "dance"]
 featured: true
 excerpt: "Fitted racerback tank top featuring the vibrant retro Slot Era design and BoomTick branding. A funny gift for WCS dancers for birthdays, holidays, and summer events."
+seoDescription: "Fitted racerback tank with the retro Slot Era design and BoomTick branding. A funny WCS gift for birthdays, holidays, and summer dance events."
 description: "Fitted racerback tank top featuring the vibrant retro Slot Era design and BoomTick branding. A funny gift for WCS dancers for birthdays, holidays, and summer events."
 ---
 
