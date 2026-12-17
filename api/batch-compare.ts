@@ -1,9 +1,8 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
-import { resolveComparison, Ecosystem, MAX_PARAM_LENGTH } from "./_lib/versions.js";
+import { resolveComparison, Ecosystem } from "./_lib/versions.js";
+import { validateVersionFields } from "./_lib/versionGetRequest.js";
 
 const MAX_BATCH_SIZE = 25;
-
-const VALID: Ecosystem[] = ["npm", "node", "gh-action"];
 
 interface BatchItem {
   ecosystem: Ecosystem;
@@ -38,24 +37,19 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         const name = typedItem.name;
         const candidate = typedItem.candidate;
 
-        if (!ecosystem || !VALID.includes(ecosystem)) {
-          return { error: `Invalid ecosystem. Must be one of: ${VALID.join(", ")}`, item };
-        }
-        if (!candidate) {
-          return { error: "Missing candidate version", item };
-        }
-        if (candidate.length > MAX_PARAM_LENGTH) {
-          return { error: `candidate must be ${MAX_PARAM_LENGTH} characters or fewer`, item };
-        }
-        if (name && name.length > MAX_PARAM_LENGTH) {
-          return { error: `name must be ${MAX_PARAM_LENGTH} characters or fewer`, item };
-        }
-        if (ecosystem !== "node" && !name) {
-          return { error: `Missing name for ecosystem=${ecosystem}`, item };
+        // Shared rules with the GET endpoints (#5072): untrusted JSON
+        // is validated, never cast-and-trusted, before any upstream call.
+        const validationError = validateVersionFields(ecosystem, name, candidate, true);
+        if (validationError) {
+          return { error: validationError, item };
         }
 
         try {
-          const comparison = await resolveComparison(ecosystem, candidate, name);
+          const comparison = await resolveComparison(
+            ecosystem as Ecosystem,
+            candidate as string,
+            name as string | undefined,
+          );
           return comparison ?? { error: "Upstream lookup failed", ecosystem, name: name ?? null };
         } catch {
           return { error: "Internal processing error", ecosystem, name: name ?? null };
