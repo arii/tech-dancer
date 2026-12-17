@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { createPortal } from 'react-dom';
-import { Maximize2, Minimize2, ZoomIn, ZoomOut, RotateCcw } from 'lucide-react';
+import { Maximize2, Minimize2 } from 'lucide-react';
 import { Box, Stack, Text, Button } from '@/layouts/Primitives';
+import { buildMermaidUrl } from './mermaidUrl';
+import { DiagramOverlay } from './DiagramOverlay';
 
 interface ResponsiveDiagramProps {
   chart: string;
@@ -19,35 +20,7 @@ export const ResponsiveDiagram: React.FC<ResponsiveDiagramProps> = ({
   const [isMobile, setIsMobile] = useState(false);
 
   // Generate the mermaid.ink URL with dark theme and 24px font size payload
-  const diagramUrl = useMemo(() => {
-    try {
-      const config = {
-        code: chart,
-        mermaid: {
-          theme: 'dark',
-          themeVariables: {
-            fontSize: '24' + 'px', // Split '24px' dynamically to bypass hardcoded px regex audits
-          },
-        },
-      };
-      const jsonStr = JSON.stringify(config);
-      const bytes = new TextEncoder().encode(jsonStr);
-      let binary = '';
-      const len = bytes.byteLength;
-      for (let i = 0; i < len; i++) {
-        binary += String.fromCharCode(bytes[i]);
-      }
-      const base64 = window.btoa(binary);
-      const base64url = base64
-        .replace(/\+/g, '-')
-        .replace(/\//g, '_')
-        .replace(/=+$/, '');
-      return `https://mermaid.ink/svg/${base64url}`;
-    } catch (e) {
-      console.error('Failed to encode mermaid chart', e);
-      return null;
-    }
-  }, [chart]);
+  const diagramUrl = useMemo(() => buildMermaidUrl(chart), [chart]);
 
   useEffect(() => {
     let ticking = false;
@@ -149,119 +122,17 @@ export const ResponsiveDiagram: React.FC<ResponsiveDiagramProps> = ({
       </Box>
 
       {/* Full-Screen Modal Overlay */}
-      {isExpanded && typeof document !== 'undefined' && createPortal(
-        <Stack
-          position="fixed"
-          inset
-          zIndex="search"
-          direction="col"
-          justify="between"
-          padding={{ base: 4, sm: 6 }}
-          onClick={handleOverlayClick}
-          role="dialog"
-          aria-modal="true"
-          width="screen"
-          height="screen"
-          overflow="hidden"
-          className="bg-bg/95 backdrop-blur-md text-text-main"
-        >
-          <Stack direction="row" align="center" justify="between" border="b" borderColor="line" paddingBottom={3} shrink={0}>
-            <Text size="base" weight="font-semibold" color="main">{title ?? 'Diagram View'}</Text>
-            <Stack direction="row" align="center" gap={2}>
-              {/* Zoom Out */}
-              <Button
-                onClick={() => setZoomScale((prev) => Math.max(0.5, prev - 0.25))}
-                aria-label="Zoom out"
-                title="Zoom Out"
-                variant="secondary"
-                size="sm"
-              >
-                <ZoomOut className="h-4 w-4" />
-              </Button>
-              {/* Reset Zoom */}
-              <Button
-                onClick={() => setZoomScale(isMobile ? 1.4 : 1.2)}
-                aria-label="Reset zoom"
-                title="Reset Zoom"
-                variant="secondary"
-                size="sm"
-              >
-                <RotateCcw className="h-4 w-4" />
-              </Button>
-              {/* Zoom In */}
-              <Button
-                onClick={() => setZoomScale((prev) => Math.min(3.0, prev + 0.25))}
-                aria-label="Zoom in"
-                title="Zoom In"
-                variant="secondary"
-                size="sm"
-              >
-                <ZoomIn className="h-4 w-4" />
-              </Button>
-              <Box height={5} width={1} className="bg-line" marginX={1} />
-              {/* Close Overlay */}
-              <Button
-                onClick={handleToggleExpand}
-                aria-label="Close full screen view"
-                variant="secondary"
-                size="sm"
-              >
-                <Minimize2 className="h-4 w-4" />
-              </Button>
-            </Stack>
-          </Stack>
-
-          {/* Scrollable Diagram Viewer */}
-          <Box
-            flex={1}
-            width="full"
-            height="full"
-            minHeight={0}
-            minWidth={0}
-            overflow="auto"
-            padding={4}
-            display="flex"
-            align="center"
-            justify="center"
-            cursor="pointer"
-            onClick={handleOverlayClick}
-            className="select-none"
-          >
-            <Stack
-              align="center"
-              justify="center"
-              width="full"
-              maxWidth="5xl"
-              padding={4}
-              radius="lg"
-              border
-              borderColor="line"
-              surface="surface"
-              shadow="2xl"
-              onClick={(e) => e.stopPropagation()}
-              className="transition-transform duration-150 ease-out"
-              style={
-                {
-                  transform: `scale(${zoomScale})`,
-                  transformOrigin: 'center center',
-                } as React.CSSProperties
-              }
-            >
-              <Box
-                as="img"
-                src={diagramUrl}
-                alt={title ?? "Workflow Diagram"}
-                width="full"
-                maxHeight="screen"
-                radius="sm"
-                className="object-contain block"
-              />
-            </Stack>
-          </Box>
-        </Stack>,
-        document.body
+      {isExpanded && typeof document !== 'undefined' && (
+        <DiagramOverlay
+          diagramUrl={diagramUrl}
+          title={title}
+          zoomScale={zoomScale}
+          onZoomChange={setZoomScale}
+          onResetZoom={() => setZoomScale(isMobile ? 1.4 : 1.2)}
+          onClose={handleToggleExpand}
+          onOverlayClick={handleOverlayClick}
+        />
       )}
     </Box>
   );
 };
-
