@@ -8,13 +8,11 @@
  * Reference: https://github.com/arii/tech-dancer/issues/1604
  */
 import { Box, Stack, Text, BaseProps } from '@/layouts/Primitives';
-import { NavLink } from 'react-router-dom';
 import { pickRest } from '@/lib/utils';
 import { CONTENT_METADATA_KEYS } from '@/lib/constants';
 import { affiliateManager } from '@/lib/affiliateManager';
-
-import { ArrowRight, ExternalLink } from 'lucide-react';
-import { CategoryPlaceholder } from './CategoryPlaceholder';
+import { GearCardImage } from './GearCardImage';
+import { GearCardFooter } from './GearCardFooter';
 
 interface GearCardProps extends BaseProps {
   slug?: string;
@@ -27,11 +25,6 @@ interface GearCardProps extends BaseProps {
   affiliateIds?: string[];
   [key: string]: unknown;
 }
-
-const CARD_STYLES = {
-  image: "w-full h-full object-cover object-center-20 transition-transform duration-500 group-hover:scale-105",
-  verdict: "tracking-normal opacity-solid"
-};
 
 export function GearCard(props: GearCardProps) {
   const {
@@ -83,56 +76,14 @@ export function GearCard(props: GearCardProps) {
       className="group relative bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40"
     >
       {/* Image zone - with explicit link for external affiliates */}
-      {isExternal ? (
-        <Box
-          as="a"
-          href={resolvedHref}
-          target="_blank"
-          rel="sponsored nofollow noopener"
-          aria-label={`View ${title} on Amazon`}
-          position="relative"
-          aspect="video"
-          overflow="hidden"
-          radius="md"
-          className="bg-surface-alt/20 block outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          {image ? (
-            <img src={image} alt={alt} width={640} height={360} loading="lazy" decoding="async" className={CARD_STYLES.image} />
-          ) : (
-            <CategoryPlaceholder category={category} />
-          )}
-          {/* Dark overlay */}
-          <Box
-            position="absolute"
-            inset
-            className="bg-black/15 pointer-events-none"
-            aria-hidden="true"
-          />
-        </Box>
-      ) : (
-        <Box
-          as={NavLink}
-          to={resolvedHref}
-          position="relative"
-          aspect="video"
-          overflow="hidden"
-          radius="md"
-          className="bg-surface-alt/20 block outline-none focus-visible:ring-2 focus-visible:ring-accent"
-        >
-          {image ? (
-            <img src={image} alt={alt} width={640} height={360} loading="lazy" decoding="async" className={CARD_STYLES.image} />
-          ) : (
-            <CategoryPlaceholder category={category} />
-          )}
-          {/* Dark overlay */}
-          <Box
-            position="absolute"
-            inset
-            className="bg-black/15 pointer-events-none"
-            aria-hidden="true"
-          />
-        </Box>
-      )}
+      <GearCardImage
+        isExternal={isExternal}
+        resolvedHref={resolvedHref}
+        image={image}
+        alt={alt}
+        title={title}
+        category={category}
+      />
 
       <Stack gap={2}>
         {/* Title with link for external affiliates */}
@@ -179,40 +130,7 @@ export function GearCard(props: GearCardProps) {
         </Text>
       </Stack>
 
-      <Box display="flex" align="center" justify="between" marginTop="auto" paddingTop={3} border="t" className="border-line/30">
-        {/* View Deal / Read Review button */}
-        {isExternal ? (
-          <Box
-            as="a"
-            href={resolvedHref}
-            target="_blank"
-            rel="sponsored nofollow noopener"
-            display="flex"
-            align="center"
-            gap={1.5}
-            className="group-hover:translate-x-1 transition-transform outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            <Text variant="mono" size="sm" weight="font-bold" color="accent">
-              View deal
-            </Text>
-            <Box as={ExternalLink} width={4} height={4} className="text-accent" aria-hidden="true" />
-          </Box>
-        ) : (
-          <Box
-            as={NavLink}
-            to={resolvedHref}
-            display="flex"
-            align="center"
-            gap={1.5}
-            className="group-hover:translate-x-1 transition-transform outline-none focus-visible:ring-2 focus-visible:ring-accent"
-          >
-            <Text variant="mono" size="sm" weight="font-bold" color="accent">
-              Read review
-            </Text>
-            <Box as={ArrowRight} width={4} height={4} className="text-accent" aria-hidden="true" />
-          </Box>
-        )}
-      </Box>
+      <GearCardFooter isExternal={isExternal} resolvedHref={resolvedHref} />
     </Stack>
   );
 }
