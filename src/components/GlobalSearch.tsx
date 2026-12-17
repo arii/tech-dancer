@@ -1,58 +1,16 @@
 import { useRef, useMemo, useCallback, useEffect, ChangeEvent } from 'react';
-import Fuse from 'fuse.js';
-import { Search, X, CornerDownLeft } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { useQueries } from '@tanstack/react-query';
 import { Box, Stack, Text } from '@/layouts/Primitives';
 import { useGlobalSearch } from '@/hooks/useGlobalSearch';
+import { useSearchResults, type SearchResult } from '@/hooks/useSearchResults';
 import { getHighlightedParts } from '@/lib/utils';
 import { useHotkeys } from '@/hooks/useHotkeys';
-import { getPosts, getResources, getStudies } from '@/lib/content';
-import { withSimulationDelay } from '@/lib/utils';
-
-interface SearchResult {
-  type: 'post' | 'blog' | 'resource' | 'study';
-  slug: string;
-  title: string;
-  excerpt: string;
-}
+import { SearchResultList } from './SearchResultList';
 
 export function GlobalSearch() {
   const { query, setQuery, isOpen, close } = useGlobalSearch();
-  
-  const [postsQuery, resourcesQuery, studiesQuery] = useQueries({
-    queries: [
-      { queryKey: ['posts'], queryFn: withSimulationDelay(getPosts), enabled: isOpen },
-      { queryKey: ['resources'], queryFn: withSimulationDelay(getResources), enabled: isOpen },
-      { queryKey: ['studies'], queryFn: withSimulationDelay(getStudies), enabled: isOpen },
-    ],
-  });
-
-  const allContent = useMemo(() => {
-    return [
-      ...(postsQuery.data || []),
-      ...(resourcesQuery.data || []).map(r => ({ ...r, type: 'resource' as const })),
-      ...(studiesQuery.data || []).map(s => ({ ...s, type: 'study' as const }))
-    ];
-  }, [postsQuery.data, resourcesQuery.data, studiesQuery.data]);
-
-  const fuse = useMemo(() => {
-    return new Fuse(allContent, {
-      keys: [
-        { name: 'title', weight: 0.7 },
-        { name: 'tags', weight: 0.5 },
-        { name: 'excerpt', weight: 0.3 },
-        { name: 'content', weight: 0.1 }
-      ],
-      threshold: 0.2,
-      ignoreLocation: true
-    });
-  }, [allContent]);
-
-  const results = useMemo(() => {
-    if (!query.trim()) return [];
-    return fuse.search(query).map(result => result.item);
-  }, [fuse, query]);
+  const { results, isPending } = useSearchResults(query, isOpen);
 
   const inputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
@@ -228,7 +186,7 @@ export function GlobalSearch() {
               color="main"
               className="bg-transparent border-none outline-none focus:ring-0 placeholder:text-text-dim/50"
             />
-            <Box 
+            <Box
               as="button"
               type="button"
               aria-label="Close search"
@@ -244,44 +202,7 @@ export function GlobalSearch() {
           </Box>
 
           <Box padding={2} overflow="y-auto" maxHeight="60vh" minHeight={0}>
-            {results.length > 0 ? (
-              <Stack gap={1}>
-                {results.map((res: SearchResult) => (
-                  <Box 
-                    key={`${res.type}-${res.slug}`}
-                    as="button"
-                    type="button"
-                    data-testid="search-result"
-                    onClick={() => handleSelect(res)}
-                    width="full"
-                    paddingX={4}
-                    paddingY={3}
-                    display="flex"
-                    align="center"
-                    gap={4}
-                    cursor="pointer"
-                    className="hover:bg-line/10 group transition-colors text-left"
-                  >
-                     <Stack gap={0.5} flex className="min-w-0">
-                        <Box display="flex" align="center" gap={3}>
-                           <Text size="base" weight="font-bold" className="group-hover:text-accent truncate">{highlight(res.title)}</Text>
-                           <Text size="xs" color="dim" className="shrink-0 capitalize">{res.type}</Text>
-                        </Box>
-                        <Text variant="body" size="xs" color="dim" opacityVariant="heavy" className="line-clamp-1 truncate">{highlight(res.excerpt)}</Text>
-                     </Stack>
-                     <Box as={CornerDownLeft} width={4} height={4} className="text-accent opacity-0 group-hover:opacity-dim transition-opacity" />
-                  </Box>
-                ))}
-              </Stack>
-            ) : (
-              <Box paddingX={4} paddingY={8}>
-                <Text variant="body" color="dim" role="status">
-                  {postsQuery.isPending || resourcesQuery.isPending || studiesQuery.isPending
-                    ? 'Loading search results'
-                    : query ? 'No results found. Try a different search term.' : 'Search gear, guides, and posts'}
-                </Text>
-              </Box>
-            )}
+            <SearchResultList results={results} query={query} isPending={isPending} highlight={highlight} onSelect={handleSelect} />
           </Box>
 
           <Box border="t" paddingX={5} paddingY={3} surface="alt" display="flex" justify="between" align="center" shrink={false} wrap gap={3}>
