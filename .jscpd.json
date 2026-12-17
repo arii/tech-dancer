@@ -1,5 +1,5 @@
 {
-  "threshold": 5,
+  "threshold": 2,
   "minLines": 6,
   "minTokens": 40,
   "ignore": [
@@ -16,6 +16,7 @@
     "**/*.test.tsx",
     "report/**",
     "artifacts/**",
+    ".wcs_cache/**",
     "**/pnpm-lock.yaml",
     "public/assets/**",
     "public/**/*.svg",
