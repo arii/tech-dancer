@@ -11,6 +11,7 @@ tags: ["health", "practice"]
 image: "/images/gear/amazon/magene-h64-heart-rate-monitor.jpg"
 verdict: "Affordable Chest-Strap Heart Rate Monitor"
 description: "Magene H64 chest-strap heart rate monitor with Bluetooth and ANT+. Speaks the standard Bluetooth Heart Rate Profile, so it pairs with the HRM dashboard and any compliant app."
+seoDescription: "Magene H64 chest-strap heart rate monitor with Bluetooth and ANT+. It pairs with the HRM dashboard and any app using the standard Heart Rate Profile."
 specs:
   "Type": "Chest strap"
   "Connectivity": "Bluetooth + ANT+"

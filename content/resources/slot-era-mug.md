@@ -12,6 +12,7 @@ date: "2024-06-01"
 tags: ["merch", "slot-era", "accessories", "mug"]
 featured: false
 excerpt: "11oz black ceramic coffee mug featuring the colorful Slot Era BoomTick branding. A funny gift for WCS dancers for birthdays and holidays to power your dance event mornings and late-night competition reviews."
+seoDescription: "11oz black ceramic mug with the colorful Slot Era BoomTick design. A funny gift for WCS dancers, for event mornings and late-night competition reviews."
 description: "11oz black ceramic coffee mug featuring the colorful Slot Era BoomTick branding. A funny gift for WCS dancers for birthdays and holidays to power your dance event mornings and late-night competition reviews."
 ---
 

@@ -5,6 +5,7 @@ author: "Ariel Anders"
 category: "DevAI"
 tags: ["DevOps", "AI", "Gemini", "GitHub Models", "GitHub Actions", "Playwright"]
 excerpt: "A practical hybrid AI review pipeline using GitHub Actions, Gemini, GitHub Models, and Playwright. Not a replacement for human review, but a way to make first-pass review more repeatable."
+seoDescription: "A hybrid AI review pipeline with GitHub Actions, Gemini, GitHub Models, and Playwright. Not a replacement for human review, but a more repeatable first pass."
 readTime: 14
 status: "published"
 ---

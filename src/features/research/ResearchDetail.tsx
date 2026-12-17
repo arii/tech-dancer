@@ -90,7 +90,7 @@ export default function ResearchDetail() {
       <>
         <SEO
           title={study.seoTitle || study.title}
-          description={study.excerpt}
+          description={study.seoDescription || study.excerpt}
           type="article"
           schema={structuredData}
         />

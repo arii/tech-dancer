@@ -5,6 +5,7 @@ date: "2026-04-18"
 author: "Ariel Anders"
 category: "Gear"
 excerpt: "Easiest DIY pumpkin costume: orange outfit + pumpkin headband + stick-on jack-o’-lantern face. No sewing, no felt cutting, still cute enough for Halloween dancing."
+seoDescription: "Easiest DIY pumpkin costume: orange outfit, pumpkin headband, and a stick-on jack-o’-lantern face. No sewing or felt cutting, still cute for Halloween dancing."
 image: "/images/gear/sketches/assembly-guide.webp"
 imageAlt: "A dancer's guide to a DIY pumpkin costume, showing an orange outfit base, a pumpkin headband, and adhesive felt face stickers."
 tags:

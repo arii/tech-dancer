@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T07:44:44.012Z",
+  "updatedAt": "2026-12-17T09:06:00.485Z",
   "note": "Ratchet baseline for scripts/check-types.mjs. Shrink-only: fix errors, then regenerate with node scripts/check-types.mjs --update-baseline. Do not add entries to absorb new errors.",
   "projects": {
     "tsconfig.app.json": [
@@ -68,7 +68,6 @@
       "src/features/research/ResearchAnalytics.tsx|TS2322|Type '\"surface\"' is not assignable to type 'boolean | \"default\" | \"success\" | \"warning\" | \"muted\" | \"accent\" | \"alt\" | \"card\" | \"contrast\" | \"error\" | \"bg\" | undefined'.",
       "src/features/research/ResearchDetail.tsx|TS2339|Property 'authorImage' does not exist on type 'Study'.",
       "src/features/research/ResearchDetail.tsx|TS2339|Property 'authorImage' does not exist on type 'Study'.",
-      "src/features/research/ResearchDetail.tsx|TS2339|Property 'seoTitle' does not exist on type 'Study'.",
       "src/features/research/components/ResearchToolContent.tsx|TS2322|Type '\"none\"' is not assignable to type 'boolean | \"t\" | \"b\" | \"l\" | \"r\" | \"x\" | \"y\" | undefined'.",
       "src/features/services/BookingModal.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
       "src/features/services/BookingModal.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",

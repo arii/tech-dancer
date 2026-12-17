@@ -84,6 +84,8 @@ export interface Study {
   draft?: boolean;
   slug: string;
   title: string;
+  seoTitle?: string;
+  seoDescription?: string;
   date: string;
   category: string;
   excerpt: string;
