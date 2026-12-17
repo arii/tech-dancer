@@ -26,7 +26,7 @@ We use **GitHub Actions Variables** to manage thresholds for technical debt. Thi
 
 ### Suppression Inventory
 
-To prevent the proliferation of `impeccable-ignore-file` markers, we track a suppression inventory in `audit-baseline.json`. CI will fail if the total number of suppressions in the `src/` directory exceeds the count in this file.
+To prevent the proliferation of `impeccable-ignore-file` markers, we track a suppression inventory in `audit-baseline.json`. The audit job reports it but does not block CI (`continue-on-error`); run locally, `pnpm run audit:inventory` exits nonzero if the baseline file is missing or the total number of suppressions in the `src/` directory exceeds the count in this file.
 
 To check the inventory locally:
 ```bash
