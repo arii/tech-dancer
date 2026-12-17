@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from 'react';
+import { lazy, Suspense, type ReactNode } from 'react';
 import { Box, Text, Stack } from '@/layouts/Primitives';
 import { ResponsiveDiagram } from './ResponsiveDiagram';
 
@@ -34,7 +34,7 @@ async function loadSyntaxHighlighter() {
 
 const SyntaxHighlighterLazy = lazy(loadSyntaxHighlighter);
 
-export const RenderCode = ({ className, children, node: _node, ...props }: { className?: string; children: React.ReactNode, node?: unknown }) => {
+export const RenderCode = ({ className, children, node: _node, ...props }: { className?: string; children: ReactNode, node?: unknown }) => {
   const match = /language-(\w+)/.exec(className || '');
   const language = match ? match[1] : '';
   const isMermaid = language === 'mermaid';

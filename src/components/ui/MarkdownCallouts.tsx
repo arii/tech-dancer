@@ -1,11 +1,11 @@
-import React from 'react';
+import { createContext, isValidElement, useContext, type ReactNode } from 'react';
 import { Box, Text } from '@/layouts/Primitives';
 import { Notice } from './Notice';
 import { AffiliateCard } from './AffiliateCard';
 import { affiliateManager } from '@/lib/affiliateManager';
 import { AdSlot } from '@/components/ads/AdSlot';
 
-export const RenderNotice = (props: { type?: string; id?: string; children?: React.ReactNode }) => {
+export const RenderNotice = (props: { type?: string; id?: string; children?: ReactNode }) => {
   if (props.type === 'affiliate' && props.id) {
     const link = affiliateManager.getLink(props.id);
     if (link) {
@@ -28,10 +28,10 @@ export const RenderAdSlot = (props: { placement?: string }) => {
   return <AdSlot placement={placement} />;
 };
 
-export const BlockquoteDepthContext = React.createContext<number>(0);
+export const BlockquoteDepthContext = createContext<number>(0);
 
-export const RenderBlockquote = ({ children, node: _node, ...props }: { children: React.ReactNode, node?: unknown }) => {
-  const depth = React.useContext(BlockquoteDepthContext);
+export const RenderBlockquote = ({ children, node: _node, ...props }: { children: ReactNode, node?: unknown }) => {
+  const depth = useContext(BlockquoteDepthContext);
 
   if (depth > 0) {
     return (
@@ -44,16 +44,16 @@ export const RenderBlockquote = ({ children, node: _node, ...props }: { children
   // Extract bold prefix (e.g. **Implemented:** or **Pattern:**) as the label
   const childArray = Array.isArray(children) ? children : [children];
   let label = 'Note';
-  const firstChild = childArray.find((c) => React.isValidElement(c));
+  const firstChild = childArray.find((c) => isValidElement(c));
 
-  if (React.isValidElement(firstChild)) {
+  if (isValidElement(firstChild)) {
     const pChildren = firstChild.props.children;
     const pArr = Array.isArray(pChildren) ? pChildren : [pChildren];
     const firstStrong = pArr.find(
-      (c) => React.isValidElement(c) && (c.type === 'strong' || (typeof c.type === 'function' && c.props?.as === 'strong'))
+      (c) => isValidElement(c) && (c.type === 'strong' || (typeof c.type === 'function' && c.props?.as === 'strong'))
     );
 
-    if (React.isValidElement(firstStrong) && firstStrong.props.children) {
+    if (isValidElement(firstStrong) && firstStrong.props.children) {
       const raw = Array.isArray(firstStrong.props.children)
         ? firstStrong.props.children.join('')
         : String(firstStrong.props.children);
