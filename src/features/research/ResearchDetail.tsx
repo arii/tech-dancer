@@ -1,12 +1,9 @@
-import { useMemo, lazy, Suspense } from 'react';
+import { useMemo } from 'react';
 import { useParams, useLocation, Navigate, useNavigate } from 'react-router-dom';
-import { Database, Activity, Search, ArrowLeft } from 'lucide-react';
-import { Box, Stack, Text, Grid } from '@/layouts/Primitives';
-import { StatusBadge } from '@/components/ui/StatusBadge';
+import { ArrowLeft } from 'lucide-react';
+import { Box, Stack, Text } from '@/layouts/Primitives';
 import { useResearch } from './useResearch';
 import { SEO } from '@/components/SEO';
-import { PageHeader } from '@/components/ui/PageHeader';
-import { ComponentType } from 'react';
 import { BASE_URL } from '@/config/constants';
 import { generateBreadcrumbSchema, generateResearchArticleSchema } from '@/utils/schema';
 import { EditorialLayout } from '@/components/editorial/EditorialLayout';
@@ -15,86 +12,9 @@ import { MarkdownRenderer } from '@/components/ui/MarkdownRenderer';
 import { readingTime } from '@/lib/content';
 import { ArticleNavigation } from '@/components/editorial/ArticleNavigation';
 import { useArticleNavigation } from '@/lib/hooks/useArticleNavigation';
-import { ActionButton } from '@/components/ui/ActionButton';
 import { RoboticsPortfolioCard } from '@/components/ui/RoboticsPortfolioCard';
-import type { ResearchTool } from '@/config/research-tools';
-import { lazyWithRetry } from '@/lib/lazyWithRetry';
-
-// Lazy load tool components to help with bundle size
-const GitOpsReviewerTool = lazy(lazyWithRetry(() => import('./components/GitOpsReviewerTool').then(m => ({ default: m.GitOpsReviewerTool }))));
-const DeploymentImpactAnalyzerTool = lazy(lazyWithRetry(() => import('./components/DeploymentImpactAnalyzerTool').then(m => ({ default: m.DeploymentImpactAnalyzerTool }))));
-
-const TOOL_REGISTRY: Record<string, ComponentType> = {
-  'gitops-pr-reviewer': GitOpsReviewerTool,
-  'deployment-impact-analyzer': DeploymentImpactAnalyzerTool,
-};
-
-interface ResearchToolContentProps {
-  tool: ResearchTool;
-  id: string | null;
-  embedded?: boolean;
-}
-
-const ResearchToolContent = ({ tool, id, embedded = false }: ResearchToolContentProps) => (
-  tool.status !== 'Coming Soon' && id && TOOL_REGISTRY[id] ? (
-    <Suspense fallback={
-      <Box padding={20} display="flex" align="center" justify="center">
-        <Activity className="animate-spin text-accent" />
-      </Box>
-    }>
-      {(() => {
-        const ToolComponent = TOOL_REGISTRY[id];
-        return <ToolComponent />;
-      })()}
-    </Suspense>
-  ) : (
-    <Stack gap={12}>
-      <Stack gap={4}>
-        <PageHeader
-          label={`PROJECT // ${embedded ? tool.taxonomyBucket || 'RESEARCH' : tool.category}`}
-          title={tool.title}
-          as={embedded ? 'h2' : undefined}
-          paddingBottom={0}
-          border="none"
-        />
-        <Box border radius="md" surface="default" padding="compact">
-          <Text variant="body" size="lg" color="dim">{tool.description}</Text>
-        </Box>
-      </Stack>
-
-      <Grid cols={{ base: 1, md: 2 }} gap={12}>
-        <Stack gap={4}>
-          <Text variant="mono" size="micro" color="dim">Status</Text>
-          <Box border radius="md" padding="compact" display="flex" align="center" gap={3}>
-            <Activity className="w-4 h-4 text-accent" />
-            <StatusBadge label={tool.status} />
-          </Box>
-        </Stack>
-        <Stack gap={4}>
-          <Text variant="mono" size="micro" color="dim">Source</Text>
-          <Box border radius="md" padding="compact" display="flex" align="center" gap={3}>
-            <Database className="w-4 h-4 text-accent" />
-            <Text variant="mono" size="xs">Public WSDC registry</Text>
-          </Box>
-        </Stack>
-      </Grid>
-
-      {tool.status === 'Coming Soon' && (
-        <Box border radius="md" padding="card" {...(embedded ? {surface: 'muted' as const, borderStyle: 'dashed'} : {className: 'bg-surface/50 border-dashed'})}>
-          <Stack gap={4} align="center" textAlign="center">
-            <Search className="w-8 h-8 text-accent opacity-muted" />
-            <Stack gap={2}>
-              <Text variant="display" size="xl">Work in Progress</Text>
-              <Text variant="body" size="sm" color="dim" maxWidth="md">
-                This tool is currently being built. We are finishing the data analysis and layout.
-              </Text>
-            </Stack>
-          </Stack>
-        </Box>
-      )}
-    </Stack>
-  )
-);
+import { ResearchToolContent } from './components/ResearchToolContent';
+import { ResearchMigratedNotice } from './components/ResearchMigratedNotice';
 
 export default function ResearchDetail() {
   const navigate = useNavigate();
@@ -221,41 +141,12 @@ export default function ResearchDetail() {
   }
 
   if (!tool || tool.taxonomyBucket === 'migrated') {
-    const migratedTitle = tool?.title || 'Project Migrated';
-    const migratedUrl = tool?.migratedUrl || 'https://arii.github.io';
-
     return (
-      <Box padding="panel" textAlign="center" maxWidth="3xl" marginX="auto">
-        <SEO
-          title={`${migratedTitle} - Migrated`}
-          description="This project has been migrated to Ariel Anders' primary portfolio at arii.github.io."
-          noindex
-        />
-        <Stack gap={8} align="center">
-          <Box width={16} height={16} surface="muted" radius="sm" display="flex" align="center" justify="center">
-            <Database size={32} className="text-accent" />
-          </Box>
-          <Stack gap={2}>
-            <Text variant="display" size="3xl" weight="font-black">{migratedTitle}</Text>
-            <Text variant="body" size="lg" color="dim">
-              This flagship project is hosted on Ariel's official primary portfolio for production engineering and robotics work.
-            </Text>
-          </Stack>
-
-          <Stack direction={{ base: "col", sm: "row" }} gap={4}>
-            <Box as="a" href={migratedUrl} target="_blank" rel="noopener noreferrer">
-              <ActionButton variant="primary" paddingX={6} paddingY={3}>
-                View on arii.github.io →
-              </ActionButton>
-            </Box>
-            <Box as="button" onClick={() => navigate('/research')}>
-              <ActionButton variant="secondary" paddingX={6} paddingY={3}>
-                Explore Live Experiments
-              </ActionButton>
-            </Box>
-          </Stack>
-        </Stack>
-      </Box>
+      <ResearchMigratedNotice
+        title={tool?.title || 'Project Migrated'}
+        url={tool?.migratedUrl || 'https://arii.github.io'}
+        onBack={() => navigate('/research')}
+      />
     );
   }
 
@@ -270,11 +161,11 @@ export default function ResearchDetail() {
         noindex
       />
       <Stack gap={12}>
-        <Box 
-          as="button" 
+        <Box
+          as="button"
           onClick={() => navigate('/research')}
-          display="flex" 
-          align="center" 
+          display="flex"
+          align="center"
           gap={2}
           color="dim"
           className="hover:text-accent transition-all group"
