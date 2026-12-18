@@ -116,7 +116,7 @@ export const WCSNavigatorPage = () => {
 
   return (
     <Stack as="section" marginX="auto" width="full" maxWidth="4xl" gap={5} paddingX={4}>
-      <SEO title="WCS Navigator — Local Dance Convention Itinerary Planner" description={description} schema={schema} noindex />
+      <SEO title="WCS Navigator" description={description} schema={schema} noindex />
       <PageHeader title="WCS Navigator" as="h1" />
       <p>{description}</p>
       <p>Picking a Jack &amp; Jill division? Check the <Link className="underline" to="/blog/2026-06-16-wsdc-points-tier-calculation">WSDC points tiers and advancement rules</Link>.</p>
