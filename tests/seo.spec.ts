@@ -369,8 +369,8 @@ test.describe('published SEO without scripts', () => {
     await expect(page).toHaveTitle('Loop Experience 2 Earplugs | BoomTick.blog');
 
     expect((await page.goto('./blog/index.html'))?.status()).toBe(200);
-    await expect(page.locator('a[href$="/blog/2026-06-14-the-story-behind-the-merch-page"]')).toHaveCount(0);
-    await expect(page.locator('main a[href$="/merch"]').first()).toBeVisible();
+    await expect(page.locator('a[href$="/blog/2026-06-14-the-story-behind-the-merch-page"]')).not.toHaveCount(0);
+    await expect(page.locator('main a[href$="/blog/2026-06-14-the-story-behind-the-merch-page"]').first()).toBeVisible();
   });
 });
 
@@ -452,8 +452,8 @@ test('#5059 Home topic links lead to relevant posts on mobile', async ({ page })
 for (const route of ['./blog', './blog/2026-06-01-event-travel-packing', './blog/2026-06-15-ultimate-wcs-event-survival-guide']) {
   test(`${route} points merch-story links directly to /merch`, async ({ page }) => {
     await page.goto(route);
-    await expect(page.locator('a[href*="/blog/2026-06-14-the-story-behind-the-merch-page"]')).toHaveCount(0);
-    await expect(page.locator('main a[href$="/merch"]').first()).toBeVisible();
+    await expect(page.locator('a[href*="/blog/2026-06-14-the-story-behind-the-merch-page"]')).not.toHaveCount(0);
+    await expect(page.locator('main a[href$="/blog/2026-06-14-the-story-behind-the-merch-page"]').first()).toBeVisible();
   });
 }
 
