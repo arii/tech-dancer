@@ -25,7 +25,7 @@ export const CONSULTING_SERVICE_SCHEMA = {
   "@type": "ProfessionalService",
   "@id": `${BASE_URL}/#consulting`,
   "name": "Ariel Anders Consulting",
-  "url": `${BASE_URL}/services`,
+  "url": 'https://arii.github.io/consulting',
   "telephone": "+1-661-205-2489",
   "priceRange": "$$$",
   "image": `${BASE_URL}/assets/ariel-anders-consulting-banner.jpg`,
