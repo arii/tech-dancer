@@ -24,12 +24,12 @@ const metadataCases = [
   ],
   [
     "/blog/2026-06-14-the-story-behind-the-merch-page",
-    "The Story Behind the Merch: From Jack & Jill Orama to NorCal Pride | BoomTick.blog",
+    "The Story Behind the Merch | BoomTick.blog",
     "How a last-minute scramble to get shirts printed for Jack & Jill Orama turned into a fun side project making dance tees.",
   ],
   [
     "/blog/2026-06-15-ultimate-wcs-event-survival-guide",
-    "The Ultimate West Coast Swing Event Survival Guide | BoomTick.blog",
+    "The Ultimate West Coast Swing Event Survival Guide",
     "A hub for West Coast Swing conventions: packing essentials, DIY dance shoes, recovery routines and how WSDC points are calculated.",
   ],
   [
