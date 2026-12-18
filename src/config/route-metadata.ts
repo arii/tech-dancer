@@ -39,10 +39,10 @@ const routeMetadata = new Map<string, RouteMetadataOverride>(Object.entries({
     description: "Paste a West Coast Swing schedule, pick sessions, calculate your arrival buffer and export a calendar on your device.",
   },
   "/blog/2026-06-14-the-story-behind-the-merch-page": {
-    title: "The Story Behind the Merch: From Jack & Jill Orama to NorCal Pride | BoomTick.blog",
+    title: "The Story Behind the Merch | BoomTick.blog",
   },
   "/blog/2026-06-15-ultimate-wcs-event-survival-guide": {
-    title: "The Ultimate West Coast Swing Event Survival Guide | BoomTick.blog",
+    title: "The Ultimate West Coast Swing Event Survival Guide",
     description: "A hub for West Coast Swing conventions: packing essentials, DIY dance shoes, recovery routines and how WSDC points are calculated.",
   },
   "/blog/2026-06-20-ultimate-wcs-home-practice-space": {
