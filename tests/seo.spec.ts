@@ -9,27 +9,27 @@ const metadataCases = [
   ],
   [
     "/about",
-    "Ariel Anders, PhD – Roboticist & West Coast Swing Dancer",
+    "About Ariel Anders | BoomTick.blog",
     "Ariel Anders, PhD is a roboticist and West Coast Swing dancer. Read her dance background, her robotics work and why she writes BoomTick.",
   ],
   [
     "/services",
-    "Web Design & Digital Systems for SF Creatives | BoomTick",
+    "Ariel Anders Consulting: Digital business systems for independent creatives | BoomTick.blog",
     "Websites, automated booking and intake workflows, local SEO and custom AI apps for San Francisco service businesses, private practices and creators.",
   ],
   [
     "/wcs-navigator",
-    "WCS Navigator: Local Dance Convention Itinerary Planner",
+    "WCS Navigator | BoomTick.blog",
     "Paste a West Coast Swing schedule, pick sessions, calculate your arrival buffer and export a calendar on your device.",
   ],
   [
     "/blog/2026-06-14-the-story-behind-the-merch-page",
-    "The Story Behind the BoomTick Merch | BoomTick.blog",
+    "The Story Behind the Merch: From Jack & Jill Orama to NorCal Pride | BoomTick.blog",
     "How a last-minute scramble to get shirts printed for Jack & Jill Orama turned into a fun side project making dance tees.",
   ],
   [
     "/blog/2026-06-15-ultimate-wcs-event-survival-guide",
-    "West Coast Swing Event Survival Guide | BoomTick.blog",
+    "The Ultimate West Coast Swing Event Survival Guide | BoomTick.blog",
     "A hub for West Coast Swing conventions: packing essentials, DIY dance shoes, recovery routines and how WSDC points are calculated.",
   ],
   [
