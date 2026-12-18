@@ -77,7 +77,7 @@ export function WhereToBuy({ affiliateLinks, affiliateLink, effectiveShopUrl, pr
             </Box>
           );
         })}
-        {affiliateLink && (
+        {affiliateLink && !affiliateLinks.some((link) => link.url === affiliateLink) && (
           <Box
             as="a"
             href={affiliateLink}
