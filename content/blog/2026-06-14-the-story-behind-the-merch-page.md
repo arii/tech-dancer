@@ -1,7 +1,7 @@
 ---
 type: blog
 title: "The Story Behind the Merch: From Jack & Jill Orama to NorCal Pride"
-seoTitle: "The Story Behind the Merch: From Jack & Jill Orama to NorCal Pride | BoomTick"
+seoTitle: "The Story Behind the Merch | BoomTick"
 
 date: "2026-06-14"
 author: "Ariel Anders"
