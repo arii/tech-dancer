@@ -62,7 +62,7 @@ const Services = () => {
   return (
     <Box width="full" maxWidth="container" marginX="auto" minWidth={0} overflow="x-clip" paddingX={{ base: 4, sm: 6, lg: 8 }} paddingY={12}>
       <SEO
-        title="Ariel Anders Consulting: Digital business systems for independent creatives"
+        title="Ariel Anders Consulting"
         description="High-performance websites, automated booking & intake workflows, local SEO, custom AI applications, and cloud architecture for service businesses, private practices, and independent creators."
         schema={serviceSchema}
       />
