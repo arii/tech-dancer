@@ -31,7 +31,7 @@ const routeMetadata = new Map<string, RouteMetadataOverride>(Object.entries({
     description: "Ariel Anders, PhD is a roboticist and West Coast Swing dancer. Read her dance background, her robotics work and why she writes BoomTick.",
   },
   "/services": {
-    title: "Ariel Anders Consulting: Digital business systems for independent creatives | BoomTick.blog",
+    title: "Ariel Anders Consulting | BoomTick.blog",
     description: "Websites, automated booking and intake workflows, local SEO and custom AI apps for San Francisco service businesses, private practices and creators.",
   },
   "/wcs-navigator": {
