@@ -79,8 +79,8 @@ const Services = () => {
 
         <Stack direction={{ base: 'col', sm: 'row' }} gap={3} justify="center" align="center" paddingTop={2}>
           <Button
-            type="button"
-            onClick={() => setIsBookingModalOpen(true)}
+            as="a"
+            href="mailto:ari@boomtick.blog"
             variant="primary"
             size="lg"
             className="shadow-md font-semibold"
