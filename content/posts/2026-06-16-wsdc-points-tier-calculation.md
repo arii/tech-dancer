@@ -55,7 +55,7 @@ The Champion thresholds apply when the event offers a WSDC Champion Jack & Jill.
 
 ## Related Reading
 
-Read [Why Finals Are Hard](/blog/2026-04-18-why-finals-are-hard) to see how field size affects callbacks, or use [WCS Navigator](/wcs-navigator) to plan a weekend around contests and workshops.
+Read [Why Finals Are Hard](/blog/2026-04-18-why-finals-are-hard) to see how field size affects callbacks, or use [WCS Navigator event planner](/wcs-navigator) to plan a weekend around contests and workshops.
 
 ## Frequently Asked Questions
 
