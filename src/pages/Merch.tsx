@@ -62,7 +62,7 @@ export default function Merch() {
   return (
     <Box paddingX={{ base: 4, md: 8 }} display="flex" justify="center" data-testid="merch-feed">
       <SEO
-        title="West Coast Swing Dance Merch & Shirts"
+        title="West Coast Swing Dance Merch"
         description="Shop official BoomTick apparel for West Coast Swing dancers. Explore premium tees, crop hoodies, tanks, and accessories for leads, follows, and switch dancers."
         schema={breadcrumbs}
         jsonLd={generateMerchSchema(allProducts)}

@@ -46,7 +46,7 @@ const ArielProfile = () => {
   return (
     <Box as="section" height="full" paddingBottom={{ base: 32, lg: 48 }}>
       <SEO
-        title="About Ariel Anders | Roboticist & WCS Dancer"
+        title="About Ariel Anders"
         description="Learn about Ariel Anders, PhD: West Coast Swing dancer, roboticist, and creator of BoomTick. Discover dance lifestyle insights and robotics projects."
         type="profile"
         schema={profileSchema}

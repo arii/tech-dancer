@@ -14,7 +14,7 @@ const serviceSchema = {
       "@type": "WebPage",
       "@id": "https://boomtick.blog/services/#webpage",
       "url": "https://boomtick.blog/services",
-      "name": "Web Design, Intake Automation & Digital Systems | Ariel Anders Consulting",
+      "name": "Ariel Anders Consulting: Digital business systems for independent creatives",
       "description": "High-performance websites, automated booking & intake workflows, local SEO, custom AI applications, and cloud architecture for service businesses, private practices, and independent creators.",
       "breadcrumb": {
         "@type": "BreadcrumbList",
@@ -62,7 +62,7 @@ const Services = () => {
   return (
     <Box width="full" maxWidth="container" marginX="auto" minWidth={0} overflow="x-clip" paddingX={{ base: 4, sm: 6, lg: 8 }} paddingY={12}>
       <SEO
-        title="Web Design & Digital Systems for San Francisco Creatives"
+        title="Ariel Anders Consulting"
         description="High-performance websites, automated booking & intake workflows, local SEO, custom AI applications, and cloud architecture for service businesses, private practices, and independent creators."
         schema={serviceSchema}
       />
@@ -79,8 +79,8 @@ const Services = () => {
 
         <Stack direction={{ base: 'col', sm: 'row' }} gap={3} justify="center" align="center" paddingTop={2}>
           <Button
-            type="button"
-            onClick={() => setIsBookingModalOpen(true)}
+            as="a"
+            href="mailto:ari@boomtick.blog"
             variant="primary"
             size="lg"
             className="shadow-md font-semibold"

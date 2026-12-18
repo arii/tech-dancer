@@ -39,12 +39,12 @@ Count the dinners you plan to eat out. Make a Trader Joe's grocery stop for the 
 
 ## Use the No-FOMO rule
 
-Fund your Roth IRA first if you're eligible and it's part of your plan. Use credit cards like debit cards: only charge what you already have the cash to pay off. If the whole weekend doesn't fit without debt, skip it and pick another date in [WCS Navigator](/wcs-navigator).
+Fund your Roth IRA first if you're eligible and it's part of your plan. Use credit cards like debit cards: only charge what you already have the cash to pay off. If the whole weekend doesn't fit without debt, skip it and pick another date in [WCS Navigator event planner](/wcs-navigator).
 
 For a Hyatt-hosted weekend, compare [my Hyatt credit card picks](/blog/2026-10-22-my-favorite-credit-cards-for-hyatt-hosted-west-coast-swing-events). For packing and pace, read the [WCS event survival guide](/blog/2026-06-15-ultimate-wcs-event-survival-guide).
 
 If you already have Wells Fargo Attune, check which dance and transit purchases may earn 4% before counting rewards toward the budget.
 
-Once you’ve picked a weekend, save its dates and plan your sessions in [WCS Navigator](/wcs-navigator).
+Once you’ve picked a weekend, save its dates and plan your sessions in [WCS Navigator event planner](/wcs-navigator).
 
 Not financial advice.

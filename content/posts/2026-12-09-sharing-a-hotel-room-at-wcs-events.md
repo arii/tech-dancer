@@ -31,4 +31,4 @@ Put the agreement in the group chat so everyone can check the same details befor
 
 <!-- TODO(author): add a real room-sharing example from a past WCS event -->
 
-Use the [WCS event survival guide](/blog/2026-06-15-ultimate-wcs-event-survival-guide) to see how your room share fits into the full trip, or check [WCS Navigator](/wcs-navigator) before you pick checkout dates.
+Use the [WCS event survival guide](/blog/2026-06-15-ultimate-wcs-event-survival-guide) to see how your room share fits into the full trip, or check [WCS Navigator event planner](/wcs-navigator) before you pick checkout dates.
