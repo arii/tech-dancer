@@ -14,7 +14,7 @@ const metadataCases = [
   ],
   [
     "/services",
-    "Ariel Anders Consulting: Digital business systems for independent creatives | BoomTick.blog",
+    "Ariel Anders Consulting | BoomTick.blog",
     "Websites, automated booking and intake workflows, local SEO and custom AI apps for San Francisco service businesses, private practices and creators.",
   ],
   [
