@@ -1,6 +1,6 @@
 # BoomTick
 
-[BoomTick.blog](https://boomtick.blog) is a Vite-powered React and TypeScript site with dance articles, gear guides, services and research tools, including WCS Navigator. Application code lives in `src/`, articles in `content/posts/`, static assets in `public/` and serverless endpoints in `api/`.
+`arii/tech-dancer` is the source repository for [BoomTick.blog](https://boomtick.blog). The site publishes dance articles, gear guides, services and research tools, including WCS Navigator. Application code lives in `src/`, articles in `content/posts/`, static assets in `public/` and serverless endpoints in `api/`.
 
 Developer automation is maintained separately in [arii/boomtick](https://github.com/arii/boomtick). This checkout does not contain a `boomtick-pkg` submodule.
 
