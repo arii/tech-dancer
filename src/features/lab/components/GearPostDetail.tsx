@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { Resource } from '@/lib/content';
 import { MERCH_PRODUCTS } from '@/data/merch';
+import { isMerchResource } from '@/utils/schema';
 import { MerchPostDetail } from './MerchPostDetail';
 import { EditorialPostDetail } from './EditorialPostDetail';
 
@@ -20,17 +21,7 @@ export function GearPostDetail({ post, onBack, backLabel, isMerch: forcedIsMerch
     );
   }, [post]);
 
-  const isMerchItem = useMemo(() => {
-    if (typeof forcedIsMerch === 'boolean') return forcedIsMerch;
-    if (matchedMerch) return true;
-    return (
-      post.provider === 'printful' ||
-      post.tags?.includes('merch') ||
-      post.category?.toLowerCase() === 'fashion' ||
-      post.category?.toLowerCase() === 'apparel' ||
-      post.category?.toLowerCase() === 'accessories'
-    );
-  }, [forcedIsMerch, matchedMerch, post]);
+  const isMerchItem = forcedIsMerch ?? (Boolean(matchedMerch) || isMerchResource(post));
 
   if (isMerchItem) {
     return <MerchPostDetail post={post} matchedMerch={matchedMerch} onBack={onBack} backLabel={backLabel} />;
