@@ -745,10 +745,9 @@ type ArticleSchemaInput = Pick<Post,
   'title' | 'excerpt' | 'image' | 'imageAlt' | 'content' | 'slug' | 'author' | 'date' | 'updated' | 'tags'
 >;
 
-export function isMerchResource(resource: Pick<Resource, 'provider' | 'shopUrl' | 'tags' | 'category'>) {
+export function isMerchResource(resource: Pick<Resource, 'provider' | 'shopUrl' | 'tags'>) {
   return resource.provider === 'printful' || Boolean(resource.shopUrl) ||
-    Boolean(resource.tags?.includes('merch')) ||
-    ['fashion', 'apparel', 'accessories'].includes(resource.category?.toLowerCase());
+    Boolean(resource.tags?.includes('merch'));
 }
 
 export function generateEditorialArticleSchema(
