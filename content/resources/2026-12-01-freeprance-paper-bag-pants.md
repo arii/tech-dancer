@@ -9,6 +9,7 @@ affiliateIds: ["freeprance-pants"]
 affiliateProvider: "amazon"
 tags: ["fashion"]
 image: "/images/gear/sketches/freeprance-paper-bag-pants.webp"
+imageFit: "contain"
 verdict: "Elegant, not for competitions"
 description: "elegant not recomend for competitons (although you may prefer them)"
 ---

@@ -193,3 +193,11 @@ test.describe('Merch Page', () => {
     await expect(buyButton).toHaveAttribute('target', '_blank');
   });
 });
+
+test('an Amazon fashion item renders as a gear review, not Printful merch', async ({ page }) => {
+  await page.goto('./gear/2026-12-01-hxyoo-dance-boots');
+  await expect(page.locator('main h1')).toHaveText('HXYOO Ballroom Dance Boots');
+  await expect(page.locator('main a[href*="amazon.com/dp/B092HMKD3H"]').first()).toBeVisible();
+  await expect(page.locator('main')).not.toContainText('Printful');
+  await expect(page.locator('main')).not.toContainText('$24.00');
+});

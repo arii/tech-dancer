@@ -9,6 +9,7 @@ affiliateIds: ["rainbow-bustle"]
 affiliateProvider: "amazon"
 tags: ["fashion", "theme"]
 image: "/images/gear/amazon/nhsunray-women-girls-dancing-tutu-skirt-layered-organza-lace-rainbow-b.jpg"
+imageFit: "contain"
 verdict: "Fun to wear while dancing, no extra heat"
 description: "this bustle is amazing and funt o wear while dancign no extra heat"
 ---

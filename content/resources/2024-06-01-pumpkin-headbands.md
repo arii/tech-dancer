@@ -6,6 +6,7 @@ author: "Ariel Anders"
 category: "Fashion"
 excerpt: "Cute pumpkin headbands for themed social dancing without sacrificing movement."
 image: "/images/gear/sketches/pumpkin-headbands.webp"
+imageFit: "contain"
 affiliateIds: ["pumpkin-headbands"]
 tags: ["fashion", "halloween", "accessories"]
 verdict: "Best for theming"

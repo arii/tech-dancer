@@ -9,6 +9,7 @@ affiliateIds: ["gym-people-shorts"]
 affiliateProvider: "amazon"
 tags: ["fashion", "late-night"]
 image: "/images/gear/sketches/gym-people-running-shorts.webp"
+imageFit: "contain"
 verdict: "Bright shorts for hot late night dancing"
 description: "amazing bright shorts for late night dancing that is very hot"
 ---
