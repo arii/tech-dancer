@@ -267,6 +267,8 @@ jobs:
           gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
 
       - name: Require a completed AI review
+        # Pushes and manual runs have no PR diff to review.
+        if: github.event_name == 'pull_request'
         run: node scripts/require-ai-review.mjs
         shell: bash
 
