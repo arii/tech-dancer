@@ -1,6 +1,6 @@
 ---
 type: post
-title: "What I Actually Use to Make Dance Clothes Smell Good"
+title: "How I Make Dance Clothes Smell Good"
 slug: "what-i-actually-use-dance-clothes-smell-good"
 date: "2026-12-24"
 author: "Ariel Anders"
