@@ -7,6 +7,9 @@ date: "2026-12-24"
 author: "Ariel Anders"
 category: "Gear"
 tags: ["gear", "dance clothes"]
+image: "/images/gear/sketches/odor-blasters-laundry-scent-booster.svg"
+imageAlt: "Sketch of a laundry scent booster canister with a purple cap."
+imageFit: contain
 ---
 
 A friend told me she tried putting white vinegar in the washer because she saw it in a video. I have heard of the white vinegar trick and tried it once, but nothing was noticeable.

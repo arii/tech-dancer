@@ -7,6 +7,9 @@ date: "2026-12-24"
 author: "Ariel Anders"
 category: "Gear"
 tags: ["gear", "competition"]
+image: "/images/gear/sketches/amazon-essentials-cardigan.svg"
+imageAlt: "Sketch of a plain oatmeal heather button-front cardigan."
+imageFit: contain
 ---
 
 Someone in our NorCal swing group chat posted this cardigan as NorCal attire for All-American, and the group immediately started talking about a group order.
