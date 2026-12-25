@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.1](https://github.com/arii/tech-dancer/compare/tech-dancer-v0.12.0...tech-dancer-v0.12.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **gear:** Amazon fashion items render as gear reviews, not Printful merch ([#5103](https://github.com/arii/tech-dancer/issues/5103)) ([9f59a99](https://github.com/arii/tech-dancer/commit/9f59a99bc4df2d8830411247c45c2c95a966f595))
+* shorten laundry post title under 60-char guard ([#5113](https://github.com/arii/tech-dancer/issues/5113)) ([74c1324](https://github.com/arii/tech-dancer/commit/74c13242d647025dc69bdeceeeaa30435fe8fb93))
+
 ## [0.12.0](https://github.com/arii/tech-dancer/compare/tech-dancer-v0.11.2...tech-dancer-v0.12.0) (2026-12-16)
 
 
