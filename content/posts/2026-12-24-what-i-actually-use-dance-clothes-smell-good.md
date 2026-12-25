@@ -1,6 +1,5 @@
 ---
 type: post
-draft: true
 title: "What I Actually Use to Make Dance Clothes Smell Good"
 slug: "what-i-actually-use-dance-clothes-smell-good"
 date: "2026-12-24"
@@ -21,5 +20,3 @@ Dance clothes take a beating. You sweat through a shirt at a social, it sits in 
 The bottle I buy is the 45 oz Fresh Burst.
 
 Affiliate disclosure: links on this page are affiliate links. If you buy through them, BoomTick may earn a commission at no extra cost to you.
-
-<!-- TODO Ari before publishing: bottle photo. No price: prices are not dynamically updated and there is no API access yet. -->
