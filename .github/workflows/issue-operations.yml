@@ -2,7 +2,7 @@ name: Issue Operations
 
 on:
   issues:
-    types: [opened, edited]
+    types: [opened, edited, labeled]
   workflow_dispatch:
     inputs:
       action:
@@ -31,7 +31,7 @@ permissions:
 jobs:
   validate-quality:
     name: Validate Issue Quality
-    if: github.event_name == 'issues'
+    if: github.event_name == 'issues' && github.event.action != 'labeled'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
@@ -50,7 +50,7 @@ jobs:
     name: Issue to Content PR
     if: |
       github.event_name == 'issues' &&
-      startsWith(github.event.issue.title, 'Draft') &&
+      startsWith(github.event.issue.title, 'Draft') && github.event.action != 'labeled' &&
       contains(github.event.issue.title, ':') &&
       (github.event.issue.author_association == 'OWNER' ||
        github.event.issue.author_association == 'MEMBER' ||
@@ -119,3 +119,50 @@ jobs:
           github-app-id: ${{ secrets.APP_ID }}
           github-app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
           gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
+  
+  ready-ledger:
+    if: >-
+      github.event_name == 'issues' && github.event.action == 'labeled' &&
+      github.event.issue.state == 'open' &&
+      (github.event.label.name == 'ready' || github.event.label.name == 'ledger-intake') &&
+      contains(github.event.issue.labels.*.name, 'ready') &&
+      contains(github.event.issue.labels.*.name, 'ledger-intake')
+    runs-on: ubuntu-latest
+    concurrency: ready-ledger-${{ github.event.issue.number }}
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Open a draft for the ledger issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          branch="draft/ledger-$ISSUE"
+          prior=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state all --json number --jq 'length')
+          if [[ "$prior" != 0 ]]; then exit 0; fi
+          remote=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [[ -z "$remote" ]]; then
+            git switch -c "$branch"
+            day=$(date -u +%F)
+            file="content/posts/$day-ledger-$ISSUE.md"
+            cat > "$file" <<EOF
+          ---
+          type: post
+          draft: true
+          title: "Gear draft for issue #$ISSUE"
+          slug: "ledger-$ISSUE"
+          date: "$day"
+          category: "Gear"
+          ---
+
+          <!-- Editorial brief: https://github.com/$GITHUB_REPOSITORY/issues/$ISSUE -->
+          EOF
+            git add -- "$file"
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "content: draft for ledger issue #$ISSUE"
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          gh pr create --repo "$GITHUB_REPOSITORY" --base "$BASE" --head "$branch" --draft \
+            --title "Content draft for #$ISSUE" --body "Editorial brief: #$ISSUE. Keep unpublished pending review."
