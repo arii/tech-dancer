@@ -119,6 +119,7 @@ jobs:
           github-app-id: ${{ secrets.APP_ID }}
           github-app-private-key: ${{ secrets.APP_PRIVATE_KEY }}
           gemini-api-key: ${{ secrets.GEMINI_API_KEY }}
+  
   ready-ledger:
     if: >-
       github.event_name == 'issues' && github.event.action == 'labeled' &&
@@ -133,41 +134,35 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          fetch-depth: 0
-      - name: Create draft content skeleton
+      - name: Open a draft for the ledger issue
         env:
           GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_BODY: ${{ github.event.issue.body }}
-          ISSUE_URL: ${{ github.event.issue.html_url }}
+          ISSUE: ${{ github.event.issue.number }}
+          BASE: ${{ github.event.repository.default_branch }}
         run: |
-          set -euo pipefail
-          branch="ledger/issue-${ISSUE_NUMBER}"
-          if git ls-remote --exit-code --heads origin "$branch" >/dev/null 2>&1; then
-            echo "Branch $branch already exists; leaving existing work untouched."
-            exit 0
+          branch="draft/ledger-$ISSUE"
+          prior=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --state all --json number --jq 'length')
+          if [[ "$prior" != 0 ]]; then exit 0; fi
+          remote=$(git ls-remote --heads origin "refs/heads/$branch")
+          if [[ -z "$remote" ]]; then
+            git switch -c "$branch"
+            day=$(date -u +%F)
+            file="content/posts/$day-ledger-$ISSUE.md"
+            cat > "$file" <<EOF
+          ---
+          type: post
+          draft: true
+          title: "Gear draft for issue #$ISSUE"
+          slug: "ledger-$ISSUE"
+          date: "$day"
+          category: "Gear"
+          ---
+
+          <!-- Editorial brief: https://github.com/$GITHUB_REPOSITORY/issues/$ISSUE -->
+          EOF
+            git add -- "$file"
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "content: draft for ledger issue #$ISSUE"
+            git push origin "HEAD:refs/heads/$branch"
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch"
-          slug=$(printf '%s' "$ISSUE_TITLE" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//' | cut -c1-80)
-          test -n "$slug"
-          mkdir -p content/posts
-          path="content/posts/${slug}.md"
-          if [ -e "$path" ]; then
-            path="content/posts/${slug}-${ISSUE_NUMBER}.md"
-          fi
-          {
-            printf '%s\n' '---'
-            printf 'title: "%s"\n' "$(printf '%s' "$ISSUE_TITLE" | sed 's/"/\\"/g')"
-            printf '%s\n' 'draft: true'
-            printf '%s\n' '---'
-            printf '\n<!-- Draft skeleton created from %s. Replace this note with the finished post. -->\n\n' "$ISSUE_URL"
-            printf '%s\n' "$ISSUE_BODY"
-          } > "$path"
-          git add "$path"
-          git commit -m "content: draft skeleton for issue #${ISSUE_NUMBER}"
-          git push origin "$branch"
-          gh pr create --draft --base "${{ github.event.repository.default_branch }}" --head "$branch" --title "Draft: ${ISSUE_TITLE}" --body "Draft content skeleton for #${ISSUE_NUMBER}. The post remains draft:true and needs review before publishing."
+          gh pr create --repo "$GITHUB_REPOSITORY" --base "$BASE" --head "$branch" --draft \
+            --title "Content draft for #$ISSUE" --body "Editorial brief: #$ISSUE. Keep unpublished pending review."
