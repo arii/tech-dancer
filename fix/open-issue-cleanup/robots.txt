@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://arii.github.io/tech-dancer/fix/open-issue-cleanup/sitemap.xml
