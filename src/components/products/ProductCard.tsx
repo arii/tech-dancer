@@ -155,7 +155,7 @@ export function ProductCard({
             gap={1.5}
             aria-label={`View details and options for ${item.title}`}
           >
-            VIEW DETAILS
+            View details
             <ArrowRight className={cn('w-3.5 h-3.5 text-current', stroke.thick)} aria-hidden="true" />
           </Button>
         ) : (
@@ -170,7 +170,7 @@ export function ProductCard({
             gap={1.5}
             aria-label={`Order ${item.title} on Printful`}
           >
-            ORDER ON PRINTFUL
+            Order on Printful
             <ArrowRight className={cn('w-3.5 h-3.5 text-current', stroke.thick)} aria-hidden="true" />
           </Button>
         )}

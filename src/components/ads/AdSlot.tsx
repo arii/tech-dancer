@@ -47,7 +47,7 @@ export function AdSlot({ placement }: AdSlotProps) {
       className="overflow-hidden hide-when-ad-unfilled"
     >
       <Text variant="mono" size="tiny" weight="font-bold" color="dim" marginBottom={2} display="block">
-        ADVERTISEMENT
+        Advertisement
       </Text>
       <ins
         className={`adsbygoogle block w-full ${SLOT_HEIGHT[placement]}`}
