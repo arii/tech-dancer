@@ -181,9 +181,6 @@ export default defineConfig(({mode}) => {
       'import.meta.env.VITE_IS_VERCEL': JSON.stringify(
         process.env.VERCEL === '1' ? 'true' : 'false'
       ),
-      'import.meta.env.VITE_MAILING_LIST_DEPLOYMENT_ID': JSON.stringify(
-        process.env.VITE_MAILING_LIST_DEPLOYMENT_ID || env.VITE_MAILING_LIST_DEPLOYMENT_ID || ''
-      ),
     },
     plugins: [
       {
