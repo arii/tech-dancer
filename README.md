@@ -19,7 +19,7 @@ Important optional settings:
 
 - `VITE_APP_URL`: site URL used by the application.
 - `VITE_WCS_API_URL`: WCS Navigator gateway. Failed discovery can fall back to a local synthesized schedule, not a verified extraction.
-- `VITE_MAILING_LIST_DEPLOYMENT_ID` and `VITE_CALENDAR_BOOKING_URL`: mailing-list and consultation integrations.
+- `VITE_CALENDAR_BOOKING_URL`: consultation booking link.
 - `INDEXNOW_KEY`: set the same **site-verification-only** value in Vercel's **Production** build environment and the GitHub Actions **repository secret**. It is intentionally published as the exact body of `/<key>.txt`; never reuse an API token. Local and preview builds can omit it. The build still recognizes `VITE_INDEXNOW_KEY` as a legacy alias; prefer `INDEXNOW_KEY` to keep the value out of the JavaScript environment.
 - `VITE_ADSENSE_CLIENT` and `VITE_ADSENSE_SLOT_*`: publisher and per-placement ad unit IDs. An empty client disables the ad loader; an invalid or empty slot ID renders no ad unit. The example file includes a publisher client, so clear it for an ads-disabled local configuration. See `.env.example` for the consent behavior and all settings.
 

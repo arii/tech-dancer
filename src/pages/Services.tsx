@@ -112,9 +112,6 @@ const Services = () => {
         <Box>
           <ClientSpotlight />
         </Box>
-
-        {/* 4. Consultation intake form hidden while the Apps Script backend is down.
-            Consultation requests go through the Cal.com discovery-call modal above. */}
       </Stack>
 
       <BookingModal
