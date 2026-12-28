@@ -28,7 +28,7 @@ imageFit: contain
 
 Theme nights are a staple of West Coast Swing conventions. From "Galactic" to "Glow Night," having the right accessories makes your outfit stand out on a budget.
 
-### Galactic & Space Themes
+## Galactic & Space Themes
 
 <Box marginY={10}>
 <Grid cols={{ base: 1, md: 2 }} gap={8}>
@@ -58,7 +58,7 @@ Commit to the alien look with a full-body spandex suit and a latex mask.
 <notice type="affiliate" id="alien-mask" />
 
 
-### Glow Nights
+## Glow Nights
 
 ![Vibrant neon LED suspenders that pulse with electric blue light, perfect for cutting through the darkness of a late-night social dance.](/images/gear/sketches/glow_suspenders.webp)
 

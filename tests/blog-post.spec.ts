@@ -10,6 +10,11 @@ test('visual comparison for event-travel-packing', async ({ page }) => {
   });
 });
 
+test('self-closing affiliate notice keeps the rest of the article', async ({ page }) => {
+  await page.goto('./blog/2026-06-01-power-charging');
+  await expect(page.locator('main article').getByRole('heading', { name: 'Choosing the Right Capacity', level: 2 })).toBeVisible();
+});
+
 for (const viewport of [
   { width: 1440, height: 900 },
   { width: 390, height: 844 },
