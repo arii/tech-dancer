@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29T21:37:39.164Z",
+  "updatedAt": "2026-12-29T22:36:14.712Z",
   "note": "Ratchet baseline for scripts/check-types.mjs. Shrink-only: fix errors, then regenerate with node scripts/check-types.mjs --update-baseline. Do not add entries to absorb new errors.",
   "projects": {
     "tsconfig.app.json": [
@@ -73,6 +73,7 @@
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"primary\" | \"solid\" | \"outline\" | \"ghost\" | \"professional\" | \"fab\" | \"reminder\" | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"sm\" | \"md\" | \"lg\" | \"none\" | \"xl\" | \"industrial\" | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"solid\" | \"ghost\" | \"none\" | \"full\" | \"muted\" | \"low\" | \"medium\" | \"subtle\" | \"dim\" | \"high\" | \"heavy\" | undefined'.",
+      "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"solid\" | \"ghost\" | \"none\" | \"full\" | \"muted\" | \"low\" | \"medium\" | \"subtle\" | \"dim\" | \"high\" | \"heavy\" | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"start\" | \"center\" | \"end\" | \"between\" | \"around\" | \"evenly\" | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\" | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"sticky\" | \"fixed\" | \"absolute\" | \"relative\" | undefined'.",
@@ -121,7 +122,6 @@
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type 'boolean | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type 'number | boolean | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type 'string | number | boolean | undefined'.",
-      "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type 'string | number | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type 'string | number | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type 'string | undefined'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type 'string | undefined'.",

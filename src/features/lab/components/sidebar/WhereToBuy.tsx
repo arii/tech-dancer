@@ -16,7 +16,7 @@ interface WhereToBuyProps {
 export function WhereToBuy({ affiliateLinks, affiliateLink, effectiveShopUrl, provider }: WhereToBuyProps) {
   return (
     <Stack gap={4}>
-      <Text variant="mono" size="xs" weight="font-bold" color="dim" className="border-b border-line" paddingBottom={2}>
+      <Text variant="label" size="xs" weight="font-bold" color="dim" className="border-b border-line" paddingBottom={2}>
         Where to Buy
       </Text>
       <AffiliateDisclosure compact />
@@ -36,7 +36,7 @@ export function WhereToBuy({ affiliateLinks, affiliateLink, effectiveShopUrl, pr
             radius="md"
             className="bg-accent text-bg hover:bg-accent-sky transition-all font-bold text-center group shadow-sm"
           >
-            <Text variant="mono" size="xs" weight="font-black" color="inherit">
+            <Text variant="label" size="xs" weight="font-black" color="inherit">
               {provider === 'printful' || effectiveShopUrl.includes('printful') ? 'View on Store' : 'Buy Now'}
             </Text>
             <ExternalLink className="w-3.5 h-3.5 text-bg opacity-80" />
@@ -70,7 +70,7 @@ export function WhereToBuy({ affiliateLinks, affiliateLink, effectiveShopUrl, pr
               radius="md"
               className="bg-accent text-bg hover:bg-accent-sky transition-all font-bold text-center group shadow-sm"
             >
-              <Text variant="mono" size="xs" weight="font-black" color="inherit">
+              <Text variant="label" size="xs" weight="font-black" color="inherit">
                 {buttonText}
               </Text>
               <ExternalLink className="w-3.5 h-3.5 text-bg opacity-80" />
@@ -92,7 +92,7 @@ export function WhereToBuy({ affiliateLinks, affiliateLink, effectiveShopUrl, pr
             radius="md"
             className="bg-accent text-bg hover:bg-accent-sky transition-all font-bold text-center group shadow-sm"
           >
-            <Text variant="mono" size="xs" weight="font-black" color="inherit">
+            <Text variant="label" size="xs" weight="font-black" color="inherit">
               Check Price on Amazon
             </Text>
             <ExternalLink className="w-3.5 h-3.5 text-bg opacity-80" />

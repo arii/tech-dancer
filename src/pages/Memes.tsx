@@ -66,7 +66,7 @@ const Memes = () => {
             <Box display="flex" align="center" gap={2}>
               <Icon icon={Sparkles} size="sm" className="text-accent shrink-0" />
               <Text
-                variant="mono"
+                variant="label"
                 size="tiny"
                 weight="font-bold"
                 intent="success"
@@ -86,7 +86,7 @@ const Memes = () => {
             <Text variant="subheading" size="xl" weight="font-bold" color="main">
               Featured Memes
             </Text>
-            <Text variant="mono" size="tiny" color="dim">
+            <Text variant="label" size="tiny" color="dim">
               {MEMES_DATA.length} Available
             </Text>
           </Box>

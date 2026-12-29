@@ -37,7 +37,7 @@ export function FeaturedGuidePanel() {
         height={600}
         fetchPriority="high"
         decoding="async"
-        className="absolute inset-0 h-full w-full object-cover object-center opacity-dim transition-opacity motion-reduce:transition-none duration-500 group-hover:opacity-high"
+        className="absolute inset-0 h-full w-full object-cover object-center opacity-60 transition-opacity motion-reduce:transition-none duration-500 group-hover:opacity-70"
         aria-hidden="true"
       />
       {/* Gradient overlay for text legibility (bottom-up to protect bottom-aligned text) */}
@@ -56,7 +56,7 @@ export function FeaturedGuidePanel() {
           {FEATURED.subtitle}
         </Text>
         <Text
-          variant="mono"
+          variant="label"
           size="xs"
           color="accent"
           weight="font-bold"

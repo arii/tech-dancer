@@ -55,7 +55,7 @@ export function MerchCollectionCrossLinks({
     <Stack gap={6} width="full" paddingTop={10} marginTop={10} className="border-t border-line/30">
       <Stack direction={{ base: 'col', sm: 'row' }} justify="between" align={{ base: 'start', sm: 'center' }} gap={2}>
         <Stack gap={1}>
-          <Text variant="mono" size="xs" weight="font-bold" color="accent">
+          <Text variant="label" size="xs" weight="font-bold" color="accent">
             Complete the Look
           </Text>
           <Text variant="headline" size="2xl" color="main" weight="font-bold">
@@ -71,7 +71,7 @@ export function MerchCollectionCrossLinks({
           paddingX={3}
           paddingY={2}
           gap={1.5}
-          className="text-accent hover:text-accent-sky font-mono text-xs font-bold transition-colors group min-h-11"
+          className="text-accent hover:text-accent-sky text-xs font-bold transition-colors group min-h-11"
         >
           <span>View Full Catalog</span>
           <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -132,7 +132,7 @@ export function MerchCollectionCrossLinks({
                   >
                     {item.title}
                   </Text>
-                  <Text variant="mono" size="micro" color="dim" className="line-clamp-1">
+                  <Text variant="label" size="micro" color="dim" className="line-clamp-1">
                     {item.color}
                   </Text>
                 </Stack>
@@ -146,7 +146,7 @@ export function MerchCollectionCrossLinks({
                 paddingTop={2}
                 className="border-t border-line/15"
               >
-                <Text variant="mono" size="sm" weight="font-bold" color="main">
+                <Text variant="label" size="sm" weight="font-bold" color="main">
                   ${item.price}
                 </Text>
                 <Box
@@ -156,7 +156,7 @@ export function MerchCollectionCrossLinks({
                   minHeight={11}
                   paddingX={2}
                   paddingY={2}
-                  className="text-accent font-mono text-xs font-bold group-hover:underline"
+                  className="text-accent text-xs font-bold group-hover:underline"
                 >
                   <ShoppingBag className="w-3.5 h-3.5" />
                   <span>View Item</span>

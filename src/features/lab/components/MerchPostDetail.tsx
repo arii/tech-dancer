@@ -70,7 +70,7 @@ export function MerchPostDetail({ post, matchedMerch }: MerchPostDetailProps) {
                       </Stack>
                     )}
                     {post.category && post.category !== 'Merch' && !post.title.includes(post.category) && (
-                      <Text variant="mono" size="xs" color="dim">
+                      <Text variant="label" size="xs" color="dim">
                         {post.category}
                       </Text>
                     )}
@@ -88,7 +88,7 @@ export function MerchPostDetail({ post, matchedMerch }: MerchPostDetailProps) {
                   <Text variant="display" size="3xl" weight="font-black" color="main">
                     {priceDisplay}
                   </Text>
-                  <Text variant="mono" size="xs" color="dim">
+                  <Text variant="label" size="xs" color="dim">
                     USD
                   </Text>
                 </Stack>
@@ -99,7 +99,7 @@ export function MerchPostDetail({ post, matchedMerch }: MerchPostDetailProps) {
                   radius="md"
                   className="bg-surface-alt/60 border border-line/20"
                 >
-                  <Text variant="mono" size="micro" color="dim" weight="font-medium">
+                  <Text variant="label" size="micro" color="dim" weight="font-medium">
                     Direct Printful Fulfillment
                   </Text>
                 </Box>
@@ -115,11 +115,11 @@ export function MerchPostDetail({ post, matchedMerch }: MerchPostDetailProps) {
                 <Stack gap={1.5}>
                   <Stack direction="row" align="center" gap={1.5}>
                     <Ruler className="w-3.5 h-3.5 text-accent" />
-                    <Text variant="mono" size="xs" color="dim" weight="font-bold">
+                    <Text variant="label" size="xs" color="dim" weight="font-bold">
                       Available Sizes
                     </Text>
                   </Stack>
-                  <Text variant="mono" size="sm" color="dim" leading="relaxed">
+                  <Text variant="label" size="sm" color="dim" leading="relaxed">
                     {matchedMerch.size.split('/').map(s => s.trim()).join(', ')}
                   </Text>
                 </Stack>
@@ -140,7 +140,7 @@ export function MerchPostDetail({ post, matchedMerch }: MerchPostDetailProps) {
                     paddingX={6}
                     gap={2.5}
                     radius="md"
-                    className="min-h-12 bg-accent text-bg hover:bg-accent-sky transition-all font-mono font-black text-sm text-center shadow-md hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="min-h-12 bg-accent text-bg hover:bg-accent-sky transition-all font-black text-sm text-center shadow-md hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     <ShoppingBag className="w-4 h-4 text-bg" />
                     <span>Order on Printful Store</span>
@@ -149,7 +149,7 @@ export function MerchPostDetail({ post, matchedMerch }: MerchPostDetailProps) {
 
                   <Stack direction="row" align="center" gap={1.5} justify="center">
                     <CheckCircle2 className="w-3.5 h-3.5 text-accent" />
-                    <Text variant="mono" size="micro" color="dim">
+                    <Text variant="label" size="micro" color="dim">
                       Custom printed on-demand • Global tracked delivery
                     </Text>
                   </Stack>
@@ -158,7 +158,7 @@ export function MerchPostDetail({ post, matchedMerch }: MerchPostDetailProps) {
 
               {/* Markdown Content Overview */}
               <Stack gap={4} paddingTop={6} className="border-t border-line/20">
-                <Text variant="mono" size="xs" weight="font-bold" color="accent">
+                <Text variant="label" size="xs" weight="font-bold" color="accent">
                   Design & Overview
                 </Text>
 

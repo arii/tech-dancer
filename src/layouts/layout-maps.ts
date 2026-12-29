@@ -22,7 +22,6 @@ export const SPACING_MAP: Record<string | number, string> = {
   48: '48',
   64: '64',
   80: '80',
-  'section-spacing': 'section-spacing',
   auto: 'auto',
 };
 

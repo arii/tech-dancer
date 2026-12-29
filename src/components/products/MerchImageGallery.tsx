@@ -111,7 +111,7 @@ export function MerchImageGallery({
           onClick={() => setIsZoomed((prev) => !prev)}
         >
           <ZoomIn className="w-3.5 h-3.5 text-text-dim" />
-          <Text variant="mono" size="micro" color="dim" weight="font-medium">
+          <Text variant="label" size="micro" color="dim" weight="font-medium">
             {isZoomed ? 'Reset Zoom' : 'Click to Zoom'}
           </Text>
         </Box>
@@ -136,7 +136,7 @@ export function MerchImageGallery({
                   display="inline-flex"
                   align="center"
                   gap={2}
-                  className={`min-h-12 border transition-all cursor-pointer font-mono text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  className={`min-h-12 border transition-all cursor-pointer text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     isActive
                       ? 'bg-accent text-bg border-accent shadow-sm'
                       : 'bg-surface-alt/50 text-text-dim border-line/30 hover:border-accent/50 hover:text-text-main'

@@ -25,7 +25,7 @@ export default function BlogPost() {
         <Stack gap={8} align="center">
           <Text variant="display" size="2xl">Post Not Found</Text>
           <Box as="button" onClick={() => navigate('/blog')} className="hover:text-accent transition-colors">
-            <Text variant="mono" size="xs">Back to Blog Posts</Text>
+            <Text variant="label" size="xs">Back to Blog Posts</Text>
           </Box>
         </Stack>
       </Box>

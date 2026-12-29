@@ -17,7 +17,7 @@ export function EditorialRelated({ title = "Related posts", items }: EditorialRe
   if (items.length === 0) return null;
 
   return (
-    <Box paddingY={{ base: 8, md: 12 }} border="t" borderColor="line" className="border-opacity-medium">
+    <Box paddingY={{ base: 8, md: 12 }} border="t" borderColor="line">
       <Stack gap={6}>
         <Text as="h2" variant="headline" size="xl" weight="font-bold">
           {title}

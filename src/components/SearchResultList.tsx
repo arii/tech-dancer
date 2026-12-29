@@ -49,7 +49,7 @@ export function SearchResultList({ results, query, isPending, highlight, onSelec
               </Box>
               <Text variant="body" size="xs" color="dim" opacityVariant="heavy" className="line-clamp-1 truncate">{highlight(res.excerpt)}</Text>
            </Stack>
-           <Box as={CornerDownLeft} width={4} height={4} className="text-accent opacity-0 group-hover:opacity-dim transition-opacity" />
+           <Box as={CornerDownLeft} width={4} height={4} className="text-accent opacity-0 group-hover:opacity-60 transition-opacity" />
         </Box>
       ))}
     </Stack>

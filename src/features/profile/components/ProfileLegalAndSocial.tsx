@@ -19,7 +19,7 @@ const ProfileLegalAndSocial = () => {
         <Stack gap={4}>
           <Text
             as="h3"
-            variant="mono"
+            variant="label"
             size="xs"
             weight="font-bold"
             className="text-brand-cyan"
@@ -69,7 +69,7 @@ const ProfileLegalAndSocial = () => {
             <Stack gap={1.5}>
               <Text
                 as="h4"
-                variant="mono"
+                variant="label"
                 size="xs"
                 weight="font-semibold"
                 className="text-text-main"
@@ -85,7 +85,7 @@ const ProfileLegalAndSocial = () => {
             <Stack gap={1.5}>
               <Text
                 as="h4"
-                variant="mono"
+                variant="label"
                 size="xs"
                 weight="font-semibold"
                 className="text-text-main"
@@ -104,7 +104,7 @@ const ProfileLegalAndSocial = () => {
             <Stack gap={1.5}>
               <Text
                 as="h4"
-                variant="mono"
+                variant="label"
                 size="xs"
                 weight="font-semibold"
                 className="text-text-main"

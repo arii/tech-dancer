@@ -29,7 +29,7 @@ export default function Navigation() {
         <Box display="flex" align="center" justify="between" paddingX={{ base: 4, lg: 8 }} width="full" maxWidth="full" minWidth={0} height="full">
           <Stack direction="row" align="center" gap={8}>
             <Box as={NavLink} to="/" onClick={() => setIsOpen(false)} height={{ base: 8, md: 9 }} width="auto" className="group">
-              <Logo className="text-white transition-opacity group-hover:opacity-heavy" />
+              <Logo className="text-white transition-opacity group-hover:opacity-80" />
             </Box>
             <Box as="ul" display={{ base: 'none', lg: 'flex' }} align="center" gap={8}>
               {topRoutes.map((item) => (
@@ -48,7 +48,7 @@ export default function Navigation() {
           <Stack direction="row" align="center" gap={{ base: 2, lg: 6 }}>
             <Box as="button" type="button" onClick={handleSearchClick} padding={3} display={{ base: 'none', lg: 'flex' }} align="center" gap={2} className="group text-text-dim transition-colors hover:text-accent" aria-label="Open search">
               <Search className="h-4 w-4" aria-hidden="true" />
-              <Text variant="mono" size="xs" color="dim" display={{ base: 'none', xl: 'block' }}>CMD+K</Text>
+              <Text variant="label" size="xs" color="dim" display={{ base: 'none', xl: 'block' }}>CMD+K</Text>
             </Box>
 
 

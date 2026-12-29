@@ -96,7 +96,7 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
           th: ({node: _node, ...props}) => (
             <Text
               as="th"
-              variant="mono"
+              variant="label"
               size="xs"
               color="dim"
               weight="font-bold"

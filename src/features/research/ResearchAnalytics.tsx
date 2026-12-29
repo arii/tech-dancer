@@ -83,7 +83,7 @@ const ResearchAnalytics = () => {
                       <img
                         src={tool.image.startsWith('/') ? `${baseUrl}${tool.image}` : tool.image}
                         alt={tool.imageAlt || `Preview of ${tool.title}`}
-                        className="block w-full h-full object-cover opacity-heavy hover:opacity-100 transition-opacity duration-500"
+                        className="block w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-500"
                       />
                     )}
                   </Box>
