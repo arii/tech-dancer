@@ -65,9 +65,9 @@ const ArielProfile = () => {
       </Box>
 
       {/* 3. Interspersed Alternating Zigzag Story Sections with Unique Photography */}
-      <Stack gap={{ base: 20, lg: 28 }} marginTop={{ base: 12, lg: 16 }}>
+      <Stack marginTop={{ base: 12, lg: 16 }}>
         <Reveal direction={hasHash ? 'none' : 'up'} delay={hasHash ? 0 : undefined}>
-          <Stack gap={{ base: 24, lg: 32 }}>
+          <Stack gap={16}>
             {/* Section 1: Dance Background (Text Left, Image Right) */}
             {danceBackground && (
               <ProfileStoryRow

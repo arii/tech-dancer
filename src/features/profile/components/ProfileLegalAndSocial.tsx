@@ -8,8 +8,8 @@ const ProfileLegalAndSocial = () => {
       maxWidth="6xl"
       marginX="auto"
       paddingX={4}
-      marginTop={{ base: 24, lg: 32 }}
-      paddingTop={{ base: 16, lg: 20 }}
+      marginTop={16}
+      paddingTop={16}
       paddingBottom={{ base: 12, lg: 16 }}
       border="t"
       className="border-line/80"
