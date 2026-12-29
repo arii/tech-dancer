@@ -3,7 +3,7 @@ type: resource
 title: "Coppertone Glow Shimmering Sunscreen Spray SPF 50, 5 OZ"
 date: "2024-06-01"
 author: "Ariel Anders"
-category: "Self Care"
+category: "Travel"
 excerpt: "Shimmer SPF 50 sunscreen spray for pool parties and outdoor dancing."
 image: ""
 affiliateIds: ["sunscreen"]

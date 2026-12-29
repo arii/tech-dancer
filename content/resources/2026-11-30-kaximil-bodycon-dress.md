@@ -2,7 +2,7 @@
 type: resource
 title: "Kaximil Bodycon Dress Set"
 label: "Dress"
-category: "Dance Gear"
+category: "Gear"
 author: "Ariel Anders"
 date: "2026-11-30"
 affiliateIds: ["kaximil-dress"]

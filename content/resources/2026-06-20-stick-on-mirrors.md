@@ -3,7 +3,7 @@ type: resource
 title: "Stick-on Mirrors for Home Studios"
 date: '2026-06-20'
 author: Ariel Anders
-category: Dance Gear
+category: "Gear"
 excerpt: "Stick-on acrylic mirror panels for a home practice space, no drilling needed."
 image: /images/gear/sketches/stick-on-mirrors.jpeg
 affiliateIds:

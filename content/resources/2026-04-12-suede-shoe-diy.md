@@ -3,7 +3,7 @@ type: resource
 title: "Adhesive Suede Sheets for DIY Dance Shoes"
 date: '2026-04-12'
 author: Ariel Anders
-category: Dance Gear
+category: "Gear"
 excerpt: "Adhesive suede sheets for turning sneakers into indoor dance shoes."
 image: /images/gear/amazon/suede-stick-on-sheets.jpg
 affiliateIds:

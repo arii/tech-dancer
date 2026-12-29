@@ -60,7 +60,7 @@ export function MerchPostDetail({ post, matchedMerch }: MerchPostDetailProps) {
             <Stack gap={6} className="lg:sticky lg:top-24">
               {/* Header Category & Roles */}
               <Stack gap={2}>
-                {(matchedMerch?.roles && matchedMerch.roles.length > 0) || (post.category && post.category !== 'Accessories' && post.category !== 'Apparel' && !post.title.includes(post.category)) ? (
+                {(matchedMerch?.roles && matchedMerch.roles.length > 0) || (post.category && post.category !== 'Merch' && !post.title.includes(post.category)) ? (
                   <Stack direction="row" align="center" gap={2} wrap>
                     {matchedMerch?.roles && matchedMerch.roles.length > 0 && (
                       <Stack direction="row" gap={1.5}>
@@ -69,7 +69,7 @@ export function MerchPostDetail({ post, matchedMerch }: MerchPostDetailProps) {
                         ))}
                       </Stack>
                     )}
-                    {post.category && post.category !== 'Accessories' && post.category !== 'Apparel' && !post.title.includes(post.category) && (
+                    {post.category && post.category !== 'Merch' && !post.title.includes(post.category) && (
                       <Text variant="mono" size="xs" color="dim">
                         {post.category}
                       </Text>

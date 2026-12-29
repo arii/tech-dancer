@@ -2,7 +2,7 @@
 type: resource
 title: "Long Zip-Up Hoodie"
 label: "Hoodie"
-category: "Dance Gear"
+category: "Gear"
 author: "Ariel Anders"
 date: "2026-11-30"
 affiliateIds: ["womens-long-zip-hoodie"]

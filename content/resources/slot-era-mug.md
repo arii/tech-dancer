@@ -2,7 +2,7 @@
 type: resource
 id: "slot-era-mug"
 title: "Slot Era Black Ceramic Mug"
-category: "Accessories"
+category: "Merch"
 badge: "Merch"
 price: "$16.50"
 image: "/assets/slot_era_mug.webp"

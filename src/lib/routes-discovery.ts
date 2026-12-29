@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { match } from 'path-to-regexp';
 import vercel from '../../vercel.json';
 import { CONTENT_DIR_MAP, getContentSlugs } from '../../scripts/content-loader.ts';
-import { routes } from '../config/routes.ts';
+import { routes, INDEXED_GEAR_PATHS } from '../config/routes.ts';
 import { RESEARCH_TOOLS } from '../config/research-tools.ts';
 
 /**
@@ -95,10 +95,11 @@ export function getAllRoutes() {
 
   // Gear item pages are short product notes and tool pages are interactive apps;
   // both are kept out of search so indexed pages are the long-form articles.
+  // The gear pages in INDEXED_GEAR_PATHS are full reviews and stay indexed.
   // A tool path that is also a published study renders the article, so it stays indexed.
   const contentPaths = new Set(contentRoutes.map(r => r.path));
   const noindexPaths = new Set([
-    ...contentRoutes.filter(r => r.path.startsWith('/gear/')).map(r => r.path),
+    ...contentRoutes.filter(r => r.path.startsWith('/gear/') && !INDEXED_GEAR_PATHS.has(r.path)).map(r => r.path),
     ...toolRoutes.map(r => r.path).filter(path => !contentPaths.has(path))
   ]);
 

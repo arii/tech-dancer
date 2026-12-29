@@ -2,7 +2,7 @@
 type: resource
 title: "DOBREVA Front Closure Bra"
 label: "Bra"
-category: "Dance Gear"
+category: "Gear"
 author: "Ariel Anders"
 date: "2026-11-30"
 affiliateIds: ["dobreva-bra"]

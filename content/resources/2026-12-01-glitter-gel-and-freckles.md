@@ -2,7 +2,7 @@
 type: resource
 title: "Glitter Gel and Glitter Freckles"
 label: "Glitter"
-category: "Dance Gear"
+category: "Gear"
 author: "Ariel Anders"
 date: "2026-12-01"
 affiliateIds: ["glitter-gel", "glitter-freckles"]

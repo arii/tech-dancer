@@ -3,7 +3,7 @@ type: resource
 title: "Portable Bluetooth Speaker (UE Wonderboom 4)"
 date: "2024-01-01"
 author: "Ariel Anders"
-category: "Dance Gear"
+category: "Gear"
 excerpt: "Small waterproof Bluetooth speaker for hotel-room practice and outdoor socials."
 image: "/images/gear/sketches/ue-wonderboom.webp"
 affiliateIds: ["portable-speaker"]

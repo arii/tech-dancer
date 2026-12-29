@@ -3,7 +3,7 @@ type: resource
 title: "High-Density Foam Roller"
 date: "2024-06-01"
 author: "Ariel Anders"
-category: "Dance Gear"
+category: "Gear"
 excerpt: "Solid high-density foam roller for sore calves, quads and back after dancing."
 image: "/images/gear/sketches/foam-roller.webp"
 affiliateIds: ["foam-roller"]

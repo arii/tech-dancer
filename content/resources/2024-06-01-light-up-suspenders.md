@@ -3,7 +3,7 @@ type: resource
 title: "Light Up Suspenders"
 date: "2024-06-01"
 author: "Ariel Anders"
-category: "Dance Gear"
+category: "Gear"
 excerpt: "Battery-powered LED suspenders for glow theme nights."
 image: "/images/gear/sketches/glow_suspenders.webp"
 affiliateIds: ["light-up-suspenders"]

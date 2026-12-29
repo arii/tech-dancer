@@ -3,7 +3,7 @@ type: resource
 title: "NorCal Best Cal Cropped top"
 date: "2024-06-01"
 author: "Ariel Anders"
-category: "fashion"
+category: "Merch"
 excerpt: "Stylish cropped top for NorCal dancers."
 image: "/assets/gear/norcal-crop-top-front.webp"
 imageBack: "/assets/gear/norcal-crop-top-back.webp"

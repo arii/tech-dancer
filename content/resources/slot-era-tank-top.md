@@ -2,7 +2,7 @@
 type: resource
 id: "slot-era-tank-top"
 title: "Slot Era WCS Women's Racerback Tank Top"
-category: "Apparel"
+category: "Merch"
 badge: "Merch"
 price: "$16.50"
 image: "/assets/slot_era_racerback.webp"
