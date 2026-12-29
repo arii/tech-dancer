@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /404.html
+
+Sitemap: https://arii.github.io/tech-dancer/fix/section-spacing-5061/sitemap.xml
