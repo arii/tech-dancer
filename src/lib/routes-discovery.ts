@@ -3,9 +3,8 @@ import { execFileSync } from 'node:child_process';
 import { match } from 'path-to-regexp';
 import vercel from '../../vercel.json';
 import { CONTENT_DIR_MAP, getContentSlugs } from '../../scripts/content-loader.ts';
-import { routes } from '../config/routes.ts';
+import { routes, INDEXED_GEAR_PATHS } from '../config/routes.ts';
 import { RESEARCH_TOOLS } from '../config/research-tools.ts';
-import { INDEXED_GEAR_PATHS } from '../config/indexed-gear.ts';
 
 /**
  * Resolves the canonical path for a route or tool.
