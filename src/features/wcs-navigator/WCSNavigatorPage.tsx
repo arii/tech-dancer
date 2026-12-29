@@ -155,7 +155,7 @@ export const WCSNavigatorPage = () => {
         <Box as="textarea" minHeight={32} width="full" padding={3} className="rounded border border-line bg-surface" disabled={busy} value={draft.text}
           onChange={(event: ChangeEvent<HTMLTextAreaElement>) => handleText(event.target.value, draft.presetId)} aria-describedby="schedule-format" />
       </Stack>
-      <p id="schedule-format" className="text-sm text-text-dim">Paste the schedule as the event published it. Each day needs a heading (Friday, October 1 or 2027-10-01) and each session a start time, such as 9:00am – 10:00am Workshop title (Ballroom A). Columns separated by | or tabs are read as title, room, division and type.</p>
+      <p id="schedule-format" className="text-sm text-text-dim">Paste the schedule as the event published it. Each day needs a heading (Friday, October 1 or 2027-10-01) and each session a start time, such as 9:00am – 10:00am Workshop title (Ballroom A). Columns separated by | or tabs are read as title, room, division and type. Text copied from a PDF works for list-style schedules; a multi-room grid can come out scrambled, so check the result.</p>
       <Stack direction="row" wrap gap={3}>
         <button type="button" className={button} disabled={busy || !draft.text.trim()} onClick={() => void handleExtract(false)}>Use local parser</button>
         <button type="button" className={button} disabled={busy || !draft.text.trim() || capability === 'checking'} onClick={() => void handleExtract(true)}>Use Chrome local AI</button>

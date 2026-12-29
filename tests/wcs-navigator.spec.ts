@@ -129,6 +129,14 @@ test('reads a schedule pasted the way events publish it', async ({ page }) => {
     '12:00am - 3:00am Late Night',
     'Saturday, October 2',
     'Noon to 1pm: Lunch',
+    'Footwork Magic',
+    'Ben Morris',
+    '2:00 PM - 3:00 PM',
+    '',
+    '9:00 PM –',
+    '3:00 AM',
+    '',
+    'Dance Party in the Main Ballroom until 3:00 am',
   ].join('\n'));
   await page.getByRole('button', { name: 'Use local parser' }).click();
   await expect(page.getByRole('alert')).toHaveText(/set the first day of the event/);
@@ -141,8 +149,10 @@ test('reads a schedule pasted the way events publish it', async ({ page }) => {
     /Social Dancing.*2027-10-01 · 21:00 · Social/,
     /Late Night.*2027-10-02 · 00:00 · to 2027-10-02 · 03:00/,
     /Lunch.*2027-10-02 · 12:00 · to 2027-10-02 · 13:00/,
+    /Footwork Magic.*2027-10-02 · 14:00 · to 2027-10-02 · 15:00/,
+    /Dance Party in the Main Ballroom.*2027-10-02 · 21:00 · to 2027-10-03 · 03:00/,
   ]) await expect(page.getByRole('checkbox', { name })).toBeVisible();
-  await expect(page.getByRole('checkbox')).toHaveCount(5);
+  await expect(page.getByRole('checkbox')).toHaveCount(7);
 });
 
 test('sends each day to local AI in small parts and drops invented sessions', async ({ page }) => {

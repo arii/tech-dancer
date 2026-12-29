@@ -77,7 +77,14 @@ export async function extractWithLocalAI(
     try {
       const output = (await session.prompt(input, { responseConstraint: schema })).trim();
       if (output === input.trim() || output.includes('On-device model is not available in Chromium')) return null;
-      const rows: unknown = JSON.parse(output);
+      let rows: unknown;
+      try {
+        rows = JSON.parse(output);
+      } catch {
+        // A cut-off answer: let the parser read this part instead.
+        lines.push(chunk.date, ...chunk.lines);
+        continue;
+      }
       if (!Array.isArray(rows)) throw new Error('Local AI did not return a schedule.');
       const source = new Set(words(input));
       for (const row of rows as Record<string, unknown>[]) {
@@ -92,6 +99,6 @@ export async function extractWithLocalAI(
       session.destroy();
     }
   }
-  const result = parseSchedule(lines.join('\n'));
+  const result = parseSchedule(lines.join('\n'), firstDay);
   return { sessions: result.sessions, skipped: [...result.skipped, ...unsupported] };
 }
