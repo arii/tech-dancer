@@ -10,11 +10,9 @@ affiliateProvider: "amazon"
 tags: ["clothing", "theme"]
 image: "/images/gear/amazon/kaximil-women-s-sexy-bodycon-midi-club-dresses-basic-casual-2-piece-ou.jpg"
 verdict: "Pops under blacklight"
-description: "while skirts are not common if you are going to wear one this is great and stre=chy and pops under backlight"
+description: "while skirts are not common if you are going to wear one this is great and stretchy and pops under blacklight"
 ---
 
 ## Why I wear it
 
-while skirts are not common if you are going to wear one this is great and stre=chy and pops under backlight
-
-_Affiliate disclosure: Links in this guide may earn a commission at no cost to you._
+while skirts are not common if you are going to wear one this is great and stretchy and pops under blacklight

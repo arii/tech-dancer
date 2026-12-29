@@ -48,7 +48,7 @@ export function VerdictCallout({ verdict }: { verdict: string }) {
        <Stack gap={3}>
           <Stack direction="row" align="center" gap={3}>
              <Icon icon={Shield} size="lg" color="accent" />
-             <Text variant="display" size="2xl" weight="font-black" color="accent">The Verdict</Text>
+             <Text variant="display" size="2xl" weight="font-black" color="accent">Quick take</Text>
           </Stack>
           <Text variant="body" size="lg" italic leading="relaxed" weight="font-medium" color="main">
             {verdict}

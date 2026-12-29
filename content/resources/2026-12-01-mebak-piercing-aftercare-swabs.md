@@ -16,5 +16,3 @@ description: "if you have a (new) piercing these are a must have for travel"
 ## Why I use it
 
 if you have a (new) piercing these are a must have for travel
-
-_Affiliate disclosure: Links in this guide may earn a commission at no cost to you._

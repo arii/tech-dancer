@@ -10,11 +10,9 @@ affiliateProvider: "amazon"
 tags: ["clothing", "events"]
 image: "/images/gear/amazon/ablanczoom-hoodies-for-women-casual-full-zip-up-hoodie-comfortable-wom.jpg"
 verdict: "For cold ballrooms"
-description: "perfect for wcs event wear long hoody that snuggly and warm for cold ballropoms can wearthorough the day"
+description: "perfect for wcs event wear long hoody that's snuggly and warm for cold ballrooms, can wear through the day"
 ---
 
 ## Why I wear it
 
-perfect for wcs event wear long hoody that snuggly and warm for cold ballropoms can wearthorough the day
-
-_Affiliate disclosure: Links in this guide may earn a commission at no cost to you._
+perfect for wcs event wear long hoody that's snuggly and warm for cold ballrooms, can wear through the day

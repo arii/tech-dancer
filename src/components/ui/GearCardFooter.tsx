@@ -37,7 +37,7 @@ export function GearCardFooter({ isExternal, resolvedHref }: GearCardFooterProps
           className="group-hover:translate-x-1 transition-transform outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <Text variant="mono" size="sm" weight="font-bold" color="accent">
-            Read review
+            Read more
           </Text>
           <Box as={ArrowRight} width={4} height={4} className="text-accent" aria-hidden="true" />
         </Box>

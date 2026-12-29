@@ -17,5 +17,3 @@ description: "not a traditional west coast swing shoe but very comfortable and f
 ## Why I use it
 
 not a traditional west coast swing shoe but very comfortable and fun for going fancy night out
-
-_Affiliate disclosure: Links in this guide may earn a commission at no cost to you._

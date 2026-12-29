@@ -10,11 +10,9 @@ affiliateProvider: "amazon"
 tags: ["costume", "theme"]
 image: "/images/gear/amazon/escolite-uv-flashlight-black-light-51-led-395-nm-ultraviolet-blackligh.jpg"
 verdict: "Check outfits under blacklight before the event"
-description: "yoiuwill never know if ti pops or not until you get it under a blacklite (Wear sunglasses don't loom directly!)"
+description: "you will never know if it pops or not until you get it under a blacklight (Wear sunglasses, don't look directly!)"
 ---
 
 ## Why I use it
 
-yoiuwill never know if ti pops or not until you get it under a blacklite (Wear sunglasses don't loom directly!)
-
-_Affiliate disclosure: Links in this guide may earn a commission at no cost to you._
+you will never know if it pops or not until you get it under a blacklight (Wear sunglasses, don't look directly!)

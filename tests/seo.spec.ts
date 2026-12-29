@@ -75,7 +75,7 @@ const metadataCases = [
   [
     "/gear/2024-06-01-sunscreen",
     "Coppertone Glow Sunscreen Spray SPF 50 | BoomTick.blog",
-    "Stay protected during outdoor social events and pool parties with this shimmering sunscreen spray.",
+    "Shimmer SPF 50 sunscreen spray for pool parties and outdoor dancing.",
   ],
   [
     "/gear/2026-12-01-urban-decay-moondust",

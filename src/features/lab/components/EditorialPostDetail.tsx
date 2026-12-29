@@ -26,7 +26,7 @@ export function EditorialPostDetail({ post, onBack, backLabel }: EditorialPostDe
           date={post.date}
           readTime={rt}
           title={post.title}
-          dek={post.excerpt}
+          dek={post.content.includes(post.excerpt.replace(/\.$/, '')) ? undefined : post.excerpt}
           author={post.author}
           authorAvatarSrc={post.authorImage}
           hero={

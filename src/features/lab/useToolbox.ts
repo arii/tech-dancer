@@ -49,7 +49,6 @@ export function useToolbox() {
       {
         id: 'gear',
         label: 'All Gear Reviews',
-        description: 'Rigorous testing and honest takes on dance gear.',
         items: filteredResources,
       },
     ];
