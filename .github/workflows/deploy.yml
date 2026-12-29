@@ -3,7 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches:
-      - main
+      - '**'
+      - '!dependabot/**'
+      - '!release-please--**'
   workflow_dispatch:
 
 
@@ -27,9 +29,9 @@ jobs:
     if: ${{ needs.verify-changes.outputs.has_changes == 'true' && !startsWith(github.ref_name, 'automation/update-submodule-') }}
     runs-on: ubuntu-latest
     concurrency:
-      # Keep an active build running when a newer main push arrives.
+      # Keep an active main build running; a newer push replaces a branch preview build.
       group: build-${{ github.ref }}
-      cancel-in-progress: false
+      cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
     steps:
       - name: Checkout Branch
         uses: actions/checkout@v7 # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag

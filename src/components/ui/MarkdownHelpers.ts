@@ -9,13 +9,15 @@ const ALLOWED_PROPS = new Set([
 /**
  * Preprocesses markdown content to fix rendering issues.
  * 1. Strips any accidental git merge conflict markers (e.g. <<<<<<< HEAD, =======, >>>>>>> branch)
- * 2. Ensures blank lines around Notice tag inner content so that markdown inside the tags is parsed correctly by rehype-raw.
- * 3. Lifts standalone image lines out of indented HTML containers so they render as images instead of literal text.
+ * 2. Expands self-closing Notice tags. HTML has no self-closing custom tags, so the parser would nest the rest of the article inside the notice.
+ * 3. Ensures blank lines around Notice tag inner content so that markdown inside the tags is parsed correctly by rehype-raw.
+ * 4. Lifts standalone image lines out of indented HTML containers so they render as images instead of literal text.
  */
 export const preprocessMarkdown = (content: string): string => {
   const cleaned = content.replace(/^(?:<{7}[^\n]*|={7}|>{7}[^\n]*)\n?/gm, '');
 
   return cleaned
+    .replace(/<(Notice|notice)\b([^>]*?)\s*\/>/g, '<$1$2></$1>')
     .replace(
       /<(Notice|notice)([^>]*)>([\s\S]*?)<\/\1>/g,
       (match, tag, attrs, inner) => `<${tag}${attrs}>\n\n${inner.trim()}\n\n</${tag}>`

@@ -38,7 +38,7 @@ const ProfileLegalAndSocial = () => {
               border
               className="border-line bg-surface/60 hover:border-brand-cyan/40 hover:text-text-main text-text-dim transition-colors text-xs font-mono"
             >
-              INSTAGRAM
+              Instagram
             </Box>
             <Box
               as="a"
@@ -51,7 +51,7 @@ const ProfileLegalAndSocial = () => {
               border
               className="border-line bg-surface/60 hover:border-brand-cyan/40 hover:text-text-main text-text-dim transition-colors text-xs font-mono"
             >
-              LINKEDIN
+              LinkedIn
             </Box>
             <Box
               as="a"
@@ -64,7 +64,7 @@ const ProfileLegalAndSocial = () => {
               border
               className="border-line bg-surface/60 hover:border-brand-cyan/40 hover:text-text-main text-text-dim transition-colors text-xs font-mono"
             >
-              GITHUB
+              GitHub
             </Box>
           </Box>
         </Stack>

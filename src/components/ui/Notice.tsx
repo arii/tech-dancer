@@ -14,9 +14,9 @@ const PROSE_MARGIN_RESET = "[&>.markdown-paragraph:first-child]:mt-0 [&>.markdow
 
 export function Notice({ type = 'info', children }: NoticeProps) {
   const surface = type === 'warning' ? 'warning' : 'accent';
-  let label = 'NOTE';
-  if (type === 'warning') label = 'CAUTION';
-  if (type === 'related') label = 'RELATED GUIDE';
+  let label = 'Note';
+  if (type === 'warning') label = 'Caution';
+  if (type === 'related') label = 'Related guide';
 
   return (
     <Box

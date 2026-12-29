@@ -35,7 +35,7 @@ export default function Toolbox() {
 
       <Stack gap={{ base: 6, md: 12 }} width="full" maxWidth="screen-xl">
         <PageHeader
-          label="GEAR & REVIEWS"
+          label="Gear & reviews"
           title={GEAR_METADATA.heading}
           description="Dance gear notes and product resources for West Coast Swing weekends, practice, travel, recovery, and social dance comfort."
         />
