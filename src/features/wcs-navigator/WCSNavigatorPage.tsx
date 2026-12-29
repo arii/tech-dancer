@@ -29,10 +29,12 @@ export const WCSNavigatorPage = () => {
   const { draft, setDraft, storageFailed } = useNavigatorStorage();
   const [capability, setCapability] = useState<Awaited<ReturnType<typeof localAIAvailability>> | 'checking' | 'failed'>('checking');
   const [progress, setProgress] = useState<number>();
+  const [step, setStep] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [skipped, setSkipped] = useState<string[]>([]);
   const preset = schedulePresets.find(option => option.id === draft.presetId);
+  const firstDay = preset?.startDate ?? (draft.firstDay || undefined);
   const picks = draft.sessions.filter(session => draft.selected.includes(session.id));
 
   useEffect(() => {
@@ -70,17 +72,18 @@ export const WCSNavigatorPage = () => {
         throw new Error('Chrome local AI is unavailable. Follow the Chrome setup instructions or choose the local parser.');
       }
       const localResult = useAI && capability !== 'unavailable'
-        ? await extractWithLocalAI(draft.text, setProgress)
+        ? await extractWithLocalAI(draft.text, firstDay, setProgress, setStep)
         : null;
       if (!localResult) source = 'Local parser';
       if (useAI) setCapability(localResult ? 'available' : 'unavailable');
-      const { sessions, skipped: ignored } = localResult ?? parseSchedule(draft.text);
+      const { sessions, skipped: ignored } = localResult ?? parseSchedule(draft.text, firstDay);
       setSkipped(ignored);
       setDraft(previous => ({ ...previous, sessions, selected: [], source }));
     } catch (cause) {
       setError((source === 'Chrome local AI' ? 'Local AI extraction failed: ' : 'Local parser failed: ') + (cause instanceof Error ? cause.message : String(cause)));
     } finally {
       setProgress(undefined);
+      setStep('');
       setBusy(false);
     }
   };
@@ -121,7 +124,7 @@ export const WCSNavigatorPage = () => {
       <p>{description}</p>
       <p>Picking a Jack &amp; Jill division? Check the <Link className="underline" to="/blog/2026-06-16-wsdc-points-tier-calculation">WSDC points tiers and advancement rules</Link>.</p>
       <Box padding={3} className="rounded border border-line">
-        <p role="status">{progress !== undefined && progress < 100 ? 'Downloading Gemma: ' + progress + '%' : busy ? 'Extracting schedule on this device…' : capabilityMessage}</p>
+        <p role="status">{progress !== undefined && progress < 100 ? 'Downloading Gemma: ' + progress + '%' : busy ? 'Extracting schedule on this device' + (step && ' (' + step + ')') + '…' : capabilityMessage}</p>
         <p className="text-sm text-text-dim">Schedule text stays on this device. Both modes cost $0 in API fees.</p>
         {capability !== 'available' && <a className="underline" href={manageAI}>Chrome Prompt API setup instructions</a>}
       </Box>
@@ -140,12 +143,19 @@ export const WCSNavigatorPage = () => {
           <button type="button" className={button + ' self-start'} onClick={() => void handlePresetCalendar()}>Download event dates (.ics)</button>
         </Stack>
       )}
+      {!preset && (
+        <Stack as="label" gap={1}>
+          First day of the event (needed when the schedule only says Friday, Saturday…)
+          <input className={button + ' self-start'} type="date" value={draft.firstDay ?? ''} disabled={busy}
+            onChange={event => setDraft(previous => ({ ...previous, firstDay: event.target.value }))} />
+        </Stack>
+      )}
       <Stack as="label" gap={1}>
         Schedule text
         <Box as="textarea" minHeight={32} width="full" padding={3} className="rounded border border-line bg-surface" disabled={busy} value={draft.text}
           onChange={(event: ChangeEvent<HTMLTextAreaElement>) => handleText(event.target.value, draft.presetId)} aria-describedby="schedule-format" />
       </Stack>
-      <p id="schedule-format" className="text-sm text-text-dim">For the local parser, start each day with a full date (e.g. 2027-09-30), then one session per line: 6:00 PM – 7:00 PM | Workshop title | Room | Division | Type. Room, division, type and end time are optional.</p>
+      <p id="schedule-format" className="text-sm text-text-dim">Paste the schedule as the event published it. Each day needs a heading (Friday, October 1 or 2027-10-01) and each session a start time, such as 9:00am – 10:00am Workshop title (Ballroom A). Columns separated by | or tabs are read as title, room, division and type.</p>
       <Stack direction="row" wrap gap={3}>
         <button type="button" className={button} disabled={busy || !draft.text.trim()} onClick={() => void handleExtract(false)}>Use local parser</button>
         <button type="button" className={button} disabled={busy || !draft.text.trim() || capability === 'checking'} onClick={() => void handleExtract(true)}>Use Chrome local AI</button>

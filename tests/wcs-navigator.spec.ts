@@ -117,6 +117,69 @@ for (const mode of ['diagnostic', 'echo', 'structured'] as const) {
   });
 }
 
+test('reads a schedule pasted the way events publish it', async ({ page }) => {
+  await page.goto('./wcs-navigator');
+  const input = page.getByRole('textbox', { name: 'Schedule text' });
+  await input.fill([
+    'FRIDAY',
+    '10:00am - 11:00am  Intermediate Workshop w/ Jordan (Grand Ballroom)',
+    '1:00 - 2:00\tNovice Jack & Jill Prelims\tSalon A',
+    '9:00pm',
+    'Social Dancing',
+    '12:00am - 3:00am Late Night',
+    'Saturday, October 2',
+    'Noon to 1pm: Lunch',
+  ].join('\n'));
+  await page.getByRole('button', { name: 'Use local parser' }).click();
+  await expect(page.getByRole('alert')).toHaveText(/set the first day of the event/);
+  await page.getByLabel(/First day of the event/).fill('2027-09-30');
+  await page.getByRole('button', { name: 'Use local parser' }).click();
+  await expect(page.getByRole('alert')).toHaveCount(0);
+  for (const name of [
+    /Intermediate Workshop w\/ Jordan.*2027-10-01 · 10:00 · to 2027-10-01 · 11:00 · Grand Ballroom/,
+    /Novice Jack & Jill Prelims.*2027-10-01 · 13:00 · to 2027-10-01 · 14:00 · Salon A · Novice · Competition/,
+    /Social Dancing.*2027-10-01 · 21:00 · Social/,
+    /Late Night.*2027-10-02 · 00:00 · to 2027-10-02 · 03:00/,
+    /Lunch.*2027-10-02 · 12:00 · to 2027-10-02 · 13:00/,
+  ]) await expect(page.getByRole('checkbox', { name })).toBeVisible();
+  await expect(page.getByRole('checkbox')).toHaveCount(5);
+});
+
+test('sends each day to local AI in small parts and drops invented sessions', async ({ page }) => {
+  await page.addInitScript(() => {
+    const prompts: string[] = [];
+    Object.assign(globalThis, { wcsPrompts: prompts });
+    Object.defineProperty(globalThis, 'LanguageModel', {
+      value: {
+        availability: async () => 'available',
+        create: async () => ({
+          prompt: async (input: string) => {
+            prompts.push(input);
+            const rows = [...input.matchAll(/(\d+):00 (Workshop \d+)/g)].map(match => (
+              { start: match[1].padStart(2, '0') + ':00', end: '', title: match[2], room: '', division: '', type: '' }));
+            return JSON.stringify([...rows, { start: '20:00', end: '', title: 'Invented Champions Showcase', room: '', division: '', type: '' }]);
+          },
+          destroy: () => undefined,
+        }),
+      },
+    });
+  });
+  await page.goto('./wcs-navigator');
+  await page.getByRole('combobox', { name: 'Event preset' }).selectOption('boogie-2027');
+  const day = (name: string, count: number) => [name, ...Array.from({ length: count }, (_, index) =>
+    (9 + index % 9) + ':00 Workshop ' + (index + 1) + ' with a long descriptive subtitle that pads the line out')];
+  await page.getByRole('textbox', { name: 'Schedule text' }).fill([...day('Friday', 40), ...day('Saturday', 3)].join('\n'));
+  await page.getByRole('button', { name: 'Use Chrome local AI' }).click();
+  await expect(page.getByText('Extracted with: Chrome local AI.', { exact: false })).toBeVisible();
+  const prompts = await page.evaluate(() => (globalThis as unknown as { wcsPrompts: string[] }).wcsPrompts);
+  expect(prompts.length).toBeGreaterThan(2);
+  expect(Math.max(...prompts.map(prompt => prompt.length))).toBeLessThanOrEqual(1500);
+  await expect(page.getByRole('checkbox', { name: /Workshop 40\s*2027-10-01 · 12:00/ })).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: /Workshop 3\s*2027-10-02 · 11:00/ })).toBeVisible();
+  await expect(page.getByRole('checkbox', { name: /Invented/ })).toHaveCount(0);
+  await expect(page.getByText(/timed lines could not be parsed/)).toBeVisible();
+});
+
 test('shows verified event presets without inventing session times', async ({ page }) => {
   await page.goto('./research/wcs-navigator');
   const preset = page.getByRole('combobox', { name: 'Event preset' });
@@ -150,7 +213,11 @@ test('shows verified event presets without inventing session times', async ({ pa
   expect(raw).toContain('LOCATION:Burlingame\\, CA');
   await page.getByRole('textbox', { name: 'Schedule text' }).fill('Friday\n8:00 PM | Undated social');
   await page.getByRole('button', { name: 'Use local parser' }).click();
-  await expect(page.getByRole('alert')).toHaveText(/Local parser failed: No dated sessions found/);
+  await expect(page.getByRole('checkbox', { name: /Undated social\s*2027-10-01 · 20:00/ })).toBeVisible();
+  await preset.selectOption('');
+  await page.getByRole('textbox', { name: 'Schedule text' }).fill('Friday\n8:00 PM | Undated social');
+  await page.getByRole('button', { name: 'Use local parser' }).click();
+  await expect(page.getByRole('alert')).toHaveText(/Local parser failed: This schedule names weekdays without dates/);
 });
 
 for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
