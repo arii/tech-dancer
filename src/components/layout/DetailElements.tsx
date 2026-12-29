@@ -15,7 +15,7 @@ export function SpecsTable({ specs }: { specs?: Record<string, string> }) {
         border="b"
         paddingBottom={2}
       >
-        Technical Specs
+        Details
       </Text>
       <Stack as="dl" gap={2.5}>
         {Object.entries(specs).map(([key, value]) => (

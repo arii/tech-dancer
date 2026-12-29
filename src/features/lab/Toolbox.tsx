@@ -4,10 +4,7 @@ import { Box, Grid, Stack } from '@/layouts/Primitives';
 import { SEO } from '@/components/SEO';
 import { useToolbox } from './useToolbox';
 import { PageHeader } from '@/components/ui/PageHeader';
-import { AffiliateDisclosure } from '@/components/ui/AffiliateDisclosure';
 import { GearCard } from '@/components/ui/GearCard';
-import { ViewToggle } from '@/components/ui/ViewToggle';
-import { ListRow } from '@/components/ui/ListRow';
 import { SearchBox } from '@/components/ui/SearchBox';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Search } from 'lucide-react';
@@ -16,7 +13,7 @@ import { GEAR_METADATA } from '@/config/route-metadata';
 import { generateGearCatalogSchema, generateGearBreadcrumbs } from '@/utils/schema';
 
 export default function Toolbox() {
-  const { filteredCategories, searchTerm, setSearchTerm, view, setView } = useToolbox();
+  const { filteredCategories, searchTerm, setSearchTerm } = useToolbox();
 
   const allFilteredItems = useMemo(() =>
     filteredCategories.flatMap(cat => cat.items),
@@ -37,45 +34,28 @@ export default function Toolbox() {
           description="What I pack, wear and use for West Coast Swing weekends, practice and travel."
         />
 
-        <Stack gap={6}>
-          <AffiliateDisclosure />
-
-          {/* Modern Search Bar & Toggle */}
-          <Box display="flex" align="center" justify="between" gap={4} marginTop={0} wrap data-testid="toolbox-search-bar">
-            <SearchBox
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search gear..."
-            />
-            <ViewToggle view={view} onChange={setView} />
-          </Box>
-        </Stack>
-
+        <SearchBox
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
+          placeholder="Search gear..."
+        />
 
         {/* Grid: Mobile-first stacking */}
-        {view === 'card' ? (
-          <Grid cols={{ base: 1, md: 2, lg: 3, "2xl": 4 }} gap={{ base: 3, md: 4 }}>
-            {allFilteredItems.map((item) => (
-              <GearCard
-                key={item.slug}
-                {...item}
-                basePath="/gear"
-              />
-            ))}
-          </Grid>
-        ) : (
-          <Stack gap={0} border="t" className="border-line">
-            {allFilteredItems.map((item) => (
-              <ListRow key={item.slug} {...item} basePath="/gear" />
-            ))}
-          </Stack>
-        )}
+        <Grid cols={{ base: 1, md: 2, lg: 3, "2xl": 4 }} gap={{ base: 3, md: 4 }}>
+          {allFilteredItems.map((item) => (
+            <GearCard
+              key={item.slug}
+              {...item}
+              basePath="/gear"
+            />
+          ))}
+        </Grid>
 
         {allFilteredItems.length === 0 && (
           <EmptyState
             icon={<Search className="w-12 h-12" />}
             title="No gear found"
-            description="No gear found matching current filters."
+            description="Nothing matches that search."
           />
         )}
       </Stack>

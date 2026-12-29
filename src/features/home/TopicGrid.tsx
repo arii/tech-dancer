@@ -1,4 +1,4 @@
-import { Plane, VenetianMask as Mask, Heart } from 'lucide-react';
+import { Plane, Shirt, Trophy } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { Box, Grid, Stack, Text } from '@/layouts/Primitives';
 
@@ -14,20 +14,20 @@ const TOPICS = [
     iconAnimClass: "group-hover:translate-x-1 group-hover:-translate-y-1",
   },
   {
-    id: "costumes",
-    label: "Costumes & themes",
-    icon: Mask,
-    href: "/blog?search=costumes",
-    iconColorClass: "text-accent-magenta",
-    iconBgClass: "bg-accent-magenta/10",
-    iconHoverBgClass: "group-hover:bg-accent-magenta/20",
+    id: "gear",
+    label: "Gear & outfits",
+    icon: Shirt,
+    href: "/blog?category=Gear",
+    iconColorClass: "text-accent-sky",
+    iconBgClass: "bg-accent-sky/10",
+    iconHoverBgClass: "group-hover:bg-accent-sky/20",
     iconAnimClass: "group-hover:rotate-12",
   },
   {
-    id: "health",
-    label: "Health & recovery",
-    icon: Heart,
-    href: "/blog?search=health",
+    id: "guides",
+    label: "Competition & practice",
+    icon: Trophy,
+    href: "/blog?category=Guide",
     iconColorClass: "text-error",
     iconBgClass: "bg-error/10",
     iconHoverBgClass: "group-hover:bg-error/20",

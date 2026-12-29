@@ -1,4 +1,4 @@
-import { Resource, readingTime } from '@/lib/content';
+import { Resource } from '@/lib/content';
 import { EditorialLayout } from '@/components/editorial/EditorialLayout';
 import { EditorialHeader } from '@/components/editorial/EditorialHeader';
 import { EditorialHero } from '@/components/editorial/EditorialHero';
@@ -12,19 +12,12 @@ interface EditorialPostDetailProps {
 }
 
 export function EditorialPostDetail({ post }: EditorialPostDetailProps) {
-  const rt = `${readingTime(post.content)} min read`;
-
   return (
     <EditorialLayout
       header={
         <EditorialHeader
-          category={post.category}
-          date={post.date}
-          readTime={rt}
           title={post.title}
           dek={post.content.includes(post.excerpt.replace(/\.$/, '')) ? undefined : post.excerpt}
-          author={post.author}
-          authorAvatarSrc={post.authorImage}
           hero={
             post.image ? (
               <Stack gap={4}>

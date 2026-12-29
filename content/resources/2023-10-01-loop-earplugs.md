@@ -11,10 +11,6 @@ affiliateIds: ["loop-experience", "loop-quiet"]
 affiliateProvider: "amazon"
 featured: true
 description: "Loop Experience 2 earplugs lower the volume by about 17 dB (Loop's rating) while keeping the music clear. I wear them for social dancing in loud ballrooms."
-specs:
-  "Attenuation": "17 dB SNR (Loop's rating)"
-  "Ear Tip Sizes": "XS, S, M, L Included"
-  "Carry Case": "Included"
 ---
 
 ## Why I wear them

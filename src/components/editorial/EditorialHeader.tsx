@@ -5,12 +5,12 @@ import { journalVariants } from '@/lib/variants';
 import { AuthorAvatar } from './AuthorAvatar';
 
 interface EditorialHeaderProps {
-  category: string;
-  date: string;
-  readTime: string;
+  category?: string;
+  date?: string;
+  readTime?: string;
   title: string;
   dek?: string;
-  author: string;
+  author?: string;
   authorAvatarSrc?: string;
   onShare?: () => void;
   isShared?: boolean;
@@ -50,7 +50,7 @@ export function EditorialHeader({
         )}
       </Stack>
 
-      <Box border="y" borderColor="line" paddingY={3} className="border-opacity-medium">
+      {author && <Box border="y" borderColor="line" paddingY={3} className="border-opacity-medium">
         <Stack direction={{ base: "column", md: "row" }} justify="between" align={{ base: "start", md: "center" }} gap={3} wrap="wrap">
           <Stack direction="row" align="center" gap={3} flex={1} className="min-w-0 max-w-full">
              <AuthorAvatar src={authorAvatarSrc} name={author} />
@@ -79,7 +79,7 @@ export function EditorialHeader({
              </Stack>
           </Stack>
         </Stack>
-      </Box>
+      </Box>}
 
       {hero && (
         <Box width="full">

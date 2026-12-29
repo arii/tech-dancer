@@ -4,7 +4,6 @@ import { getResources } from '@/lib/content';
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParam } from '@/hooks/useSearchParam';
 import { safeSearch } from '@/lib/utils';
-import { ViewMode } from '@/components/ui/ViewToggle';
 
 export function useToolbox() {
   const { data: resources = [] } = useQuery({
@@ -13,10 +12,6 @@ export function useToolbox() {
     initialData: getResources,
   });
   const [searchTerm, setSearchTerm] = useSearchParam('search');
-  const [viewParam, setViewParam] = useSearchParam('view', 'card');
-
-  const view = viewParam as ViewMode;
-  const setView = (v: ViewMode) => setViewParam(v);
 
   const groupedResources = useMemo(() => {
     let filteredResources = resources;
@@ -27,7 +22,7 @@ export function useToolbox() {
     return [
       {
         id: 'gear',
-        label: 'All Gear Reviews',
+        label: 'All Gear',
         items: filteredResources,
       },
     ];
@@ -50,8 +45,6 @@ export function useToolbox() {
   return {
     searchTerm,
     setSearchTerm,
-    filteredCategories,
-    view,
-    setView
+    filteredCategories
   };
 }
