@@ -26,17 +26,13 @@ const ProfileLegalAndSocial = () => {
           >
             Connect &amp; Social
           </Text>
-          <Box display="flex" wrap gap={2.5}>
+          <Box display="flex" wrap gap={4}>
             <Box
               as="a"
               href={SOCIAL_LINKS.INSTAGRAM}
               target="_blank"
               rel="noreferrer"
-              paddingX={4}
-              paddingY={2}
-              radius="lg"
-              border
-              className="border-line bg-surface/60 hover:border-brand-cyan/40 hover:text-text-main text-text-dim transition-colors text-xs font-mono"
+              className="text-brand-cyan hover:underline font-semibold text-xs"
             >
               Instagram
             </Box>
@@ -45,11 +41,7 @@ const ProfileLegalAndSocial = () => {
               href={SOCIAL_LINKS.LINKEDIN}
               target="_blank"
               rel="noreferrer"
-              paddingX={4}
-              paddingY={2}
-              radius="lg"
-              border
-              className="border-line bg-surface/60 hover:border-brand-cyan/40 hover:text-text-main text-text-dim transition-colors text-xs font-mono"
+              className="text-brand-cyan hover:underline font-semibold text-xs"
             >
               LinkedIn
             </Box>
@@ -58,11 +50,7 @@ const ProfileLegalAndSocial = () => {
               href={SOCIAL_LINKS.GITHUB}
               target="_blank"
               rel="noreferrer"
-              paddingX={4}
-              paddingY={2}
-              radius="lg"
-              border
-              className="border-line bg-surface/60 hover:border-brand-cyan/40 hover:text-text-main text-text-dim transition-colors text-xs font-mono"
+              className="text-brand-cyan hover:underline font-semibold text-xs"
             >
               GitHub
             </Box>
