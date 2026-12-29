@@ -14,13 +14,29 @@ const weekday = /^(sun|mon|tue|wed|thu|fri|sat)(?:s|nes|rs?|ur)?(?:day)?(?![a-z]
 const clock = String.raw`\d{1,2}(?:[:.]\d{2})?\s*[ap]\.?m\.?|\d{1,2}[:.]\d{2}|noon|midnight`;
 const separator = String.raw`\s*(?:[-–—|\t]|to|until|till)\s*`;
 export const timeRange = new RegExp(String.raw`(?<![\w:.$/])(?:(\d{1,2})${separator}(${clock})|(${clock})(?:${separator}(${clock}))?)(?=[\s|,;:)]|$)`, 'i');
+const lineBreak = String.raw`[ \t\r]*\n(?:[ \t\r]*\n)?[ \t]*`;
 // PDF text often breaks "9:00 PM –" and "3:00 AM" onto separate lines.
 const brokenRange = [
-  new RegExp(String.raw`^([ \t]*(?:${clock}))\s*[-–—]\s*\n\s*(?=${clock})`, 'gim'),
-  new RegExp(String.raw`^([ \t]*(?:${clock}))\s*\n\s*(?=[-–—]\s*(?:${clock}))`, 'gim'),
+  new RegExp(String.raw`^([ \t]*(?:${clock}))[ \t]*[-–—]${lineBreak}(?=${clock})`, 'gim'),
+  new RegExp(String.raw`^([ \t]*(?:${clock}))${lineBreak}(?=[-–—][ \t]*(?:${clock}))`, 'gim'),
 ];
 const joinRanges = (text: string) => text.replace(brokenRange[0], '$1 – ').replace(brokenRange[1], '$1 ');
 const rooms = /room|ballroom|salon|hall|studio|foyer|lobby|suite|terrace|pool|floor|lounge/i;
+const numbered = /(?:room|salon|hall|studio|suite|floor|part|level|track|stage|group|day|no\.?|#)\s*$/i;
+
+// "Salon 2 - 9am" numbers a room, and "Midnight Madness 11pm" starts at 11pm.
+function findRange(line: string) {
+  let range = line.match(timeRange);
+  let from = 0;
+  for (let tries = 0; range && tries < 3; tries++) {
+    const [at, word] = [from + range.index!, /^(?:noon|midnight)$/i.test(range[0])];
+    const skip = range[1] ? numbered.test(line.slice(0, at)) && range[1].length : word && /^\s+[a-z]/i.test(line.slice(at + range[0].length)) && range[0].length;
+    const next = skip ? line.slice(at + skip).match(timeRange) : null;
+    if (!skip || (word && !next)) return Object.assign(range, { index: at });
+    [range, from] = [next, at + skip];
+  }
+  return range && Object.assign(range, { index: from + range.index! });
+}
 
 const isoDate = (year: string, month: number, day: string) => [year.padStart(4, '20'), String(month).padStart(2, '0'), day.padStart(2, '0')].join('-');
 
@@ -41,7 +57,10 @@ function readDate(line: string, firstDay?: string) {
     date = isoDate(numeric[3] ?? year ?? '', Number(numeric[1]), numeric[2]);
     used = numeric[0];
   }
-  if (date && !iso && firstDay && date < firstDay && !(written?.[3] ?? numeric?.[3])) date = String(Number(year) + 1) + date.slice(4);
+  // A yearless date long before the first day is next year; one just before it is a pre-party.
+  if (date && !iso && firstDay && !(written?.[3] ?? numeric?.[3]) && Date.parse(firstDay) - Date.parse(date) > 180 * 86_400_000) {
+    date = String(Number(year) + 1) + date.slice(4);
+  }
   if (date) {
     const stamp = new Date(date + 'T00:00:00Z');
     if (!Number.isFinite(stamp.valueOf()) || stamp.toISOString().slice(0, 10) !== date) {
@@ -61,7 +80,7 @@ function readDate(line: string, firstDay?: string) {
 
 // "Friday Night Showcase" after a time, or with one, is a session title and not a day heading.
 function readHeading(line: string, firstDay: string | undefined, first: string, afterTime: boolean) {
-  const heading = readDate(line, firstDay);
+  const heading = readDate(line, firstDay || first || undefined);
   if (!heading || (heading.date && first && heading.date < first)) return undefined;
   return heading.named && (afterTime || timeRange.test(line)) ? undefined : heading;
 }
@@ -129,7 +148,7 @@ export function parseSchedule(text: string, firstDay?: string) {
   let loose: string[] = [];
   const add = (day: string, start: number, end: number | undefined, text: string) => {
     const [cell, column = '', division = '', type = ''] = text.split(/\s*(?:\||\t)\s*/);
-    const aside = column ? null : cell.match(/^(.*\S)\s*(?:\(([^()]+)\)|@\s*(.+))$/);
+    const aside = column ? null : cell.match(/^(.*\S)(?:\s*\(([^()]+)\)|\s+@\s*(.+))$/);
     const [title, room] = aside && (aside[3] || rooms.test(aside[2])) ? [aside[1], aside[3] ?? aside[2]] : [cell, column];
     const startDateTime = dateTime(day, start);
     const id = [startDateTime, title, room, division].join('|');
@@ -159,7 +178,7 @@ export function parseSchedule(text: string, firstDay?: string) {
         continue;
       }
     }
-    const range = line.match(timeRange);
+    const range = findRange(line);
     const before = range ? line.slice(0, range.index) : '';
     const closing = /\b(?:until|till)\s*$/i.test(before);
     // A time inside the title of a session whose start is already known, or an "until" time.
@@ -169,6 +188,9 @@ export function parseSchedule(text: string, firstDay?: string) {
         const until = closing ? readTime(range![3] ?? '') : undefined;
         fromPending = add(pending.date, pending.start, pending.end ?? until, line);
       } else if (last?.title.endsWith(':')) last.title += ' ' + line;
+      // A room heading starts a new list of times for the same day.
+      else if (line.length < 40 && rooms.test(line)) previous = -1;
+      else if (date && /^\d{1,2}\s*(?:[-–—]|to)\s*\d{1,2}\b/i.test(line)) skipped.push(original.trim());
       pending = undefined;
       loose.push(line);
       continue;
@@ -182,26 +204,30 @@ export function parseSchedule(text: string, firstDay?: string) {
       Number(startText.split(/[:.]/)[0]) <= 12 && (end - start + 1440) % 1440 > 720) {
       start = (start + 720) % 1440;
     }
-    const title = (before + '\t' + line.slice(range.index! + range[0].length)).replace('(\t)', '')
+    const after = line.slice(range.index! + range[0].length);
+    // "Salon 2 - 9am Class": a room before the time and the title after it.
+    const lead = /[a-z]/i.test(after) && rooms.test(before) ? [after, before.replace(/[\s|,;:–—-]+$/, '')] : [before, after];
+    const title = lead.join('\t').replace('(\t)', '')
       .replace(/^[\s|,;:~–—-]+|(?:\s+(?:at|from))?[\s|,;:–—(@-]+$/gi, '');
     if (!date || start === undefined || (endText && end === undefined)) {
       skipped.push(original.trim());
       continue;
     }
-    // Clock times without am/pm: "12:30 - 1:30" ends in the afternoon, and "1:00" starts there.
-    if (bare && !suffix && end !== undefined && !endText.startsWith('0') && end < start && end + 720 > start) end += 720;
-    const evening = bare && !suffix ? previous >= 1020 : late;
-    if (bare && !suffix && !evening && !startText.startsWith('0') && start >= 60 && start < 480) {
-      start += 720;
-      if (end !== undefined && end < 720) end += 720;
-    }
     // After an evening session, small-hours times belong to the next morning.
-    const shift = evening && start < 360 ? 1440 : 0;
-    previous = start;
+    let shift = (bare && !suffix ? previous >= 1020 : late) && start < 360 ? 1440 : 0;
+    if (bare && !suffix && !startText.startsWith('0') && start >= 60 && start < 720) {
+      // "1:00" after "12:00", or after an afternoon session, is pm. "7:00" first thing stays am.
+      const afternoon = previous < 720 ? start < 360 : previous < 1440 && start + 720 >= previous;
+      shift = !afternoon && previous >= 720 && start < 360 && start + 1440 >= previous ? 1440 : 0;
+      if (afternoon) start += 720;
+    }
+    // "12:30 - 1:30" ends in the afternoon.
+    if (bare && !suffix && end !== undefined && !endText!.startsWith('0') && end < start && end + 720 >= start) end += 720;
+    previous = start + shift;
     late ||= start >= 1020;
     const ending = end === undefined ? undefined : end + shift;
     // Room grids print the title first and the session's own time range under it.
-    const cell = !before && endText && loose.length && (!title || /^part\b/i.test(title));
+    const cell = !before && endText && loose.length && !fromPending?.end && (!title || /^part\b/i.test(title));
     if (cell) {
       if (fromPending) sessions.delete(fromPending.id);
       add(date, start + shift, ending, loose.find(text => /^[^a-z]/.test(text)) ?? loose[0]);

@@ -155,6 +155,21 @@ test('reads a schedule pasted the way events publish it', async ({ page }) => {
   await expect(page.getByRole('checkbox')).toHaveCount(7);
 });
 
+test('reads clock times without am or pm, late nights and a new year', async ({ page }) => {
+  await page.goto('./wcs-navigator');
+  await page.getByRole('textbox', { name: 'Schedule text' }).fill([
+    'December 30, 2027', '7:00 Sunrise Yoga', '12:00 Lunch', '1:00 Workshop', '5:00 Dinner', '8:00 Show',
+    'December 31, 2027', '21:00-23:00 Social', '00:00-02:00 Late Night', '02:00-03:00 Breakfast',
+    'January 1', '1pm Brunch',
+  ].join('\n'));
+  await page.getByRole('button', { name: 'Use local parser' }).click();
+  for (const name of [
+    /Sunrise Yoga\s*2027-12-30 · 07:00/, /Workshop\s*2027-12-30 · 13:00/, /Dinner\s*2027-12-30 · 17:00/, /Show\s*2027-12-30 · 20:00/,
+    /Late Night\s*2028-01-01 · 00:00/, /Breakfast\s*2028-01-01 · 02:00 · to 2028-01-01 · 03:00/, /Brunch\s*2028-01-01 · 13:00/,
+  ]) await expect(page.getByRole('checkbox', { name })).toBeVisible();
+  await expect(page.getByRole('checkbox')).toHaveCount(9);
+});
+
 test('reads a room-grid PDF on the device', async ({ page, browser }) => {
   const sheet = await browser.newPage();
   await sheet.setContent(`<style>table{border-collapse:collapse;font:11px sans-serif}td,th{border:1px solid;padding:6px 14px;text-align:center}</style>
