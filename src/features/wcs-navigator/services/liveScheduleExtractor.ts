@@ -13,7 +13,7 @@ const weekdays = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const weekday = /^(sun|mon|tue|wed|thu|fri|sat)(?:s|nes|rs?|ur)?(?:day)?(?![a-z])[\s,.:–—-]*/i;
 const clock = String.raw`\d{1,2}(?:[:.]\d{2})?\s*[ap]\.?m\.?|\d{1,2}[:.]\d{2}|noon|midnight`;
 const separator = String.raw`\s*(?:[-–—|\t]|to|until|till)\s*`;
-const timeRange = new RegExp(String.raw`(?<![\w:.$/])(?:(\d{1,2})${separator}(${clock})|(${clock})(?:${separator}(${clock}))?)(?=[\s|,;:)]|$)`, 'i');
+export const timeRange = new RegExp(String.raw`(?<![\w:.$/])(?:(\d{1,2})${separator}(${clock})|(${clock})(?:${separator}(${clock}))?)(?=[\s|,;:)]|$)`, 'i');
 // PDF text often breaks "9:00 PM –" and "3:00 AM" onto separate lines.
 const brokenRange = [
   new RegExp(String.raw`^([ \t]*(?:${clock}))\s*[-–—]\s*\n\s*(?=${clock})`, 'gim'),
@@ -89,6 +89,8 @@ function classify(title: string) {
   if (/social|party|danc(?:e|ing)\b|late night/i.test(title)) return 'Social';
   return 'Other';
 }
+
+export const isDayHeading = (line: string) => readDate(line, '2000-01-01')?.named === false;
 
 /** Groups schedule lines under the date of their day heading. */
 export function splitDays(text: string, firstDay?: string) {

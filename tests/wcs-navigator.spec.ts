@@ -155,6 +155,37 @@ test('reads a schedule pasted the way events publish it', async ({ page }) => {
   await expect(page.getByRole('checkbox')).toHaveCount(7);
 });
 
+test('reads a room-grid PDF on the device', async ({ page, browser }) => {
+  const sheet = await browser.newPage();
+  await sheet.setContent(`<style>table{border-collapse:collapse;font:11px sans-serif}td,th{border:1px solid;padding:6px 14px;text-align:center}</style>
+    <table><tr><th>Time</th><th>Main Ballroom</th><th>Studio B</th></tr>
+    <tr><td colspan="3">Friday, October 1, 2027</td></tr>
+    <tr><td>10:00 AM</td><td>Connection Workshop<br>Jordan Lee</td><td>Novice Jack &amp; Jill Prelims</td></tr>
+    <tr><td>11:00 AM</td><td>Musicality Workshop</td><td>Spins Workshop</td></tr>
+    <tr><td>1:00 PM</td><td>Strictly Swing Finals</td><td></td></tr>
+    <tr><td>9:00 PM</td><td>Social Dancing<br>9:00 PM - 2:00 AM</td><td>Late Lounge</td></tr></table>`);
+  const buffer = await sheet.pdf();
+  await sheet.close();
+  const requests: string[] = [];
+  page.on('request', request => {
+    if (request.method() !== 'GET') requests.push(request.url());
+  });
+  await page.goto('./wcs-navigator');
+  await page.getByLabel(/Schedule PDF/).setInputFiles({ name: 'schedule.pdf', mimeType: 'application/pdf', buffer });
+  const input = page.getByRole('textbox', { name: 'Schedule text' });
+  await expect(input).toHaveValue(/10:00 AM \| Connection Workshop — Jordan Lee \| Main Ballroom/);
+  await expect(input).toHaveValue(/11:00 AM \| Spins Workshop \| Studio B/);
+  await page.getByRole('button', { name: 'Use local parser' }).click();
+  for (const name of [
+    /Connection Workshop — Jordan Lee\s*2027-10-01 · 10:00 · Main Ballroom/,
+    /Novice Jack & Jill Prelims\s*2027-10-01 · 10:00 · Studio B · Novice · Competition/,
+    /Strictly Swing Finals\s*2027-10-01 · 13:00 · Main Ballroom/,
+    /Social Dancing\s*2027-10-01 · 21:00 · to 2027-10-02 · 02:00 · Main Ballroom/,
+  ]) await expect(page.getByRole('checkbox', { name })).toBeVisible();
+  await expect(page.getByRole('checkbox')).toHaveCount(7);
+  expect(requests).toEqual([]);
+});
+
 test('sends each day to local AI in small parts and drops invented sessions', async ({ page }) => {
   await page.addInitScript(() => {
     const prompts: string[] = [];
