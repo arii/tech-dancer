@@ -388,3 +388,7 @@ That is the better pattern.
 The more deterministic the pipeline is before and after the model call, the more useful the model becomes.
 
 That is the pattern I would copy first: not the exact scripts, not the exact prompts, and not even the models. Start by shrinking the job.
+
+---
+
+*More of my writing on AI and developer tools is on my engineering portfolio: [DevAI](https://arii.github.io/devai/).*

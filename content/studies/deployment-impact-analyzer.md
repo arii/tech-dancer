@@ -138,4 +138,4 @@ The next evolution of this tool involves agentic auto-resolution: using LLMs to 
 
 ---
 
-*This analyzer is part of the BoomTick.blog DevAI suite. Check out the [Engineering Portfolio](/research) for more tools.*
+*This project is also on my engineering portfolio: [Deployment Impact Analyzer](https://arii.github.io/devai/deployment-impact-analyzer/).*
