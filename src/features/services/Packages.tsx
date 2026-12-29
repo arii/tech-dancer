@@ -127,7 +127,7 @@ export const ModularPackages = () => {
                 $1,500
               </Text>
               <Text variant="mono" size="xs" weight="font-bold" marginTop={1} className="text-dim/80 block">
-                CONSULTANT: ARIEL ANDERS
+                Consultant: Ariel Anders
               </Text>
             </Box>
           </Box>
