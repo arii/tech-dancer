@@ -52,7 +52,7 @@ export default function NotFound() {
                 <Stack direction="row" align="center" gap={2}>
                   <Icon icon={Home} color="bg" />
                   <Text variant="mono" size="sm" weight="font-bold" color="bg">
-                    RETURN TO HOME
+                    Return to home
                   </Text>
                   <Icon icon={ChevronRight} size="sm" color="bg" className="group-hover:translate-x-1 transition-transform" />
                 </Stack>

@@ -80,7 +80,6 @@ This command does not replace the separate GitHub CI impact-analysis job.
 ## Documentation
 
 - Manual UX capture: `pnpm ux:capture <url> [mobile|tablet|desktop]` writes screenshots to `public/ux-audits/`.
-- Manual Navigator PDF export: `bash scripts/generate_all_code_and_docs_pdfs.sh` writes code and documentation PDFs to `pdf_docs/`. It requires Enscript, Ghostscript and the Python PDF tools.
 - Manual LinkedIn preview: after building the site, run `pnpm exec tsx scripts/record-linkedin-preview.ts` with Chromium and FFmpeg installed. It writes the video to `artifacts/video/`.
 - Manual gear image staging: `bash scripts/download-amazon-gear-images.sh` downloads missing images from `scripts/amazon-image-map.tsv`. See [affiliate tooling](docs/affiliate-tooling.md) for sourcing rules.
 

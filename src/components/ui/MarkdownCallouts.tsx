@@ -6,15 +6,13 @@ import { affiliateManager } from '@/lib/affiliateManager';
 import { AdSlot } from '@/components/ads/AdSlot';
 
 export const RenderNotice = (props: { type?: string; id?: string; children?: ReactNode }) => {
-  if (props.type === 'affiliate' && props.id) {
-    const link = affiliateManager.getLink(props.id);
-    if (link) {
-      return (
-        <Box marginY={4} width="full">
-          <AffiliateCard link={link} />
-        </Box>
-      );
-    }
+  if (props.type === 'affiliate') {
+    const link = props.id ? affiliateManager.getLink(props.id) : undefined;
+    return link ? (
+      <Box marginY={4} width="full">
+        <AffiliateCard link={link} />
+      </Box>
+    ) : null;
   }
   return <Notice type={props.type as 'info' | 'warning' | 'related'}>{props.children}</Notice>;
 };

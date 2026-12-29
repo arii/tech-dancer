@@ -1,5 +1,10 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { MERCH_PRODUCTS } from '../src/data/merch';
+
+// A slow Google Tag Manager response holds up the load event until the test times out.
+const blockTagManager = (page: Page) => page.route('https://www.googletagmanager.com/**', route => route.abort());
+
+test.beforeEach(async ({ page }) => blockTagManager(page));
 
 const metadataCases = [
   [
@@ -196,6 +201,7 @@ for (const [route, heading] of editorialParityCases) {
 test('#5056 restores the header wordmark and removes the Home booking link', async ({ browser, baseURL }) => {
   for (const javaScriptEnabled of [false, true]) {
     const page = await browser.newPage({ javaScriptEnabled, viewport: { width: 320, height: 740 } });
+    await blockTagManager(page);
     try {
       for (const route of ['/', '/gear/']) {
         const path = javaScriptEnabled ? route : `${route}index.html`;
@@ -260,6 +266,7 @@ test('#5036 the built static 404 does not navigate to the app', async ({ page, b
 test('#5060 the compact footer keeps policy links and disclosure with or without JavaScript', async ({ browser, baseURL }) => {
   for (const javaScriptEnabled of [true, false]) {
     const page = await browser.newPage({ javaScriptEnabled, viewport: { width: 390, height: 844 } });
+    await blockTagManager(page);
     try {
       for (const route of ['./', './research/']) {
         const path = javaScriptEnabled ? route : route + 'index.html';

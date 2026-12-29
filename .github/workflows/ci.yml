@@ -127,6 +127,10 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         shell: bash
 
+      - name: Unit tests
+        run: pnpm test
+        shell: bash
+
   audit:
     name: Anti-Pattern Audit (non-blocking)
     continue-on-error: true
