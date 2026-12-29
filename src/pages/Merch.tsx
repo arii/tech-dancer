@@ -1,8 +1,6 @@
 import { useMemo } from 'react';
-import { RotateCcw } from 'lucide-react';
 import { Box, Stack, Grid, Text, Button } from '@/layouts/Primitives';
 import { SEO } from '@/components/SEO';
-import { ReferralBanner } from '@/components/ReferralBanner';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { ProductCard, EDITORIAL_CLAMP } from '@/components/products/ProductCard';
 import { getAllMerchProducts } from '@/lib/productCatalog';
@@ -24,31 +22,31 @@ export default function Merch() {
       {
         id: 'featured',
         title: 'Featured Picks',
-        description: 'Best intro products and our strongest designs for the social floor.',
+        description: '',
         products: featuredIds.map(id => allProducts.find(p => p.id === id)).filter((p): p is NonNullable<typeof p> => !!p),
       },
       {
         id: 'slot-era',
         title: 'Slot Era Merchandise Collection',
-        description: 'Showcasing the retro, colorful, vibrant designs for West Coast Swing dancers.',
+        description: '',
         products: allProducts.filter(p => p.collections.includes('slot-era') && !featuredIds.includes(p.id)),
       },
       {
         id: 'lead-follow-switch',
         title: 'Lead, Follow, and Switch Dance Shirts',
-        description: 'Role-specific and gender-neutral designs for West Coast Swing dancers who lead, follow, switch, or just love the social floor.',
+        description: 'Shirts for leads, follows and switches.',
         products: allProducts.filter(p => p.collections.includes('lead-follow-switch') && !featuredIds.includes(p.id)),
       },
       {
         id: 'norcal-bestcal',
         title: 'NorCal BestCal Pride Apparel',
-        description: 'Bay Area, California, Golden Gate, and bear designs representing our Northern California roots.',
+        description: 'Bay Area, Golden Gate and bear designs.',
         products: allProducts.filter(p => p.collections.includes('norcal-bestcal') && !featuredIds.includes(p.id)),
       },
       {
         id: 'rainbow-pride',
         title: 'Rainbow Pride Dance Apparel',
-        description: 'Pride-focused designs celebrating an inclusive dance floor and social dance identity.',
+        description: '',
         products: allProducts.filter(p => p.collections.includes('rainbow-pride') && !featuredIds.includes(p.id)),
       }
     ];
@@ -71,7 +69,7 @@ export default function Merch() {
       <Stack gap={12} width="full" maxWidth="screen-xl">
         <PageHeader
           title="West Coast Swing Dance Merch"
-          description="Apparel for social dancers, NorCal pride, rainbow pride, and role-fluid dance floor energy. BoomTick merch links go to the BoomTick Printful storefront. Printful handles fulfillment, shipping, and checkout."
+          description="Tees, tanks, hoodies and accessories for West Coast Swing dancers. Orders go through the BoomTick Printful storefront, and Printful handles checkout, shipping and fulfillment."
           ctaMarginTop={{ base: 8, sm: 10 }}
           cta={
             <Stack direction={{ base: 'col', sm: 'row' }} gap={{ base: 5, sm: 4 }} align={{ base: 'stretch', sm: 'center' }}>
@@ -93,9 +91,11 @@ export default function Merch() {
                 <Text as="h2" variant="headline" size="2xl" weight="font-bold" tracking="tight">
                   {section.title}
                 </Text>
-                <Text variant="body" color="dim">
-                  {section.description}
-                </Text>
+                {section.description && (
+                  <Text variant="body" color="dim">
+                    {section.description}
+                  </Text>
+                )}
               </Stack>
               {section.id === 'featured' ? (
                 <Grid cols={{ base: 1, sm: 2, lg: 4 }} gap={{ base: 4, sm: 6 }} width="full" align="stretch">
@@ -133,38 +133,24 @@ export default function Merch() {
         <Box id="return-policy" padding={{ base: 6, md: 8 }} radius="md" border surface="card" width="full" scrollMarginTop={24}>
           <Box id="returnpolicy" scrollMarginTop={24} />
           <Stack gap={4}>
-            <Stack direction="row" align="center" gap={3}>
-              <Box padding={2} radius="md" className="bg-accent/10 text-accent">
-                <RotateCcw className="w-5 h-5" />
-              </Box>
-              <Text variant="headline" size="xl" weight="font-bold" tracking="tight">
-                Fulfillment, Shipping & Return Disclosures
-              </Text>
-            </Stack>
-
-            <Text variant="body" size="base" color="dim" leading="relaxed" className="text-pretty">
-              Each BoomTick merchandise item is custom made to order and fulfilled directly through Printful. Production/fulfillment takes 2–7 business days, with domestic US ground transit taking 4–8 business days (total estimated delivery window of 6–15 business days). Shipping fees are variable and calculated dynamically at checkout by Printful based on item type, package weight, and destination.
+            <Text as="h2" variant="headline" size="xl" weight="font-bold" tracking="tight">
+              Shipping and returns
             </Text>
 
             <Text variant="body" size="base" color="dim" leading="relaxed" className="text-pretty">
-              If your item arrives misprinted, damaged, defective, or incorrect, please contact{' '}
+              Each item is made to order and shipped by Printful. Production takes 2–7 business days and US ground shipping takes 4–8 business days, so expect 6–15 business days in total. Printful calculates shipping at checkout from the item, weight and destination.
+            </Text>
+
+            <Text variant="body" size="base" color="dim" leading="relaxed" className="text-pretty">
+              If your item arrives misprinted, damaged, defective or wrong, email{' '}
               <Box as="a" href="mailto:ari@boomtick.blog" className="text-brand-cyan hover:underline font-semibold">
                 ari@boomtick.blog
               </Box>{' '}
-              within 30 days of delivery with photos of the issue so we can send a free replacement or refund right away.
+              within 30 days of delivery with photos, and I will send a free replacement or a refund.
             </Text>
           </Stack>
         </Box>
 
-        {/* Footer Callouts */}
-        <Box padding={{ base: 6, md: 8 }} radius="md" border surface="card" width="full">
-           <Stack gap={6}>
-              <Text variant="headline" size="xl" weight="font-bold" tracking="tight">
-                Referral Discount
-              </Text>
-              <ReferralBanner layout="expanded" />
-           </Stack>
-        </Box>
       </Stack>
     </Box>
   );

@@ -16,12 +16,12 @@ export const portfolioClients: PortfolioClient[] = [
     id: 'marcella-therapy',
     name: 'Marcella Therapy',
     industry: 'Clinical Practice',
-    description: 'We engineered a calm, accessible digital presence for a San Francisco therapy practice with custom Cal.com booking integration, screening intake forms, and local SEO.',
+    description: 'A website for a San Francisco therapy practice with Cal.com booking, screening intake forms and local SEO.',
     features: [
-      'Integrated Cal.com 20-min consultation scheduler',
+      'Cal.com 20-minute consultation scheduler',
       'Confidential online intake questionnaire',
-      'Warm editorial typography & responsive layout',
-      'Local schema structured data for Google Search'
+      'Responsive layout',
+      'Structured data for Google Search'
     ],
     siteUrl: 'https://marcella-therapy.pages.dev/',
     imgSrc: `${ASSET_PREFIX}/images/creators/marcella-therapy.jpg`,
@@ -31,12 +31,12 @@ export const portfolioClients: PortfolioClient[] = [
     id: 'hair-by-april',
     name: 'Hair by April',
     industry: 'Creative Studio',
-    description: 'A mobile-first website for an independent San Francisco hair stylist that brings together services, pricing, appointment booking, and customer intake.',
+    description: 'A mobile-first website for an independent San Francisco hair stylist with services, pricing, appointment booking and customer intake.',
     features: [
-      'Mobile-optimized service catalog & pricing',
-      'Zero-friction appointment scheduling',
-      'Eliminated manual back-and-forth messaging',
-      'Direct contact & automated intake workflows'
+      'Service catalog and pricing',
+      'Online appointment scheduling',
+      'Booking without back-and-forth messages',
+      'Contact and intake forms'
     ],
     siteUrl: 'https://hairbyapril.pages.dev/',
     imgSrc: `${ASSET_PREFIX}/images/creators/hair-by-april.jpg`,

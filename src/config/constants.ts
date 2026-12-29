@@ -14,11 +14,6 @@ export const CALENDAR_BOOKING_URL = import.meta.env?.VITE_CALENDAR_BOOKING_URL |
 
 export const PRINTFUL_REFERRAL = {
   URL: 'https://www.printful.com/give-5-get-5/GZB6C4',
-  DISCOUNT_AMOUNT: '$5',
-  HERO_HEADING: 'Get $5 Off Your First Order',
-  HERO_SUBHEADING: 'New to Printful? Use our referral link to save $5 on your first purchase.',
-  FOOTER_HEADING: 'First-Time Buyer Discount',
-  FOOTER_DESCRIPTION: 'Supporting BoomTick helps us keep the servers running and the content flowing. Save $5 on your first Printful order and support the blog at the same time.'
 } as const;
 
 export const CONSULTING_SERVICE_SCHEMA = {
