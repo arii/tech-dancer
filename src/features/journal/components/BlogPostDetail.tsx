@@ -59,8 +59,8 @@ export function BlogPostDetail({ post }: BlogPostDetailProps) {
     .map(id => affiliateManager.getLink(id))
     .filter((link): link is NonNullable<typeof link> => !!link);
 
-  const allPosts = getPosts();
-  const { previous, next } = useArticleNavigation(allPosts, post.slug, '/blog');
+
+  const { previous, next } = useArticleNavigation(getPosts(), post.slug, '/blog');
 
   const hero = post.image ? (
     <Stack gap={4}>

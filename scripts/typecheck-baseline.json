@@ -1,18 +1,14 @@
 {
-  "updatedAt": "2026-12-29T17:20:35.313Z",
+  "updatedAt": "2026-12-29T17:36:22.625Z",
   "note": "Ratchet baseline for scripts/check-types.mjs. Shrink-only: fix errors, then regenerate with node scripts/check-types.mjs --update-baseline. Do not add entries to absorb new errors.",
   "projects": {
     "tsconfig.app.json": [
       "src/components/ErrorBoundaryFallback.tsx|TS2322|Type '\"accent\"' is not assignable to type '\"default\" | \"success\" | \"danger\" | \"warning\" | null | undefined'.",
-      "src/components/ReferralBanner.tsx|TS2322|Type '{ children: string; as: \"a\"; href: \"https://www.printful.com/give-5-get-5/GZB6C4\"; target: string; rel: string; variant: \"outline\"; className: string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
       "src/components/editorial/EditorialPostView.tsx|TS2339|Property 'authorImage' does not exist on type 'Post'.",
       "src/components/products/MerchCollectionCrossLinks.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
       "src/components/products/MerchImageDisplay.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
       "src/components/products/MerchImageGallery.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
-      "src/components/products/ProductCard.tsx|TS2322|Type '{ children: (string | Element)[]; as: \"a\"; href: string; target: string; rel: string; variant: \"primary\"; fullWidth: true; minHeight: number; gap: number; \"aria-label\": string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
-      "src/components/products/ProductCard.tsx|TS2322|Type '{ children: (string | Element)[]; as: ForwardRefExoticComponent<LinkProps & RefAttributes<HTMLAnchorElement>>; ... 6 more ...; \"aria-label\": string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
       "src/components/products/ProductCard.tsx|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'ClassValue'.",
-      "src/components/ui/ActionButton.tsx|TS2345|Argument of type 'unknown' is not assignable to parameter of type 'ClassValue'.",
       "src/components/ui/ContentCard.tsx|TS2320|Interface 'ContentCardProps' cannot simultaneously extend types 'BaseProps' and 'Partial<HTMLMotionProps<\"a\">>'.",
       "src/components/ui/ContentCard.tsx|TS2322|Type '{ children: (\"\" | Element | undefined)[]; as: ForwardRefComponent<HTMLElement, HTMLMotionProps<\"article\">>; direction: string; height: string; to: string; ariaLabel: string; className: string; }' is not assignable to type 'IntrinsicAttributes & BaseCardProps'.",
       "src/components/ui/DiagramOverlay.tsx|TS2322|Type '\"secondary\"' is not assignable to type '\"primary\" | \"solid\" | \"outline\" | \"ghost\" | \"professional\" | \"fab\" | \"reminder\" | null | undefined'.",
@@ -67,8 +63,6 @@
       "src/features/services/BookingModal.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
       "src/features/services/BookingModal.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
       "src/features/services/BookingModal.tsx|TS7016|Could not find a declaration file for module 'react-dom'. 'node_modules/react-dom/index.js' implicitly has an 'any' type.",
-      "src/features/services/ClientShowcase.tsx|TS2322|Type '{ children: Element[]; as: \"a\"; href: string; target: string; rel: string; variant: \"primary\"; size: \"md\"; className: string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
-      "src/features/services/IntakeFormStatus.tsx|TS2322|Type '{ children: Element; as: \"a\"; href: string; target: string; rel: string; variant: \"primary\"; size: \"lg\"; width: string; className: string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
       "src/hooks/useScrollManagement.ts|TS18047|'container' is possibly 'null'.",
       "src/hooks/useScrollManagement.ts|TS2345|Argument of type 'HTMLElement | null' is not assignable to parameter of type 'Element'.",
       "src/layouts/Box.tsx|TS2322|Type 'unknown' is not assignable to type '\"auto\" | \"hidden\" | \"scroll\" | \"visible\" | undefined'.",
@@ -165,8 +159,6 @@
       "src/main.tsx|TS2345|Argument of type '{ path: string; element: Element; HydrateFallback: () => Element; errorElement: Element; children: { path: string | undefined; label?: string | undefined; icon?: LucideIcon | undefined; ... 22 more ...; index?: boolean | undefined; }[]; }[]' is not assignable to parameter of type 'RouteObject[]'.",
       "src/main.tsx|TS7016|Could not find a declaration file for module 'react-dom/client'. 'node_modules/react-dom/client.js' implicitly has an 'any' type.",
       "src/pages/Memes.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
-      "src/pages/Merch.tsx|TS2322|Type '{ children: string; as: \"a\"; href: \"https://www.printful.com/give-5-get-5/GZB6C4\"; target: string; rel: string; variant: \"outline\"; width: { base: string; sm: string; }; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
-      "src/pages/Merch.tsx|TS2322|Type '{ children: string; as: \"a\"; href: string; target: string; rel: string; variant: \"primary\"; width: { base: string; sm: string; }; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
       "src/pages/NotFound.tsx|TS2322|Type '\"none\"' is not assignable to type 'boolean | \"t\" | \"b\" | \"l\" | \"r\" | \"x\" | \"y\" | undefined'.",
       "src/pages/RemovedPage.tsx|TS2322|Type '\"primary\"' is not assignable to type 'boolean | \"default\" | \"success\" | \"warning\" | \"muted\" | \"accent\" | \"alt\" | \"card\" | \"contrast\" | \"error\" | \"bg\" | undefined'.",
       "src/pages/RemovedPage.tsx|TS2322|Type '\"secondary\"' is not assignable to type 'boolean | \"default\" | \"success\" | \"warning\" | \"muted\" | \"accent\" | \"alt\" | \"card\" | \"contrast\" | \"error\" | \"bg\" | undefined'."

@@ -20,7 +20,7 @@ export function ClientShowcase({ client: activeClient }: ClientShowcaseProps) {
               <Text size="xs" color="dim">{activeClient.category}</Text>
             </Box>
 
-            <Text as="h3" variant="headline" size="xl" weight="font-bold" tracking="wordmark" className="text-main">
+            <Text as="h3" variant="headline" size="xl" weight="font-bold" tracking="wordmark" className="text-text-main">
               {activeClient.headline}
             </Text>
 
@@ -37,13 +37,13 @@ export function ClientShowcase({ client: activeClient }: ClientShowcaseProps) {
             surface="default"
             className="border-line/20 bg-surface/80 shadow-xs"
           >
-            <Text variant="body" size="tiny" weight="font-semibold" marginBottom={2.5} className="font-sans block text-dim">
+            <Text variant="body" size="tiny" weight="font-semibold" marginBottom={2.5} className="font-sans block text-text-dim">
               How customers interact:
             </Text>
-            <Box display="flex" wrap align="center" gap={1.5} className="text-xs font-medium text-main">
+            <Box display="flex" wrap align="center" gap={1.5} className="text-xs font-medium text-text-main">
               {activeClient.flowSteps.map((step, idx) => (
                 <Box key={step} display="flex" align="center" gap={1.5}>
-                  <Box as="span" paddingX={2} paddingY={1} radius="sm" className="bg-surface-alt/80 border border-line/20 text-main font-medium">
+                  <Box as="span" paddingX={2} paddingY={1} radius="sm" className="bg-surface-alt/80 border border-line/20 text-text-main font-medium">
                     {step}
                   </Box>
                   {idx < activeClient.flowSteps.length - 1 && (
@@ -57,7 +57,7 @@ export function ClientShowcase({ client: activeClient }: ClientShowcaseProps) {
           {/* Feature Highlights */}
           <Grid cols={{ base: 1, sm: 2 }} gap={2.5} paddingTop={1}>
             {activeClient.features.map((feat) => (
-              <Box key={feat} display="flex" align="start" gap={2} className="text-xs text-dim">
+              <Box key={feat} display="flex" align="start" gap={2} className="text-xs text-text-dim">
                 <Box as="span" marginTop={0.5} shrink={0} display="inline-flex">
                   <CheckCircle2 size={15} className="text-accent" />
                 </Box>

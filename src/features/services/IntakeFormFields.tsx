@@ -34,7 +34,7 @@ const inputProps = {
   border: true,
   paddingX: 4,
   paddingY: 3,
-  className: "bg-surface-alt border-line/60 text-main placeholder-dim/50 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all text-sm font-sans"
+  className: "bg-surface-alt border-line/60 text-text-main placeholder-dim/50 focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent transition-all text-sm font-sans"
 } as const;
 
 interface IntakeFormFieldsProps {
@@ -50,7 +50,7 @@ export function IntakeFormFields({ formData, status, onChange, onSubmit }: Intak
       <Stack gap={4}>
         <Grid cols={{ base: 1, sm: 2 }} gap={4}>
           <Stack gap={1.5}>
-            <label htmlFor="fullName" className="text-xs font-medium font-sans text-main/90">Full Name *</label>
+            <label htmlFor="fullName" className="text-xs font-medium font-sans text-text-main/90">Full Name *</label>
             <Box
               as="input"
               type="text"
@@ -64,7 +64,7 @@ export function IntakeFormFields({ formData, status, onChange, onSubmit }: Intak
             />
           </Stack>
           <Stack gap={1.5}>
-            <label htmlFor="email" className="text-xs font-medium font-sans text-main/90">Email Address *</label>
+            <label htmlFor="email" className="text-xs font-medium font-sans text-text-main/90">Email Address *</label>
             <Box
               as="input"
               type="email"
@@ -80,7 +80,7 @@ export function IntakeFormFields({ formData, status, onChange, onSubmit }: Intak
         </Grid>
 
         <Stack gap={1.5}>
-          <label htmlFor="notes" className="text-xs font-medium font-sans text-main/90">Project Scope & Notes *</label>
+          <label htmlFor="notes" className="text-xs font-medium font-sans text-text-main/90">Project Scope & Notes *</label>
           <Box
             as="textarea"
             id="notes"
@@ -116,7 +116,7 @@ export function IntakeFormFields({ formData, status, onChange, onSubmit }: Intak
               )}
             </Stack>
           </Button>
-          <Stack direction="row" align="center" justify="center" gap={1.5} className="text-dim text-xs text-center">
+          <Stack direction="row" align="center" justify="center" gap={1.5} className="text-text-dim text-xs text-center">
             <Shield size={13} className="text-accent" />
             <span>Strict confidentiality guaranteed · Zero spam policy</span>
           </Stack>

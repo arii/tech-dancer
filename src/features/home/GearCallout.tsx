@@ -38,7 +38,7 @@ export function GearCallout() {
               </Text>
             </Stack>
           </Stack>
-          <ArrowRight className="h-4 w-4 text-dim group-hover:text-accent group-hover:translate-x-0.5 transition-all" />
+          <ArrowRight className="h-4 w-4 text-text-dim group-hover:text-accent group-hover:translate-x-0.5 transition-all" />
         </Box>
 
         <Box
@@ -64,7 +64,7 @@ export function GearCallout() {
               </Text>
             </Stack>
           </Stack>
-          <ArrowRight className="h-4 w-4 text-dim group-hover:text-accent group-hover:translate-x-0.5 transition-all" />
+          <ArrowRight className="h-4 w-4 text-text-dim group-hover:text-accent group-hover:translate-x-0.5 transition-all" />
         </Box>
       </Stack>
     </Box>

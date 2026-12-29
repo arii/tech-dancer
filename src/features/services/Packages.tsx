@@ -114,19 +114,19 @@ export const ModularPackages = () => {
           {/* Header Row: Title on Left, Price at Top Right */}
           <Box display="flex" justify="between" align="start" wrap gap={4} paddingBottom={6} className="border-b border-line/30">
             <Stack gap={3}>
-              <Text as="h2" variant="headline" size="2xl" weight="font-bold" tracking="wordmark" className="text-main">
+              <Text as="h2" variant="headline" size="2xl" weight="font-bold" tracking="wordmark" className="text-text-main">
                 Build your digital foundation
               </Text>
             </Stack>
 
             <Box className="text-left sm:text-right shrink-0">
-              <Text variant="body" size="tiny" weight="font-semibold" marginBottom={1} className="text-dim/80 font-sans block">
+              <Text variant="body" size="tiny" weight="font-semibold" marginBottom={1} className="text-text-dim/80 font-sans block">
                 Starting Setup
               </Text>
-              <Text variant="headline" size="3xl" weight="font-bold" tracking="wordmark" className="text-main">
+              <Text variant="headline" size="3xl" weight="font-bold" tracking="wordmark" className="text-text-main">
                 $1,500
               </Text>
-              <Text variant="mono" size="xs" weight="font-bold" marginTop={1} className="text-dim/80 block">
+              <Text variant="mono" size="xs" weight="font-bold" marginTop={1} className="text-text-dim/80 block">
                 CONSULTANT: ARIEL ANDERS
               </Text>
             </Box>
@@ -154,7 +154,7 @@ export const ModularPackages = () => {
       {/* 2. Connect, Grow & Automate (Structured Capabilities) */}
       <Stack gap={6}>
         <Box>
-          <Text as="h2" variant="headline" size="2xl" weight="font-bold" tracking="wordmark" className="text-main">
+          <Text as="h2" variant="headline" size="2xl" weight="font-bold" tracking="wordmark" className="text-text-main">
             Connect, grow & automate your business
           </Text>
         </Box>
@@ -183,7 +183,7 @@ export const ModularPackages = () => {
                       >
                         <IconComp className="w-5 h-5" />
                       </Box>
-                      <Text as="h3" variant="headline" size="base" weight="font-bold" tracking="wordmark" className="text-main">
+                      <Text as="h3" variant="headline" size="base" weight="font-bold" tracking="wordmark" className="text-text-main">
                         {cat.title}
                       </Text>
                     </Box>

@@ -487,6 +487,8 @@
 @utility z-nav { z-index: 99999; }
 @utility z-mobile-menu { z-index: 99998; }
 @utility z-search { z-index: 999999; }
+@utility z-sticky { z-index: var(--z-sticky); }
+@utility z-skip-link { z-index: var(--z-skip-link); }
 
 /* Topic Grid Hover and Glow Effects */
 .topic-card-gear, .topic-card-travel, .topic-card-costumes, .topic-card-guides, .topic-card-agents {
