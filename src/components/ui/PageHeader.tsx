@@ -3,7 +3,6 @@ import { Box, Stack, Text } from '@/layouts/Primitives';
 import type { BaseProps } from '@/layouts/Box';
 
 interface PageHeaderProps {
-  label?: string;
   title: string;
   description?: string;
   as?: keyof JSX.IntrinsicElements;
@@ -16,7 +15,6 @@ interface PageHeaderProps {
 }
 
 export function PageHeader({ 
-  label, 
   title, 
   description, 
   as = "h1", 
@@ -33,11 +31,6 @@ export function PageHeader({
       border={border}
     >
       <Stack gap={4}>
-        {label && (
-          <Text variant="mono" size="xs" color="dim" weight="font-black">
-            {label}
-          </Text>
-        )}
         <Text as={as} variant="headline" size={titleSize} weight="font-black" leading="tight" tracking="tight">
           {title}
         </Text>

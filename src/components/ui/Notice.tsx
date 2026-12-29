@@ -14,9 +14,7 @@ const PROSE_MARGIN_RESET = "[&>.markdown-paragraph:first-child]:mt-0 [&>.markdow
 
 export function Notice({ type = 'info', children }: NoticeProps) {
   const surface = type === 'warning' ? 'warning' : 'accent';
-  let label = 'Note';
-  if (type === 'warning') label = 'Caution';
-  if (type === 'related') label = 'Related guide';
+  const label = type === 'warning' ? 'Caution' : undefined;
 
   return (
     <Box
@@ -28,16 +26,11 @@ export function Notice({ type = 'info', children }: NoticeProps) {
       position="relative"
       className="overflow-hidden"
     >
-      <Text
-        variant="mono"
-        size="tiny"
-        weight="font-bold"
-        intent={type === 'warning' ? 'warning' : 'success'}
-        marginBottom={2}
-        display="block"
-      >
-        {label}
-      </Text>
+      {label && (
+        <Text size="sm" weight="font-bold" intent="warning" marginBottom={2} display="block">
+          {label}
+        </Text>
+      )}
       <Box className={`prose-direct-children ${PROSE_MARGIN_RESET}`}>
         {children}
       </Box>

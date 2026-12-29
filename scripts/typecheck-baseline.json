@@ -1,10 +1,9 @@
 {
-  "updatedAt": "2026-12-29T17:41:01.898Z",
+  "updatedAt": "2026-12-29T18:20:34.086Z",
   "note": "Ratchet baseline for scripts/check-types.mjs. Shrink-only: fix errors, then regenerate with node scripts/check-types.mjs --update-baseline. Do not add entries to absorb new errors.",
   "projects": {
     "tsconfig.app.json": [
       "src/components/ErrorBoundaryFallback.tsx|TS2322|Type '\"accent\"' is not assignable to type '\"default\" | \"success\" | \"danger\" | \"warning\" | null | undefined'.",
-      "src/components/editorial/EditorialPostView.tsx|TS2339|Property 'authorImage' does not exist on type 'Post'.",
       "src/components/products/MerchCollectionCrossLinks.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
       "src/components/products/MerchImageDisplay.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
       "src/components/products/MerchImageGallery.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
@@ -22,7 +21,6 @@
       "src/components/ui/GearCard.tsx|TS2345|Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
       "src/components/ui/Icon.tsx|TS2320|Interface 'IconProps' cannot simultaneously extend types 'HTMLAttributes<HTMLSpanElement>' and 'VariantProps<(props?: (ConfigVariants<{ size: { xs: string; sm: string; md: string; lg: string; xl: string; \"2xl\": string; \"3xl\": string; }; color: { primary: string; dim: string; accent: string; muted: string; bg: string; }; }> & ClassProp) | undefined) => string>'.",
       "src/components/ui/Icon.tsx|TS2322|Type 'string | undefined' is not assignable to type '\"primary\" | \"muted\" | \"accent\" | \"bg\" | \"dim\" | null | undefined'.",
-      "src/components/ui/ListRow.tsx|TS2345|Argument of type 'string | undefined' is not assignable to parameter of type 'string'.",
       "src/components/ui/MarkdownCallouts.tsx|TS18046|'firstChild.props' is of type 'unknown'.",
       "src/components/ui/MarkdownCallouts.tsx|TS18046|'firstStrong.props' is of type 'unknown'.",
       "src/components/ui/MarkdownCallouts.tsx|TS18046|'firstStrong.props' is of type 'unknown'.",
@@ -48,7 +46,6 @@
       "src/components/ui/ScrollToTopButton.tsx|TS2322|Type '{ children: Element; as: ForwardRefComponent<HTMLButtonElement, HTMLMotionProps<\"button\">>; onClick: () => void; ... 13 more ...; \"data-testid\": string; }' is not assignable to type 'IntrinsicAttributes & ButtonProps & RefAttributes<HTMLButtonElement>'.",
       "src/features/journal/components/BlogPostDetail.tsx|TS18048|'p.tags' is possibly 'undefined'.",
       "src/features/journal/components/BlogPostDetail.tsx|TS18048|'post.tags' is possibly 'undefined'.",
-      "src/features/journal/useBlog.ts|TS2345|Argument of type 'ViewMode' is not assignable to parameter of type '\"card\"'.",
       "src/features/lab/components/EditorialPostDetail.tsx|TS2339|Property 'imageFit' does not exist on type 'Resource'.",
       "src/features/lab/components/EditorialPostDetail.tsx|TS2339|Property 'imageFit' does not exist on type 'Resource'.",
       "src/features/lab/components/EditorialPostDetail.tsx|TS2339|Property 'imageFit' does not exist on type 'Resource'.",
@@ -57,7 +54,6 @@
       "src/features/lab/components/EditorialPostDetail.tsx|TS2339|Property 'imagePosition' does not exist on type 'Resource'.",
       "src/features/lab/useToolbox.ts|TS2551|Property 'description' does not exist on type 'Resource'. Did you mean 'seoDescription'?",
       "src/features/research/ResearchAnalytics.tsx|TS2322|Type '\"surface\"' is not assignable to type 'boolean | \"default\" | \"success\" | \"warning\" | \"muted\" | \"accent\" | \"alt\" | \"card\" | \"contrast\" | \"error\" | \"bg\" | undefined'.",
-      "src/features/research/ResearchDetail.tsx|TS2339|Property 'authorImage' does not exist on type 'Study'.",
       "src/features/research/ResearchDetail.tsx|TS2339|Property 'authorImage' does not exist on type 'Study'.",
       "src/features/research/components/ResearchToolContent.tsx|TS2322|Type '\"none\"' is not assignable to type 'boolean | \"t\" | \"b\" | \"l\" | \"r\" | \"x\" | \"y\" | undefined'.",
       "src/features/services/BookingModal.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",

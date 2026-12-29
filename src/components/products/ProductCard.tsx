@@ -143,9 +143,7 @@ export function ProductCard({
             as={Link}
             to={internalRoute}
             state={{ from: 'merch' }}
-            variant="primary"
-            fullWidth
-            minHeight={11}
+            variant="outline"
             gap={1.5}
             aria-label={`View details and options for ${item.title}`}
           >
@@ -158,9 +156,7 @@ export function ProductCard({
             href={item.href}
             target="_blank"
             rel="sponsored nofollow noopener"
-            variant="primary"
-            fullWidth
-            minHeight={11}
+            variant="outline"
             gap={1.5}
             aria-label={`Order ${item.title} on Printful`}
           >

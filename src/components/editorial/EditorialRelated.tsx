@@ -5,7 +5,6 @@ import { journalVariants } from '@/lib/variants';
 interface RelatedItem {
   title: string;
   href: string;
-  category?: string;
   image?: string;
 }
 
@@ -14,13 +13,13 @@ interface EditorialRelatedProps {
   items: RelatedItem[];
 }
 
-export function EditorialRelated({ title = "Related Guides", items }: EditorialRelatedProps) {
+export function EditorialRelated({ title = "Related posts", items }: EditorialRelatedProps) {
   if (items.length === 0) return null;
 
   return (
     <Box paddingY={{ base: 8, md: 12 }} border="t" borderColor="line" className="border-opacity-medium">
       <Stack gap={6}>
-        <Text variant="mono" size="xs" color="dim" weight="font-bold">
+        <Text as="h2" variant="headline" size="xl" weight="font-bold">
           {title}
         </Text>
         <Stack gap={4}>
@@ -33,11 +32,6 @@ export function EditorialRelated({ title = "Related Guides", items }: EditorialR
                   </Box>
                 )}
                 <Stack gap={1} minWidth={0}>
-                  {item.category && (
-                    <Text variant="mono" size="micro" color="accent" weight="font-bold" className="capitalize">
-                      {item.category}
-                    </Text>
-                  )}
                   <Text variant="body" size="lg" weight="font-bold" color="main" className="group-hover:text-accent transition-colors">
                     {item.title}
                   </Text>

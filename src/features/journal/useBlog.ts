@@ -4,7 +4,6 @@ import { useQuery } from '@tanstack/react-query';
 import { useSearchParam } from '@/hooks/useSearchParam';
 import { getPosts } from '@/lib/content';
 import { safeSearch } from '@/lib/utils';
-import { ViewMode } from '@/components/ui/ViewToggle';
 
 export function useBlog() {
   const { data: posts = [] } = useQuery({
@@ -14,10 +13,7 @@ export function useBlog() {
   });
   const [categoryParam] = useSearchParam('category', 'All');
   const [searchTerm, setSearchTerm] = useSearchParam('search');
-  const [viewParam, setViewParam] = useSearchParam('view', 'card');
 
-  const view = viewParam as ViewMode;
-  const setView = (v: ViewMode) => setViewParam(v);
 
   const categories = useMemo(() => {
     const cats = posts.map(p => p.category);
@@ -49,8 +45,6 @@ export function useBlog() {
     posts: filteredPosts,
     categories,
     activeCategory,
-    view,
-    setView,
     searchTerm,
     setSearchTerm
   };
