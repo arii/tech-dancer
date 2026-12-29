@@ -100,8 +100,8 @@ export function BlogPostDetail({ post }: BlogPostDetailProps) {
         {affiliateLinks.length > 0 && (
           <>
             <AffiliateDisclosure compact={true} />
-            <Text as="h2" variant="mono" size="xs" weight="font-bold" color="dim">
-              Shop selected items
+            <Text as="h2" variant="headline" size="base" weight="font-bold">
+              Mentioned in this post
             </Text>
             <Stack gap={3} width="full">
               {affiliateLinks.map(link => (

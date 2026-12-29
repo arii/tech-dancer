@@ -1,4 +1,4 @@
-import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { Box, Stack, Text, Button, Grid } from '@/layouts/Primitives';
 import type { PortfolioClient } from './clientSpotlightData';
 
@@ -7,52 +7,20 @@ interface ClientShowcaseProps {
 }
 
 export function ClientShowcase({ client: activeClient }: ClientShowcaseProps) {
-  const ActiveIcon = activeClient.icon;
-
   return (
     <Grid cols={{ base: 1, lg: 12 }} gap={{ base: 8, lg: 10 }} align="center">
       {/* Left Column: Story, Flow & Highlights (7 cols on lg) */}
       <Box className="lg:col-span-7">
         <Stack gap={5}>
           <Stack gap={2}>
-            <Box display="flex" align="center" gap={2}>
-              <ActiveIcon size={13} />
-              <Text size="xs" color="dim">{activeClient.category}</Text>
-            </Box>
-
             <Text as="h3" variant="headline" size="xl" weight="font-bold" tracking="wordmark" className="text-text-main">
-              {activeClient.headline}
+              {activeClient.name}
             </Text>
 
             <Text variant="body" size="sm" color="main" leading="relaxed">
               {activeClient.description}
             </Text>
           </Stack>
-
-          {/* Step-by-step customer flow */}
-          <Box
-            border
-            radius="lg"
-            padding={4}
-            surface="default"
-            className="border-line/20 bg-surface/80 shadow-xs"
-          >
-            <Text variant="body" size="tiny" weight="font-semibold" marginBottom={2.5} className="font-sans block text-text-dim">
-              How customers interact:
-            </Text>
-            <Box display="flex" wrap align="center" gap={1.5} className="text-xs font-medium text-text-main">
-              {activeClient.flowSteps.map((step, idx) => (
-                <Box key={step} display="flex" align="center" gap={1.5}>
-                  <Box as="span" paddingX={2} paddingY={1} radius="sm" className="bg-surface-alt/80 border border-line/20 text-text-main font-medium">
-                    {step}
-                  </Box>
-                  {idx < activeClient.flowSteps.length - 1 && (
-                    <Box as="span" className="text-accent font-bold">→</Box>
-                  )}
-                </Box>
-              ))}
-            </Box>
-          </Box>
 
           {/* Feature Highlights */}
           <Grid cols={{ base: 1, sm: 2 }} gap={2.5} paddingTop={1}>
@@ -75,10 +43,8 @@ export function ClientShowcase({ client: activeClient }: ClientShowcaseProps) {
               rel="noopener noreferrer"
               variant="primary"
               size="md"
-              className="shadow-sm font-semibold"
             >
-              <span>Visit live {activeClient.name} site</span>
-              <Box as="span" marginLeft={1.5}><ArrowUpRight size={15} /></Box>
+              Visit {activeClient.name}
             </Button>
           </Box>
         </Stack>
@@ -97,21 +63,9 @@ export function ClientShowcase({ client: activeClient }: ClientShowcaseProps) {
             <img
               src={activeClient.imgSrc}
               alt={activeClient.altText}
-              className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500 ease-out"
+              className="w-full h-full object-cover object-top"
               loading="lazy"
             />
-            <Box className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-            <Box
-              position="absolute"
-              display="flex"
-              align="center"
-              paddingX={2}
-              paddingY={1}
-              radius="md"
-              className="bottom-3 left-3 right-3 pointer-events-none text-white text-xs font-medium bg-black/60 backdrop-blur-md"
-            >
-              <span>{activeClient.name}</span>
-            </Box>
           </Box>
         </Box>
       </Box>

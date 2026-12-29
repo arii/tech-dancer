@@ -8,7 +8,6 @@ import { generateBreadcrumbSchema, generateResearchArticleSchema } from '@/utils
 import { EditorialLayout } from '@/components/editorial/EditorialLayout';
 import { EditorialHeader } from '@/components/editorial/EditorialHeader';
 import { MarkdownRenderer } from '@/components/ui/MarkdownRenderer';
-import { readingTime } from '@/lib/content';
 import { RoboticsPortfolioCard } from '@/components/ui/RoboticsPortfolioCard';
 import { ResearchToolContent } from './components/ResearchToolContent';
 import { ResearchMigratedNotice } from './components/ResearchMigratedNotice';
@@ -76,7 +75,6 @@ export default function ResearchDetail() {
   }
 
   if (study) {
-    const rt = `${readingTime(study.content)} min read`;
     return (
       <>
         <SEO
@@ -94,13 +92,10 @@ export default function ResearchDetail() {
               </Box>
 
               <EditorialHeader
-                category={study.category}
                 date={study.date}
-                readTime={rt}
                 title={study.title}
                 dek={study.excerpt}
                 author={study.author}
-                authorAvatarSrc={study.authorImage}
               />
             </Stack>
           }

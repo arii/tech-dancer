@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { Post, readingTime } from '@/lib/content';
+import { Post } from '@/lib/content';
 import { EditorialLayout } from './EditorialLayout';
 import { EditorialHeader } from './EditorialHeader';
 import { Box } from '@/layouts/Primitives';
@@ -24,19 +24,14 @@ export function EditorialPostView({
   onShare,
   isShared
 }: EditorialPostViewProps) {
-  const rt = `${readingTime(post.content)} min read`;
-
   return (
     <EditorialLayout
       header={
         <EditorialHeader
-          category={post.category}
           date={post.date}
-          readTime={rt}
           title={post.title}
           dek={post.excerpt}
           author={post.author}
-          authorAvatarSrc={post.authorImage}
           onShare={onShare}
           isShared={isShared}
           hero={hero}
