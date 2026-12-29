@@ -21,7 +21,7 @@ affiliateIds:
 
 For organization strategy once the bag is packed — bundle methods, wrinkle-free outfits, travel-sized essentials — see [Event Travel & Packing](/blog/2026-06-01-event-travel-packing), or generate a custom list with the [WCS competition travel checklist](/wcs-navigator).
 
-## Footwear & Shoe Care
+### Footwear & Shoe Care
 - **At least two pairs of dance shoes:** Rotating your shoes once or twice a day gives your feet a "change of scenery" and prevents intense soreness from pressure points. Suede-soled shoes (like Latin practice heels or practice sandals) are standard.
 - **Suede shoe brush:** Helpful for cleaning off dirt and restoring grip if the ballroom floor gets slick or dusty.
 - **Shoe glue:** For emergency repairs if a sole starts peeling mid-event.
@@ -32,7 +32,7 @@ For organization strategy once the bag is packed — bundle methods, wrinkle-fre
 
 <notice type="affiliate" id="shoe-dryer"></notice>
 
-## Apparel (The Sweat & Temperature Strategy)
+### Apparel (The Sweat & Temperature Strategy)
 - **10 to 15 shirts:** Many dancers find they sweat much more than expected. Plan on bringing extra t-shirts for classes and workshops, and changing into fresh, nice shirts for social dancing. Darker or busy patterned shirts are often helpful because they hide underarm sweat patches.
 - **Synthetic pants/trousers:** Stretchy slacks or synthetic dress pants drape nicely, free your leg movement, and pack easily. Avoid heavy denim jeans—they can trap heat, restrict motion, and take too long to dry if you need to wash them.
 - **A warm hoodie or light jacket:** Ballrooms are often heavily air-conditioned and can be cold during workshops, competitions, or whenever you are sitting still.
@@ -44,7 +44,7 @@ For organization strategy once the bag is packed — bundle methods, wrinkle-fre
 <notice type="affiliate" id="compression-cubes"></notice>
 <notice type="affiliate" id="portable-steamer"></notice>
 
-## Ballroom Bag (On-the-Floor Essentials)
+### Ballroom Bag (On-the-Floor Essentials)
 Keep a small backpack or messenger bag with you in the ballroom to keep essentials within reach:
 - **A small sweat towel:** Useful for wiping down your face and arms between dances.
 - **A handheld fan:** A battery-powered fan or a manual folding fan is helpful for cooling down on the sidelines.
@@ -58,12 +58,12 @@ Keep a small backpack or messenger bag with you in the ballroom to keep essentia
 
 <notice type="affiliate" id="running-belt"></notice>
 
-## Hygiene & Close-Connection Etiquette
+### Hygiene & Close-Connection Etiquette
 - **Deodorant / Antiperspirant:** WCS is an intimate, close-proximity partner dance. Use a strong combination of both and reapply often.
 - **Breath mints or gum:** Keep your breath fresh throughout long nights.
 - **Hand sanitizer:** Keep a travel-sized bottle in your bag and sanitize your hands every few dances to avoid getting sick.
 
-## Recovery & Downtime
+### Recovery & Downtime
 - **A swimsuit:** Early morning hot tub/jacuzzi hangouts are a common social tradition at swing events and can be a great way to soothe aching muscles.
 - **A lacrosse ball or hollow foam roller:** Useful for rolling out tight arches, calves, and lower back muscles.
 - **Pain relievers:** Standard over-the-counter anti-inflammatories (like ibuprofen or paracetamol) for sore joints and sleep-deprivation headaches.
@@ -73,24 +73,24 @@ Keep a small backpack or messenger bag with you in the ballroom to keep essentia
 
 <notice type="affiliate" id="foam-roller"></notice>
 
-## Daytime Sleep Gear (Circadian Sleep)
+### Daytime Sleep Gear (Circadian Sleep)
 Because social dancing often runs until 4:00 AM or 5:00 AM, many dancers find they need to sleep while the sun is up:
 - **A contoured sleep mask:** Often helpful to block out bright morning sunlight.
 - **Silencing earplugs:** To block out daytime hotel hallway noise and roommates moving around.
 - **Clothes pins or binder clips:** A great travel hack to clamp the hotel's blackout curtains completely shut and block annoying light leaks.
 
-## Travel Tech & Practice
+### Travel Tech & Practice
 
 Pack around what you need to charge, listen to, and record. A smaller kit is easier to carry between the hotel room, workshops, and socials.
 
-### Power and Cables
+#### Power and Cables
 - **Power bank:** Charge the bank and your devices before leaving the room. Check that its ports and output suit the phone or speaker you plan to charge. Capacity is only part of the choice; connector compatibility and charging speed matter too.
 - **Charging cables:** Bring a cable for each connector your devices actually use. A multi-connector cable can reduce clutter, but check whether it supports charging multiple devices at once rather than assuming every plug works simultaneously. Test the kit together before the trip.
 - **Emergency utility kit:** Pack a few safety pins, a travel sewing kit, and spare earring back stoppers in case of a wardrobe malfunction.
 
 <notice type="affiliate" id="portable-charger"></notice>
 
-### Music and Recording
+#### Music and Recording
 - **Portable speaker:** Useful for small practice sessions away from the ballroom. Keep the volume appropriate for the space and respect hotel quiet hours. For solo video review, headphones may be all you need.
 - **Phone and compact tripod:** Record a practice run so you can review it later. Frame both dancers from head to foot, keep the tripod out of the dance path, and check the shot before starting. Ask your partner before recording and follow the event's recording rules.
 - **Review with a purpose:** Pick one part of the run to check, such as timing or whether both partners stay in frame, instead of collecting clips you never revisit.
