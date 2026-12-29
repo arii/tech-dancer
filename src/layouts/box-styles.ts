@@ -219,8 +219,7 @@ export function buildBoxClasses(options: BoxClassOptions): string {
     ),
     applyResponsive(display, (v) => v === "none" ? "hidden" : (v as string)),
     applyResponsive(aspect, (v) => {
-      if (v === "square" || v === "video") return `aspect-${v}`;
-      return v ? `aspect-[${v}]` : ""; // impeccable-ignore - Arbitrary aspect ratios are supported via props.
+      return v ? `aspect-${v}` : "";
     }),
     shrink === true && "shrink",
     shrink === false && "shrink-0",
