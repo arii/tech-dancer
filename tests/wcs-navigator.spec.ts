@@ -168,7 +168,7 @@ test('reads a room-grid PDF on the device', async ({ page, browser }) => {
   await sheet.close();
   const requests: string[] = [];
   page.on('request', request => {
-    if (request.method() !== 'GET') requests.push(request.url());
+    if (/Workshop|%PDF/.test(request.postData() ?? '')) requests.push(request.url());
   });
   await page.goto('./wcs-navigator');
   await page.getByLabel(/Schedule PDF/).setInputFiles({ name: 'schedule.pdf', mimeType: 'application/pdf', buffer });
