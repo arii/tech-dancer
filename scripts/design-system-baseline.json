@@ -49,7 +49,7 @@
     "src/styles/utilities.ts": 1
   },
   "off-scale-size": {
-    "src/index.css": 12,
+    "src/index.css": 11,
     "src/styles/design-tokens.ts": 24,
     "src/styles/safelist.ts": 1
   },
