@@ -4,6 +4,7 @@ title: "How I Make Dance Clothes Smell Good"
 slug: "what-i-actually-use-dance-clothes-smell-good"
 date: "2026-12-24"
 author: "Ariel Anders"
+excerpt: "I use ARM & HAMMER Odor Blasters Laundry Scent Booster to make my dance clothes smell good when I wash them."
 category: "Gear"
 tags: ["gear", "dance clothes"]
 image: "/images/gear/sketches/odor-blasters-laundry-scent-booster.svg"

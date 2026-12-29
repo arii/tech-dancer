@@ -4,6 +4,7 @@ title: "Dressed Like a Champion: The NorCal Cardigan"
 slug: "dressed-like-a-champion-norcal-cardigan"
 date: "2026-12-24"
 author: "Ariel Anders"
+excerpt: "The oatmeal cardigan is a classic champion look for NorCal dancers. Buttons down the front, relaxed fit, clean in photos."
 category: "Gear"
 tags: ["gear", "competition"]
 image: "/images/gear/sketches/amazon-essentials-cardigan.svg"
