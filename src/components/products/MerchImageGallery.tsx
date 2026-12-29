@@ -115,6 +115,7 @@ export function MerchImageGallery({
                   className={`border-2 transition-all bg-surface-alt/30 cursor-pointer min-h-12 min-w-12 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     isActive ? 'border-accent ring-1 ring-accent scale-105' : 'border-line/20 opacity-70 hover:opacity-100 hover:border-line/50'
                   }`}
+                  aria-pressed={isActive}
                   aria-label={`Select ${getSideLabel(img.side)}`}
                 >
                   <Box

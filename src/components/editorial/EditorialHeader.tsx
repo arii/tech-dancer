@@ -37,7 +37,7 @@ export function EditorialHeader({
         </Text>
 
         {dek && (
-          <Text variant="body" size={{ base: "xl", md: "2xl" }} color="dim" leading="relaxed" opacityVariant="solid" className="text-pretty font-medium">
+          <Text variant="body" size={{ base: "xl", md: "2xl" }} color="dim" leading="relaxed" className="text-pretty font-medium">
             {dek}
           </Text>
         )}

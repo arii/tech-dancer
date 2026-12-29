@@ -35,7 +35,6 @@ export function EmptyState({
         {icon && (
           <Box 
             color="dim" 
-            opacityVariant="muted"
             display="flex" 
             align="center" 
             justify="center"

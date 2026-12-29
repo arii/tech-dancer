@@ -91,7 +91,7 @@ export function MerchSummaryCard({ merch: matchedMerch, effectiveShopUrl }: Merc
           </Box>
         )}
 
-        <Stack direction="row" align="center" gap={1.5} justify="center" opacityVariant="subtle">
+        <Stack direction="row" align="center" gap={1.5} justify="center">
           <CheckCircle2 className="w-3 h-3 text-accent" />
           <Text variant="label" size="micro" color="dim">Direct fulfillment & global shipping</Text>
         </Stack>

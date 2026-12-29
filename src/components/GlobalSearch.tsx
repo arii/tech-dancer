@@ -210,7 +210,7 @@ export function GlobalSearch() {
               {[ { key: 'Esc', label: 'Close' }, { key: 'Tab', label: 'Results' }, { key: '↵', label: 'Open', bold: true } ].map(hint => (
                 <Box key={hint.key} display="flex" align="center" gap={2}>
                   <Text variant="label" size="tiny" color="dim" className={`leading-none ${hint.bold ? 'font-bold' : ''}`}>{hint.key}</Text>
-                  <Text variant="label" size="micro" color="dim" opacityVariant="high" className="leading-none">{hint.label}</Text>
+                  <Text variant="label" size="micro" color="dim" className="leading-none">{hint.label}</Text>
                 </Box>
               ))}
             </Box>
@@ -219,7 +219,6 @@ export function GlobalSearch() {
               size="micro"
               color="dim"
               weight="font-bold"
-              opacityVariant="high"
               className="whitespace-nowrap"
               data-testid="search-results-count"
             >

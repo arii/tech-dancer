@@ -145,7 +145,6 @@ const ResearchAnalytics = () => {
           cursor="pointer"
           padding={4}
           surface="black"
-          opacity="heavy"
           onClick={() => setLightboxImage(null)}
         >
           <Box position="absolute" top={4} right={4} padding={2} color="main" className="hover:text-accent">
