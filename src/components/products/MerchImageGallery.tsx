@@ -1,7 +1,6 @@
 import { useState } from 'react';
-import { Box, Stack, Text } from '@/layouts/Primitives';
+import { Box, Stack } from '@/layouts/Primitives';
 import { ASSET_PREFIX } from '@/config/constants';
-import { ZoomIn, Eye } from 'lucide-react';
 
 export interface MerchGalleryImage {
   src: string;
@@ -95,63 +94,9 @@ export function MerchImageGallery({
           }`}
           onClick={() => setIsZoomed((prev) => !prev)}
         />
-
-
-
-        {/* Quick Zoom Indicator */}
-        <Box
-          position="absolute"
-          paddingX={2.5}
-          paddingY={1.5}
-          radius="md"
-          display="flex"
-          align="center"
-          gap={1.5}
-          className="bottom-3 right-3 bg-bg/80 backdrop-blur-md border border-line/30 shadow-xs opacity-80 group-hover:opacity-100 transition-opacity cursor-pointer"
-          onClick={() => setIsZoomed((prev) => !prev)}
-        >
-          <ZoomIn className="w-3.5 h-3.5 text-text-dim" />
-          <Text variant="label" size="micro" color="dim" weight="font-medium">
-            {isZoomed ? 'Reset Zoom' : 'Click to Zoom'}
-          </Text>
-        </Box>
       </Box>
 
-      {/* View Switchers (Thumbnails & Pill Buttons) */}
       {normalizedImages.length > 1 && (
-        <Stack gap={2.5}>
-          {/* Pill Toggles for Quick Touch / Screen Readers */}
-          <Stack direction="row" gap={2} wrap>
-            {normalizedImages.map((img, idx) => {
-              const isActive = idx === activeIndex;
-              const label = getSideLabel(img.side);
-              return (
-                <Box
-                  key={`view-${img.side}-${idx}`}
-                  as="button"
-                  type="button"
-                  onClick={() => setActiveIndex(idx)}
-                  paddingX={4}
-                  paddingY={2.5}
-                  display="inline-flex"
-                  align="center"
-                  gap={2}
-                  className={`min-h-12 border transition-all cursor-pointer text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                    isActive
-                      ? 'bg-accent text-bg border-accent shadow-sm'
-                      : 'bg-surface-alt/50 text-text-dim border-line/30 hover:border-accent/50 hover:text-text-main'
-                  }`}
-                  aria-pressed={isActive}
-                  aria-label={`Show ${label}`}
-                >
-                  <Eye className={`w-3.5 h-3.5 ${isActive ? 'text-bg' : 'text-text-dim'}`} />
-                  <span>{label}</span>
-                </Box>
-              );
-            })}
-          </Stack>
-
-          {/* Thumbnail Strip */}
           <Stack direction="row" gap={3}>
             {normalizedImages.map((img, idx) => {
               const isActive = idx === activeIndex;
@@ -184,7 +129,6 @@ export function MerchImageGallery({
               );
             })}
           </Stack>
-        </Stack>
       )}
     </Stack>
   );

@@ -1,8 +1,7 @@
-import { ShoppingBag, ExternalLink, CheckCircle2, Ruler } from 'lucide-react';
 import { Resource } from '@/lib/content';
 import { MarkdownRenderer } from '@/components/ui/MarkdownRenderer';
 import { VerdictCallout } from '@/components/layout/DetailElements';
-import { Stack, Text, Box, Grid } from '@/layouts/Primitives';
+import { Stack, Text, Box, Button, Grid } from '@/layouts/Primitives';
 import { MerchProduct } from '@/data/merch';
 import { MerchImageGallery, type MerchGalleryImage } from '@/components/products/MerchImageGallery';
 import { MerchCollectionCrossLinks } from '@/components/products/MerchCollectionCrossLinks';
@@ -93,16 +92,6 @@ export function MerchPostDetail({ post, matchedMerch }: MerchPostDetailProps) {
                   </Text>
                 </Stack>
 
-                <Box
-                  paddingX={2.5}
-                  paddingY={1}
-                  radius="md"
-                  className="bg-surface-alt/60 border border-line/20"
-                >
-                  <Text variant="label" size="micro" color="dim" weight="font-medium">
-                    Direct Printful Fulfillment
-                  </Text>
-                </Box>
               </Stack>
 
               {/* Short Excerpt Summary */}
@@ -113,12 +102,9 @@ export function MerchPostDetail({ post, matchedMerch }: MerchPostDetailProps) {
               {/* Quick Attributes (Sizes) */}
               {matchedMerch?.size && (
                 <Stack gap={1.5}>
-                  <Stack direction="row" align="center" gap={1.5}>
-                    <Ruler className="w-3.5 h-3.5 text-accent" />
                     <Text variant="label" size="xs" color="dim" weight="font-bold">
-                      Available Sizes
+                      Sizes
                     </Text>
-                  </Stack>
                   <Text variant="label" size="sm" color="dim" leading="relaxed">
                     {matchedMerch.size.split('/').map(s => s.trim()).join(', ')}
                   </Text>
@@ -128,40 +114,14 @@ export function MerchPostDetail({ post, matchedMerch }: MerchPostDetailProps) {
               {/* Primary Direct Checkout CTA Button */}
               {effectiveShopUrl && (
                 <Stack gap={2}>
-                  <Box
-                    as="a"
-                    href={effectiveShopUrl}
-                    target="_blank"
-                    rel="sponsored nofollow noopener"
-                    display="flex"
-                    align="center"
-                    justify="center"
-                    paddingY={{ base: 4, md: 3.5 }}
-                    paddingX={6}
-                    gap={2.5}
-                    radius="md"
-                    className="min-h-12 bg-accent text-bg hover:bg-accent-sky transition-all font-black text-sm text-center shadow-md hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-                  >
-                    <ShoppingBag className="w-4 h-4 text-bg" />
-                    <span>Order on Printful Store</span>
-                    <ExternalLink className="w-4 h-4 text-bg opacity-80" />
-                  </Box>
-
-                  <Stack direction="row" align="center" gap={1.5} justify="center">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-accent" />
-                    <Text variant="label" size="micro" color="dim">
-                      Custom printed on-demand • Global tracked delivery
-                    </Text>
-                  </Stack>
+                  <Button as="a" href={effectiveShopUrl} target="_blank" rel="sponsored nofollow noopener" variant="primary" fullWidth>
+                    Order on Printful Store
+                  </Button>
                 </Stack>
               )}
 
               {/* Markdown Content Overview */}
               <Stack gap={4} paddingTop={6} className="border-t border-line/20">
-                <Text variant="label" size="xs" weight="font-bold" color="accent">
-                  Design & Overview
-                </Text>
-
                 <Box className="prose-editorial">
                   {post.verdict && <VerdictCallout verdict={post.verdict} />}
                   <MarkdownRenderer content={post.content} />
