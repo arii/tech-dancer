@@ -9,17 +9,13 @@ import { Stack, Text, Box } from '@/layouts/Primitives';
 
 interface EditorialPostDetailProps {
   post: Resource;
-  onBack: () => void;
-  backLabel: string;
 }
 
-export function EditorialPostDetail({ post, onBack, backLabel }: EditorialPostDetailProps) {
+export function EditorialPostDetail({ post }: EditorialPostDetailProps) {
   const rt = `${readingTime(post.content)} min read`;
 
   return (
     <EditorialLayout
-      onBack={onBack}
-      backLabel={backLabel}
       header={
         <EditorialHeader
           category={post.category}

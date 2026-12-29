@@ -42,11 +42,7 @@ export default function BlogPost() {
         image={post.image}
         schema={structuredData}
       />
-      <BlogPostDetail
-        post={post}
-        onBack={() => navigate('/blog')}
-        backLabel="Back to Blog Posts"
-      />
+      <BlogPostDetail post={post} />
     </>
   );
 }

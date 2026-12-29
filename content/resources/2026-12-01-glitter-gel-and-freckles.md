@@ -21,4 +21,4 @@ Silver glitter freckles makeup patches (30-pack). Quick-apply faux glitter freck
 
 ## Worth knowing before you fly
 
-Fyi Clear doesn't recognize your face if there is glitter or gold freckles on it
+FYI: Clear doesn't recognize your face if there is glitter or gold freckles on it.

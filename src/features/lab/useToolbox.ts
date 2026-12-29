@@ -14,36 +14,15 @@ export function useToolbox() {
   });
   const [searchTerm, setSearchTerm] = useSearchParam('search');
   const [viewParam, setViewParam] = useSearchParam('view', 'card');
-  const [selectedPill, setSelectedPill] = useSearchParam('pill', 'all');
 
   const view = viewParam as ViewMode;
   const setView = (v: ViewMode) => setViewParam(v);
-
-  const pillKeywordsMap: Record<string, string[]> = {
-    footwear: ['shoes', 'footwear', 'suede', 'maintenance', 'dance'],
-    social: ['social', 'ballroom', 'safety', 'recovery', 'health', 'practice', 'music', 'outdoor', 'summer'],
-    travel: ['travel', 'packing', 'storage', 'electronics'],
-    theme: ['theme', 'costume', 'halloween', 'glow', 'galactic', 'nerd-night', 'fashion', 'visibility'],
-  };
 
   const groupedResources = useMemo(() => {
     let filteredResources = resources;
 
     // Exclude merch items from gear page - they should only be on dedicated shop page
     filteredResources = filteredResources.filter(r => !r.shopUrl);
-
-    if (selectedPill && selectedPill !== 'all') {
-      const keywords = pillKeywordsMap[selectedPill] || [];
-      filteredResources = filteredResources.filter(resource => {
-        return keywords.some(kw =>
-          safeSearch(resource.category, kw) ||
-          safeSearch(resource.tags, kw) ||
-          safeSearch(resource.title, kw) ||
-          safeSearch(resource.excerpt, kw) ||
-          safeSearch(resource.description, kw)
-        );
-      });
-    }
 
     return [
       {
@@ -52,7 +31,7 @@ export function useToolbox() {
         items: filteredResources,
       },
     ];
-  }, [resources, selectedPill]);
+  }, [resources]);
 
   const filteredCategories = useMemo(() => {
     if (!searchTerm) return groupedResources;
@@ -73,8 +52,6 @@ export function useToolbox() {
     setSearchTerm,
     filteredCategories,
     view,
-    setView,
-    selectedPill,
-    setSelectedPill
+    setView
   };
 }

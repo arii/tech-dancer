@@ -11,9 +11,9 @@ tags: ["fashion"]
 image: "/images/gear/sketches/freeprance-paper-bag-pants.webp"
 imageFit: "contain"
 verdict: "Elegant, not for competitions"
-description: "elegant not recommend for competitions (although you may prefer them)"
+description: "Elegant. I don't recommend them for competitions, although you may prefer them."
 ---
 
 ## Why I use it
 
-elegant not recommend for competitions (although you may prefer them)
+Elegant. I don't recommend them for competitions, although you may prefer them.

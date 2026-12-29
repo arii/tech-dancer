@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { useParams, useLocation, Navigate, useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
-import { Box, Stack, Text } from '@/layouts/Primitives';
+import { Box, Stack } from '@/layouts/Primitives';
 import { useResearch } from './useResearch';
 import { SEO } from '@/components/SEO';
 import { BASE_URL } from '@/config/constants';
@@ -95,8 +94,6 @@ export default function ResearchDetail() {
           schema={structuredData}
         />
         <EditorialLayout
-          onBack={() => navigate('/research')}
-          backLabel="Back to Experiments"
           header={
             <Stack gap={4}>
               {/* Primary Portfolio CTA Banner */}
@@ -161,20 +158,6 @@ export default function ResearchDetail() {
         noindex
       />
       <Stack gap={12}>
-        <Box
-          as="button"
-          onClick={() => navigate('/research')}
-          display="flex"
-          align="center"
-          gap={2}
-          color="dim"
-          className="hover:text-accent transition-all group"
-          cursor="pointer"
-        >
-          <ArrowLeft size={16} className="group-hover:-translate-x-1 transition-transform" />
-          <Text variant="mono" size="xs" weight="font-bold" color="dim" className="group-hover:text-accent">Back to Experiments</Text>
-        </Box>
-
         <Box border surface="surface" radius="md" padding={{ base: 4, md: 12 }}>
           <Stack gap={12}>
             <ResearchToolContent tool={tool} id={id} />

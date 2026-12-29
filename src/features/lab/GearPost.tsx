@@ -55,11 +55,7 @@ export default function GearPost() {
         schema={structuredData}
         noindex
       />
-      <GearPostDetail
-        post={resource}
-        onBack={() => navigate(backTarget)}
-        backLabel={backLabel}
-      />
+      <GearPostDetail post={resource} />
     </>
   );
 }

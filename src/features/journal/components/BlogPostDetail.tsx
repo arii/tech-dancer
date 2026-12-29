@@ -14,11 +14,9 @@ import { getAdUnit } from '@/lib/ads/adSenseConfig';
 
 interface BlogPostDetailProps {
   post: Post;
-  onBack: () => void;
-  backLabel: string;
 }
 
-export function BlogPostDetail({ post, onBack, backLabel }: BlogPostDetailProps) {
+export function BlogPostDetail({ post }: BlogPostDetailProps) {
   const [isCopied, setIsCopied] = useState(false);
 
   const share = async () => {
@@ -130,8 +128,6 @@ export function BlogPostDetail({ post, onBack, backLabel }: BlogPostDetailProps)
   return (
     <EditorialPostView
       post={post}
-      onBack={onBack}
-      backLabel={backLabel}
       hero={hero}
       sidebar={sidebar}
       footer={footer}

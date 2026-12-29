@@ -10,9 +10,9 @@ affiliateProvider: "amazon"
 tags: ["travel", "earplugs"]
 image: "/images/gear/amazon/wllhyf-2-pieces-bling-pill-container-waterproof-pill-bottle-case-porta.jpg"
 verdict: "A better container for your earplugs"
-description: "never lose your earplugs again! put them in a better container that has some bling"
+description: "Never lose your earplugs again! Put them in a better container that has some bling."
 ---
 
 ## Why I use it
 
-never lose your earplugs again! put them in a better container that has some bling
+Never lose your earplugs again! Put them in a better container that has some bling.

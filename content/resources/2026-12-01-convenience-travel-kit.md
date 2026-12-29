@@ -10,9 +10,9 @@ affiliateProvider: "amazon"
 tags: ["travel"]
 image: "/images/gear/amazon/convenience-kits-international-women-s-15-pc-kit-featuring-palmer-s-ha.jpg"
 verdict: "Ship toiletries to the hotel instead of checking a bag"
-description: "if it's very expensive to pack a bag then ship the products you need to the hotel!"
+description: "If it's very expensive to check a bag, ship the products you need to the hotel!"
 ---
 
 ## Why I use it
 
-if it's very expensive to pack a bag then ship the products you need to the hotel!
+If it's very expensive to check a bag, ship the products you need to the hotel!

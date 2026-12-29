@@ -14,4 +14,4 @@ affiliateProvider: "amazon"
 bestFor: ["Theming"]
 ---
 
-headband for one of my most popular halloween costumes -- diy pumpkin
+The headband for one of my most popular Halloween costumes: the DIY pumpkin.

@@ -11,9 +11,9 @@ tags: ["fashion", "late-night"]
 image: "/images/gear/sketches/gym-people-running-shorts.webp"
 imageFit: "contain"
 verdict: "Bright shorts for hot late night dancing"
-description: "amazing bright shorts for late night dancing that is very hot"
+description: "Amazing bright shorts for late-night dancing when it is very hot."
 ---
 
 ## Why I use it
 
-amazing bright shorts for late night dancing that is very hot
+Amazing bright shorts for late-night dancing when it is very hot.

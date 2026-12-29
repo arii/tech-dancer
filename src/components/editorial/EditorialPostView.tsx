@@ -7,8 +7,6 @@ import { MarkdownRenderer } from '@/components/ui/MarkdownRenderer';
 
 interface EditorialPostViewProps {
   post: Post;
-  onBack: () => void;
-  backLabel: string;
   hero?: ReactNode;
   sidebar?: ReactNode;
   footer?: ReactNode;
@@ -19,8 +17,6 @@ interface EditorialPostViewProps {
 
 export function EditorialPostView({
   post,
-  onBack,
-  backLabel,
   hero,
   sidebar,
   footer,
@@ -32,8 +28,6 @@ export function EditorialPostView({
 
   return (
     <EditorialLayout
-      onBack={onBack}
-      backLabel={backLabel}
       header={
         <EditorialHeader
           category={post.category}

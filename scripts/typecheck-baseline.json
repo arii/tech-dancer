@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17T09:06:00.485Z",
+  "updatedAt": "2026-12-29T16:04:49.333Z",
   "note": "Ratchet baseline for scripts/check-types.mjs. Shrink-only: fix errors, then regenerate with node scripts/check-types.mjs --update-baseline. Do not add entries to absorb new errors.",
   "projects": {
     "tsconfig.app.json": [
@@ -53,8 +53,6 @@
       "src/features/journal/components/BlogPostDetail.tsx|TS18048|'p.tags' is possibly 'undefined'.",
       "src/features/journal/components/BlogPostDetail.tsx|TS18048|'post.tags' is possibly 'undefined'.",
       "src/features/journal/useBlog.ts|TS2345|Argument of type 'ViewMode' is not assignable to parameter of type '\"card\"'.",
-      "src/features/lab/Toolbox.tsx|TS2345|Argument of type '\"travel\" | \"footwear\" | \"social\" | \"theme\"' is not assignable to parameter of type '\"all\"'.",
-      "src/features/lab/Toolbox.tsx|TS2367|This comparison appears to be unintentional because the types '\"all\"' and '\"travel\" | \"footwear\" | \"social\" | \"theme\"' have no overlap.",
       "src/features/lab/components/EditorialPostDetail.tsx|TS2339|Property 'authorImage' does not exist on type 'Resource'.",
       "src/features/lab/components/EditorialPostDetail.tsx|TS2339|Property 'imageFit' does not exist on type 'Resource'.",
       "src/features/lab/components/EditorialPostDetail.tsx|TS2339|Property 'imageFit' does not exist on type 'Resource'.",
@@ -63,7 +61,6 @@
       "src/features/lab/components/EditorialPostDetail.tsx|TS2339|Property 'imagePosition' does not exist on type 'Resource'.",
       "src/features/lab/components/EditorialPostDetail.tsx|TS2339|Property 'imagePosition' does not exist on type 'Resource'.",
       "src/features/lab/useToolbox.ts|TS2345|Argument of type 'ViewMode' is not assignable to parameter of type '\"card\"'.",
-      "src/features/lab/useToolbox.ts|TS2551|Property 'description' does not exist on type 'Resource'. Did you mean 'seoDescription'?",
       "src/features/lab/useToolbox.ts|TS2551|Property 'description' does not exist on type 'Resource'. Did you mean 'seoDescription'?",
       "src/features/research/ResearchAnalytics.tsx|TS2322|Type '\"surface\"' is not assignable to type 'boolean | \"default\" | \"success\" | \"warning\" | \"muted\" | \"accent\" | \"alt\" | \"card\" | \"contrast\" | \"error\" | \"bg\" | undefined'.",
       "src/features/research/ResearchDetail.tsx|TS2339|Property 'authorImage' does not exist on type 'Study'.",

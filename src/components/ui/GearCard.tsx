@@ -7,12 +7,12 @@
  *
  * Reference: https://github.com/arii/tech-dancer/issues/1604
  */
+import { NavLink } from 'react-router-dom';
 import { Box, Stack, Text, BaseProps } from '@/layouts/Primitives';
 import { pickRest } from '@/lib/utils';
 import { CONTENT_METADATA_KEYS } from '@/lib/constants';
 import { affiliateManager } from '@/lib/affiliateManager';
 import { GearCardImage } from './GearCardImage';
-import { GearCardFooter } from './GearCardFooter';
 
 interface GearCardProps extends BaseProps {
   slug?: string;
@@ -112,17 +112,24 @@ export function GearCard(props: GearCardProps) {
             </Box>
           </Box>
         ) : (
-          <Text
-            as="h2"
-            variant="body"
-            size="lg"
-            weight="font-bold"
-            color="main"
-            leading="tight"
-            className="group-hover:text-accent transition-colors line-clamp-2"
-          >
-            {title}
-          </Text>
+          <Box as="h2">
+            <Box
+              as={NavLink}
+              to={resolvedHref}
+              className="outline-none focus-visible:ring-2 focus-visible:ring-accent hover:underline"
+            >
+              <Text
+                variant="body"
+                size="lg"
+                weight="font-bold"
+                color="main"
+                leading="tight"
+                className="group-hover:text-accent transition-colors line-clamp-2"
+              >
+                {title}
+              </Text>
+            </Box>
+          </Box>
         )}
 
         <Text variant="body" size="sm" color="dim" leading="relaxed" className="line-clamp-3">
@@ -130,7 +137,6 @@ export function GearCard(props: GearCardProps) {
         </Text>
       </Stack>
 
-      <GearCardFooter isExternal={isExternal} resolvedHref={resolvedHref} />
     </Stack>
   );
 }

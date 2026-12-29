@@ -19,9 +19,9 @@ specs:
 
 ## Why I wear them
 
-loop experience is better to reduce loud noises but still hear the beat they come in a variety of different colors
+Loop Experience is better for reducing loud noise while still hearing the beat. They come in a variety of colors.
 
-the quiet version of the loop earplugs are good for very loud ballrooms and sleeping with roommates
+The Quiet version of the Loop earplugs is good for very loud ballrooms and sleeping with roommates.
 
 ## What they are
 

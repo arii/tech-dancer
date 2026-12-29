@@ -23,7 +23,7 @@ If you are looking to convert your own shoes for ballroom or social dancing, the
 
 ## Why I use these
 
-these sheets are suede stick on that i used to make my dance sneaker work for indoor settings. I haven't had to replace them. I was also able to use them to repair suede that fell off the heel of one of my dance sandals
+These are the stick-on suede sheets I used to make my dance sneakers work indoors. I haven't had to replace them. I was also able to use them to repair suede that fell off the heel of one of my dance sandals.
 
 ## Looking for the full tutorial?
 

@@ -12,13 +12,11 @@ import { SearchBox } from '@/components/ui/SearchBox';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { Search } from 'lucide-react';
 
-import { GEAR_PILLS, ALL_GEAR_FILTER } from "./config";
 import { GEAR_METADATA } from '@/config/route-metadata';
-import { FilterButton } from '@/components/ui/FilterButton';
 import { generateGearCatalogSchema, generateGearBreadcrumbs } from '@/utils/schema';
 
 export default function Toolbox() {
-  const { filteredCategories, searchTerm, setSearchTerm, view, setView, selectedPill, setSelectedPill } = useToolbox();
+  const { filteredCategories, searchTerm, setSearchTerm, view, setView } = useToolbox();
 
   const allFilteredItems = useMemo(() =>
     filteredCategories.flatMap(cat => cat.items),
@@ -53,28 +51,6 @@ export default function Toolbox() {
           </Box>
         </Stack>
 
-        {/* Left-aligned (not centered): justify-center on a scroll container
-            makes left-side overflow unreachable — the strip must scroll from
-            scrollLeft=0 with the fade mask as the affordance. */}
-        <Box overflowX="auto" noScrollbar className="scroll-mask-fade">
-          <Box display="flex" gap="1" padding="1" radius="2xl" border className="border-line bg-surface-alt min-w-max" data-testid="toolbox-filters">
-            <FilterButton
-              label={ALL_GEAR_FILTER.label}
-              onClick={() => setSelectedPill(ALL_GEAR_FILTER.value)}
-              isActive={selectedPill === ALL_GEAR_FILTER.value}
-              variant="quiet"
-            />
-            {GEAR_PILLS.map((pill) => (
-              <FilterButton
-                key={pill.label}
-                label={pill.label}
-                onClick={() => setSelectedPill(pill.value)}
-                isActive={selectedPill === pill.value}
-                variant="quiet"
-              />
-            ))}
-          </Box>
-        </Box>
 
         {/* Grid: Mobile-first stacking */}
         {view === 'card' ? (

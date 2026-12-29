@@ -13,4 +13,4 @@ affiliateProvider: "amazon"
 bestFor: ["Elegance"]
 ---
 
-we don't often wear dresses or shorts/skirts but if so fishnets are a great addition
+We don't often wear dresses, shorts or skirts, but if you do, fishnets are a great addition.
