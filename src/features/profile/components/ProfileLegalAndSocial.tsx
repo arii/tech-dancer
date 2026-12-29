@@ -32,7 +32,7 @@ const ProfileLegalAndSocial = () => {
               href={SOCIAL_LINKS.INSTAGRAM}
               target="_blank"
               rel="noreferrer"
-              className="text-brand-cyan hover:underline font-semibold text-xs"
+              className="text-brand-cyan hover:underline text-xs"
             >
               Instagram
             </Box>
@@ -41,7 +41,7 @@ const ProfileLegalAndSocial = () => {
               href={SOCIAL_LINKS.LINKEDIN}
               target="_blank"
               rel="noreferrer"
-              className="text-brand-cyan hover:underline font-semibold text-xs"
+              className="text-brand-cyan hover:underline text-xs"
             >
               LinkedIn
             </Box>
@@ -50,7 +50,7 @@ const ProfileLegalAndSocial = () => {
               href={SOCIAL_LINKS.GITHUB}
               target="_blank"
               rel="noreferrer"
-              className="text-brand-cyan hover:underline font-semibold text-xs"
+              className="text-brand-cyan hover:underline text-xs"
             >
               GitHub
             </Box>
