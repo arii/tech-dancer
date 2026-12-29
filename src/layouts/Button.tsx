@@ -10,6 +10,10 @@ interface ButtonProps
     ButtonVariants {
   as?: ElementType
   href?: string
+  to?: string
+  state?: unknown
+  target?: string
+  rel?: string
   loading?: boolean
 }
 

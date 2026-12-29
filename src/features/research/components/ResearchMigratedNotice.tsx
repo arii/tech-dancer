@@ -1,7 +1,6 @@
 import { Database } from 'lucide-react';
-import { Box, Stack, Text } from '@/layouts/Primitives';
+import { Box, Button, Stack, Text } from '@/layouts/Primitives';
 import { SEO } from '@/components/SEO';
-import { ActionButton } from '@/components/ui/ActionButton';
 
 interface ResearchMigratedNoticeProps {
   title: string;
@@ -29,16 +28,12 @@ export function ResearchMigratedNotice({ title, url, onBack }: ResearchMigratedN
         </Stack>
 
         <Stack direction={{ base: "col", sm: "row" }} gap={4}>
-          <Box as="a" href={url} target="_blank" rel="noopener noreferrer">
-            <ActionButton variant="primary" paddingX={6} paddingY={3}>
-              View on arii.github.io →
-            </ActionButton>
-          </Box>
-          <Box as="button" onClick={onBack}>
-            <ActionButton variant="secondary" paddingX={6} paddingY={3}>
-              Explore Live Experiments
-            </ActionButton>
-          </Box>
+          <Button as="a" href={url} target="_blank" rel="noopener noreferrer" variant="primary">
+            View on arii.github.io
+          </Button>
+          <Button variant="outline" onClick={onBack}>
+            Back to experiments
+          </Button>
         </Stack>
       </Stack>
     </Box>

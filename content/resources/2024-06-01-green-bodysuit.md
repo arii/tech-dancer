@@ -4,15 +4,12 @@ title: "Green Full-Body Spandex Suit"
 date: "2024-06-01"
 author: "Ariel Anders"
 category: "Gear"
-excerpt: "The ultimate 'Dress to Impress' base for Galactic-themed events."
+excerpt: "Full-body green spandex suit as the base for an alien costume."
 image: "/images/gear/sketches/green-bodysuit.webp"
 affiliateIds: ["green-bodysuit"]
 tags: ["costume", "galactic", "theme"]
-verdict: "Galactic Essential"
 bestFor: ["Dress to Impress Night", "Alien Themes"]
 affiliateProvider: "amazon"
 ---
 
-## Alien Aesthetic
-
-A breathable, full-body spandex suit is the perfect foundation for an alien look at Swingtacular.
+A full-body spandex suit, used as the base layer for an alien look at Swingtacular.

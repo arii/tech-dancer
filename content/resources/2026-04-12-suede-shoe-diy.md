@@ -4,7 +4,7 @@ title: "Adhesive Suede Sheets for DIY Dance Shoes"
 date: '2026-04-12'
 author: Ariel Anders
 category: "Gear"
-excerpt: "Recommended materials for converting your favorite sneakers into high-performance dance shoes."
+excerpt: "Adhesive suede sheets for turning sneakers into indoor dance shoes."
 image: /images/gear/amazon/suede-stick-on-sheets.jpg
 affiliateIds:
 - suede-sheets
@@ -23,17 +23,11 @@ If you are looking to convert your own shoes for ballroom or social dancing, the
 
 ## Why I use these
 
-these sheets are suede stick on that i used to make my dance sneaker work for indoor settings. I haven't had to replace them. I was alwso able to use them to repair suede that fell off the heel of one of my dance sandals
-
-### Product Overview
-
-- **Material:** Industrial-strength adhesive-backed suede.
-- **Purpose:** Creates a consistent "grip and glide" surface on rubber-soled shoes.
-- **Durability:** Convention-tested for 8+ hour social sets.
+These are the stick-on suede sheets I used to make my dance sneakers work indoors. I haven't had to replace them. I was also able to use them to repair suede that fell off the heel of one of my dance sandals.
 
 ## Looking for the full tutorial?
 
-For detailed step-by-step instructions, coverage analysis, and maintenance tips, read my authoritative guide:
+For step-by-step instructions and maintenance tips, read the full guide:
 
 → **[Make Any Shoe a Dance Shoe](/blog/2026-04-18-make-shoe-dance)**
 
@@ -42,14 +36,9 @@ This guide covers:
 - Cutting patterns
 - Full-coverage vs. ball-only placement
 - Long-term maintenance
-- Convention-tested durability
 
 ### Maintenance Supplies
 
 To keep your suede soles in top condition, I also recommend:
-- **[Dance shoe suede sole brush](/gear/2026-04-12-suede-shoe-diy):** Essential for restoring the nap after the suede becomes compressed.
+- **Dance shoe suede sole brush:** Restores the nap after the suede becomes compressed.
 - **Shoe Goo:** Useful for repairing minor edge peeling over time.
-
-Explore our full [curated West Coast Swing gear catalog](/gear) for additional footwear care and dance travel items.
-
-_Affiliate disclosure: Links in this guide may earn a commission at no cost to you._

@@ -31,13 +31,13 @@ export default function GearPost() {
     : null, [resource]);
 
   const backTarget = isMerch ? '/merch' : '/gear';
-  const backLabel = isMerch ? 'Back to Merch' : 'Back to Toolbox';
+  const backLabel = isMerch ? 'Back to Merch' : 'Back to Gear';
 
   if (!resource) {
     return (
       <Box padding="panel" textAlign="center">
         <Stack gap={8} align="center">
-          <Text variant="display" size="2xl">Review Not Found</Text>
+          <Text variant="display" size="2xl">Gear item not found</Text>
           <Box as="button" onClick={() => navigate(backTarget)} className="hover:text-accent transition-colors">
             <Text variant="mono" size="xs">{backLabel}</Text>
           </Box>
@@ -56,11 +56,7 @@ export default function GearPost() {
         schema={structuredData}
         noindex={!INDEXED_GEAR_PATHS.has(`/gear/${slug}`)}
       />
-      <GearPostDetail
-        post={resource}
-        onBack={() => navigate(backTarget)}
-        backLabel={backLabel}
-      />
+      <GearPostDetail post={resource} />
     </>
   );
 }

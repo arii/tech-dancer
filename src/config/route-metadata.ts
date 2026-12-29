@@ -7,8 +7,8 @@ export const SITE_NAME = 'BoomTick.blog';
 
 export const GEAR_METADATA = {
   title: 'West Coast Swing Dance Gear & Reviews',
-  heading: 'Gear Reviews',
-  description: 'Discover top-rated dance shoes, travel steamers, recovery gear, and competition essentials curated for West Coast Swing dancers by Ariel Anders.',
+  heading: 'Gear',
+  description: 'The dance shoes, travel gear, recovery tools and theme-night outfits Ariel Anders packs and uses for West Coast Swing events, with notes on each.',
 };
 
 export const HOME_HEADING = ['Pack smart.', 'Dance more.'] as const;

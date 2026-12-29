@@ -4,15 +4,12 @@ title: "Alien Latex Mask"
 date: "2024-06-01"
 author: "Ariel Anders"
 category: "Gear"
-excerpt: "Commit to the Galactic theme with a high-quality alien mask."
+excerpt: "Latex alien mask for galactic theme nights."
 image: "/images/gear/sketches/alien-mask.webp"
 affiliateIds: ["alien-mask"]
 tags: ["costume", "galactic", "theme"]
-verdict: "Thematic commitment"
 bestFor: ["Theme Nights", "Galactic Open"]
 affiliateProvider: "amazon"
 ---
 
-## Out of This World
-
-Take your Swingtacular outfit to the next level. (Pro tip: use for photos/grand entrances, as masks can be hot for social dancing).
+A latex alien mask for galactic theme nights like Swingtacular. Masks get hot, so it works better for photos and entrances than for social dancing.
