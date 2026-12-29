@@ -21,7 +21,7 @@ tags:
 
 Dancing outdoors brings its own set of challenges, from sun exposure to keeping your valuables secure while you're active. Here’s the essential gear for your next outdoor festival or warm-weather social.
 
-## Keep Your Valuables Safe
+### Keep Your Valuables Safe
 
 A slim fanny pack or running belt keeps your phone, keys, and cash secure and stays out of your way while you dance.
 
@@ -29,7 +29,7 @@ A slim fanny pack or running belt keeps your phone, keys, and cash secure and st
 
 <notice type="affiliate" id="running-belt"></notice>
 
-## Sun Protection is Non-Negotiable
+### Sun Protection is Non-Negotiable
 
 If you're dancing under the sun, SPF 50 sunscreen and a good visor are essential to prevent burns and keep the sun out of your eyes so you can focus on your partner.
 
