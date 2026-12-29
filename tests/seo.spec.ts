@@ -374,6 +374,24 @@ test.describe('published SEO without scripts', () => {
   test('gear item HTML serves final BoomTick.blog title and /blog links directly to /merch', async ({ page }) => {
     expect((await page.goto('./gear/2023-10-01-loop-earplugs/index.html'))?.status()).toBe(200);
     await expect(page).toHaveTitle('Loop Experience 2 Earplugs | BoomTick.blog');
+  });
+
+  test('the two gear reviews are indexable and in the sitemap; other gear pages are not', async ({ page, request }) => {
+    const sitemap = await (await request.get('./sitemap.xml')).text();
+    for (const review of ['2023-10-01-loop-earplugs', '2023-11-01-travel-steamer']) {
+      expect((await page.goto(`./gear/${review}/index.html`))?.status()).toBe(200);
+      await expect(page.locator('head meta[name="robots"][content*="noindex" i]')).toHaveCount(0);
+      expect(sitemap).toContain(`https://boomtick.blog/gear/${review}</loc>`);
+    }
+    expect((await page.goto('./gear/slot-era-mug/index.html'))?.status()).toBe(200);
+    await expect(page.locator('head meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    expect(sitemap).not.toContain('/gear/slot-era-mug</loc>');
+    for (const merged of ['outdoor-dancing', 'power-charging', 'practice-review-tech', 'practice-social-dance-apparel', 'wcs-essentials']) {
+      expect(sitemap).not.toContain(`/blog/2026-06-01-${merged}</loc>`);
+    }
+  });
+
+  test('blog index links to the merch story', async ({ page }) => {
 
     expect((await page.goto('./blog/index.html'))?.status()).toBe(200);
     await expect(page.locator('a[href$="/blog/2026-06-14-the-story-behind-the-merch-page"]')).not.toHaveCount(0);

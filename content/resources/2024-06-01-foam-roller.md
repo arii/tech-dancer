@@ -3,7 +3,7 @@ type: resource
 title: "High-Density Foam Roller"
 date: "2024-06-01"
 author: "Ariel Anders"
-category: "Dance Gear"
+category: "Gear"
 excerpt: "A high-density solid foam roller that is excellent for post-dance muscle recovery at home or local socials."
 image: "/images/gear/sketches/foam-roller.webp"
 affiliateIds: ["foam-roller"]

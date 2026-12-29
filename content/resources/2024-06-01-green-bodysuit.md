@@ -3,7 +3,7 @@ type: resource
 title: "Green Full-Body Spandex Suit"
 date: "2024-06-01"
 author: "Ariel Anders"
-category: "Dance Gear"
+category: "Gear"
 excerpt: "The ultimate 'Dress to Impress' base for Galactic-themed events."
 image: "/images/gear/sketches/green-bodysuit.webp"
 affiliateIds: ["green-bodysuit"]

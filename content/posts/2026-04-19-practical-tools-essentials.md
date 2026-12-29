@@ -2,7 +2,7 @@
 type: post
 title: "The WCS Travel Pack"
 date: "2026-04-19"
-updated: "2026-11-21"
+updated: "2026-12-29"
 excerpt: "A practical packing checklist for West Coast Swing weekends, covering shoes, earplugs, layers, recovery, hygiene, and travel tech."
 category: "Travel"
 tags: ["guide", "travel", "gear"]
@@ -15,6 +15,11 @@ affiliateIds:
   - "portable-steamer"
   - "jbl-flip-6"
   - "portable-charger"
+  - "rave-fan"
+  - "sunscreen"
+  - "visor"
+  - "charging-cables"
+  - "tripod"
 ---
 
 > Here is a practical packing checklist for a smoother West Coast Swing weekend, based on common dancer pain points: sore feet, loud ballrooms, sweaty workshops, cold hotel spaces, and late-night social dancing.
@@ -58,6 +63,17 @@ Keep a small backpack or messenger bag with you in the ballroom to keep essentia
 
 <notice type="affiliate" id="running-belt"></notice>
 
+<notice type="affiliate" id="rave-fan"></notice>
+
+### Outdoor Events
+- **Sunscreen:** For daytime socials, pool parties and festivals, pack SPF 50 and reapply between sets.
+- **A visor:** Keeps the sun out of your eyes so you can focus on your partner.
+- **A running belt:** The same slim belt keeps your phone, keys and cash on you when there is no table to leave a bag on.
+
+<notice type="affiliate" id="sunscreen"></notice>
+
+<notice type="affiliate" id="visor"></notice>
+
 ## Hygiene & Close-Connection Etiquette
 - **Deodorant / Antiperspirant:** WCS is an intimate, close-proximity partner dance. Use a strong combination of both and reapply often.
 - **Breath mints or gum:** Keep your breath fresh throughout long nights.
@@ -90,9 +106,13 @@ Pack around what you need to charge, listen to, and record. A smaller kit is eas
 
 <notice type="affiliate" id="portable-charger"></notice>
 
+<notice type="affiliate" id="charging-cables"></notice>
+
 ### Music and Recording
 - **Portable speaker:** Useful for small practice sessions away from the ballroom. Keep the volume appropriate for the space and respect hotel quiet hours. For solo video review, headphones may be all you need.
 - **Phone and compact tripod:** Record a practice run so you can review it later. Frame both dancers from head to foot, keep the tripod out of the dance path, and check the shot before starting. Ask your partner before recording and follow the event's recording rules.
 - **Review with a purpose:** Pick one part of the run to check, such as timing or whether both partners stay in frame, instead of collecting clips you never revisit.
 
 <notice type="affiliate" id="jbl-flip-6"></notice>
+
+<notice type="affiliate" id="tripod"></notice>

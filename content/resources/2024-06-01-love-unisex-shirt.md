@@ -3,7 +3,7 @@ type: resource
 title: "LOVE Lead Follow or Switch Unisex shirt"
 date: "2024-06-01"
 author: "Ariel Anders"
-category: "fashion"
+category: "Merch"
 excerpt: "Unisex 'Lead, Follow, or Switch' LOVE shirt."
 image: "/assets/gear/unisex-t-shirt-front.webp"
 imageBack: "/assets/gear/unisex-t-shirt-back.webp"

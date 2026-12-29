@@ -94,6 +94,7 @@ Object.entries(STATIC_SEO_OVERRIDES).forEach(([route, override]) => {
 const markdownMetaMap = new Map();
 const gearCatalog = [];
 const BLOG_CATEGORIES = new Set(['Gear', 'Travel', 'Guide', 'Event', 'Merch', 'Resources', 'Opinion']);
+const GEAR_CATEGORIES = new Set(['Gear', 'Travel', 'Fashion', 'Merch']);
 const BANNED_PHRASES = /seamless|deep dive|unlock|important to note|fast-paced|elevate|game.changer|in conclusion/i;
 const AUTHOR_TODO = /\bTODO\(author\)/i;
 
@@ -109,6 +110,9 @@ function loadMarkdownMeta(dirPath, routePrefix) {
     const { data, content: body } = parseFrontmatter(content);
     if (routePrefix === '/blog' && !BLOG_CATEGORIES.has(data.category)) {
       throw new Error(`Content Compass: ${filePath} has an unapproved blog category: ${data.category ?? '(missing)'}`);
+    }
+    if (routePrefix === '/gear' && !GEAR_CATEGORIES.has(data.category)) {
+      throw new Error(`Content Compass: ${filePath} has an unapproved gear category: ${data.category ?? '(missing)'}`);
     }
 
     if (data.draft === true) return;

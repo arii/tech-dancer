@@ -2,7 +2,7 @@
 type: resource
 title: "Bloch Grecian Sandal"
 label: "Dance Shoes"
-category: "Dance Gear"
+category: "Gear"
 author: "Ariel Anders"
 date: "2026-11-30"
 affiliateIds: ["bloch-grecian"]

@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Box, Stack, Text } from '@/layouts/Primitives';
 import { getResourceBySlug } from '@/lib/content';
 import { SEO } from '@/components/SEO';
+import { INDEXED_GEAR_PATHS } from '@/config/indexed-gear';
 import { generateEditorialArticleSchema, isMerchResource } from '@/utils/schema';
 import { GearPostDetail } from './components/GearPostDetail';
 
@@ -53,7 +54,7 @@ export default function GearPost() {
         type="article"
         image={resource.image}
         schema={structuredData}
-        noindex
+        noindex={!INDEXED_GEAR_PATHS.has(`/gear/${slug}`)}
       />
       <GearPostDetail
         post={resource}

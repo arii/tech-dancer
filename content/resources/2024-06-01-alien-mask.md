@@ -3,7 +3,7 @@ type: resource
 title: "Alien Latex Mask"
 date: "2024-06-01"
 author: "Ariel Anders"
-category: "Dance Gear"
+category: "Gear"
 excerpt: "Commit to the Galactic theme with a high-quality alien mask."
 image: "/images/gear/sketches/alien-mask.webp"
 affiliateIds: ["alien-mask"]
