@@ -462,9 +462,11 @@
 @utility z-nav { z-index: 99999; }
 @utility z-mobile-menu { z-index: 99998; }
 @utility z-search { z-index: 999999; }
+@utility z-sticky { z-index: var(--z-sticky); }
+@utility z-skip-link { z-index: var(--z-skip-link); }
 
 /* Topic Grid Hover and Glow Effects */
-.topic-card-gear, .topic-card-travel, .topic-card-costumes, .topic-card-health, .topic-card-agents {
+.topic-card-gear, .topic-card-travel, .topic-card-costumes, .topic-card-guides, .topic-card-agents {
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: transform, box-shadow, border-color;
 }
@@ -487,7 +489,7 @@
   transform: translateY(-0.125rem);
 }
 
-.topic-card-health:hover {
+.topic-card-guides:hover {
   border-color: color-mix(in srgb, var(--color-error) 50%, transparent) !important;
   box-shadow: 0 0 1.25rem color-mix(in srgb, var(--color-error) 20%, transparent);
   transform: translateY(-0.125rem);

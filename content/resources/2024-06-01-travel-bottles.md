@@ -4,14 +4,13 @@ title: "Silicone Travel Bottles"
 date: "2024-06-01"
 author: "Ariel Anders"
 category: "Travel"
-excerpt: "Leak-proof refillable containers for TSA-approved liquids."
+excerpt: "Refillable silicone travel bottles in carry-on sizes."
 image: "/images/gear/sketches/leak-proof-refillable-silicone-travel-bottles-3oz-travel-size-containe.webp"
 affiliateIds: ["travel-bottles"]
 tags: ["travel", "packing"]
-verdict: "Best for carry-on"
 updatedDate: "Jun 2024"
 affiliateProvider: "amazon"
 bestFor: ["Carry-on"]
 ---
 
-Perfect for shampoo, conditioner, and body wash.
+Refillable silicone bottles for shampoo, conditioner and body wash in a carry-on.

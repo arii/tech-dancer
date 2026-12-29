@@ -16,5 +16,3 @@ description: "Moondust eyeshadow works on many complexions and looks great worn 
 ## Why I use it
 
 Moondust eyeshadow works on many complexions and looks great worn understated.
-
-_Affiliate disclosure: Links in this guide may earn a commission at no cost to you._

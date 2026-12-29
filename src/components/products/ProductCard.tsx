@@ -138,12 +138,6 @@ export function ProductCard({
       </Stack>
 
       <Stack marginTop="auto" paddingTop={isFeatured ? 5 : 3} border="t" gap={isFeatured ? 4 : 3} className="border-line/30">
-        <Stack direction="row" gap={1.5} wrap="wrap">
-          {item.tags.slice(0, 3).map((tag) => (
-            <Text key={tag} size="xs" color="dim">{tag}</Text>
-          ))}
-        </Stack>
-
         {internalRoute ? (
           <Button
             as={Link}

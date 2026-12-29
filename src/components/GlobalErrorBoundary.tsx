@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { useRouteError, isRouteErrorResponse, useNavigate } from 'react-router-dom';
-import { Box, Stack, Text } from '@/layouts/Primitives';
-import { ActionButton } from '@/components/ui/ActionButton';
+import { Box, Button, Stack, Text } from '@/layouts/Primitives';
 import { isChunkLoadError, handleChunkLoadError } from '@/lib/lazyWithRetry';
 import { reportError } from '@/utils/telemetry';
 
@@ -90,22 +89,18 @@ export function GlobalErrorBoundary() {
         </Box>}
 
         <Stack direction="row" gap={4}>
-          <ActionButton
-            variant="ghost"
-            paddingX={6}
-            paddingY={3}
+          <Button
+            variant="outline"
             onClick={() => window.location.reload()}
           >
-            Reload Page
-          </ActionButton>
-          <ActionButton
+            Reload page
+          </Button>
+          <Button
             variant="primary"
-            paddingX={6}
-            paddingY={3}
             onClick={() => navigate('/')}
           >
-            Go to Home
-          </ActionButton>
+            Go to home
+          </Button>
         </Stack>
       </Stack>
     </Stack>

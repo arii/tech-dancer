@@ -148,7 +148,7 @@ export const BookingModal = ({
           marginTop={4}
           border="t"
           borderColor="line"
-          className="text-xs text-dim"
+          className="text-xs text-text-dim"
         >
           <Stack direction="row" align="center" gap={1.5}>
             <Calendar className="w-3.5 h-3.5 text-accent" />
@@ -164,7 +164,7 @@ export const BookingModal = ({
             href={activeBookingUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-main font-semibold hover:text-accent transition-colors"
+            className="text-text-main font-semibold hover:text-accent transition-colors"
           >
             <span>Open in new tab</span>
             <ExternalLink className="w-3 h-3" />

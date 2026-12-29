@@ -4,13 +4,12 @@ title: "Reflective Crop Tops"
 date: "2024-06-01"
 author: "Ariel Anders"
 category: "Fashion"
-excerpt: "Reflective casual crop tops for visibility and style on and off the dance floor."
+excerpt: "Reflective crop tops for social dancing and evening events."
 image: "/images/gear/sketches/floerns-women-s-casual-reflective-short-sleeve-round-neck-crop-tops-t.webp"
 affiliateIds: ["reflective-crop-tops"]
 tags: ["fashion", "visibility"]
-verdict: "Great for visibility"
 updatedDate: "Jun 2024"
 affiliateProvider: "amazon"
 ---
 
-Comfortable reflective crop tops perfect for social dancing and visibility during evening events.
+Casual crop tops with reflective fabric, for social dancing and evening events.

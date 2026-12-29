@@ -14,11 +14,9 @@ import { getAdUnit } from '@/lib/ads/adSenseConfig';
 
 interface BlogPostDetailProps {
   post: Post;
-  onBack: () => void;
-  backLabel: string;
 }
 
-export function BlogPostDetail({ post, onBack, backLabel }: BlogPostDetailProps) {
+export function BlogPostDetail({ post }: BlogPostDetailProps) {
   const [isCopied, setIsCopied] = useState(false);
 
   const share = async () => {
@@ -61,8 +59,8 @@ export function BlogPostDetail({ post, onBack, backLabel }: BlogPostDetailProps)
     .map(id => affiliateManager.getLink(id))
     .filter((link): link is NonNullable<typeof link> => !!link);
 
-  const allPosts = getPosts();
-  const { previous, next } = useArticleNavigation(allPosts, post.slug, '/blog');
+
+  const { previous, next } = useArticleNavigation(getPosts(), post.slug, '/blog');
 
   const hero = post.image ? (
     <Stack gap={4}>
@@ -130,8 +128,6 @@ export function BlogPostDetail({ post, onBack, backLabel }: BlogPostDetailProps)
   return (
     <EditorialPostView
       post={post}
-      onBack={onBack}
-      backLabel={backLabel}
       hero={hero}
       sidebar={sidebar}
       footer={footer}

@@ -15,6 +15,4 @@ description: "Drawer organizer bins (8 pack) for folded clothes."
 
 ## Why it earns a drawer
 
-If you buy too many things like me, you need to start folding clothes to keep better space.
-
-_Affiliate disclosure: Links in this guide may earn a commission at no cost to you._
+If you buy too many things like me, you need to start folding clothes to save space.

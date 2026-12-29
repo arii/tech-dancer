@@ -1,12 +1,9 @@
 import { ReactNode, useState, useEffect } from 'react';
-import { ArrowLeft, ArrowUp } from 'lucide-react';
-import { Box, Stack, Text, Grid } from '@/layouts/Primitives';
+import { ArrowUp } from 'lucide-react';
+import { Box, Stack, Grid } from '@/layouts/Primitives';
 import { Icon } from '@/components/ui/Icon';
-import { journalVariants } from '@/lib/variants';
 
 interface EditorialLayoutProps {
-  onBack: () => void;
-  backLabel: string;
   header: ReactNode;
   children: ReactNode;
   sidebar?: ReactNode;
@@ -14,8 +11,6 @@ interface EditorialLayoutProps {
 }
 
 export function EditorialLayout({
-  onBack,
-  backLabel,
   header,
   children,
   sidebar,
@@ -51,27 +46,6 @@ export function EditorialLayout({
       paddingY={{ base: 6, md: 10 }}
     >
       <Stack gap={{ base: 10, md: 14 }}>
-        {/* Navigation */}
-        <Stack
-          as="button"
-          direction="row"
-          onClick={onBack}
-          align="center"
-          gap={2}
-          minHeight={11}
-          className={journalVariants.navLink()}
-          aria-label={backLabel}
-        >
-          <Icon
-            icon={ArrowLeft}
-            size="sm"
-            className="transition-transform group-hover:-translate-x-1"
-          />
-          <Text variant="mono" size="xs" weight="font-bold">
-            {backLabel}
-          </Text>
-        </Stack>
-
         {/* Header */}
         <Box width="full" marginX={!sidebar ? "auto" : undefined} maxWidth={!sidebar ? "3xl" : "full"} className="min-w-0">
           {header}
