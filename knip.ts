@@ -5,11 +5,6 @@ const config: KnipConfig = {
     ".": {
       entry: ['api/**/*.ts', 'scripts/*.ts', 'scripts/**/*.mjs', 'tests/unit/**/*.{test,spec}.ts'],
       project: ['api/**/*.ts', 'src/**/*.{ts,tsx}', 'scripts/**/*.{ts,mjs}'],
-      ignore: [
-        'src/features/services/IntakeForm.tsx', // Tracked in #4943.
-        'src/features/services/IntakeFormFields.tsx', // Split from IntakeForm in #5010; same #4943 tracking.
-        'src/features/services/IntakeFormStatus.tsx', // Split from IntakeForm in #5010; same #4943 tracking.
-      ],
       ignoreDependencies: [
         'tw-animate-css',
         'dependency-cruiser',

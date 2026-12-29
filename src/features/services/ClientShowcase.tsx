@@ -105,14 +105,12 @@ export function ClientShowcase({ client: activeClient }: ClientShowcaseProps) {
               position="absolute"
               display="flex"
               align="center"
-              justify="between"
               paddingX={2}
               paddingY={1}
               radius="md"
               className="bottom-3 left-3 right-3 pointer-events-none text-white text-xs font-medium bg-black/60 backdrop-blur-md"
             >
               <span>{activeClient.name}</span>
-              <span className="opacity-80">Live Production</span>
             </Box>
           </Box>
         </Box>

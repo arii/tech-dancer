@@ -438,6 +438,7 @@ function generateMetadataTags(route, meta) {
       : route === '/blog' ? resolvePageTitle(route, meta.title) : (override?.title ?? meta.title ?? '');
   const rawDescription = override?.description ?? meta.description ?? '';
   if (renderedTitle.length > 60) throw new Error(`SEO metadata: ${route} rendered title is ${renderedTitle.length} characters (maximum 60)`);
+  if (route.startsWith('/blog/') && !rawDescription.trim()) throw new Error(`SEO metadata: ${route} has no description (add an excerpt)`);
   if (rawDescription.length > 160) throw new Error(`SEO metadata: ${route} description is ${rawDescription.length} characters (maximum 160)`);
   const title = escapeHtml(renderedTitle);
   const description = escapeHtml(rawDescription);
