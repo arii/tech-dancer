@@ -384,7 +384,7 @@ test.describe('published SEO without scripts', () => {
       expect(sitemap).toContain(`https://boomtick.blog/gear/${review}</loc>`);
     }
     expect((await page.goto('./gear/slot-era-mug/index.html'))?.status()).toBe(200);
-    await expect(page.locator('head meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    await expect(page.locator('head meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
     expect(sitemap).not.toContain('/gear/slot-era-mug</loc>');
     for (const merged of ['outdoor-dancing', 'power-charging', 'practice-review-tech', 'practice-social-dance-apparel', 'wcs-essentials']) {
       expect(sitemap).not.toContain(`/blog/2026-06-01-${merged}</loc>`);

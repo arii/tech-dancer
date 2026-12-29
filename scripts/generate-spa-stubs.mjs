@@ -550,7 +550,7 @@ function generateMetadataTags(route, meta) {
   ];
 
   if (meta.noindex) {
-    tags.unshift('<meta data-rh="true" data-prerendered="true" name="robots" content="noindex, nofollow" />');
+    tags.unshift('<meta data-rh="true" data-prerendered="true" name="robots" content="noindex, follow" />');
   }
 
   if (route === '/') {
