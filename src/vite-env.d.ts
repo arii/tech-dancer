@@ -12,6 +12,7 @@ declare global {
     readonly VITE_APP_VERSION: string;
     readonly VITE_BUILD_TIME: string;
     readonly VITE_SIMULATE_LOADING?: string;
+    readonly VITE_MAILING_LIST_DEPLOYMENT_ID?: string;
     readonly VITE_ADSENSE_CLIENT?: string;
     readonly VITE_ADSENSE_SLOT_IN_ARTICLE?: string;
     readonly VITE_ADSENSE_SLOT_SIDEBAR?: string;
