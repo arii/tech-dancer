@@ -55,8 +55,8 @@ const Home = () => {
       </Box>
 
       <Stack
-        gap={{ base: 12, lg: 'section-spacing' }}
-        marginTop={{ base: 12, lg: 'section-spacing' }}
+        gap={16}
+        marginTop={16}
         width="full"
         maxWidth="full"
         minWidth={0}
