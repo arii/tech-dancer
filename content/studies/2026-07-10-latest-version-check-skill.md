@@ -53,3 +53,7 @@ The Python side (`dev_tools/verify_versions.py`) keeps doing what it already doe
 Right now `compare-version` answers "is this a downgrade relative to the real latest," which covers the case from the original post. The natural extension is teaching it about *deprecation* and *EOL* too — flagging when a candidate version still resolves but is EOL (like Node 18 or deprecated npm packages), which is a related but distinct failure mode from the one that started this.
 
 If you're building agent tooling and hitting the same "confidently wrong about recency" problem, the `SKILL.md` and endpoints are public — feel free to point your own agents at them, or fork the idea.
+
+---
+
+*This project is also on my engineering portfolio: [VersionTruth](https://arii.github.io/devai/versiontruth/).*

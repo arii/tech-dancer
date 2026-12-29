@@ -22,3 +22,7 @@ This is a classic out-of-distribution data error. It is illuminating to see how 
 ![Screenshot of the GitHub Releases page for actions/checkout showing version v7.0.0 released by aiqiaoy, confirming that versions well beyond v4 are available and stable.](/images/studies/github-checkout-v7-release.png)
 
 That being said I’m still impressed and excited about AI assistant engineering to increase engineering velocity, but I would also recommend dependbot to keep your version up to date.
+
+---
+
+*More of my writing on AI and developer tools is on my engineering portfolio: [DevAI](https://arii.github.io/devai/).*
