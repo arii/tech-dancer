@@ -11,9 +11,9 @@ export interface ScheduleSession {
 const months = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
 const weekdays = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const weekday = /^(sun|mon|tue|wed|thu|fri|sat)(?:s|nes|rs?|ur)?(?:day)?(?![a-z])[\s,.:–—-]*/i;
-const clock = String.raw`\d{1,2}(?:[:.]\d{2})?\s*[ap]\.?m\.?|\d{1,2}[:.]\d{2}|noon|midnight`;
+const clock = String.raw`\d{1,2}(?:[:.]\d{2})?(?:\s*[ap]\.?m\.?|[ap])|\d{1,2}[:.]\d{2}|noon|midnight`;
 const separator = String.raw`\s*(?:[-–—|\t]|to|until|till)\s*`;
-export const timeRange = new RegExp(String.raw`(?<![\w:.$/])(?:(\d{1,2})${separator}(${clock})|(${clock})(?:${separator}(${clock}))?)(?=[\s|,;:)]|$)`, 'i');
+export const timeRange = new RegExp(String.raw`(?<![\w:.$/])(?:(\d{1,2})${separator}(${clock})|(${clock})(?:${separator}(${clock}))?)(?=[\s|,;:)/–—-]|$)`, 'i');
 const lineBreak = String.raw`[ \t\r]*\n(?:[ \t\r]*\n)?[ \t]*`;
 // PDF text often breaks "9:00 PM –" and "3:00 AM" onto separate lines.
 const brokenRange = [
@@ -40,20 +40,22 @@ function findRange(line: string) {
 
 const isoDate = (year: string, month: number, day: string) => [year.padStart(4, '20'), String(month).padStart(2, '0'), day.padStart(2, '0')].join('-');
 
-function readDate(line: string, firstDay?: string) {
+function readDate(line: string, firstDay?: string, opening = false) {
   const day = line.match(weekday);
   const text = day ? line.slice(day[0].length) : line;
   const year = firstDay?.slice(0, 4);
   const iso = text.match(/^\d{4}-\d{2}-\d{2}\b/);
   const written = text.match(/^([a-z]{3,})\.?\s+(\d{1,2})(?:st|nd|rd|th)?\b(?![:.]\d|\s*[ap]\.?m)(?:[\s,]+(\d{4})\b)?/i);
   const numeric = text.match(/^(\d{1,2})\/(\d{1,2})(?:\/(\d{4}|\d{2}))?(?![\d/])/);
+  // "1/2 Price Party" is a title: a bare numeric date carries a weekday, a year, or nothing wordy after it.
+  const loose = numeric && !day && !numeric[3] && /^\s*[a-z]/i.test(text.slice(numeric[0].length));
   const month = written ? months.findIndex(name => name.startsWith(written[1].toLowerCase())) : -1;
   let date = iso?.[0] ?? '';
   let used = iso?.[0] ?? '';
   if (!date && written && month >= 0 && (written[3] ?? year)) {
     date = isoDate(written[3] ?? year ?? '', month + 1, written[2]);
     used = written[0];
-  } else if (!date && numeric && (numeric[3] ?? year)) {
+  } else if (!date && numeric && !loose && (numeric[3] ?? year)) {
     date = isoDate(numeric[3] ?? year ?? '', Number(numeric[1]), numeric[2]);
     used = numeric[0];
   }
@@ -72,21 +74,24 @@ function readDate(line: string, firstDay?: string) {
   if (!date && firstDay) {
     const start = Date.parse(firstDay + 'T00:00:00Z');
     const offset = (weekdays.indexOf(day![1].toLowerCase()) - new Date(start).getUTCDay() + 7) % 7;
-    date = new Date(start + offset * 86_400_000).toISOString().slice(0, 10);
+    // A first heading one or two weekdays before the first day is a pre-party.
+    date = new Date(start + (opening && offset >= 5 ? offset - 7 : offset) * 86_400_000).toISOString().slice(0, 10);
   }
   const rest = used || !/^[a-z]/i.test(text) ? text.slice(used.length) : line;
-  return { date, rest: rest.replace(/^[\s|,:;–—-]+/, ''), named: rest === line };
+  return { date, rest: rest.replace(/^[\s|,:;–—-]+/, ''), named: rest === line && month < 0 && !numeric };
 }
 
-// "Friday Night Showcase" after a time, or with one, is a session title and not a day heading.
+const headingWords = /^[a-z]+[\s,.:–—-]+(?:(?:schedule|night|evening|morning|afternoon|workshops?|competitions?|events?|classes|sessions?|day(?:\s*\d)?|late)\b[\s:–—-]*)*(?:\(.*\))?$/i;
+
+// "Friday Night Showcase" or "Saturday passes on sale" is a title or a note, not a day heading.
 function readHeading(line: string, firstDay: string | undefined, first: string, afterTime: boolean) {
-  const heading = readDate(line, firstDay || first || undefined);
+  const heading = readDate(line, firstDay || first || undefined, !first);
   if (!heading || (heading.date && first && heading.date < first)) return undefined;
-  return heading.named && (afterTime || timeRange.test(line)) ? undefined : heading;
+  return heading.named && (afterTime || timeRange.test(line) || !headingWords.test(line)) ? undefined : heading;
 }
 
 function readTime(input: string, inheritedMeridiem?: string) {
-  const text = input.toLowerCase().replace(/(\d)\.(\d)/, '$1:$2').replace(/[.\s]/g, '');
+  const text = input.toLowerCase().replace(/(\d)\.(\d)/, '$1:$2').replace(/[.\s]/g, '').replace(/([ap])$/, '$1m');
   if (text === 'noon') return 720;
   if (text === 'midnight') return 0;
   const parts = text.match(/^(\d{1,2})(?::(\d{2}))?([ap]m)?$/);
@@ -161,8 +166,8 @@ export function parseSchedule(text: string, firstDay?: string) {
     return last;
   };
   for (const original of joinRanges(text).split(/\r?\n/)) {
-    let line = original.trim().replace(/^[-•*]\s+/, '');
-    if (!line || /^time$/i.test(line)) {
+    let line = original.trim().replace(/^[-•*]\s+/, '').replace(/\b12\s*(?=noon|midnight)/i, '');
+    if (!/[\p{L}\p{N}]/u.test(line) || /^time$/i.test(line)) {
       [loose, fromPending] = [[], undefined];
       continue;
     }
@@ -189,7 +194,7 @@ export function parseSchedule(text: string, firstDay?: string) {
         fromPending = add(pending.date, pending.start, pending.end ?? until, line);
       } else if (last?.title.endsWith(':')) last.title += ' ' + line;
       // A room heading starts a new list of times for the same day.
-      else if (line.length < 40 && rooms.test(line)) previous = -1;
+      else if (line.length < 40 && rooms.test(line) && /^(?!(?:in|at|the|by|with)\b)[A-Z]/.test(line)) previous = -1;
       else if (date && /^\d{1,2}\s*(?:[-–—]|to)\s*\d{1,2}\b/i.test(line)) skipped.push(original.trim());
       pending = undefined;
       loose.push(line);
@@ -197,7 +202,7 @@ export function parseSchedule(text: string, firstDay?: string) {
     }
     const [startText, endText] = range[1] ? [range[1], range[2]] : [range[3], range[4]];
     let end = endText ? readTime(endText) : undefined;
-    const suffix = endText?.toLowerCase().replace(/[.\s]/g, '').match(/[ap]m$/)?.[0];
+    const suffix = endText?.toLowerCase().replace(/[.\s]/g, '').match(/[ap]m?$/)?.[0].padEnd(2, 'm');
     const bare = !/[ap]|noon|midnight/i.test(startText);
     let start = readTime(startText, suffix);
     if (suffix && bare && start !== undefined && end !== undefined &&
@@ -206,9 +211,9 @@ export function parseSchedule(text: string, firstDay?: string) {
     }
     const after = line.slice(range.index! + range[0].length);
     // "Salon 2 - 9am Class": a room before the time and the title after it.
-    const lead = /[a-z]/i.test(after) && rooms.test(before) ? [after, before.replace(/[\s|,;:–—-]+$/, '')] : [before, after];
+    const lead = /[a-z]/i.test(after) && rooms.test(before) && /[:–—-]\s*$/.test(before) ? [after, before.replace(/[\s:–—-]+$/, '')] : [before, after];
     const title = lead.join('\t').replace('(\t)', '')
-      .replace(/^[\s|,;:~–—-]+|(?:\s+(?:at|from))?[\s|,;:–—(@-]+$/gi, '');
+      .replace(/^[\s|,;:~/–—-]+|(?:\s+(?:at|from))?[\s|,;:–—(@-]+$/gi, '');
     if (!date || start === undefined || (endText && end === undefined)) {
       skipped.push(original.trim());
       continue;
@@ -222,7 +227,12 @@ export function parseSchedule(text: string, firstDay?: string) {
       if (afternoon) start += 720;
     }
     // "12:30 - 1:30" ends in the afternoon.
-    if (bare && !suffix && end !== undefined && !endText!.startsWith('0') && end < start && end + 720 >= start) end += 720;
+    if (!suffix && end !== undefined && !/^0|noon|midnight/i.test(endText!) && end < start && end + 720 >= start) end += 720;
+    // A bare "12:00" after an evening session is midnight.
+    if (bare && !suffix && start >= 720 && start < 780 && previous >= 1020) {
+      start -= 720;
+      shift = 1440;
+    }
     previous = start + shift;
     late ||= start >= 1020;
     const ending = end === undefined ? undefined : end + shift;

@@ -160,14 +160,15 @@ test('reads clock times without am or pm, late nights and a new year', async ({ 
   await page.getByRole('textbox', { name: 'Schedule text' }).fill([
     'December 30, 2027', '7:00 Sunrise Yoga', '12:00 Lunch', '1:00 Workshop', '5:00 Dinner', '8:00 Show',
     'December 31, 2027', '21:00-23:00 Social', '00:00-02:00 Late Night', '02:00-03:00 Breakfast',
-    'January 1', '1pm Brunch',
+    'January 1', '1pm Brunch', '2:00pm - 3:00 Class', 'Sunday passes on sale at the desk', '8:00pm Social', '12:00 Late Jam',
   ].join('\n'));
   await page.getByRole('button', { name: 'Use local parser' }).click();
   for (const name of [
     /Sunrise Yoga\s*2027-12-30 · 07:00/, /Workshop\s*2027-12-30 · 13:00/, /Dinner\s*2027-12-30 · 17:00/, /Show\s*2027-12-30 · 20:00/,
     /Late Night\s*2028-01-01 · 00:00/, /Breakfast\s*2028-01-01 · 02:00 · to 2028-01-01 · 03:00/, /Brunch\s*2028-01-01 · 13:00/,
+    /Class\s*2028-01-01 · 14:00 · to 2028-01-01 · 15:00/, /Social\s*2028-01-01 · 20:00/, /Late Jam\s*2028-01-02 · 00:00/,
   ]) await expect(page.getByRole('checkbox', { name })).toBeVisible();
-  await expect(page.getByRole('checkbox')).toHaveCount(9);
+  await expect(page.getByRole('checkbox')).toHaveCount(12);
 });
 
 test('reads a room-grid PDF on the device', async ({ page, browser }) => {

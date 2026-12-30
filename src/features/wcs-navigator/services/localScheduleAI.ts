@@ -55,6 +55,10 @@ function chunkDays(text: string, firstDay?: string) {
 
 const words = (value: string) => value.toLowerCase().match(/[a-z0-9]{4,}/g) ?? [];
 
+// "14:00" becomes "2:00pm", so the parser does not guess the half of the day.
+const explicit = (time: string) => time.replace(/^(\d{1,2}):(\d{2})$/, (_, hour: string, minute: string) =>
+  (Number(hour) % 12 || 12) + ':' + minute + (Number(hour) % 24 < 12 ? 'am' : 'pm'));
+
 export async function extractWithLocalAI(
   text: string, firstDay: string | undefined, onProgress: (percent: number) => void, onStep: (step: string) => void,
 ) {
@@ -93,7 +97,7 @@ export async function extractWithLocalAI(
         const titleWords = words(title);
         // Drop sessions the model made up: most title words must be in the pasted text.
         if (titleWords.filter(word => source.has(word)).length * 2 < titleWords.length) unsupported.push('Not in the schedule text: ' + title);
-        else lines.push([chunk.date, end ? start + '-' + end : start, title, room, division, type].join(' | '));
+        else lines.push([chunk.date, [start, end].filter(Boolean).map(explicit).join('-'), title, room, division, type].join(' | '));
       }
     } finally {
       session.destroy();

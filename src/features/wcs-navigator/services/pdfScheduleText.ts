@@ -8,7 +8,7 @@ export interface PdfPage { texts: PdfText[]; boxes: PdfBox[]; height: number }
 interface Label { y: number; start: string; end?: string; minutes: number }
 
 const clockOnly = /^[-–—~\s]*(?:\d{1,2}(?:[:.]\d{2})?\s*[ap]\.?m\.?|\d{1,2}[:.]\d{2}|noon|midnight)?[-–—\s]*(?:\d{1,2}(?:[:.]\d{2})?\s*[ap]\.?m\.?|\d{1,2}[:.]\d{2}|noon|midnight)?[-–—\s]*$/i;
-const isTime = (text: string) => /\d|noon|midnight/i.test(text) && clockOnly.test(text);
+const isTime = (text: string) => text.length < 40 && /\d|noon|midnight/i.test(text) && clockOnly.test(text);
 const middle = (box: PdfBox) => box.y + box.h / 2;
 const centre = (box: PdfBox) => box.x + box.w / 2;
 const byRow = (a: PdfBox, b: PdfBox) => a.y - b.y || a.x - b.x;
@@ -17,13 +17,15 @@ function minutes(text: string) {
   const parts = text.toLowerCase().match(/(\d{1,2})(?:[:.](\d{2}))?\s*([ap])?/);
   if (/noon/i.test(text)) return 720;
   if (!parts) return 0;
-  return (Number(parts[1]) % 12 + (parts[3] === 'p' ? 12 : 0)) * 60 + Number(parts[2] ?? 0);
+  return (parts[3] ? Number(parts[1]) % 12 + (parts[3] === 'p' ? 12 : 0) : Number(parts[1])) * 60 + Number(parts[2] ?? 0);
 }
 
-function clockText(total: number) {
+// Written the way the label beside it is: "5:00 PM" after "4:00 PM", "5:00" after "4:00".
+function clockText(total: number, like: string) {
   const value = (total + 1440) % 1440;
-  const hour = Math.floor(value / 60) % 12 || 12;
-  return hour + ':' + String(value % 60).padStart(2, '0') + (value < 720 ? ' AM' : ' PM');
+  const tail = ':' + String(value % 60).padStart(2, '0');
+  if (!/[ap]|noon|midnight/i.test(like)) return Math.floor(value / 60) + tail;
+  return (Math.floor(value / 60) % 12 || 12) + tail + (value < 720 ? ' AM' : ' PM');
 }
 
 // Runs of text on one baseline become one line, unless a wide gap or a time separates them.
@@ -75,11 +77,7 @@ function readLabels(items: PdfText[]) {
     if (stacked) index++;
     if (!range) continue;
     const [start, end] = range[1] ? [range[1], range[2]] : [range[3], range[4]];
-    const meridiem = end?.match(/[ap]\.?m\.?/i)?.[0] ?? '';
-    labels.push({
-      y: stacked ? (middle(item) + middle(next)) / 2 : middle(item),
-      start: /[ap]|noon|midnight/i.test(start) ? start : start + meridiem, end, minutes: minutes(start),
-    });
+    labels.push({ y: stacked ? (middle(item) + middle(next)) / 2 : middle(item), start, end, minutes: minutes(start) });
   }
   return labels;
 }
@@ -166,7 +164,7 @@ function bandText(lines: PdfText[], labelItems: PdfText[], page: PdfPage) {
         if (own.length) row(own, label.end ? label.start + ' - ' + label.end : label.start, label.y);
       }
     } else if (first && last) {
-      const end = last.end ?? (ladder ? labels[labels.indexOf(last) + 1]?.start ?? clockText(last.minutes + step) : undefined);
+      const end = last.end ?? (ladder ? labels[labels.indexOf(last) + 1]?.start ?? clockText(last.minutes + step, last.start) : undefined);
       row(titles, end ? first.start + ' - ' + end : first.start, box.y);
     } else if (titles.some(text => timeRange.test(text))) entries.push(...block.map(line => ({ y: line.y, text: line.text })));
   }
