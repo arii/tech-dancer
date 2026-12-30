@@ -1,1 +1,0 @@
-import{j as i}from"./vendor-CgPFacro.js";import{B as t,S as e,T as d}from"./index-BKo3yvqk.js";const c=({title:a,children:r,fullWidth:s=!1})=>i.jsx(t,{padding:{base:6,md:8},radius:"md",border:!0,surface:"card",width:s?"full":void 0,children:i.jsxs(e,{gap:4,children:[i.jsx(d,{variant:"headline",size:"lg",weight:"font-bold",tracking:"tight",children:a}),r]})});export{c as P};
