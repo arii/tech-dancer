@@ -66,7 +66,7 @@ export default function Navigation() {
               <Search className="h-4 w-4" aria-hidden="true" />
               <Text variant="label" size="sm" color="main" weight="font-bold">Search</Text>
               {searchShortcut && (
-                <Text variant="label" size="xs" color="dim" paddingX={1.5} paddingY={0.5} radius="sm" border className="hidden xl:inline border-line">
+                <Text variant="label" size="xs" color="dim" paddingX={2} paddingY={1} radius="sm" border className="hidden xl:inline border-line">
                   {searchShortcut}
                 </Text>
               )}

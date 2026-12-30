@@ -202,15 +202,15 @@
 }
 
 @utility max-h-search-dialog {
-  max-height: var(--raw-spacing-search-dialog-max);
+  max-height: calc(100dvh - var(--raw-spacing-compact));
 }
 
 @utility max-h-search-results {
-  max-height: var(--raw-spacing-search-results-max);
+  max-height: 40vh;
 }
 
 @utility max-h-search-results-wide {
-  max-height: var(--raw-spacing-search-results-max-wide);
+  max-height: 60vh;
 }
 
 @utility no-scrollbar {

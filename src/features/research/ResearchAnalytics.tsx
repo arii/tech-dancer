@@ -53,7 +53,7 @@ const ResearchAnalytics = () => {
 
         <Stack gap={6} id="experiments" width="full" minWidth={0}>
           <Box paddingBottom={3} border="b" width="full" minWidth={0}>
-            <Text as="h2" variant="headline" size="2xl" weight="font-black">Live Tools</Text>
+            <Text as="h2" variant="headline" size="2xl" weight="font-black">Live tools</Text>
           </Box>
           <Grid cols={1} gap={6} width="full" minWidth={0}>
             {liveTools.map(tool => (
