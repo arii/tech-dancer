@@ -1,73 +1,637 @@
 {
-  "vibe/about-copy-edits-addc8a/about": {
+  "publish-2027-wcs-calendar-5033/about": {
     "commitTimestamp": ,
     "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/2026-04-18-halloween-costumes": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/2026-04-18-make-shoe-dance": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/2026-04-18-why-finals-are-hard": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/2026-04-19-practical-tools-essentials": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/2026-06-01-event-travel-packing": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/2026-06-01-general-health-home-care": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/2026-06-01-shoe-care-modification": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/2026-06-01-theme-wear-costumes-accessories": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/2026-06-14-the-story-behind-the-merch-page": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/2026-06-15-ultimate-wcs-event-survival-guide": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/2026-06-16-wsdc-points-tier-calculation": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/2026-06-20-ultimate-wcs-home-practice-space": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/2026-10-22-my-favorite-credit-cards-for-hyatt-hosted-west-coast-swing-events": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/2026-11-04-the-heart-rate-monitor-behind-my-remote-workouts": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/dressed-like-a-champion-norcal-cardigan": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/west-coast-wcs-event-calendar-2027": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/blog/what-i-actually-use-dance-clothes-smell-good": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2023-10-01-loop-earplugs": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2023-11-01-travel-steamer": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-01-01-portable-speaker": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-alien-mask": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-charging-cables": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-compression-cubes": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-crop-tops": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-fishnet-tights": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-foam-roller": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-green-bodysuit": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-light-up-suspenders": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-love-neon-follow-shirt": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-love-neon-lead-shirt": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-love-neon-switch-shirt": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-love-unisex-shirt": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-mesh-fishnet-top": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-nerd-set": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-norcal-bear-tank": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-norcal-bestcal-tshirt": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-norcal-crop-top": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-norcal-gate-crop-hoodie": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-norcal-pride-bear-shirt": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-norcal-pride-gate-shirt": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-pumpkin-headbands": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-pumpkin-stickers": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-rave-fan": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-reflective-crop-tops": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-running-belt": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-shoe-dryer": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-sunscreen": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-travel-bottles": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-tripod": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-visor": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2024-06-01-war-eagle-shirt": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-04-12-suede-shoe-diy": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-06-20-stick-on-mirrors": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-11-04-magene-h64-heart-rate-monitor": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-11-30-bloch-grecian-sandals": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-11-30-dobreva-front-closure-bra": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-11-30-escolite-uv-blacklight": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-11-30-kaximil-bodycon-dress": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-11-30-long-zip-hoodie": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-12-01-bling-keychain-pill-case": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-12-01-convenience-travel-kit": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-12-01-drawer-organizer": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-12-01-freeprance-paper-bag-pants": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-12-01-glitter-gel-and-freckles": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-12-01-gym-people-running-shorts": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-12-01-hxyoo-dance-boots": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-12-01-mebak-piercing-aftercare-swabs": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-12-01-rainbow-bustle-skirt": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/2026-12-01-urban-decay-moondust": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/relavel-travel-bag": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/slot-era-mug": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/slot-era-tank-top": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/gear/slot-era-tote-bag": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/merch": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/privacy": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/research/2026-07-10-latest-version-check-skill": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/research/ai-devops-pipeline": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/research/boomtick-blog": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/research/confidently-incorrect-v4": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/research/deployment-impact-analyzer": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/research/gitops-pr-reviewer": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/research/hrm-flagship": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/research": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/research/repo-auditor-ai": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/research/wcs-navigator-architecture": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/return-policy": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/services": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/shipping": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/terms": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "publish-2027-wcs-calendar-5033/wcs-navigator": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "vibe/about-copy-edits-addc8a/about": {
+    "commitTimestamp": 1798672233,
+    "deployTimestamp": 1798672233,
     "sha": "unknown"
   }
 ,
   "vibe/about-copy-edits-addc8a/blog": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798672233,
+    "deployTimestamp": 1798672233,
     "sha": "unknown"
   }
 ,
   "vibe/about-copy-edits-addc8a/gear": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798672233,
+    "deployTimestamp": 1798672233,
     "sha": "unknown"
   }
 ,
   "vibe/about-copy-edits-addc8a": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798672233,
+    "deployTimestamp": 1798672233,
     "sha": "unknown"
   }
 ,
   "vibe/about-copy-edits-addc8a/merch": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798672233,
+    "deployTimestamp": 1798672233,
     "sha": "unknown"
   }
 ,
   "vibe/about-copy-edits-addc8a/privacy": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798672233,
+    "deployTimestamp": 1798672233,
     "sha": "unknown"
   }
 ,
   "vibe/about-copy-edits-addc8a/research": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798672233,
+    "deployTimestamp": 1798672233,
     "sha": "unknown"
   }
 ,
   "vibe/about-copy-edits-addc8a/return-policy": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798672233,
+    "deployTimestamp": 1798672233,
     "sha": "unknown"
   }
 ,
   "vibe/about-copy-edits-addc8a/services": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798672233,
+    "deployTimestamp": 1798672233,
     "sha": "unknown"
   }
 ,
   "vibe/about-copy-edits-addc8a/shipping": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798672233,
+    "deployTimestamp": 1798672233,
     "sha": "unknown"
   }
 ,
   "vibe/about-copy-edits-addc8a/terms": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798672233,
+    "deployTimestamp": 1798672233,
     "sha": "unknown"
   }
 ,
   "vibe/about-copy-edits-addc8a/wcs-navigator": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798672233,
+    "deployTimestamp": 1798672233,
     "sha": "unknown"
   }
 }
