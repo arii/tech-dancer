@@ -21,7 +21,6 @@
     "src/features/home/TopicGrid.tsx": 1,
     "src/features/lab/components/MerchPostDetail.tsx": 1,
     "src/features/lab/components/sidebar/MerchSummaryCard.tsx": 2,
-    "src/features/lab/components/sidebar/WhereToBuy.tsx": 3,
     "src/features/profile/components/ProfileLegalAndSocial.tsx": 6,
     "src/features/profile/components/ProfileStoryRow.tsx": 1,
     "src/features/research/components/DeploymentImpactAnalyzerTool.tsx": 1,

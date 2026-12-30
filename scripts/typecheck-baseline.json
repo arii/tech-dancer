@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T00:56:05.167Z",
+  "updatedAt": "2026-12-30T00:58:09.561Z",
   "note": "Ratchet baseline for scripts/check-types.mjs. Shrink-only: fix errors, then regenerate with node scripts/check-types.mjs --update-baseline. Do not add entries to absorb new errors.",
   "projects": {
     "tsconfig.app.json": [

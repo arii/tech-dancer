@@ -24,7 +24,7 @@ const ProfileLegalAndSocial = () => {
             weight="font-bold"
             className="text-brand-cyan"
           >
-            Connect &amp; Social
+            Elsewhere
           </Text>
           <Box display="flex" wrap gap={4}>
             <Box
@@ -93,10 +93,9 @@ const ProfileLegalAndSocial = () => {
                 Privacy Policy
               </Text>
               <Text variant="body" size="xs" className="leading-relaxed text-text-dim">
-                Review our comprehensive data handling, privacy protection, and security practices on our dedicated{' '}
                 <Box as="a" href="/privacy" className="text-brand-cyan hover:underline font-semibold">
-                  Privacy Policy page
-                </Box>.
+                  Read the privacy policy
+                </Box>
               </Text>
             </Stack>
           </Box>
@@ -112,10 +111,9 @@ const ProfileLegalAndSocial = () => {
                 Terms of Service
               </Text>
               <Text variant="body" size="xs" className="leading-relaxed text-text-dim">
-                Review user responsibilities, intellectual property, and service terms on our dedicated{' '}
                 <Box as="a" href="/terms" className="text-brand-cyan hover:underline font-semibold">
-                  Terms of Service page
-                </Box>.
+                  Read the terms
+                </Box>
               </Text>
             </Stack>
           </Box>
