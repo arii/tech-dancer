@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /404.html
-
-Sitemap: https://arii.github.io/tech-dancer/ci/antipattern-safelist/sitemap.xml

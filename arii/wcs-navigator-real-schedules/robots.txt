@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /404.html
-
-Sitemap: https://arii.github.io/tech-dancer/arii/wcs-navigator-real-schedules/sitemap.xml
