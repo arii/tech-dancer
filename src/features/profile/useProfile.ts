@@ -1,5 +1,6 @@
 import firstComp from '@/assets/first_comp.jpg';
 import glowBunny from '@/assets/glow_bunny.jpg';
+import madJamAri from '@/assets/mad_jam_ari.jpg';
 import monterey from '@/assets/monterey.jpg';
 import wwwAri from '@/assets/www_ari.jpg';
 import { SOCIAL_LINKS } from '@/config/constants';
@@ -42,6 +43,16 @@ const PROFILE_DATA: ProfileData = {
           src: monterey,
           alt: "Ariel Anders on stage at a West Coast Swing event in Monterey, California",
           caption: "Monterey Swingfest • Monterey, CA"
+        }
+      ]
+    },
+    {
+      id: "madjam-photo",
+      gallery: [
+        {
+          src: madJamAri,
+          alt: "Ariel Anders dancing with a partner during a MADjam 2024 West Coast Swing showcase",
+          caption: "MADjam 2024 • West Coast Swing"
         }
       ]
     },
