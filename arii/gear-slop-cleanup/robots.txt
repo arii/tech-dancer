@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /404.html
-
-Sitemap: https://arii.github.io/tech-dancer/arii/gear-slop-cleanup/sitemap.xml
