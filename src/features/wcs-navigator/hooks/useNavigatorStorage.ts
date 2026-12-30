@@ -6,6 +6,7 @@ type Source = 'Local parser' | 'Chrome local AI';
 interface Draft {
   text: string;
   presetId: string;
+  firstDay?: string;
   sessions: ScheduleSession[];
   selected: string[];
   buffer: number;

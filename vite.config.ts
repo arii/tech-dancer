@@ -133,7 +133,7 @@ export default defineConfig(({mode}) => {
         resolveDependencies(_filename, deps) {
           // Filter out heavy non-critical dynamic chunks from initial index.html modulepreload links
           return deps.filter(dep => {
-            return !/react-syntax-highlighter|yaml|fuse\.js|WCSNavigator|DeploymentImpactAnalyzerTool|GitOpsReviewerTool/.test(dep);
+            return !/react-syntax-highlighter|yaml|fuse\.js|pdfjs|WCSNavigator|DeploymentImpactAnalyzerTool|GitOpsReviewerTool/.test(dep);
           });
         },
       },
@@ -155,6 +155,7 @@ export default defineConfig(({mode}) => {
                 ['react-syntax-highlighter', ['react-syntax-highlighter', 'highlight.js', 'refractor', 'lowlight', 'prismjs']],
                 ['yaml', ['yaml']],
                 ['fuse.js', ['fuse.js']],
+                ['pdfjs', ['pdfjs-dist']],
               ];
 
               for (const [chunkName, patterns] of MANUAL_CHUNK_GROUPS) {
