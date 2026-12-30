@@ -18,7 +18,7 @@ tags:
 
 Dedicated dance shoes are often expensive and lack the ergonomic support of modern athletic footwear. If you're looking for the best sneakers for West Coast Swing, my preferred solution is to build them yourself. Upgrading high-comfort athletic shoes with industrial-strength adhesive suede gives you control over comfort, aesthetics, and floor feel.
 
-The key to a successful conversion is understanding floor friction. Standard athletic soles grip the wood, which can wreak havoc on your knees during multiple spins. By applying chrome leather—the industry standard for dance suede—directly to the pivot points of your sneakers, you get the perfect balance of slip and grip. Proper sole prep is crucial here. Rough up the rubber surface and use an industrial adhesive like contact cement, or the suede peels off halfway through your first Jack & Jill.
+The key to a successful conversion is understanding floor friction. Standard athletic soles grip the wood, which can wreak havoc on your knees during multiple spins. By applying chrome leather, the industry standard for dance suede, directly to the pivot points of your sneakers, you get the perfect balance of slip and grip. Proper sole prep is crucial here. Rough up the rubber surface and use an industrial adhesive like contact cement, or the suede peels off halfway through your first Jack & Jill.
 
 Predictable traction is the foundation of safe social dancing. The goal is not maximum grip, but a controlled balance between friction and glide. If you're dancing indoors, you need a shoe that allows controlled rotation. Too much grip can be just as dangerous as too little, especially during spins and turns.
 
@@ -43,7 +43,7 @@ Ballroom and social dance shoes have used suede soles for decades because they p
 
 ### The Problem With Ball-Only Traction Patches
 
-While "ball-of-foot" stickers or Bloch-style stickers are popular, I advise against them for high-intensity social dancing. Inconsistent friction profiles—where the ball glides but the rubber heel catches—create a "tripping" hazard during rolling footwork. Furthermore, localized patches are prone to peeling under the high shear forces of torque during a long weekend.
+While "ball-of-foot" stickers or Bloch-style stickers are popular, I advise against them for high-intensity social dancing. Inconsistent friction profiles, where the ball glides but the rubber heel catches, create a "tripping" hazard during rolling footwork. Furthermore, localized patches are prone to peeling under the high shear forces of torque during a long weekend.
 
 ## My Preferred Solution: Full-Sole Suede Coverage
 
@@ -87,7 +87,7 @@ Place the shoe sole-down on the backing paper of the suede sheet. Trace the outl
 Cut the suede sheet. **Important:** Cut approximately 1–2 mm inside the traced outline.
 
 <Notice type="warning">
-**Technical Note:** Trimming the suede slightly smaller than the sole prevents the exposed edges from catching on the floor—the primary cause of peeling and adhesive failure.
+**Technical Note:** Trimming the suede slightly smaller than the sole prevents the exposed edges from catching on the floor, the primary cause of peeling and adhesive failure.
 </Notice>
 
 ![Cutting suede sheet](/images/gear/diy/step3-cut.svg)
@@ -125,7 +125,7 @@ If you already own a comfortable pair of sneakers or flats, adding adhesive sued
 ## Frequently Asked Questions
 
 ### How durable are adhesive suede sheets?
-Suede sheets typically last for several months of regular dancing, depending on the floor type. They perform best on smooth wooden or dedicated dance floors. Save suede for the dance floor — concrete, wet floors, and anything outside the ballroom destroy it. Change out of your dance shoes before using the restroom or taking the elevator (you never know what is on the floor).
+Suede sheets typically last for several months of regular dancing, depending on the floor type. They perform best on smooth wooden or dedicated dance floors. Save suede for the dance floor. Concrete, wet floors, and anything outside the ballroom destroy it. Change out of your dance shoes before using the restroom or taking the elevator (you never know what is on the floor).
 
 ### How do I remove them?
 If you need to replace the sheets or return the shoes to everyday use, peel them off slowly. Rubbing alcohol or an adhesive remover like Goo Gone removes any residual adhesive.
@@ -137,5 +137,5 @@ Chrome leather, also known as industrial-strength adhesive suede, is the industr
 For DIY conversions, use industrial contact cement or high-grade adhesive backing that comes pre-applied to suede sheets. Sand and rough up the rubber sole first so the adhesive bonds permanently.
 
 <Notice type="related">
-Breaking in a new pair for your next convention? The [Ultimate West Coast Swing Event Survival Guide](/blog/2026-06-15-ultimate-wcs-event-survival-guide) covers everything else on your packing list.
+Breaking in a new pair for your next convention? The [WCS event survival guide](/blog/2026-06-15-ultimate-wcs-event-survival-guide) covers everything else on your packing list.
 </Notice>

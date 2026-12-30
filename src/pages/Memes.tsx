@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { X, Sparkles } from 'lucide-react';
+import { X } from 'lucide-react';
 import { Icon } from '@/components/ui/Icon';
 import { Box, Stack, Grid, Text } from '@/layouts/Primitives';
 import { SEO } from '@/components/SEO';
@@ -49,47 +49,13 @@ const Memes = () => {
       <Stack gap={10} width="full" maxWidth="screen-xl">
         <PageHeader
           title="West Coast Swing Memes"
-          description="A centralized collection of relatable West Coast Swing memes. From slotted dance debates to the drama of trying a new pattern on the social floor, we have you covered."
+          description="My West Coast Swing memes. More are on the way."
         />
 
-        {/* Under Construction Notice Banner */}
-        <Box
-          surface="accent"
-          border
-          padding={{ base: 5, md: 6 }}
-          radius="md"
-          position="relative"
-          className="overflow-hidden shadow-sm"
-          data-testid="under-construction-banner"
-        >
-          <Stack gap={2}>
-            <Box display="flex" align="center" gap={2}>
-              <Icon icon={Sparkles} size="sm" className="text-accent shrink-0" />
-              <Text
-                variant="label"
-                size="tiny"
-                weight="font-bold"
-                intent="success"
-              >
-                Under Construction / Work In Progress
-              </Text>
-            </Box>
-            <Text variant="body" size="base" color="main" className="text-pretty">
-              Still porting some of my favorite original dance memes here! In the meantime, enjoy this initial curated collection of favorites.
-            </Text>
-          </Stack>
-        </Box>
-
-        {/* Initial Curated Memes Section */}
         <Stack gap={6} width="full">
-          <Box display="flex" align="center" justify="between">
-            <Text variant="subheading" size="xl" weight="font-bold" color="main">
-              Featured Memes
-            </Text>
-            <Text variant="label" size="tiny" color="dim">
-              {MEMES_DATA.length} Available
-            </Text>
-          </Box>
+          <Text variant="subheading" size="xl" weight="font-bold" color="main">
+            Featured Memes
+          </Text>
 
           <Grid cols={{ base: 1, md: 2, lg: 3 }} gap={8} width="full" minWidth="0" align="stretch">
             {MEMES_DATA.map((meme) => (

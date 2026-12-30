@@ -30,7 +30,7 @@ The logo is a piece of rhythmic shorthand derived from Blair’s [Universal Unit
 
 In UUS notation, symbols dictate the distribution of weight. While a forward slash (/) represents a non-weight change (a touch, tap, or hold), the dot (•) signifies a full weight change (a step). It is the visual representation of committing your weight into the floor.
 
-### B\ — The Boom-Step
+### B\: the Boom-Step
 
 The B\ stands for the 'Boom-Step.' It represents that specific moment where the music hits a heavy 'Boom' (Beat 1), and you decisively take that first step, committing your weight and initiating the momentum of the pattern.
 
@@ -60,13 +60,13 @@ Beat: | 1 | 2 | 3 & 4 | 5 | 6 | 7 & 8 |
 UUS:  | • | • | •   • | • | • | •   • |
 ```
 
-These simple dots (•) and slashes (/)—if we were to substitute a touch for a step—give dancers a clear, visual map of weight transfer that reads at a glance.
+These simple dots (•) and slashes (/), if we were to substitute a touch for a step, give dancers a clear, visual map of weight transfer that reads at a glance.
 
 This intersection of technical structure and creative expression is why I dance. Learn more about [author Ariel Anders' dance and engineering background](/about), explore our [personalized WCS Navigator schedule planner](/wcs-navigator), or browse our [West Coast Swing apparel and gear collection](/gear).
 
 ## Visual Identity: The Accessible Victorian
 
-The aesthetic of BoomTick.blog is as intentional as a well-timed anchor. We’ve developed the **"Accessible Victorian"** design language—a blend of San Francisco’s architectural heritage and modern accessibility standards.
+The aesthetic of BoomTick.blog is as intentional as a well-timed anchor. We’ve developed the **"Accessible Victorian"** design language, a blend of San Francisco’s architectural heritage and modern accessibility standards.
 
 This design uses a palette of high-contrast teals, corals, and plums, ensuring that every insight is easy to read regardless of your device. Professional-grade research should be accurate, beautiful, and inclusive.
 
