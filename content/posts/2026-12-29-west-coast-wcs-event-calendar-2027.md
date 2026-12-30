@@ -5,7 +5,7 @@ slug: "west-coast-wcs-event-calendar-2027"
 date: "2026-12-30"
 author: "Ariel Anders"
 category: "Travel"
-excerpt: "The eight West Coast Swing events on my 2027 calendar, with dates, cities and host hotels, from Monterey in January to Costa Mesa in October."
+excerpt: "The eight West Coast Swing events on my 2027 calendar, with dates, cities, and host hotels, from Monterey in January to Costa Mesa in October."
 image: "/assets/home/wcs-travel-pack.webp"
 tags:
   - wcs
@@ -32,7 +32,7 @@ Dates change. Check each organizer's site before you book a flight or a room.
 
 January 14–17 in Monterey, at the Hyatt Regency Monterey Hotel and Spa. Details are on the [Monterey SwingFest site](https://www.montereyswing.com/).
 
-It's a wonderful Hyatt resort with hot tubs and fire pits. Two pro tips: when checking in, ask for the s'mores kit (it's free, or at least part of the resort fee :/), and the fitness center locker rooms have a steam room and sauna — incredible!
+It's a wonderful Hyatt resort with hot tubs and fire pits. Two pro tips: ask for the s'mores kit when checking in (it's free, or at least included in the resort fee), and visit the fitness center locker rooms for the steam room and sauna. Both are incredible!
 
 ## ULTRA Westie Fest
 
@@ -44,37 +44,37 @@ I love dancing in San Diego and am so excited to attend this trial event.
 
 March 25–29 in Bellevue, at the Hyatt Regency Bellevue. The organizer's passes cover March 25–29, while the WSDC listing ends on March 28. Details are on the [Easter Swing site](https://easterswing.org/).
 
-Easter Swing is a wonderful community-run event with an incredible glow-in-the-dark night where I bring out my glow bunny outfit.
+Easter Swing is a wonderful community-run event with an incredible glow-in-the-dark night, when I bring out my glow bunny outfit.
 
 ## SOswing
 
 May 13–16 in Ashland, at the Ashland Hills Hotel & Suites. Details are on the [SOswing site](https://soswing.com/).
 
-Another community event — it's small, a great place to actually get to know other dancers, and it has a hot tub!
+Another community event. It's small, a great place to actually get to know other dancers, and it has a hot tub!
 
 ## Swingtacular: The Galactic Open
 
 August 5–8 in Burlingame, at the Hyatt Regency San Francisco Airport. Details are on the [Swingtacular site](https://swingtacular.com/).
 
-It's a local event and I get to dress up as an alien.
+It's a local event, and I get to dress up as an alien.
 
 ## Desert City Swing
 
 September 2–6 in Phoenix. It is a WSDC Registry event. Details are on the [Desert City Swing site](https://desertcityswing.com/).
 
-My favorite event of the year. It's at a waterpark with a lazy river, and the fitness center has a pristine indoor tub and steam room. There are pools and hot tubs all throughout the resort, plus a 24/7 adults-only pool and hot tub too.
+My favorite event of the year. It's at a water park with a lazy river, and the fitness center has a pristine indoor hot tub and steam room. There are pools and hot tubs throughout the resort, plus a 24/7 adults-only pool and hot tub.
 
 ## Boogie by the Bay
 
 September 30–October 3 in Burlingame, at the Hyatt Regency San Francisco Airport. Details are on the [Boogie by the Bay site](https://boogiebythebay.com/).
 
-Another local event I would not miss! It's at a Category 4 Hyatt, so I often get to use my free night with my Chase card.
+Another local event I wouldn't miss! It's at a Category 4 Hyatt, so I often get to use my free night with my Chase card.
 
 ## Halloween SwingThing
 
 October 21–24 in Costa Mesa, at the Hilton Orange County/Costa Mesa. Those dates come from the WSDC listing. The [Halloween SwingThing site](https://www.hstswing.com/) had not posted 2027 dates when I wrote this, so confirm before you book.
 
-They have a carnival, costume parade, and cotton candy. This event is amazing, and Jordan and Tatiana's workshops are top notch.
+They have a carnival, a costume parade, and cotton candy. This event is amazing, and Jordan and Tatiana's workshops are top-notch.
 
 ## Planning the trips
 
