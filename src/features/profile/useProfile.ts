@@ -1,6 +1,5 @@
 import firstComp from '@/assets/first_comp.jpg';
 import glowBunny from '@/assets/glow_bunny.jpg';
-import madJamAri from '@/assets/mad_jam_ari.jpg';
 import monterey from '@/assets/monterey.jpg';
 import wwwAri from '@/assets/www_ari.jpg';
 import { SOCIAL_LINKS } from '@/config/constants';
@@ -8,12 +7,12 @@ import { ProfileData } from './types';
 
 const PROFILE_DATA: ProfileData = {
   name: "Ariel Anders, PhD",
-  role: "West Coast Swing dancer and roboticist based in San Francisco, writing about competitions, travel and web experiments.",
+  role: "San Francisco-based West Coast Swing dancer and MIT PhD roboticist writing about competitions, dance travel, and practical event guides.",
   sections: [
     {
       id: "dance-background",
       title: "My Dance Background",
-      content: "I started in partner dance in 2019 with Lindy Hop and Fusion. After moving to San Francisco, I got back into social dancing at Lindy in the Park. A Mission City Swing series introduced me to West Coast Swing, and it clicked immediately. WCS became my main focus.",
+      content: "I started partner dancing in 2019 with Lindy Hop and Fusion. After moving to San Francisco, I got back into social dancing at Lindy in the Park until a Mission City Swing series hooked me on West Coast Swing.",
       gallery: [
         {
           src: firstComp,
@@ -25,7 +24,7 @@ const PROFILE_DATA: ProfileData = {
     {
       id: "style-expression",
       title: "Outfits and theme nights",
-      content: "I like bright outfits and theme nights, including light-up gear for late-night socials.",
+      content: "I go all in on bright outfits, theme nights, UV glitter, and light-up gear for late-night socials (plus silicone ear grips so my glasses stay put).",
       gallery: [
         {
           src: glowBunny,
@@ -35,21 +34,9 @@ const PROFILE_DATA: ProfileData = {
       ]
     },
     {
-      id: "timing-musicality",
-      title: "Musicality",
-      content: "Musicality and connection matter to me as much as big movement.",
-      gallery: [
-        {
-          src: madJamAri,
-          alt: "Ariel Anders social dancing at the MADjam West Coast Swing convention",
-          caption: "MADjam"
-        }
-      ]
-    },
-    {
       id: "why-built",
       title: "Why I Built This Site",
-      content: "boomtick.blog is where I share the practical side of West Coast Swing: travel advice, scoring tools and event notes.",
+      content: "boomtick.blog is the practical side of West Coast Swing I kept wishing existed: event survival guides, packing and hotel-sharing tips, plain-language WSDC points explainers, and WCS Navigator for turning an event schedule into a personal calendar.",
       gallery: [
         {
           src: monterey,
@@ -61,7 +48,7 @@ const PROFILE_DATA: ProfileData = {
     {
       id: "financial-strategies",
       title: "Travel",
-      content: "I travel to dance conventions most months. Credit card rewards, airline perks and hotel points keep the trips affordable.",
+      content: "I go to dance conventions most months, from Monterey Swingfest and Capital Swing to Swingtacular and Boogie by the Bay, using credit card rewards, airline perks, and hotel points to keep the trips affordable.",
       gallery: [
         {
           src: wwwAri,

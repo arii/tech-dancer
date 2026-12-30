@@ -16,7 +16,6 @@ const ArielProfile = () => {
 
   const danceBackground = bio.sections.find(s => s.id === 'dance-background');
   const stylePillar = bio.sections.find(s => s.id === 'style-expression');
-  const timingPillar = bio.sections.find(s => s.id === 'timing-musicality');
   const whyBuilt = bio.sections.find(s => s.id === 'why-built');
   const travelPillar = bio.sections.find(s => s.id === 'financial-strategies');
 
@@ -93,20 +92,7 @@ const ArielProfile = () => {
               />
             )}
 
-            {/* Section 3: Core Pillar - Timing & Musicality (Text Left, Image Right) */}
-            {timingPillar && (
-              <ProfileStoryRow
-                id={timingPillar.id}
-                title={timingPillar.title || 'Timing & Musicality'}
-                content={timingPillar.content}
-                imageSrc={timingPillar.gallery?.[0]?.src}
-                imageAlt={timingPillar.gallery?.[0]?.alt}
-                caption={timingPillar.gallery?.[0]?.caption}
-                reverse={false}
-              />
-            )}
-
-            {/* Section 4: Why I Built This Site (Image Left, Text Right) */}
+            {/* Section 3: Why I Built This Site (Image Left, Text Right) */}
             {whyBuilt && (
               <ProfileStoryRow
                 id={whyBuilt.id}
@@ -119,7 +105,7 @@ const ArielProfile = () => {
               />
             )}
 
-            {/* Section 5: Core Pillar - Travel & Logistics (Text Left, Image Right) */}
+            {/* Section 4: Core Pillar - Travel & Logistics (Text Left, Image Right) */}
             {travelPillar && (
               <ProfileStoryRow
                 id={travelPillar.id}
