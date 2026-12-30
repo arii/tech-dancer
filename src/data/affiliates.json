@@ -548,18 +548,18 @@
   },
   "convenience-travel-kit": {
     "id": "convenience-travel-kit",
-    "name": "Convenience Travel Kit",
+    "name": "Travel Toiletry Kit for Hotel Delivery",
     "url": "https://www.amazon.com/dp/B08HK9WS7S?tag=onasafari0a-20",
     "category": "travel",
-    "description": "When flying, baggage prices are so high that it can be cheaper and more convenient to ship products directly to the hotel.",
+    "description": "A travel toiletry kit for shipping everyday products directly to your hotel when checked-bag fees are high.",
     "image": "/images/gear/amazon/convenience-kits-international-women-s-15-pc-kit-featuring-palmer-s-ha.jpg"
   },
   "bling-keychain-pill-case": {
     "id": "bling-keychain-pill-case",
-    "name": "Bling Keychain Pill Case",
+    "name": "Bling Keychain Earplug Case",
     "url": "https://www.amazon.com/dp/B0BXGX6CJM?tag=onasafari0a-20",
     "category": "travel",
-    "description": "Bling keychain pill case that is good for keeping small earplugs in.",
+    "description": "A compact bling keychain case for storing and carrying earplugs.",
     "image": "/images/gear/amazon/wllhyf-2-pieces-bling-pill-container-waterproof-pill-bottle-case-porta.jpg"
   },
   "rainbow-bustle": {
@@ -714,10 +714,10 @@
   },
   "drawer-organizer": {
     "id": "drawer-organizer",
-    "name": "Drawer Organizer Clothes 8 Pack",
+    "name": "8-Pack Drawer Organizers for Clothes",
     "url": "https://www.amazon.com/dp/B095HG3CVN?tag=onasafari0a-20",
     "category": "gear",
-    "description": "If you buy too many things like me, you need to start folding clothes to save space.",
+    "description": "Eight drawer organizer bins for separating and storing folded clothes.",
     "image": "/images/gear/sketches/drawer-organizer.webp",
     "imageMode": "wide"
   },

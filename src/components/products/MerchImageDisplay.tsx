@@ -44,7 +44,7 @@ function MerchImage({ image, label, loading }: { image: MerchProductImage; label
       <Box flex width="full" minHeight="0">
         {imgWell}
       </Box>
-      <Text variant="label" size="micro" weight="font-bold" color="dim" align="center">
+      <Text variant="label" size="sm" weight="font-bold" color="main" align="center">
         {image.side === 'front' ? 'Front' : 'Back'}
       </Text>
     </Stack>
@@ -69,19 +69,10 @@ function EqualImages({ images }: { images: MerchProductImage[] }) {
 function ProminentImages({ primary, secondary }: { primary: MerchProductImage; secondary?: MerchProductImage }) {
   if (!secondary) return <MerchImage image={primary} loading="eager" />;
 
-  return (
-    <Grid cols={5} gap={2} height="full">
-      <Box span={3} height="full">
-        <MerchImage image={primary} loading="eager" label />
-      </Box>
-      <Box span={2} height="full">
-        <MerchImage image={secondary} label />
-      </Box>
-    </Grid>
-  );
+  return <EqualImages images={[primary, secondary]} />;
 }
 
-export function MerchImageDisplay({ title, imageUrl, images, imageDisplayMode, isFeatured }: MerchImageDisplayProps) {
+export function MerchImageDisplay({ title, imageUrl, images, imageDisplayMode }: MerchImageDisplayProps) {
   const resolved = resolveMerchImages({ title, imageUrl, images, imageDisplayMode });
   const primary = resolved.primary;
   if (!primary) return null;
@@ -89,7 +80,7 @@ export function MerchImageDisplay({ title, imageUrl, images, imageDisplayMode, i
   return (
     <Box
       width="full"
-      aspect={isFeatured ? { base: 'square', md: '4/3' } : { base: '4/5', sm: 'square' }}
+      aspect="square"
       radius="md"
       overflow="hidden"
     >

@@ -46,6 +46,7 @@ export const Stack = forwardRef<HTMLDivElement, StackProps>(
           className
         )}
         gap={gap}
+        minWidth={0}
         {...props}
       />
     )

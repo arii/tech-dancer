@@ -54,20 +54,20 @@ export function ContentCard(props: ContentCardProps) {
       {...motionProps}
     >
       {image && (
-        <Box width="full" className="h-hero-mobile aspect-video bg-surface-alt border-b border-line overflow-hidden">
+        <Box width="full" minWidth={0} className="aspect-video bg-surface-alt border-b border-line overflow-hidden">
           <img
             src={image}
             alt={imageAlt || title}
             width={640}
             height={360}
-            className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+            className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
             decoding="async"
           />
         </Box>
       )}
 
-      <Stack gap={4} padding={6} flex={true}>
+      <Stack gap={4} padding={6} flex={true} minWidth={0}>
         <Stack gap={2}>
           <Text
             as="h2"

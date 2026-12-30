@@ -1,54 +1,76 @@
-import { ChangeEvent } from 'react';
+import { ChangeEvent, useId } from 'react';
 import { Search } from 'lucide-react';
-import { Box, Text } from '@/layouts/Primitives';
+import { Box, Stack, Text } from '@/layouts/Primitives';
+import type { BaseProps } from '@/layouts/Box';
 
-interface SearchBoxProps {
+export interface SearchBoxProps {
   value: string;
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
   placeholder?: string;
-  maxWidth?: string;
+  label?: string;
+  id?: string;
+  maxWidth?: BaseProps['maxWidth'];
 }
 
-export function SearchBox({
+export const SearchBox = ({
   value,
   onChange,
-  placeholder = "Search articles, guides, or gear...",
-  maxWidth = "2xl"
-}: SearchBoxProps) {
+  placeholder = 'Search articles, guides, or gear...',
+  label,
+  id,
+  maxWidth = 'full',
+}: SearchBoxProps) => {
+  const generatedId = useId();
+  const inputId = id ?? `search-${generatedId}`;
+  const accessibleLabel = label ?? placeholder;
+
   return (
-    <Box
-      display="flex"
-      align="center"
-      gap={2}
-      border="b"
-      paddingX={4}
-      paddingY={1}
-      maxWidth={maxWidth}
-      flex={1}
-      minHeight={11}
-      className="focus-within:ring-2 focus-within:ring-accent transition-all w-full sm:w-auto"
-    >
-      {/* Icon lives in the flex flow so the input's text always clears it by
-          the gap — no independent padding/left magic numbers to drift apart. */}
+    <Stack gap={2} width="full" maxWidth={maxWidth} minWidth={0}>
+      {label && (
+        <Text as="label" htmlFor={inputId} variant="label" size="sm" color="main" weight="font-bold">
+          {label}
+        </Text>
+      )}
       <Box
-        as={Search}
-        width={4.5}
-        height={4.5}
-        shrink={0}
-        pointerEvents="none"
-        className="text-text-dim"
-      />
-      <Text
-        as="input"
-        type="text"
-        placeholder={placeholder}
-        size="sm"
+        display="flex"
+        align="center"
+        gap={3}
+        border
+        radius="md"
+        surface="surface"
+        paddingX={3}
+        paddingY={2}
         width="full"
-        className="bg-transparent border-none outline-none focus:ring-0"
-        value={value}
-        onChange={onChange}
-        data-testid="search-input"
-      />
-    </Box>
+        minWidth={0}
+        minHeight={12}
+        className="transition-colors focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/30"
+      >
+        <Box
+          as={Search}
+          width={5}
+          height={5}
+          shrink={0}
+          pointerEvents="none"
+          className="text-text-dim"
+          aria-hidden="true"
+        />
+        <Text
+          as="input"
+          id={inputId}
+          type="search"
+          placeholder={placeholder}
+          aria-label={accessibleLabel}
+          autoComplete="off"
+          size="sm"
+          width="full"
+          minWidth={0}
+          color="main"
+          className="bg-transparent border-none outline-none focus:ring-0 placeholder:text-text-dim"
+          value={value}
+          onChange={onChange}
+          data-testid="search-input"
+        />
+      </Box>
+    </Stack>
   );
-}
+};

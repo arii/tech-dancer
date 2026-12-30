@@ -2,6 +2,11 @@ import { useEffect, DependencyList } from 'react';
 
 type HotkeyHandler = (event: KeyboardEvent) => void;
 
+const isEditableTarget = (target: EventTarget | null) => {
+  if (!(target instanceof HTMLElement)) return false;
+  return target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
+};
+
 function useKeyboardListener(
   predicate: (event: KeyboardEvent) => boolean,
   handler: HotkeyHandler,
@@ -29,7 +34,7 @@ export function useHotkeys(key: string, handler: HotkeyHandler, deps: Dependency
 
 export function useCommandKey(key: string, handler: HotkeyHandler, deps: DependencyList = []) {
   useKeyboardListener(
-    (event) => (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === key.toLowerCase(),
+    (event) => (event.ctrlKey || event.metaKey) && !isEditableTarget(event.target) && event.key.toLowerCase() === key.toLowerCase(),
     handler,
     [key, ...deps]
   );

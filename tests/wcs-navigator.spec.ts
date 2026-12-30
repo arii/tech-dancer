@@ -25,11 +25,10 @@ test('plans a pasted schedule on-device and downloads a valid itinerary', async 
     '28:00 | Invalid time row',
   ].join('\n'));
 
-  await page.getByRole('button', { name: 'Use Chrome local AI' }).click();
+  await expect(page.getByRole('button', { name: 'Use Chrome local AI' })).toBeDisabled();
+  await page.getByRole('button', { name: 'Use local parser' }).click();
   await expect(page.getByRole('status')).toHaveText(/Chrome local AI is unavailable/);
   await expect(page.getByRole('region', { name: 'Extracted sessions' })).toBeVisible();
-
-  await page.getByRole('button', { name: 'Use local parser' }).click();
   await expect(page.getByText('Extracted with: Local parser.', { exact: false })).toBeVisible();
   await expect(page.getByText('1 timed lines could not be parsed')).toBeVisible();
   await expect(page.getByRole('checkbox', { name: /Connection Workshop.*11:30.*13:00/ })).toBeVisible();

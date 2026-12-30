@@ -2,6 +2,7 @@ import { ReactNode, useRef, lazy, Suspense } from 'react';
 import { Box, Stack } from '@/layouts/Primitives';
 import Navigation from '@/components/Navigation';
 import { Footer } from '@/layouts/Footer';
+import { PageShell } from '@/components/ui/PageShell';
 import { ScrollToTopButton } from '@/components/ui/ScrollToTopButton';
 import { useScrollManagement } from '@/hooks/useScrollManagement';
 import { useGlobalSearch } from '@/hooks/useGlobalSearch';
@@ -29,7 +30,6 @@ export function MainLayout({ children }: { children: ReactNode }) {
     <Box
       layout="root"
       position="relative"
-      overflowX="hidden"
       width="full"
       maxWidth="full"
       minWidth={0}
@@ -47,7 +47,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
         radius="sm"
         className="sr-only focus:not-sr-only focus:fixed focus:bg-accent focus:text-bg focus:font-bold focus:shadow-glow outline-none"
       >
-        Skip to Content
+        Skip to content
       </Box>
       <Box
         id="route-announcer"
@@ -55,7 +55,7 @@ export function MainLayout({ children }: { children: ReactNode }) {
         aria-atomic="true"
         className="sr-only"
       />
-      <Stack minHeight="screen" width="full" maxWidth="full" minWidth={0} overflowX="clip">
+      <Stack minHeight="screen" width="full" maxWidth="full" minWidth={0}>
         <Navigation />
         <ScrollToTopButton scrollRef={scrollRef} />
         <Stack
@@ -73,23 +73,11 @@ export function MainLayout({ children }: { children: ReactNode }) {
           minWidth={0}
           surface="bg"
           direction="col"
-          overflowX="clip"
         >
-          <Stack
-            paddingX={{ base: 4, md: 6, lg: 10 }}
-            paddingTop={{ base: 8, md: 6 }}
-            paddingBottom={{ base: 28, md: 12 }}
-            flex={1}
-            direction="col"
-            marginX="auto"
-            maxWidth="7xl"
-            width="full"
-            minWidth={0}
-            overflowX="clip"
-          >
+          <PageShell>
             {children}
             <Footer />
-          </Stack>
+          </PageShell>
         </Stack>
       </Stack>
 

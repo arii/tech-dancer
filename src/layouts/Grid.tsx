@@ -18,6 +18,7 @@ export const Grid = forwardRef<HTMLDivElement, GridProps>(
         ref={ref}
         display={display}
         className={cn(
+          "min-w-0 [&>*]:min-w-0",
           applyResponsive(cols, (v) => COLS_MAP[v as keyof typeof COLS_MAP] || ""),
           applyResponsive(rows, (v) => ROWS_MAP[v as keyof typeof ROWS_MAP] || ""),
           className

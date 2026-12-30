@@ -115,19 +115,19 @@ export function GlobalSearch() {
         align="start"
         width="full"
         height="full"
-        paddingTop={{ base: 4, lg: 20 }}
-        paddingBottom={4}
+        paddingTop={{ base: 2, lg: 20 }}
+        paddingBottom={2}
         paddingX={4}
+        overflow="hidden"
       >
         <Stack
           as="section"
           role="dialog"
           data-testid="search-dialog"
           aria-modal="true"
-          aria-label="Search BoomTick"
+          aria-label="Search BoomTick blog posts, gear, and research tools"
           width="full"
           maxWidth="3xl"
-          height="fit"
           maxHeight="full"
           minHeight={0}
           direction="col"
@@ -136,7 +136,7 @@ export function GlobalSearch() {
           radius="md"
           border
           shadow="topOverlay"
-          className="bg-surface/90 backdrop-blur-2xl border-accent/20 pointer-events-auto outline-none"
+          className="bg-surface/90 backdrop-blur-2xl border-accent/20 pointer-events-auto outline-none min-h-0 h-full lg:h-fit max-h-search-dialog"
           onClick={(e: MouseEvent) => e.stopPropagation()}
           tabIndex={-1}
           onKeyDown={(e: React.KeyboardEvent) => {
@@ -176,7 +176,7 @@ export function GlobalSearch() {
               ref={inputRef}
               type="text"
               placeholder="Search BoomTick guides, gear, and posts"
-              aria-label="Search BoomTick"
+              aria-label="Search BoomTick blog posts, gear, and research tools"
               defaultValue={query}
               onChange={handleInputChange}
               width="full"
@@ -184,7 +184,7 @@ export function GlobalSearch() {
               size="xl"
               weight="font-bold"
               color="main"
-              className="bg-transparent border-none outline-none focus:ring-0 placeholder:text-text-dim/50"
+              className="bg-transparent border-none outline-none focus:ring-0 placeholder:text-text-dim"
             />
             <Box
               as="button"
@@ -201,22 +201,22 @@ export function GlobalSearch() {
             </Box>
           </Box>
 
-          <Box padding={2} overflow="y-auto" maxHeight="60vh" minHeight={0}>
+          <Box padding={2} overflow="y-auto" flex={1} minHeight={0} className="min-h-0 max-h-search-results lg:max-h-search-results-wide">
             <SearchResultList results={results} query={query} isPending={isPending} highlight={highlight} onSelect={handleSelect} />
           </Box>
 
-          <Box border="t" paddingX={5} paddingY={3} surface="alt" display="flex" justify="between" align="center" shrink={false} wrap gap={3}>
+          <Box border="t" paddingX={5} paddingY={2} surface="alt" display="flex" justify="between" align="center" shrink={false} wrap gap={2}>
             <Box display="flex" align="center" gap={4}>
               {[ { key: 'Esc', label: 'Close' }, { key: 'Tab', label: 'Results' }, { key: '↵', label: 'Open', bold: true } ].map(hint => (
                 <Box key={hint.key} display="flex" align="center" gap={2}>
-                  <Text variant="label" size="tiny" color="dim" className={`leading-none ${hint.bold ? 'font-bold' : ''}`}>{hint.key}</Text>
-                  <Text variant="label" size="micro" color="dim" className="leading-none">{hint.label}</Text>
+                  <Text variant="label" size="xs" color="main" className={`leading-none ${hint.bold ? 'font-bold' : ''}`}>{hint.key}</Text>
+                  <Text variant="label" size="xs" color="dim" className="leading-none">{hint.label}</Text>
                 </Box>
               ))}
             </Box>
             <Text
               variant="label"
-              size="micro"
+              size="xs"
               color="dim"
               weight="font-bold"
               className="whitespace-nowrap"

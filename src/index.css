@@ -95,8 +95,8 @@
   --spacing-12: 3rem;
 
   /* Font Sizes */
-  --text-micro: 0.5625rem;
-  --text-tiny: 0.625rem;
+  --text-micro: 0.75rem;
+  --text-tiny: 0.75rem;
 
   /* Display type scale — raised top tiers for larger display/body contrast,
      with correspondingly tighter leading (stricter scale, D1 refresh). */
@@ -201,6 +201,18 @@
   }
 }
 
+@utility max-h-search-dialog {
+  max-height: var(--raw-spacing-search-dialog-max);
+}
+
+@utility max-h-search-results {
+  max-height: var(--raw-spacing-search-results-max);
+}
+
+@utility max-h-search-results-wide {
+  max-height: var(--raw-spacing-search-results-max-wide);
+}
+
 @utility no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -285,15 +297,19 @@
   }
   html, body, #root {
     height: 100%;
-    overflow-x: clip;
+    max-width: 100%;
   }
   body {
+    min-width: 0;
     background-color: var(--raw-color-bg);
     color: var(--raw-color-text-body);
     font-family: var(--raw-font-sans);
     -webkit-font-smoothing: antialiased;
     width: 100%;
     line-height: 1.6;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
   }
   p {
     max-width: 65ch;
@@ -338,9 +354,9 @@
   }
   .prose-editorial h2 { margin-top: 4rem; margin-bottom: 2rem; }
   .prose-editorial h3 { margin-top: 3rem; margin-bottom: 1.5rem; }
-  .prose-editorial table { display: block; overflow-x: auto; width: 100%; margin-top: 2rem; margin-bottom: 2rem; }
-  .prose-editorial th { padding: 0.75rem 1rem; text-align: left; background-color: var(--raw-color-surface-alt); color: var(--raw-color-text-main); }
-  .prose-editorial td { padding: 0.75rem 1rem; border-top: 0.0625rem solid var(--raw-color-line); }
+  .prose-editorial table { width: 100%; margin-top: 2rem; margin-bottom: 2rem; border-collapse: collapse; }
+  .prose-editorial th { padding: 0.75rem 1rem; text-align: left; background-color: var(--raw-color-surface-alt); color: var(--raw-color-text-main); font-size: 0.875rem; }
+  .prose-editorial td { padding: 0.75rem 1rem; border-top: 0.0625rem solid var(--raw-color-line); font-size: 0.875rem; overflow-wrap: anywhere; }
 
   .prose-editorial li:has(input[type="checkbox"]:checked) {
     opacity: 0.5;
@@ -380,13 +396,13 @@
 .main-grid {
   flex: 1;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.0625rem;
   background-color: var(--raw-color-line);
   width: 100%;
 }
 @media (min-width: 48rem) {
-  .main-grid { grid-template-columns: repeat(2, 1fr); }
+  .main-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .stats-widget {
   background-color: var(--raw-color-surface);

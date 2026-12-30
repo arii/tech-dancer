@@ -20,7 +20,7 @@ export default function Toolbox() {
   [filteredCategories]);
 
   return (
-    <Box paddingX={{ base: 4, md: 8 }} display="flex" justify="center" data-testid="toolbox-feed">
+    <Box display="flex" justify="center" width="full" minWidth={0} data-testid="toolbox-feed">
       <SEO
         title={GEAR_METADATA.title}
         description={GEAR_METADATA.description}
@@ -28,7 +28,7 @@ export default function Toolbox() {
         jsonLd={generateGearCatalogSchema(allFilteredItems)}
       />
 
-      <Stack gap={{ base: 6, md: 12 }} width="full" maxWidth="screen-xl">
+      <Stack gap={{ base: 6, md: 8 }} width="full" maxWidth="full" minWidth={0}>
         <PageHeader
           title={GEAR_METADATA.heading}
           description="What I pack, wear and use for West Coast Swing weekends, practice and travel."
@@ -38,10 +38,11 @@ export default function Toolbox() {
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
           placeholder="Search gear..."
+          label="Search gear"
         />
 
         {/* Grid: Mobile-first stacking */}
-        <Grid cols={{ base: 1, md: 2, lg: 3 }} gap={{ base: 3, md: 4 }}>
+        <Grid cols={{ base: 1, md: 2, xl: 3 }} gap={{ base: 4, md: 5 }} width="full" minWidth={0}>
           {allFilteredItems.map((item) => (
             <GearCard
               key={item.slug}

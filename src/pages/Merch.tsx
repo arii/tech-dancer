@@ -58,7 +58,7 @@ export default function Merch() {
   ]), []);
 
   return (
-    <Box paddingX={{ base: 4, md: 8 }} display="flex" justify="center" data-testid="merch-feed">
+    <Box display="flex" justify="center" width="full" minWidth={0} data-testid="merch-feed">
       <SEO
         title="West Coast Swing Dance Merch"
         description="Shop official BoomTick apparel for West Coast Swing dancers. Explore premium tees, crop hoodies, tanks, and accessories for leads, follows, and switch dancers."
@@ -66,7 +66,7 @@ export default function Merch() {
         jsonLd={generateMerchSchema(allProducts)}
       />
 
-      <Stack gap={16} width="full" maxWidth="screen-xl">
+      <Stack gap={12} width="full" maxWidth="full" minWidth={0}>
         <PageHeader
           title="West Coast Swing Dance Merch"
           description="Tees, tanks, hoodies and accessories for West Coast Swing dancers. Orders go through the BoomTick Printful storefront, and Printful handles checkout, shipping and fulfillment."
@@ -74,11 +74,14 @@ export default function Merch() {
           cta={
             <Stack direction={{ base: 'col', sm: 'row' }} gap={{ base: 5, sm: 4 }} align={{ base: 'stretch', sm: 'center' }}>
               <Button as="a" href="https://boomtick.printful.me/" target="_blank" rel="sponsored nofollow noopener" variant="primary" width={{ base: 'full', sm: 'auto' }}>
-                 Shop Printful Store
+                Shop Printful store
               </Button>
               <Button as="a" href={PRINTFUL_REFERRAL.URL} target="_blank" rel="sponsored nofollow noopener" variant="outline" width={{ base: 'full', sm: 'auto' }}>
-                 Claim $5 Discount
+                Claim $5 discount
               </Button>
+              <Text size="sm" color="dim" className="max-w-md text-left">
+                The discount button opens Printful’s referral page. Review the offer terms shown there before checkout.
+              </Text>
             </Stack>
           }
         />
@@ -98,12 +101,11 @@ export default function Merch() {
                 )}
               </Stack>
               {section.id === 'featured' ? (
-                <Grid cols={{ base: 1, sm: 2, lg: 4 }} gap={{ base: 4, sm: 6 }} width="full" align="stretch">
+                <Grid cols={{ base: 1, sm: 2, xl: 3 }} gap={{ base: 4, sm: 6 }} width="full" minWidth={0} align="stretch">
                   <ProductCard
                     item={section.products[0]}
                     isFeatured
-                    span={{ base: 1, sm: 2, lg: 2 }}
-                    className="lg:row-span-1"
+                    span={{ base: 1, sm: 2, lg: 1 }}
                   />
                   {section.products.slice(1, 3).map((product) => (
                     <ProductCard
@@ -116,7 +118,7 @@ export default function Merch() {
                   ))}
                 </Grid>
               ) : (
-                <Grid cols={{ base: 1, md: 2, lg: 3 }} gap={{ base: 4, sm: 6 }} width="full" minWidth="0" align="stretch">
+                <Grid cols={{ base: 1, md: 2, xl: 3 }} gap={{ base: 4, sm: 6 }} width="full" minWidth={0} align="stretch">
                   {section.products.map((product) => (
                     <ProductCard
                       key={`${section.id}-${product.id}`}

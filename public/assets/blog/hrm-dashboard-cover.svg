@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title desc">
+  <title id="title">HRM live workout dashboard</title>
+  <desc id="desc">A large pulse line and three colorful workout zone bars.</desc>
+  <rect width="640" height="360" rx="24" fill="#020617"/>
+  <rect x="32" y="32" width="576" height="296" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <text x="64" y="88" fill="#f1f5f9" font-family="sans-serif" font-size="30" font-weight="700">HRM live dashboard</text>
+  <text x="64" y="120" fill="#cbd5e1" font-family="sans-serif" font-size="18">Remote workout zones at a glance</text>
+  <polyline points="64,190 120,190 145,145 175,235 210,165 245,190 310,190 340,155 370,220 405,190 576,190" fill="none" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="64" y="266" width="152" height="28" rx="14" fill="#34d399"/>
+  <rect x="244" y="266" width="152" height="28" rx="14" fill="#fbbf24"/>
+  <rect x="424" y="266" width="152" height="28" rx="14" fill="#a78bfa"/>
+  <text x="64" y="318" fill="#cbd5e1" font-family="sans-serif" font-size="16">Easy</text>
+  <text x="244" y="318" fill="#cbd5e1" font-family="sans-serif" font-size="16">Steady</text>
+  <text x="424" y="318" fill="#cbd5e1" font-family="sans-serif" font-size="16">Peak</text>
+</svg>

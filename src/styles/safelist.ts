@@ -338,6 +338,7 @@ export const tailwindSafelist = Array.from(new Set([
   'sm:py-0',
   'sm:py-10',
   'sm:text-tiny',
+  'sm:w-auto',
   'sm:w-12',
   'sm:w-20',
   'top-24',

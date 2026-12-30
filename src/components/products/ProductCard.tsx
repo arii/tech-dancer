@@ -51,6 +51,7 @@ export function ProductCard({
       radius="md"
       border
       maxWidth="full"
+      minWidth={0}
       className={cn(
         "hover:-translate-y-0.5 hover:border-accent/40 hover:shadow-glow",
         isFeatured && "border-accent/20 bg-accent/5",

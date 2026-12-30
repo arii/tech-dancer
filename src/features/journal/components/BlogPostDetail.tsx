@@ -67,11 +67,11 @@ export function BlogPostDetail({ post }: BlogPostDetailProps) {
       {post.imageBack ? (
         <Stack direction="row" gap={2} paddingBottom={2} className="overflow-x-auto snap-x snap-mandatory">
           <Stack gap={2} minWidth="85%" flex={1} className="snap-center md:min-w-0">
-            <Text variant="label" size="xs" weight="font-bold" color="dim">Front</Text>
+            <Text variant="label" size="sm" weight="font-bold" color="main">Front</Text>
             <EditorialHero src={post.image} alt={post.imageAlt || `${post.title} - front`} aspectRatio="square" objectFit={post.imageFit || 'cover'} objectPosition={post.imagePosition || 'top'} />
           </Stack>
           <Stack gap={2} minWidth="85%" flex={1} className="snap-center md:min-w-0">
-            <Text variant="label" size="xs" weight="font-bold" color="dim">Back</Text>
+            <Text variant="label" size="sm" weight="font-bold" color="main">Back</Text>
             <EditorialHero src={post.imageBack} alt={`${post.title} - back`} aspectRatio="square" objectFit={post.imageFit || 'cover'} objectPosition={post.imagePosition || 'top'} />
           </Stack>
         </Stack>
@@ -119,7 +119,7 @@ export function BlogPostDetail({ post }: BlogPostDetailProps) {
   ) : undefined;
 
   const footer = (
-    <Stack gap={{ base: 0, md: 12 }}>
+    <Stack gap={{ base: 4, md: 8 }} minWidth={0}>
       <ArticleNavigation previous={previous} next={next} />
       <EditorialRelated items={relatedItems} />
     </Stack>

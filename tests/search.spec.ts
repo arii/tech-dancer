@@ -79,7 +79,7 @@ test.describe('Search and Filter URL Persistence', () => {
 
   test('dismissal restores focus and cancels a pending query update', async ({ page }) => {
     await page.goto('./');
-    const opener = page.getByRole('button', { name: 'Open search', exact: true });
+    const opener = page.getByRole('button', { name: 'Search', exact: true });
     await opener.click();
     const input = page.getByPlaceholder('Search BoomTick guides, gear, and posts');
     await expect(input).toBeFocused();
