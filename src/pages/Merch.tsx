@@ -66,7 +66,7 @@ export default function Merch() {
         jsonLd={generateMerchSchema(allProducts)}
       />
 
-      <Stack gap={12} width="full" maxWidth="screen-xl">
+      <Stack gap={16} width="full" maxWidth="screen-xl">
         <PageHeader
           title="West Coast Swing Dance Merch"
           description="Tees, tanks, hoodies and accessories for West Coast Swing dancers. Orders go through the BoomTick Printful storefront, and Printful handles checkout, shipping and fulfillment."
@@ -84,7 +84,7 @@ export default function Merch() {
         />
 
         {/* Product Sections */}
-        <Stack gap={12}>
+        <Stack gap={16}>
           {sections.map((section) => (
             <Stack key={section.id} gap={8}>
               <Stack gap={3}>

@@ -66,7 +66,7 @@ const ResearchAnalytics = () => {
         </Stack>
 
         {/* LIVE TOOLS SECTION */}
-        <Stack gap={8} id="experiments" marginTop={2} width="full">
+        <Stack gap={8} id="experiments" width="full">
           <Box paddingBottom={2} display="flex" justify="between" align="center" border="b" width="full">
             <Text as="h2" variant="headline" size="2xl" weight="font-black">Live Tools</Text>
           </Box>
