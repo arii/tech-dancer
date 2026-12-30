@@ -407,10 +407,10 @@ test('unpublished drafts stay out of the sitemap', async ({ request }) => {
     'how-much-a-wcs-weekend-costs',
     'sharing-a-hotel-room-at-wcs-events',
     'wells-fargo-attune-wcs-card',
-    'west-coast-wcs-event-calendar-2027',
   ]) {
     expect(xml).not.toContain(`${slug}</loc>`);
   }
+  expect(xml).toContain('west-coast-wcs-event-calendar-2027</loc>');
 });
 
 test('noindex merch detail does not advertise Product JSON-LD', async ({ page }) => {
