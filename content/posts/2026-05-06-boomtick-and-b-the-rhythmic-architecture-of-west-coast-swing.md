@@ -30,7 +30,7 @@ The logo is a piece of rhythmic shorthand derived from Blair’s [Universal Unit
 
 In UUS notation, symbols dictate the distribution of weight. While a forward slash (/) represents a non-weight change (a touch, tap, or hold), the dot (•) signifies a full weight change (a step). It is the visual representation of committing your weight into the floor.
 
-### B\: the Boom-Step
+### B\\: the Boom-Step
 
 The B\ stands for the 'Boom-Step.' It represents that specific moment where the music hits a heavy 'Boom' (Beat 1), and you decisively take that first step, committing your weight and initiating the momentum of the pattern.
 
