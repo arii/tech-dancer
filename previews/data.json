@@ -1,319 +1,397 @@
 {
   "arii/gear-slop-cleanup/about": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "arii/gear-slop-cleanup/blog": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "arii/gear-slop-cleanup/gear": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "arii/gear-slop-cleanup": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "arii/gear-slop-cleanup/memes": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "arii/gear-slop-cleanup/merch": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "arii/gear-slop-cleanup/privacy": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "arii/gear-slop-cleanup/research": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "arii/gear-slop-cleanup/return-policy": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "arii/gear-slop-cleanup/services": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "arii/gear-slop-cleanup/shipping": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "arii/gear-slop-cleanup/terms": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "arii/gear-slop-cleanup/wcs-navigator": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "arii/wcs-navigator-real-schedules": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
+    "sha": "unknown"
+  }
+,
+  "ci/antipattern-safelist/about": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "ci/antipattern-safelist/blog": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "ci/antipattern-safelist/gear": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "ci/antipattern-safelist": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "ci/antipattern-safelist/memes": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "ci/antipattern-safelist/merch": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "ci/antipattern-safelist/privacy": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "ci/antipattern-safelist/research": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "ci/antipattern-safelist/return-policy": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "ci/antipattern-safelist/services": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "ci/antipattern-safelist/shipping": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "ci/antipattern-safelist/terms": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
+    "sha": "unknown"
+  }
+,
+  "ci/antipattern-safelist/wcs-navigator": {
+    "commitTimestamp": ,
+    "deployTimestamp": ,
     "sha": "unknown"
   }
 ,
   "content/2027-events-draft-5033/about": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "content/2027-events-draft-5033/blog": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "content/2027-events-draft-5033/gear": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "content/2027-events-draft-5033": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "content/2027-events-draft-5033/memes": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "content/2027-events-draft-5033/merch": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "content/2027-events-draft-5033/privacy": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "content/2027-events-draft-5033/research": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "content/2027-events-draft-5033/return-policy": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "content/2027-events-draft-5033/services": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "content/2027-events-draft-5033/shipping": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "content/2027-events-draft-5033/terms": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "content/2027-events-draft-5033/wcs-navigator": {
-    "commitTimestamp": ,
-    "deployTimestamp": ,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/noindex-follow-5007/about": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/noindex-follow-5007/blog": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/noindex-follow-5007/gear": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/noindex-follow-5007": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/noindex-follow-5007/memes": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/noindex-follow-5007/merch": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/noindex-follow-5007/privacy": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/noindex-follow-5007/research": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/noindex-follow-5007/return-policy": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/noindex-follow-5007/services": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/noindex-follow-5007/shipping": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/noindex-follow-5007/terms": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/noindex-follow-5007/wcs-navigator": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/section-spacing-5061/about": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/section-spacing-5061/blog": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/section-spacing-5061/gear": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/section-spacing-5061": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/section-spacing-5061/memes": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/section-spacing-5061/merch": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/section-spacing-5061/privacy": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/section-spacing-5061/research": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/section-spacing-5061/return-policy": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/section-spacing-5061/services": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/section-spacing-5061/shipping": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/section-spacing-5061/terms": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 ,
   "fix/section-spacing-5061/wcs-navigator": {
-    "commitTimestamp": 1798593132,
-    "deployTimestamp": 1798593132,
+    "commitTimestamp": 1798594282,
+    "deployTimestamp": 1798594282,
     "sha": "unknown"
   }
 }
