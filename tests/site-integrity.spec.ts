@@ -102,13 +102,18 @@ for (const viewport of viewports) {
   });
 }
 
-test('removed calendar post stays out of the sitemap and renders no article', async ({ request }) => {
+test('published personal 2027 calendar post is in the sitemap and renders Ari events', async ({ request }) => {
   const sitemap = await request.get('/sitemap.xml');
   expect(sitemap.ok()).toBe(true);
   const xml = await sitemap.text();
-  expect(xml).not.toContain('west-coast-wcs-event-calendar-2027</loc>');
-  const calendar = await request.get('/blog/west-coast-wcs-event-calendar-2027');
-  expect(await calendar.text()).not.toContain('2027 West Coast Swing Event Calendar');
+  expect(xml).toContain('west-coast-wcs-event-calendar-2027</loc>');
+  const calendar = await request.get('/blog/west-coast-wcs-event-calendar-2027/index.html');
+  expect(calendar.status()).toBe(200);
+  const html = await calendar.text();
+  expect(html).toContain('My 2027 West Coast Swing Event Calendar');
+  expect(html).toContain('Monterey SwingFest');
+  expect(html).toContain('ULTRA Westie Fest');
+  expect(html).not.toContain('TODO(author)');
 });
 
 test('site integrity: rendered internal links resolve to pages and anchors', async ({ browser, baseURL }) => {
