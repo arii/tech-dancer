@@ -30,7 +30,7 @@ export function MobileBottomNav() {
                 )}
               >
                 <Icon className={cn("w-6 h-6", stroke.thick)} />
-                <Text variant="mono" size="micro" weight="font-bold" marginTop={1}>
+                <Text variant="label" size="micro" weight="font-bold" marginTop={1}>
                   {item.label.split(' ')[0]}
                 </Text>
               </NavLink>

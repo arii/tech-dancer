@@ -142,14 +142,11 @@ test.describe('Merch Page', () => {
     await expect(page.getByRole('heading', { name: /West Coast Swing Dance Merch/i })).toBeVisible();
   });
 
-  test('should display referral banners with correct links', async ({ page }) => {
-    const referralLinks = page.locator('a[href*="printful.com/give-5-get-5"]');
-    await expect(referralLinks).toHaveCount(2);
-
-    for (const link of await referralLinks.all()) {
-      await expect(link).toHaveAttribute('rel', 'sponsored nofollow noopener');
-      await expect(link).toHaveAttribute('target', '_blank');
-    }
+  test('should display the referral link with correct attributes', async ({ page }) => {
+    const referralLink = page.locator('a[href*="printful.com/give-5-get-5"]');
+    await expect(referralLink).toHaveCount(1);
+    await expect(referralLink).toHaveAttribute('rel', 'sponsored nofollow noopener');
+    await expect(referralLink).toHaveAttribute('target', '_blank');
   });
 
   test('should display product cards', async ({ page }) => {

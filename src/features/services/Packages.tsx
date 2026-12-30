@@ -10,77 +10,77 @@ interface CapabilityCategory {
 
 const foundationFeatures = [
   'Mobile-responsive design',
-  'Built to help customers find you through local search',
-  'Your own professional domain and secure hosting',
-  'Booking, contact, and customer workflows built in',
-  'Ongoing updates, maintenance, and technical support',
+  'Set up for local search',
+  'Your own domain and secure hosting',
+  'Booking and contact forms built in',
+  'Ongoing updates, maintenance and support',
 ];
 
 const capabilityCategories: CapabilityCategory[] = [
   {
     id: 'booking-workflows',
-    title: 'Booking & Customer Workflows',
-    tagline: 'Appointments, inquiries, calendars, and automated customer communication.',
+    title: 'Booking and intake',
+    tagline: 'Appointments, inquiries, calendars and customer messages.',
     features: [
-      '24/7 calendar availability & sync',
-      'Automated appointment scheduling',
-      'Intake questionnaires & screening',
-      'Deposit & online payment processing',
+      'Calendar availability and sync',
+      'Appointment scheduling',
+      'Intake questionnaires and screening',
+      'Deposits and online payments',
     ],
   },
   {
     id: 'ecommerce',
-    title: 'Ecommerce & Digital Products',
-    tagline: 'Sell products, digital downloads, and commissions directly from your site.',
+    title: 'Online store',
+    tagline: 'Sell products, downloads and commissions from your site.',
     features: [
-      'Merchandise & physical products',
-      'Digital downloads & instant delivery',
-      'Custom orders & commission inquiries',
-      'Streamlined checkout & payment integrations',
+      'Merchandise and physical products',
+      'Digital downloads',
+      'Custom orders and commission inquiries',
+      'Checkout and payment integrations',
     ],
   },
   {
     id: 'marketing',
-    title: 'Marketing & Discovery',
-    tagline: 'Help local clients discover your work and convert into loyal customers.',
+    title: 'Getting found',
+    tagline: 'Help local clients find your work.',
     features: [
-      'Local SEO & Google Business Profile',
-      'Editorial content & portfolio strategy',
-      'Email marketing & subscriber capture',
-      'Conversion optimization & site enhancements',
+      'Local SEO and Google Business Profile',
+      'Content and portfolio pages',
+      'Email signup and newsletters',
+      'Ongoing site improvements',
     ],
   },
   {
     id: 'events',
-    title: 'Events & Experiences',
-    tagline: 'Run workshops, classes, and creative pop-ups with zero booking friction.',
+    title: 'Events and classes',
+    tagline: 'Workshops, classes and pop-ups with online booking.',
     features: [
-      'Workshop & class scheduling',
-      'Online registration & ticketing',
-      'Automated attendee communications',
-      'Event landing & promotion pages',
+      'Workshop and class scheduling',
+      'Online registration and ticketing',
+      'Attendee emails',
+      'Event landing pages',
     ],
   },
   {
     id: 'automation',
-    title: 'Business Automation',
-    tagline: 'Connect your everyday tools and eliminate hours of repetitive admin work.',
+    title: 'Automation',
+    tagline: 'Connect the tools you already use and cut repetitive admin.',
     features: [
-      'Form-to-calendar automated workflows',
-      'Lead routing & CRM/spreadsheet sync',
-      'Automated client status updates',
-      'Custom AI-assisted workflow engines',
+      'Form-to-calendar workflows',
+      'Lead routing and CRM or spreadsheet sync',
+      'Client status updates',
+      'Custom AI-assisted workflows',
     ],
   },
   {
     id: 'architecture-devops',
-    title: 'DevOps & Systems Advisory',
-    tagline: 'Cloud deployments, automated CI/CD pipelines, and senior software architecture.',
+    title: 'DevOps and architecture',
+    tagline: 'Cloud deployments, CI/CD pipelines and software architecture.',
     features: [
-      'Automated CI/CD build pipelines & zero downtime',
-      'Cloud hosting configuration & edge CDN',
-      'Codebase audits & performance optimization',
-      'Senior technical advisory & system architecture',
+      'CI/CD build pipelines',
+      'Cloud hosting and CDN configuration',
+      'Codebase audits and performance work',
+      'Technical advisory and system architecture',
     ],
   },
 ];
@@ -88,7 +88,7 @@ const capabilityCategories: CapabilityCategory[] = [
 export const ModularPackages = () => {
   return (
     <Stack gap={16} width="full">
-      {/* 1. Build your digital foundation */}
+      {/* 1. Website setup */}
       <Box
         border
         radius="2xl"
@@ -101,7 +101,7 @@ export const ModularPackages = () => {
           <Box display="flex" justify="between" align="start" wrap gap={4} paddingBottom={6} className="border-b border-line/30">
             <Stack gap={3}>
               <Text as="h2" variant="headline" size="2xl" weight="font-bold" tracking="wordmark" className="text-text-main">
-                Build your digital foundation
+                Website setup
               </Text>
             </Stack>
 
@@ -115,7 +115,7 @@ export const ModularPackages = () => {
           {/* Description & Feature Grid spanning across the card */}
           <Stack gap={6} width="full">
             <Text variant="body" size="base" color="dim" leading="relaxed" className="max-w-4xl">
-              A fast, polished website designed around your work, your customers, and the way your business operates. I handle the technical details so you can focus on your craft.
+              A website built around your work and your customers. I handle the technical side.
             </Text>
 
             {/* Feature Grid spanning wide */}

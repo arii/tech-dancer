@@ -18,7 +18,7 @@ export function LatestPosts() {
         <Text
           as={NavLink}
           to="/blog"
-          variant="mono"
+          variant="label"
           size="xs"
           color="dim"
           weight="font-bold"
@@ -71,7 +71,7 @@ export function LatestPosts() {
 
             {/* Text content */}
             <Stack gap={1} flex={1} className="min-w-0">
-              <Text variant="mono" size="xs" color="dim">
+              <Text variant="label" size="xs" color="dim">
                 {post.date}
               </Text>
               <Text variant="body" size="sm" weight="font-bold" className="line-clamp-2 transition-colors group-hover:text-accent">
@@ -85,7 +85,7 @@ export function LatestPosts() {
             </Stack>
 
             <Box marginTop={1} shrink={0} display={{ base: 'none', sm: 'flex' }}>
-              <ArrowRight className="h-4 w-4 text-accent opacity-subtle transition-opacity group-hover:opacity-full" />
+              <ArrowRight className="h-4 w-4 text-accent opacity-40 transition-opacity group-hover:opacity-100" />
             </Box>
           </Box>
         ))}

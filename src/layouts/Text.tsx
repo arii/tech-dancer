@@ -91,7 +91,7 @@ export const Text = forwardRef<HTMLElement, TextProps>(
           applyResponsive(leading, (v) => resolveJIT(v as string | number, "leading")),
           italic && "italic",
           getHoverColorClass(hoverColor),
-          opacityVariant && resolveJIT(opacityTokens[opacityVariant], "opacity"),
+          opacityVariant && opacityTokens[opacityVariant],
           className
         )}
         {...props}

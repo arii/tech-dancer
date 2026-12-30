@@ -58,7 +58,7 @@ export interface BaseProps {
   noScrollbar?: boolean
   pointerEvents?: "auto" | "none" | "inherit" | "initial" | "revert" | "unset"
   zIndex?: number | string
-  opacity?: number | string | keyof typeof opacityTokens
+  opacity?: keyof typeof opacityTokens
   opacityVariant?: keyof typeof opacityTokens
   display?: ResponsiveProp<"none" | "block" | "flex" | "grid" | "inline" | "inline-block">
   aspect?: ResponsiveProp<"square" | "video" | "auto" | string>

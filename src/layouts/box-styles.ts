@@ -115,7 +115,7 @@ export interface BoxClassOptions extends BorderProps {
   noScrollbar?: boolean
   pointerEvents?: "auto" | "none" | "inherit" | "initial" | "revert" | "unset"
   zIndex?: number | string
-  opacity?: number | string | keyof typeof opacityTokens
+  opacity?: keyof typeof opacityTokens
   opacityVariant?: keyof typeof opacityTokens
   display?: ResponsiveProp<"none" | "block" | "flex" | "grid" | "inline" | "inline-block">
   aspect?: ResponsiveProp<"square" | "video" | "auto" | string>
@@ -209,18 +209,10 @@ export function buildBoxClasses(options: BoxClassOptions): string {
     noScrollbar && "no-scrollbar",
     pointerEvents && `pointer-events-${pointerEvents}`,
     zIndex && (zIndexTokens[zIndex as keyof typeof zIndexTokens] !== undefined ? resolveJIT(zIndexTokens[zIndex as keyof typeof zIndexTokens], "z") : resolveJIT(zIndex, "z")),
-    (opacityVariant || opacity !== undefined) && resolveJIT(
-      opacityVariant
-        ? opacityTokens[opacityVariant]
-        : (typeof opacity === "string" && opacity in opacityTokens
-            ? opacityTokens[opacity as keyof typeof opacityTokens]
-            : opacity),
-      "opacity"
-    ),
+    opacityTokens[(opacityVariant ?? opacity) as keyof typeof opacityTokens],
     applyResponsive(display, (v) => v === "none" ? "hidden" : (v as string)),
     applyResponsive(aspect, (v) => {
-      if (v === "square" || v === "video") return `aspect-${v}`;
-      return v ? `aspect-[${v}]` : ""; // impeccable-ignore - Arbitrary aspect ratios are supported via props.
+      return v ? `aspect-${v}` : "";
     }),
     shrink === true && "shrink",
     shrink === false && "shrink-0",

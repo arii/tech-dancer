@@ -60,7 +60,7 @@ const Services = () => {
   const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
 
   return (
-    <Box width="full" maxWidth="container" marginX="auto" minWidth={0} overflow="x-clip" paddingX={{ base: 4, sm: 6, lg: 8 }} paddingY={12}>
+    <Box width="full" maxWidth="screen-xl" marginX="auto" minWidth={0} overflow="x-clip" paddingX={{ base: 4, sm: 6, lg: 8 }} paddingY={12}>
       <SEO
         title="Ariel Anders Consulting"
         description="High-performance websites, automated booking & intake workflows, local SEO, custom AI applications, and cloud architecture for service businesses, private practices, and independent creators."
@@ -74,7 +74,7 @@ const Services = () => {
         </Text>
 
         <Text as="p" variant="body" size="lg" color="main" leading="relaxed" className="font-medium max-w-3xl">
-          I build and manage the digital side of your business—from custom web design and automated client intake to local SEO, custom AI tools, and cloud infrastructure.
+          I build and look after websites for independent businesses: web design, client booking and intake, local SEO, custom AI tools and cloud hosting.
         </Text>
 
         <Stack direction={{ base: 'col', sm: 'row' }} gap={3} justify="center" align="center" paddingTop={2}>

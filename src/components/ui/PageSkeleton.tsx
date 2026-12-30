@@ -22,8 +22,8 @@ function GridSkeleton() {
             <Skeleton aspect="video" width="full" />
             <Stack gap={3} padding={5}>
                <Skeleton height={6} width="3/4" />
-               <Skeleton height={4} width="full" opacity={0.5} />
-               <Skeleton height={4} width="5/6" opacity={0.5} />
+               <Skeleton height={4} width="full" opacity="muted" />
+               <Skeleton height={4} width="5/6" opacity="muted" />
             </Stack>
           </Stack>
         ))}
@@ -41,10 +41,10 @@ function PostSkeleton() {
       </Stack>
       <Skeleton aspect="video" width="full" border />
       <Stack gap={6}>
-        <Skeleton height={4} width="full" opacity={0.5} />
-        <Skeleton height={4} width="full" opacity={0.5} />
-        <Skeleton height={4} width="4/5" opacity={0.5} />
-        <Skeleton height={4} width="full" opacity={0.5} />
+        <Skeleton height={4} width="full" opacity="muted" />
+        <Skeleton height={4} width="full" opacity="muted" />
+        <Skeleton height={4} width="4/5" opacity="muted" />
+        <Skeleton height={4} width="full" opacity="muted" />
       </Stack>
     </Stack>
   );
@@ -63,8 +63,8 @@ function SimpleSkeleton() {
 
       <Stack gap={8}>
         <Skeleton height={48} width="full" surface="default" border />
-        <Skeleton height={4} width="full" opacity={0.5} />
-        <Skeleton height={4} width="5/6" opacity={0.5} />
+        <Skeleton height={4} width="full" opacity="muted" />
+        <Skeleton height={4} width="5/6" opacity="muted" />
       </Stack>
     </Stack>
   );

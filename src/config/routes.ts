@@ -1,5 +1,5 @@
 import { redirect } from 'react-router-dom';
-import { Home, BookOpen, Database, User, Tag, Shirt, Laugh, Compass, Briefcase } from 'lucide-react';
+import { Home, BookOpen, Database, User, Tag, Shirt, Compass, Briefcase } from 'lucide-react';
 import { RouteConfig } from '@/lib/types/routes';
 
 import { LucideIcon } from 'lucide-react';
@@ -102,14 +102,6 @@ export const routes: RouteConfig[] = [
     label: 'Return Policy',
     skeleton: 'simple',
     sitemap: true
-  },
-  {
-    path: '/memes',
-    lazy: lazyWithRetry(() => import('@/pages/Memes').then(m => ({ Component: m.default }))),
-    label: 'Memes',
-    icon: Laugh,
-    skeleton: 'grid',
-    sitemap: false
   },
   {
     path: '/research',

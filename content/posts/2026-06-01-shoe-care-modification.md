@@ -23,7 +23,7 @@ While some of these provided temporary relief, none addressed the root cause: de
 
 
 ### The Science of the Stink
-The odor is the bacteria that thrive in the warm, damp environment inside your shoes — not the sweat itself. When you dance for hours, your shoes become a petri dish. Dry them completely before the next session — the bacteria keep multiplying in trapped moisture, and the smell gets harder to manage.
+The odor is the bacteria that thrive in the warm, damp environment inside your shoes, not the sweat itself. When you dance for hours, your shoes become a petri dish. Dry them completely before the next session. The bacteria keep multiplying in trapped moisture, and the smell gets harder to manage.
 
 ![A pair of black strappy ballroom dance shoes, which can trap moisture and bacteria during long social dancing sessions.](/images/gear/amazon/hxyoo-ballroom-dance-shoes-boots-for-women-salsa-latin-wedding-party-2.jpg)
 <Text variant="mono" size="micro" color="dim" uppercase textAlign="center" display="block" marginTop={-6} marginBottom={12}>Equipment Hygiene</Text>
@@ -42,7 +42,7 @@ In my experience, using a dryer for just 30-60 minutes after a dance session mak
 - **Freshness for Multi-Day Events:** A dryer ensures every day starts with a fresh pair.
 
 
-If you are looking for a reliable way to maintain your gear and your hygiene during long dance weekends, these have been the best investments I've made for my gear bag. Check out our [curated West Coast Swing gear directory](/gear) for more recommendations.
+If you are looking for a reliable way to maintain your gear and your hygiene during long dance weekends, these have been the best investments I've made for my gear bag. Check out the [gear page](/gear) for more recommendations.
 
 For additional footwear maintenance, use a [dance shoe suede sole brush](/gear/2026-04-12-suede-shoe-diy) to restore traction on compressed nap, or review our [custom adhesive suede shoe modification](/blog/2026-04-18-make-shoe-dance) tutorial. For complete event preparation, see our [WCS competition travel checklist](/blog/2026-06-01-event-travel-packing).
 

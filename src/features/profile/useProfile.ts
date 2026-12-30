@@ -8,12 +8,12 @@ import { ProfileData } from './types';
 
 const PROFILE_DATA: ProfileData = {
   name: "Ariel Anders, PhD",
-  role: "West Coast Swing dancer and roboticist based in San Francisco, sharing practical competition insights, travel hacks, and web experiments.",
+  role: "West Coast Swing dancer and roboticist based in San Francisco, writing about competitions, travel and web experiments.",
   sections: [
     {
       id: "dance-background",
       title: "My Dance Background",
-      content: "I started in partner dance in 2019 with Lindy Hop and Fusion. After moving to San Francisco, I got back into social dancing at Lindy in the Park. A Mission City Swing series introduced me to West Coast Swing, and it clicked immediately — the music, the connection, and the creative feel of the dance made it easy to care deeply about. WCS became my main focus because it combines artistry, athleticism, and a welcoming community.",
+      content: "I started in partner dance in 2019 with Lindy Hop and Fusion. After moving to San Francisco, I got back into social dancing at Lindy in the Park. A Mission City Swing series introduced me to West Coast Swing, and it clicked immediately. WCS became my main focus.",
       gallery: [
         {
           src: firstComp,
@@ -24,8 +24,8 @@ const PROFILE_DATA: ProfileData = {
     },
     {
       id: "style-expression",
-      title: "Style & Visual Expression",
-      content: "West Coast Swing gives dancers the freedom to showcase personal expression through clean lines, bright outfits, and theme-night creativity. From late-night social sessions with light-up gear to competition spotlights, finding your visual identity brings energy to the floor.",
+      title: "Outfits and theme nights",
+      content: "I like bright outfits and theme nights, including light-up gear for late-night socials.",
       gallery: [
         {
           src: glowBunny,
@@ -36,20 +36,20 @@ const PROFILE_DATA: ProfileData = {
     },
     {
       id: "timing-musicality",
-      title: "Timing & Musicality",
-      content: "Musicality and connection matter just as much as dynamic movement. Dancing in the pocket of the groove, hitting subtle rhythmic breaks, and actively listening to your partner create the effortless flow that makes West Coast Swing addictive.",
+      title: "Musicality",
+      content: "Musicality and connection matter to me as much as big movement.",
       gallery: [
         {
           src: madJamAri,
           alt: "Ariel Anders social dancing at the MADjam West Coast Swing convention",
-          caption: "MADjam Floor • Precision & Groove"
+          caption: "MADjam"
         }
       ]
     },
     {
       id: "why-built",
       title: "Why I Built This Site",
-      content: "boomtick.blog is where I share the practical side of a WCS lifestyle: practical travel advice, scoring and judge breakdown tools, event notes, and the small choices that make a big difference over a season of dancing.",
+      content: "boomtick.blog is where I share the practical side of West Coast Swing: travel advice, scoring tools and event notes.",
       gallery: [
         {
           src: monterey,
@@ -60,13 +60,13 @@ const PROFILE_DATA: ProfileData = {
     },
     {
       id: "financial-strategies",
-      title: "Travel & Sustainable Logistics",
-      content: "Traveling for dance conventions every month requires smart planning. I maximize credit card rewards, airline perks, and hotel points to make frequent weekend trips feasible and sustainable, keeping energy focused on dancing rather than travel stress.",
+      title: "Travel",
+      content: "I travel to dance conventions most months. Credit card rewards, airline perks and hotel points keep the trips affordable.",
       gallery: [
         {
           src: wwwAri,
           alt: "Ariel Anders demonstrating athletic connection in a high-energy social dance session",
-          caption: "Weekend Socials • Community & Travel"
+          caption: "Weekend social"
         }
       ]
     },

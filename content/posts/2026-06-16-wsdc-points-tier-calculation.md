@@ -63,8 +63,8 @@ Read [Why Finals Are Hard](/blog/2026-04-18-why-finals-are-hard) to see how fiel
 Find the row for the number of entrants in your role and division, then read across to your final placement.
 
 ### Do Strictly Swing points count toward Jack & Jill advancement?
-No — they don't count toward Jack & Jill advancement.
+No, they don't count toward Jack & Jill advancement.
 
 <Notice type="related">
-Chasing points at your next event? Read the [Ultimate West Coast Swing Event Survival Guide](/blog/2026-06-15-ultimate-wcs-event-survival-guide) before you go.
+Chasing points at your next event? Read the [WCS event survival guide](/blog/2026-06-15-ultimate-wcs-event-survival-guide) before you go.
 </Notice>

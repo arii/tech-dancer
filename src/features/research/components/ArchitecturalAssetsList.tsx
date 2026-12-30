@@ -28,7 +28,7 @@ function getIconForPath(path: string): LucideIcon {
 export function ArchitecturalAssetsList({ assets }: ArchitecturalAssetsListProps) {
   return (
     <Stack gap={4}>
-      <Text variant="mono" size="micro" color="main">
+      <Text variant="label" size="micro" color="main">
         Core Architectural Assets
       </Text>
       <Stack as="ul" gap={3}>
@@ -54,7 +54,7 @@ export function ArchitecturalAssetsList({ assets }: ArchitecturalAssetsListProps
                       href={`https://github.com/arii/tech-dancer/blob/main/${asset.path}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      variant="mono"
+                      variant="label"
                       size="xs"
                       weight="font-bold"
                       truncate
@@ -64,7 +64,7 @@ export function ArchitecturalAssetsList({ assets }: ArchitecturalAssetsListProps
                       {asset.path}
                     </Text>
                     <Text
-                      variant="mono"
+                      variant="label"
                       size="micro"
                       color="body"
                       className="shrink-0 tracking-tighter whitespace-nowrap"

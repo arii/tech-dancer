@@ -26,12 +26,12 @@ I picked up a pack of 20 mirror panels from Amazon ([you can find the exact ones
 
 ## Why These Mirrors Work for Home Studios
 
-The biggest hurdle with installing large mirrors is usually the mounting process, especially if you want to protect your drywall. These panels bypass that completely. They are incredibly lightweight and mount with adhesive alone — no drilling, no anchors, no holes in your drywall. The installation and removal process is fast and entirely drywall-safe, making it a solid setup for any home practice space.
+The biggest hurdle with installing large mirrors is usually the mounting process, especially if you want to protect your drywall. These panels bypass that completely. They are incredibly lightweight and mount with adhesive alone: no drilling, no anchors, no holes in your drywall. The installation and removal process is fast and entirely drywall-safe, making it a solid setup for any home practice space.
 
 ![Stick-on Mirrors Architectural Sketch and Installation](/images/gear/sketches/stick-on-mirrors.jpeg)
 
 ## Shatterproof and Versatile
 
-Shatterproof, so you can practice right next to your desk and dumbbell rack — an accidental collision is a bump, not a disaster. The pack of 20 panels gave me plenty of coverage to see my full body for dance drills, and I even had a few left over that I used to line the inside of my cabinet.
+Shatterproof, so you can practice right next to your desk and dumbbell rack. An accidental collision is a bump, not a disaster. The pack of 20 panels gave me plenty of coverage to see my full body for dance drills, and I even had a few left over that I used to line the inside of my cabinet.
 
 Having a dedicated visual feedback setup makes a clear difference in how efficiently you can practice away from the studio.

@@ -4,7 +4,7 @@ import { CategoryPlaceholder } from './CategoryPlaceholder';
 
 const CARD_STYLES = {
   image: "w-full h-full object-cover object-center-20 transition-transform duration-500 group-hover:scale-105",
-  verdict: "tracking-normal opacity-solid"
+  verdict: "tracking-normal opacity-90"
 };
 
 interface GearCardImageProps {

@@ -3,7 +3,6 @@ import { Box, Stack, Grid, Text } from '@/layouts/Primitives';
 import { SEO } from '@/components/SEO';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { generateBreadcrumbSchema } from '@/utils/schema';
-import { RotateCcw, AlertTriangle, Mail, ShieldAlert } from 'lucide-react';
 import { useMemo } from 'react';
 
 export default function ReturnPolicy() {
@@ -28,14 +27,14 @@ export default function ReturnPolicy() {
 
         <Grid cols={{ base: 1, md: 2 }} gap={6} width="full">
           {/* Damaged or Defective Items */}
-          <PolicySection title="Damaged, Defective, or Misprinted Items" icon={<AlertTriangle className="w-5 h-5" />}>
+          <PolicySection title="Damaged, Defective, or Misprinted Items">
             <Text variant="body" size="base" color="dim" leading="relaxed" className="text-pretty">
               We offer free replacements or full refunds for any merchandise items that arrive damaged, defective, or misprinted. Claims must be submitted within <Text as="span" weight="font-semibold" color="main">30 days of product delivery</Text>.
             </Text>
           </PolicySection>
 
           {/* How to Submit a Claim */}
-          <PolicySection title="How to Submit a Return or Replacement Claim" icon={<Mail className="w-5 h-5" />}>
+          <PolicySection title="How to Submit a Return or Replacement Claim">
             <Text variant="body" size="base" color="dim" leading="relaxed" className="text-pretty">
               To start a claim, send an email to{' '}
               <Box
@@ -50,14 +49,14 @@ export default function ReturnPolicy() {
           </PolicySection>
 
           {/* Custom Print / Change of Mind */}
-          <PolicySection title="Made-to-Order Custom Policy" icon={<ShieldAlert className="w-5 h-5" />}>
+          <PolicySection title="Made-to-Order Custom Policy">
             <Text variant="body" size="base" color="dim" leading="relaxed" className="text-pretty">
               Each product is produced on-demand specifically when ordered. Consequently, we cannot offer buyer&apos;s remorse refunds or returns for general change of mind after production has commenced.
             </Text>
           </PolicySection>
 
           {/* Size and Color Exchanges */}
-          <PolicySection title="Size &amp; Color Exchanges" icon={<RotateCcw className="w-5 h-5" />}>
+          <PolicySection title="Size &amp; Color Exchanges">
             <Text variant="body" size="base" color="dim" leading="relaxed" className="text-pretty">
               Because items are custom printed, size or color exchanges require placing a new order. Please consult the product sizing descriptions carefully before ordering. If you are unsure of fit, reach out to support at <Box as="a" href="mailto:ari@boomtick.blog" className="text-brand-cyan hover:underline font-semibold">ari@boomtick.blog</Box> prior to purchasing.
             </Text>

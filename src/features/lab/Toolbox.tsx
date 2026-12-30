@@ -41,7 +41,7 @@ export default function Toolbox() {
         />
 
         {/* Grid: Mobile-first stacking */}
-        <Grid cols={{ base: 1, md: 2, lg: 3, "2xl": 4 }} gap={{ base: 3, md: 4 }}>
+        <Grid cols={{ base: 1, md: 2, lg: 3 }} gap={{ base: 3, md: 4 }}>
           {allFilteredItems.map((item) => (
             <GearCard
               key={item.slug}

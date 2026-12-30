@@ -39,7 +39,7 @@ export default function GearPost() {
         <Stack gap={8} align="center">
           <Text variant="display" size="2xl">Gear item not found</Text>
           <Box as="button" onClick={() => navigate(backTarget)} className="hover:text-accent transition-colors">
-            <Text variant="mono" size="xs">{backLabel}</Text>
+            <Text variant="label" size="xs">{backLabel}</Text>
           </Box>
         </Stack>
       </Box>

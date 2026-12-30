@@ -61,7 +61,7 @@ export const RenderBlockquote = ({ children, node: _node, ...props }: { children
   return (
     <BlockquoteDepthContext.Provider value={depth + 1}>
       <Box border surface="warning" padding={6} marginY={12} radius="lg">
-        <Text variant="mono" size="micro" weight="font-bold" intent="warning" marginBottom={3} display="block">
+        <Text variant="label" size="micro" weight="font-bold" intent="warning" marginBottom={3} display="block">
           {label}
         </Text>
         <blockquote className="italic font-medium text-text-main" {...props}>

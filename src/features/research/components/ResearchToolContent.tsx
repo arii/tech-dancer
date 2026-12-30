@@ -50,17 +50,17 @@ export const ResearchToolContent = ({ tool, id, embedded = false }: ResearchTool
 
       <Grid cols={{ base: 1, md: 2 }} gap={12}>
         <Stack gap={4}>
-          <Text variant="mono" size="micro" color="dim">Status</Text>
+          <Text variant="label" size="micro" color="dim">Status</Text>
           <Box border radius="md" padding="compact" display="flex" align="center" gap={3}>
             <Activity className="w-4 h-4 text-accent" />
             <StatusBadge label={tool.status} />
           </Box>
         </Stack>
         <Stack gap={4}>
-          <Text variant="mono" size="micro" color="dim">Source</Text>
+          <Text variant="label" size="micro" color="dim">Source</Text>
           <Box border radius="md" padding="compact" display="flex" align="center" gap={3}>
             <Database className="w-4 h-4 text-accent" />
-            <Text variant="mono" size="xs">Public WSDC registry</Text>
+            <Text variant="label" size="xs">Public WSDC registry</Text>
           </Box>
         </Stack>
       </Grid>
@@ -68,7 +68,7 @@ export const ResearchToolContent = ({ tool, id, embedded = false }: ResearchTool
       {tool.status === 'Coming Soon' && (
         <Box border radius="md" padding="card" {...(embedded ? {surface: 'muted' as const, borderStyle: 'dashed'} : {className: 'bg-surface/50 border-dashed'})}>
           <Stack gap={4} align="center" textAlign="center">
-            <Search className="w-8 h-8 text-accent opacity-muted" />
+            <Search className="w-8 h-8 text-accent opacity-50" />
             <Stack gap={2}>
               <Text variant="display" size="xl">Work in Progress</Text>
               <Text variant="body" size="sm" color="dim" maxWidth="md">

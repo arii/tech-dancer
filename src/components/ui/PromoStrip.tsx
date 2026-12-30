@@ -74,7 +74,7 @@ export function PromoStrip({
           className="shrink-0"
         >
           <Text
-            variant="mono"
+            variant="label"
             size={{ base: 'micro', sm: 'tiny' }}
             weight="font-bold"
             color="accent"

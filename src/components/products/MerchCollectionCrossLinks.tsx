@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Box, Grid, Stack, Text } from '@/layouts/Primitives';
+import { Box, Button, Grid, Stack, Text } from '@/layouts/Primitives';
 import { MERCH_PRODUCTS, COLLECTIONS, type MerchProduct } from '@/data/merch';
 import { ASSET_PREFIX } from '@/config/constants';
-import { ArrowRight, ShoppingBag } from 'lucide-react';
 
 interface MerchCollectionCrossLinksProps {
   currentProductId?: string;
@@ -54,28 +53,14 @@ export function MerchCollectionCrossLinks({
   return (
     <Stack gap={6} width="full" paddingTop={10} marginTop={10} className="border-t border-line/30">
       <Stack direction={{ base: 'col', sm: 'row' }} justify="between" align={{ base: 'start', sm: 'center' }} gap={2}>
-        <Stack gap={1}>
-          <Text variant="mono" size="xs" weight="font-bold" color="accent">
-            Complete the Look
-          </Text>
           <Text variant="headline" size="2xl" color="main" weight="font-bold">
             More from the {collectionTitle}
           </Text>
-        </Stack>
 
-        <Box
-          as={Link}
-          to="/merch"
-          display="inline-flex"
-          align="center"
-          paddingX={3}
-          paddingY={2}
-          gap={1.5}
-          className="text-accent hover:text-accent-sky font-mono text-xs font-bold transition-colors group min-h-11"
-        >
-          <span>View Full Catalog</span>
-          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-        </Box>
+
+        <Button as={Link} to="/merch" variant="outline">
+          All merch
+        </Button>
       </Stack>
 
       <Grid cols={{ base: 1, sm: 2, md: 3 }} gap={{ base: 4, sm: 6 }}>
@@ -91,9 +76,6 @@ export function MerchCollectionCrossLinks({
               border
               radius="lg"
               overflow="hidden"
-              display="flex"
-              direction="col"
-              justify="between"
               padding={4}
               className="border-line/20 hover:border-accent/50 bg-surface/30 hover:bg-surface/70 transition-all group shadow-xs hover:shadow-md"
             >
@@ -132,36 +114,12 @@ export function MerchCollectionCrossLinks({
                   >
                     {item.title}
                   </Text>
-                  <Text variant="mono" size="micro" color="dim" className="line-clamp-1">
-                    {item.color}
+                  <Text size="sm" color="dim">
+                    ${item.price}
                   </Text>
                 </Stack>
               </Stack>
 
-              <Stack
-                direction="row"
-                justify="between"
-                align="center"
-                marginTop={4}
-                paddingTop={2}
-                className="border-t border-line/15"
-              >
-                <Text variant="mono" size="sm" weight="font-bold" color="main">
-                  ${item.price}
-                </Text>
-                <Box
-                  display="inline-flex"
-                  align="center"
-                  gap={1}
-                  minHeight={11}
-                  paddingX={2}
-                  paddingY={2}
-                  className="text-accent font-mono text-xs font-bold group-hover:underline"
-                >
-                  <ShoppingBag className="w-3.5 h-3.5" />
-                  <span>View Item</span>
-                </Box>
-              </Stack>
             </Box>
           );
         })}

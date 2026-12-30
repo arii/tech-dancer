@@ -1,10 +1,7 @@
 {
   "raw-font-family": {
     "src/components/GlobalErrorBoundary.tsx": 1,
-    "src/components/products/MerchCollectionCrossLinks.tsx": 2,
-    "src/components/products/MerchImageGallery.tsx": 1,
-    "src/features/lab/components/MerchPostDetail.tsx": 1,
-    "src/styles/design-tokens.ts": 9,
+    "src/styles/design-tokens.ts": 10,
     "src/styles/utilities.ts": 2
   },
   "off-spec-weight": {
@@ -12,7 +9,6 @@
     "src/components/layout/DetailElements.tsx": 2,
     "src/components/Navigation.tsx": 1,
     "src/components/navigation/NavItem.tsx": 1,
-    "src/components/products/MerchImageGallery.tsx": 1,
     "src/components/ui/AffiliateDisclosure.tsx": 1,
     "src/components/ui/DiagramOverlay.tsx": 1,
     "src/components/ui/EmptyState.tsx": 1,
@@ -23,9 +19,8 @@
     "src/features/home/GearShelf.tsx": 1,
     "src/features/home/LatestPosts.tsx": 1,
     "src/features/home/TopicGrid.tsx": 1,
-    "src/features/lab/components/MerchPostDetail.tsx": 3,
+    "src/features/lab/components/MerchPostDetail.tsx": 1,
     "src/features/lab/components/sidebar/MerchSummaryCard.tsx": 2,
-    "src/features/lab/components/sidebar/WhereToBuy.tsx": 3,
     "src/features/profile/components/ProfileLegalAndSocial.tsx": 6,
     "src/features/profile/components/ProfileStoryRow.tsx": 1,
     "src/features/research/components/DeploymentImpactAnalyzerTool.tsx": 1,
@@ -56,11 +51,11 @@
     "src/styles/utilities.ts": 4
   },
   "important": {
-    "src/index.css": 63,
+    "src/index.css": 62,
     "src/styles/tokens.css": 9
   },
   "inline-font-family": {
     "index.html": 1,
-    "src/index.css": 10
+    "src/index.css": 9
   }
 }

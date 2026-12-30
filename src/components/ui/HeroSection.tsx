@@ -45,7 +45,7 @@ export function HeroSection() {
           gap={0}
           width="full"
           maxWidth="full"
-          opacity={0}
+          opacity="none"
           pointerEvents="auto"
           className="hero-headline-anim"
         >
@@ -53,7 +53,7 @@ export function HeroSection() {
             as="span"
             variant="hero"
             color="white"
-            size={{ base: "3xl", md: "5xl", lg: "6xl" }}
+            size="3xl"
             display="block"
           >
             {HOME_HEADING[0]}
@@ -62,7 +62,7 @@ export function HeroSection() {
           <Text
             as="span"
             variant="hero"
-            size={{ base: "4xl", md: "6xl", lg: "7xl" }}
+            size="4xl"
             display="block"
           >
             <span className="hero-accent-color">{HOME_HEADING[1]}</span>
@@ -76,7 +76,7 @@ export function HeroSection() {
           gap={5}
           marginTop={{ base: 1, lg: 4 }}
           maxWidth="2xl"
-          opacity={0}
+          opacity="none"
           className="hero-tagline-anim"
         >
           <Box

@@ -2,7 +2,6 @@
   "phone": {
     "families": [
       "Bricolage Grotesque",
-      "Space Mono",
       "system-ui"
     ],
     "weights": [
@@ -23,7 +22,6 @@
   "desktop": {
     "families": [
       "Bricolage Grotesque",
-      "Space Mono",
       "system-ui"
     ],
     "weights": [

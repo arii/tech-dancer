@@ -96,7 +96,7 @@ const ProfileStoryRow = ({
                   border="t"
                   className="bg-surface/90 backdrop-blur-md border-line/40"
                 >
-                  <Text variant="mono" size="xs" weight="font-medium" className="text-text-dim">
+                  <Text variant="label" size="xs" weight="font-medium" className="text-text-dim">
                     {caption}
                   </Text>
                 </Box>

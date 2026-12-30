@@ -45,15 +45,6 @@ export function GlobalErrorBoundary() {
       surface="main"
     >
       <Stack gap={8} align="center" maxWidth="2xl" textAlign="center">
-        <Box
-          padding={4}
-          radius="sm"
-          emphasis="low"
-          className="bg-error/10 text-error"
-        >
-          <Text variant="headline" size="5xl">⚠️</Text>
-        </Box>
-        
         <Stack gap={3}>
           <Text variant="h2" weight="bold">
             Application Error
@@ -81,7 +72,7 @@ export function GlobalErrorBoundary() {
             <Text
               as="pre"
               size="xs"
-              className="opacity-high font-mono whitespace-pre-wrap"
+              className="opacity-70 font-mono whitespace-pre-wrap"
             >
               {errorDetail}
             </Text>

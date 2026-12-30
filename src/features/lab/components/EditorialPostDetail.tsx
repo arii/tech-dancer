@@ -24,7 +24,7 @@ export function EditorialPostDetail({ post }: EditorialPostDetailProps) {
                 {post.imageBack ? (
                   <Stack direction={{ base: 'col', md: 'row' }} gap={{ base: 4, md: 3 }} width="full">
                     <Stack gap={2} flex={1} width="full">
-                      <Text variant="mono" size="xs" weight="font-bold" color="dim">Front View</Text>
+                      <Text variant="label" size="xs" weight="font-bold" color="dim">Front View</Text>
                       <EditorialHero
                         src={post.image}
                         alt={post.imageAlt || `${post.title} - front`}
@@ -34,7 +34,7 @@ export function EditorialPostDetail({ post }: EditorialPostDetailProps) {
                       />
                     </Stack>
                     <Stack gap={2} flex={1} width="full">
-                      <Text variant="mono" size="xs" weight="font-bold" color="dim">Back View</Text>
+                      <Text variant="label" size="xs" weight="font-bold" color="dim">Back View</Text>
                       <EditorialHero
                         src={post.imageBack}
                         alt={`${post.title} - back`}
@@ -53,7 +53,7 @@ export function EditorialPostDetail({ post }: EditorialPostDetailProps) {
                   />
                 )}
                 {post.image?.includes('/sketches/') && (
-                  <Text variant="mono" size="xs" color="dim" className="italic">
+                  <Text variant="label" size="xs" color="dim" className="italic">
                     Illustration
                   </Text>
                 )}

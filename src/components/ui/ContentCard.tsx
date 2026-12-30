@@ -94,7 +94,7 @@ export function ContentCard(props: ContentCardProps) {
         </Stack>
 
         <Box display="flex" align="center" justify="between" marginTop="auto">
-          <Text variant="mono" size="xs" color="dim" data-testid="content-date">
+          <Text variant="label" size="xs" color="dim" data-testid="content-date">
             {[date, readingTime].filter(Boolean).join(' • ') || category}
           </Text>
         </Box>

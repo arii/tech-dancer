@@ -120,7 +120,7 @@ End with a warm soak. Magnesium absorption through the skin can help relax muscl
 
 <notice type="affiliate" id="epsom-salt"></notice>
 
-Add a generous amount of Epsom salts to a warm bath. The magnesium sulfate helps pull toxins from the muscles and reduces swelling in the feet and ankles—the true heroes of every dance weekend.
+Add a generous amount of Epsom salts to a warm bath. The magnesium sulfate helps pull toxins from the muscles and reduces swelling in the feet and ankles.
 
 ## Frequently Asked Questions
 
@@ -131,5 +131,5 @@ Dancers should implement a targeted recovery routine: dynamic stretching to ease
 Prevent foot pain by wearing ergonomic footwear, utilizing shock-absorbing insoles, and prioritizing myofascial release. Rolling your arches on a massage ball before sleep reduces the risk of repetitive stress issues like plantar fasciitis.
 
 <Notice type="related">
-Want the full convention playbook to go with your recovery routine? See the [Ultimate West Coast Swing Event Survival Guide](/blog/2026-06-15-ultimate-wcs-event-survival-guide).
+Want the full convention playbook to go with your recovery routine? See the [WCS event survival guide](/blog/2026-06-15-ultimate-wcs-event-survival-guide).
 </Notice>

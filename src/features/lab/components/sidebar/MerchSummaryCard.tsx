@@ -18,7 +18,7 @@ export function MerchSummaryCard({ merch: matchedMerch, effectiveShopUrl }: Merc
     >
       <Stack gap={4}>
         <Stack direction="row" justify="between" align="baseline">
-          <Text variant="mono" size="xs" weight="font-bold" color="accent">
+          <Text variant="label" size="xs" weight="font-bold" color="accent">
             Official Merch
           </Text>
           <Text variant="display" size="2xl" weight="font-black" color="main">
@@ -34,7 +34,7 @@ export function MerchSummaryCard({ merch: matchedMerch, effectiveShopUrl }: Merc
         <Stack gap={1.5}>
           <Stack direction="row" align="center" gap={1.5}>
             <Palette className="w-3.5 h-3.5 text-accent" />
-            <Text variant="mono" size="xs" color="dim" weight="font-bold">Available Colors</Text>
+            <Text variant="label" size="xs" color="dim" weight="font-bold">Available Colors</Text>
           </Stack>
           <Stack direction="row" wrap gap={1.5}>
             {matchedMerch.color.split('/').map((c) => (
@@ -47,7 +47,7 @@ export function MerchSummaryCard({ merch: matchedMerch, effectiveShopUrl }: Merc
         <Stack gap={1.5}>
           <Stack direction="row" align="center" gap={1.5}>
             <Ruler className="w-3.5 h-3.5 text-accent" />
-            <Text variant="mono" size="xs" color="dim" weight="font-bold">Available Sizes</Text>
+            <Text variant="label" size="xs" color="dim" weight="font-bold">Available Sizes</Text>
           </Stack>
           <Stack direction="row" wrap gap={1.5}>
             {matchedMerch.size.split('/').map((s) => (
@@ -60,7 +60,7 @@ export function MerchSummaryCard({ merch: matchedMerch, effectiveShopUrl }: Merc
                 radius="sm"
                 className="border-line/20"
               >
-                <Text variant="mono" size="micro" weight="font-bold" color="dim">{s.trim()}</Text>
+                <Text variant="label" size="micro" weight="font-bold" color="dim">{s.trim()}</Text>
               </Box>
             ))}
           </Stack>
@@ -84,16 +84,16 @@ export function MerchSummaryCard({ merch: matchedMerch, effectiveShopUrl }: Merc
             className="bg-accent text-bg hover:bg-accent-sky transition-all font-bold text-center group shadow-sm"
           >
             <ShoppingBag className="w-4 h-4 text-bg transition-transform group-hover:scale-110" />
-            <Text variant="mono" size="xs" weight="font-black" color="inherit">
+            <Text variant="label" size="xs" weight="font-black" color="inherit">
               Order on Printful Store
             </Text>
             <ExternalLink className="w-3.5 h-3.5 text-bg opacity-80" />
           </Box>
         )}
 
-        <Stack direction="row" align="center" gap={1.5} justify="center" opacityVariant="subtle">
+        <Stack direction="row" align="center" gap={1.5} justify="center">
           <CheckCircle2 className="w-3 h-3 text-accent" />
-          <Text variant="mono" size="micro" color="dim">Direct fulfillment & global shipping</Text>
+          <Text variant="label" size="micro" color="dim">Direct fulfillment & global shipping</Text>
         </Stack>
       </Stack>
     </Box>

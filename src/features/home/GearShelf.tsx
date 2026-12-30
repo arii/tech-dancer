@@ -28,7 +28,7 @@ export function GearShelf() {
         <Text
           as={NavLink}
           to="/gear"
-          variant="mono"
+          variant="label"
           size="xs"
           color="accent"
           weight="font-bold"
