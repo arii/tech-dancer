@@ -1,4 +1,5 @@
 // Auto-generated safelist to ensure dynamic tailwind classes used in Box.tsx are preserved.
+// impeccable-ignore-file: this file only lists class names so Tailwind keeps them. The audit covers the components that use them.
 export const tailwindSafelist = Array.from(new Set([
   'aspect-[16/10]',
   'aspect-[4/3]',
