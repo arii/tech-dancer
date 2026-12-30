@@ -60,9 +60,6 @@
   --raw-spacing-hero: 5rem;
   --raw-spacing-comfort: 3rem;
   --raw-spacing-end-pad: 9rem;
-  --raw-spacing-search-dialog-max: calc(100dvh - 1rem);
-  --raw-spacing-search-results-max: 40vh;
-  --raw-spacing-search-results-max-wide: 60vh;
 
   /* Animation */
   --raw-duration-fast: 150ms;
