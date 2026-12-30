@@ -11,8 +11,8 @@ test('visual comparison for event-travel-packing', async ({ page }) => {
 });
 
 test('self-closing affiliate notice keeps the rest of the article', async ({ page }) => {
-  await page.goto('./blog/2026-06-01-power-charging');
-  await expect(page.locator('main article').getByRole('heading', { name: 'Choosing the Right Capacity' })).toBeVisible();
+  await page.goto('./blog/2026-06-01-theme-wear-costumes-accessories');
+  await expect(page.locator('main article').getByRole('heading', { name: 'Everyday Social and Practice Wear' })).toBeVisible();
 });
 
 for (const viewport of [

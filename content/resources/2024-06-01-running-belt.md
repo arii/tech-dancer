@@ -4,14 +4,13 @@ title: "Slim Fanny Pack"
 date: "2024-06-01"
 author: "Ariel Anders"
 category: "Travel"
-excerpt: "Ultra-light bounce-free waist perfect for outdoor dancing at Lindy in the Park."
+excerpt: "Slim running belt that holds ID, cash and a phone while dancing."
 image: "/images/gear/sketches/fanny-pack.webp"
 affiliateIds: ["running-belt"]
 tags: ["travel", "packing", "storage"]
-verdict: "Best for carry-on"
 updatedDate: "Jun 2024"
 affiliateProvider: "amazon"
 bestFor: ["Carry-on"]
 ---
 
-Discreet waist belt that holds essentials without the bounce. Essentially a low-profile fanny pack, it's particularly great for social dancing and high-energy styles like Lindy Hop, allowing you to carry your ID, cash, or phone safely without it getting in the way.
+A slim waist belt that holds ID, cash and a phone without bouncing. Useful for outdoor dancing like Lindy in the Park.

@@ -146,6 +146,31 @@
       "source": "/contact",
       "destination": "/about#contact",
       "permanent": true
+    },
+    {
+      "source": "/blog/2026-06-01-outdoor-dancing",
+      "destination": "/blog/2026-04-19-practical-tools-essentials",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-06-01-power-charging",
+      "destination": "/blog/2026-04-19-practical-tools-essentials",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-06-01-practice-review-tech",
+      "destination": "/blog/2026-04-19-practical-tools-essentials",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-06-01-wcs-essentials",
+      "destination": "/blog/2026-04-19-practical-tools-essentials",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2026-06-01-practice-social-dance-apparel",
+      "destination": "/blog/2026-06-01-theme-wear-costumes-accessories",
+      "permanent": true
     }
   ]
 }

@@ -1,18 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  FileText,
-  Github,
-  Search,
-  X,
-} from 'lucide-react';
+import { X } from 'lucide-react';
 import { SEO } from '@/components/SEO';
-import { ActionButton } from '@/components/ui/ActionButton';
 import { RoboticsPortfolioCard } from '@/components/ui/RoboticsPortfolioCard';
 import { BaseCard } from '@/components/ui/BaseCard';
 import { Icon } from '@/components/ui/Icon';
 import { PageHeader } from '@/components/ui/PageHeader';
-import { Box, Grid, Stack, Text } from '@/layouts/Primitives';
+import { Box, Button, Grid, Stack, Text } from '@/layouts/Primitives';
 import { useResearch } from './useResearch';
 import { generateCollectionPageSchema } from '@/utils/schema';
 
@@ -62,7 +56,6 @@ const ResearchAnalytics = () => {
         {/* Full-width Hero Section */}
         <Stack gap={4} width="full">
           <PageHeader
-            label="Laboratory"
             title="Experiments"
             description="WCS Navigator turns West Coast Swing convention schedules into a personal calendar."
             as="h1"
@@ -73,7 +66,7 @@ const ResearchAnalytics = () => {
         </Stack>
 
         {/* LIVE TOOLS SECTION */}
-        <Stack gap={8} id="experiments" marginTop={2} width="full">
+        <Stack gap={8} id="experiments" width="full">
           <Box paddingBottom={2} display="flex" justify="between" align="center" border="b" width="full">
             <Text as="h2" variant="headline" size="2xl" weight="font-black">Live Tools</Text>
           </Box>
@@ -96,11 +89,6 @@ const ResearchAnalytics = () => {
                   </Box>
                   <Box span={{ base: 1, lg: 4 }} padding={6}>
                     <Stack gap={0} height="full">
-                      <Box display="flex" justify="between" align="start" width="full" marginBottom={3}>
-                        <Box width={12} height={12} surface="muted" radius="md" display="flex" align="center" justify="center">
-                          <Icon icon={Search} size="lg" color="accent" />
-                        </Box>
-                      </Box>
                       <Text as="h3" variant="display" size="2xl" weight="font-black" marginBottom={2}>
                         {tool.title}
                       </Text>
@@ -121,19 +109,19 @@ const ResearchAnalytics = () => {
 
                       <Stack gap={2.5} marginTop="auto" width="full">
                         {tool.canonicalPath && (
-                          <ActionButton as={Link} to={tool.canonicalPath} variant="primary" paddingX={4} paddingY={3} width="full" className="bg-brand-cyan hover:opacity-95 text-black border-brand-cyan font-bold">
+                          <Button as={Link} to={tool.canonicalPath} variant="primary" fullWidth>
                             Open live tool
-                          </ActionButton>
+                          </Button>
                         )}
                         {tool.deepDivePath && (
-                          <ActionButton as={Link} to={tool.deepDivePath} variant="secondary" paddingX={4} paddingY={2} width="full">
-                            Deep-Dive Article <Icon icon={FileText} size="sm" />
-                          </ActionButton>
+                          <Button as={Link} to={tool.deepDivePath} variant="outline" fullWidth>
+                            How it works
+                          </Button>
                         )}
                         {tool.sourceUrl && (
-                          <ActionButton as="a" href={tool.sourceUrl} target="_blank" rel="noopener noreferrer" variant="secondary" paddingX={4} paddingY={2} width="full">
-                            Source <Icon icon={Github} size="sm" />
-                          </ActionButton>
+                          <Button as="a" href={tool.sourceUrl} target="_blank" rel="noopener noreferrer" variant="outline" fullWidth>
+                            Source
+                          </Button>
                         )}
                       </Stack>
                     </Stack>

@@ -64,7 +64,7 @@ export function PromoStrip({
 
         <Stack gap={0} flex className="min-w-0">
           <Text weight="font-bold" size={{ base: 'sm', sm: 'base' }} className="leading-tight">{title}</Text>
-          <Text size={{ base: 'tiny', sm: 'sm' }} color="text-dim" className="leading-snug line-clamp-2">{subtitle}</Text>
+          <Text size={{ base: 'tiny', sm: 'sm' }} color="dim" className="leading-snug line-clamp-2">{subtitle}</Text>
         </Stack>
 
         <Stack

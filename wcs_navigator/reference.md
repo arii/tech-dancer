@@ -116,4 +116,4 @@ This document defines the comprehensive reference architecture, API contracts, f
 | **Source Repository** | tech-dancer GitHub Repository | [github.com/arii/tech-dancer](https://github.com/arii/tech-dancer) |
 | **Live Deployment** | BoomTick.blog Live Site | [boomtick.blog/research/wcs-navigator](https://boomtick.blog/research/wcs-navigator) |
 | **Footwear Science** | Adhesive Suede DIY Dance Shoes | [boomtick.blog/blog/2026-04-18-make-shoe-dance](https://boomtick.blog/blog/2026-04-18-make-shoe-dance) |
-| **Packing Essentials** | WCS Convention Gear Checklist | [boomtick.blog/blog/2026-06-01-wcs-essentials](https://boomtick.blog/blog/2026-06-01-wcs-essentials) |
+| **Packing Essentials** | WCS Convention Gear Checklist | [boomtick.blog/blog/2026-04-19-practical-tools-essentials](https://boomtick.blog/blog/2026-04-19-practical-tools-essentials) |

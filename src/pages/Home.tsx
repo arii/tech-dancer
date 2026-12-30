@@ -4,7 +4,6 @@ import { PromoStrip } from '@/components/ui/PromoStrip';
 import { STATIC_SCHEMAS } from '@/config/constants';
 import { HOME_METADATA } from '@/config/route-metadata';
 import { FeaturedGuidePanel } from '@/features/home/FeaturedGuidePanel';
-import { GearCallout } from '@/features/home/GearCallout';
 import { GearShelf } from '@/features/home/GearShelf';
 import { LatestPosts } from '@/features/home/LatestPosts';
 import { TopicGrid } from '@/features/home/TopicGrid';
@@ -56,28 +55,15 @@ const Home = () => {
       </Box>
 
       <Stack
-        gap={{ base: 12, lg: 'section-spacing' }}
-        marginTop={{ base: 12, lg: 'section-spacing' }}
+        gap={16}
+        marginTop={16}
         width="full"
         maxWidth="full"
         minWidth={0}
       >
         <GearShelf />
 
-        <Grid
-          cols={{ base: 1, lg: 12 }}
-          gap={8}
-          width="full"
-          maxWidth="full"
-          minWidth={0}
-        >
-          <Box span={{ base: 1, lg: 8 }} className="min-w-0">
-            <LatestPosts />
-          </Box>
-          <Box span={{ base: 1, lg: 4 }}>
-            <GearCallout />
-          </Box>
-        </Grid>
+        <LatestPosts />
         <TopicGrid />
       </Stack>
     </Box>

@@ -3,8 +3,8 @@ type: resource
 title: "Stick-on Mirrors for Home Studios"
 date: '2026-06-20'
 author: Ariel Anders
-category: Dance Gear
-excerpt: "Renter-friendly, shatterproof mirror panels perfect for building a West Coast Swing home practice space."
+category: "Gear"
+excerpt: "Stick-on acrylic mirror panels for a home practice space, no drilling needed."
 image: /images/gear/sketches/stick-on-mirrors.jpeg
 affiliateIds:
 - stick-on-mirrors
@@ -18,14 +18,13 @@ affiliateProvider: amazon
 
 ## Product Overview
 
-If you are building a home practice space for West Coast Swing, these renter-friendly mirror panels are the perfect solution for checking your basics and styling.
+If you are building a home practice space for West Coast Swing, these stick-on mirror panels let you check your basics and styling without drilling into a wall.
 
 ![Product Overview](/images/gear/sketches/stick-on-mirrors.jpeg)
 
 ### Key Features
 - **Shatterproof Material:** Made from durable, flexible acrylic that won't break if bumped.
 - **Renter-Friendly:** Requires zero drilling or heavy lifting. The adhesive backing mounts safely to compatible surfaces.
-- **Versatile:** Great for practice spaces, home gyms, or anywhere you need visual feedback.
 
 ![Acrylic Material](/assets/blog/wcs-practice-space-mirrors-acrylic.jpg)
 

@@ -8,7 +8,6 @@ excerpt: "Adhesive felt pumpkin stickers for easy costume assembly."
 image: "/images/gear/sketches/pumpkin-stickers.webp"
 affiliateIds: ["pumpkin-stickers"]
 tags: ["fashion", "halloween", "diy"]
-verdict: "Best for easy DIY"
 updatedDate: "Jun 2024"
 affiliateProvider: "amazon"
 bestFor: ["Easy DIY"]

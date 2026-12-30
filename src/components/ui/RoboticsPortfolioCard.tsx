@@ -1,55 +1,30 @@
-import { ArrowRight } from 'lucide-react';
-import { Icon } from '@/components/ui/Icon';
-import { Box, Grid, Stack, Text } from '@/layouts/Primitives';
+import { Box, Button, Grid, Stack, Text } from '@/layouts/Primitives';
 
 export function RoboticsPortfolioCard() {
   return (
     <Box
       marginY={4}
       padding={{ base: 6, sm: 8 }}
-      surface="glass"
+      surface="alt"
       radius="xl"
       position="relative"
       overflow="hidden"
       width="full"
-      className="bg-gradient-to-br from-surface-alt/60 via-surface/80 to-bg border border-accent/30 shadow-lg backdrop-blur-xl"
+      border
     >
       <Grid cols={{ base: 1, lg: 3 }} gap={{ base: 6, lg: 8 }} align="center" width="full">
         <Stack gap={3} position="relative" zIndex={10} className="lg:col-span-2">
-          <Text size="xs" color="dim">Production Software &amp; Case Studies</Text>
           <Text as="h3" variant="display" size="xl" weight="font-bold" color="main" className="text-xl sm:text-2xl tracking-tight">
-            Robotics &amp; Autonomous Systems Portfolio
+            Robotics portfolio
           </Text>
           <Text variant="body" size="sm" color="dim" leading="relaxed">
-            Explore production robotics software, onboard motion planning architectures, high-accuracy state estimation systems, and technical consulting.
+            My robotics work: motion planning, state estimation and consulting.
           </Text>
-          <Box display="flex" wrap gap={2} paddingTop={1}>
-            {['ROS 2', 'Motion Planning', 'State Estimation', 'Consulting'].map((tech) => (
-              <Text key={tech} size="xs" color="dim">{tech}</Text>
-            ))}
-          </Box>
         </Stack>
         <Box display="flex" justify={{ base: 'start', lg: 'center' }} position="relative" zIndex={10}>
-          <Box
-            as="a"
-            href="https://arii.github.io"
-            target="_blank"
-            rel="noopener noreferrer"
-            display="flex"
-            align="center"
-            justify="center"
-            paddingX={6}
-            paddingY={3}
-            height="fit"
-            radius="sm"
-            cursor="pointer"
-            className="disabled:opacity-muted disabled:cursor-not-allowed hover:border-accent/50 bg-transparent hover:bg-accent/10 text-accent border border-accent font-mono font-bold text-xs whitespace-nowrap transition-all duration-300 shadow-md hover:shadow-lg"
-          >
-            <Box display="flex" align="center" justify="center" gap={2}>
-              <span>View Robotics Portfolio</span>
-              <Icon icon={ArrowRight} size="xs" />
-            </Box>
-          </Box>
+          <Button as="a" href="https://arii.github.io" target="_blank" rel="noopener noreferrer" variant="outline">
+            View robotics portfolio
+          </Button>
         </Box>
       </Grid>
     </Box>

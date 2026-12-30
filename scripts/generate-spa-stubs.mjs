@@ -94,6 +94,7 @@ Object.entries(STATIC_SEO_OVERRIDES).forEach(([route, override]) => {
 const markdownMetaMap = new Map();
 const gearCatalog = [];
 const BLOG_CATEGORIES = new Set(['Gear', 'Travel', 'Guide', 'Event', 'Merch', 'Resources', 'Opinion']);
+const GEAR_CATEGORIES = new Set(['Gear', 'Travel', 'Fashion', 'Merch']);
 const BANNED_PHRASES = /seamless|deep dive|unlock|important to note|fast-paced|elevate|game.changer|in conclusion/i;
 const AUTHOR_TODO = /\bTODO\(author\)/i;
 
@@ -109,6 +110,9 @@ function loadMarkdownMeta(dirPath, routePrefix) {
     const { data, content: body } = parseFrontmatter(content);
     if (routePrefix === '/blog' && !BLOG_CATEGORIES.has(data.category)) {
       throw new Error(`Content Compass: ${filePath} has an unapproved blog category: ${data.category ?? '(missing)'}`);
+    }
+    if (routePrefix === '/gear' && !GEAR_CATEGORIES.has(data.category)) {
+      throw new Error(`Content Compass: ${filePath} has an unapproved gear category: ${data.category ?? '(missing)'}`);
     }
 
     if (data.draft === true) return;
@@ -438,6 +442,7 @@ function generateMetadataTags(route, meta) {
       : route === '/blog' ? resolvePageTitle(route, meta.title) : (override?.title ?? meta.title ?? '');
   const rawDescription = override?.description ?? meta.description ?? '';
   if (renderedTitle.length > 60) throw new Error(`SEO metadata: ${route} rendered title is ${renderedTitle.length} characters (maximum 60)`);
+  if (route.startsWith('/blog/') && !rawDescription.trim()) throw new Error(`SEO metadata: ${route} has no description (add an excerpt)`);
   if (rawDescription.length > 160) throw new Error(`SEO metadata: ${route} description is ${rawDescription.length} characters (maximum 160)`);
   const title = escapeHtml(renderedTitle);
   const description = escapeHtml(rawDescription);
@@ -545,7 +550,7 @@ function generateMetadataTags(route, meta) {
   ];
 
   if (meta.noindex) {
-    tags.unshift('<meta data-rh="true" data-prerendered="true" name="robots" content="noindex, nofollow" />');
+    tags.unshift('<meta data-rh="true" data-prerendered="true" name="robots" content="noindex, follow" />');
   }
 
   if (route === '/') {

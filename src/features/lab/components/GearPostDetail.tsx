@@ -7,12 +7,10 @@ import { EditorialPostDetail } from './EditorialPostDetail';
 
 interface GearPostDetailProps {
   post: Resource;
-  onBack: () => void;
-  backLabel: string;
   isMerch?: boolean;
 }
 
-export function GearPostDetail({ post, onBack, backLabel, isMerch: forcedIsMerch }: GearPostDetailProps) {
+export function GearPostDetail({ post, isMerch: forcedIsMerch }: GearPostDetailProps) {
   const matchedMerch = useMemo(() => {
     return MERCH_PRODUCTS.find(
       (p) =>
@@ -24,8 +22,8 @@ export function GearPostDetail({ post, onBack, backLabel, isMerch: forcedIsMerch
   const isMerchItem = forcedIsMerch ?? (Boolean(matchedMerch) || isMerchResource(post));
 
   if (isMerchItem) {
-    return <MerchPostDetail post={post} matchedMerch={matchedMerch} onBack={onBack} backLabel={backLabel} />;
+    return <MerchPostDetail post={post} matchedMerch={matchedMerch} />;
   }
 
-  return <EditorialPostDetail post={post} onBack={onBack} backLabel={backLabel} />;
+  return <EditorialPostDetail post={post} />;
 }

@@ -1,38 +1,10 @@
-import { Plane, VenetianMask as Mask, Heart } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
-import { Box, Grid, Stack, Text } from '@/layouts/Primitives';
+import { Box, Grid, Text } from '@/layouts/Primitives';
 
 const TOPICS = [
-  {
-    id: "travel",
-    label: "Travel & packing",
-    icon: Plane,
-    href: "/blog?category=Travel",
-    iconColorClass: "text-accent",
-    iconBgClass: "bg-accent/10",
-    iconHoverBgClass: "group-hover:bg-accent/20",
-    iconAnimClass: "group-hover:translate-x-1 group-hover:-translate-y-1",
-  },
-  {
-    id: "costumes",
-    label: "Costumes & themes",
-    icon: Mask,
-    href: "/blog?search=costumes",
-    iconColorClass: "text-accent-magenta",
-    iconBgClass: "bg-accent-magenta/10",
-    iconHoverBgClass: "group-hover:bg-accent-magenta/20",
-    iconAnimClass: "group-hover:rotate-12",
-  },
-  {
-    id: "health",
-    label: "Health & recovery",
-    icon: Heart,
-    href: "/blog?search=health",
-    iconColorClass: "text-error",
-    iconBgClass: "bg-error/10",
-    iconHoverBgClass: "group-hover:bg-error/20",
-    iconAnimClass: "group-hover:scale-110",
-  },
+  { label: "Travel & packing", href: "/blog?category=Travel" },
+  { label: "Gear & outfits", href: "/blog?category=Gear" },
+  { label: "Competition & practice", href: "/blog?category=Guide" },
 ];
 
 export function TopicGrid() {
@@ -41,36 +13,20 @@ export function TopicGrid() {
       <Text as="h2" variant="headline" size="2xl" weight="font-black" marginBottom={3}>
         Explore by topic
       </Text>
-      <Grid cols={{ base: 1, sm: 2, lg: 3 }} gap={{ base: 1, sm: 4 }}>
-        {TOPICS.map(({ id, label, icon: Icon, href, iconColorClass, iconBgClass, iconHoverBgClass, iconAnimClass }) => (
-          <Stack
+      <Grid cols={{ base: 1, sm: 3 }} gap={{ base: 2, sm: 4 }}>
+        {TOPICS.map(({ label, href }) => (
+          <Box
             key={label}
             as={NavLink}
             to={href}
-            direction="row"
-            align="center"
-            gap={4}
-            paddingX={4}
-            paddingY={{ base: 2.5, sm: 4 }}
+            padding={4}
             radius="md"
-            className={`group cursor-pointer border border-line bg-surface hover:bg-surface-alt transition-colors topic-card-${id}`}
+            border
+            surface="default"
+            className="hover:bg-surface-alt transition-colors"
           >
-            <Box
-              width={10}
-              height={10}
-              display="flex"
-              align="center"
-              justify="center"
-              radius="md"
-              shrink={0}
-              className={`${iconBgClass} ${iconHoverBgClass} transition-colors duration-300`}
-            >
-              <Icon className={`h-5 w-5 ${iconColorClass} ${iconAnimClass} transition-transform duration-300`} />
-            </Box>
-            <Text variant="body" size="base" weight="font-bold" hoverColor="accent" className="transition-colors duration-300">
-              {label}
-            </Text>
-          </Stack>
+            <Text variant="body" size="base" weight="font-bold">{label}</Text>
+          </Box>
         ))}
       </Grid>
     </Box>

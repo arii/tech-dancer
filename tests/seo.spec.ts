@@ -75,7 +75,7 @@ const metadataCases = [
   [
     "/gear/2024-06-01-sunscreen",
     "Coppertone Glow Sunscreen Spray SPF 50 | BoomTick.blog",
-    "Stay protected during outdoor social events and pool parties with this shimmering sunscreen spray.",
+    "Shimmer SPF 50 sunscreen spray for pool parties and outdoor dancing.",
   ],
   [
     "/gear/2026-12-01-urban-decay-moondust",
@@ -169,7 +169,7 @@ for (const [route, title, description, hydratedDescription = description] of met
 const editorialParityCases = [
   ['/', 'Pack smart. Dance more.'],
   ['/blog', 'Blog Posts'],
-  ['/gear', 'Gear Reviews'],
+  ['/gear', 'Gear'],
   ['/research/deployment-impact-analyzer', 'Technical Deep-Dive: Building the Deployment Impact Analyzer'],
   ['/blog/2026-06-01-theme-wear-costumes-accessories', 'Theme Wear, Costumes & Accessories'],
   ['/gear/2026-11-04-magene-h64-heart-rate-monitor', 'Magene H64 Heart Rate Monitor'],
@@ -228,7 +228,7 @@ test('homepage has google-site-verification meta tag', async ({ page }) => {
 });
 
 const parityCases = [
-  { path: 'gear', title: 'West Coast Swing Dance Gear & Reviews | BoomTick.blog', heading: 'Gear Reviews' },
+  { path: 'gear', title: 'West Coast Swing Dance Gear & Reviews | BoomTick.blog', heading: 'Gear' },
   {
     path: 'research/deployment-impact-analyzer',
     title: 'Building the Deployment Impact Analyzer | BoomTick.blog',
@@ -374,6 +374,24 @@ test.describe('published SEO without scripts', () => {
   test('gear item HTML serves final BoomTick.blog title and /blog links directly to /merch', async ({ page }) => {
     expect((await page.goto('./gear/2023-10-01-loop-earplugs/index.html'))?.status()).toBe(200);
     await expect(page).toHaveTitle('Loop Experience 2 Earplugs | BoomTick.blog');
+  });
+
+  test('the two gear reviews are indexable and in the sitemap; other gear pages are not', async ({ page, request }) => {
+    const sitemap = await (await request.get('./sitemap.xml')).text();
+    for (const review of ['2023-10-01-loop-earplugs', '2023-11-01-travel-steamer']) {
+      expect((await page.goto(`./gear/${review}/index.html`))?.status()).toBe(200);
+      await expect(page.locator('head meta[name="robots"][content*="noindex" i]')).toHaveCount(0);
+      expect(sitemap).toContain(`https://boomtick.blog/gear/${review}</loc>`);
+    }
+    expect((await page.goto('./gear/slot-era-mug/index.html'))?.status()).toBe(200);
+    await expect(page.locator('head meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+    expect(sitemap).not.toContain('/gear/slot-era-mug</loc>');
+    for (const merged of ['outdoor-dancing', 'power-charging', 'practice-review-tech', 'practice-social-dance-apparel', 'wcs-essentials']) {
+      expect(sitemap).not.toContain(`/blog/2026-06-01-${merged}</loc>`);
+    }
+  });
+
+  test('blog index links to the merch story', async ({ page }) => {
 
     expect((await page.goto('./blog/index.html'))?.status()).toBe(200);
     await expect(page.locator('a[href$="/blog/2026-06-14-the-story-behind-the-merch-page"]')).not.toHaveCount(0);
@@ -447,8 +465,8 @@ test('#5059 Home topic links lead to relevant posts on mobile', async ({ page })
   await page.setViewportSize({ width: 390, height: 844 });
   for (const [topic, title] of [
     ['Travel & packing', 'Event Travel & Packing'],
-    ['Costumes & themes', 'Theme Wear, Costumes & Accessories'],
-    ['Health & recovery', 'General Health & Home Care for Dancers'],
+    ['Gear & outfits', 'Theme Wear, Costumes & Accessories'],
+    ['Competition & practice', 'WSDC Points by Tier'],
   ]) {
     await page.goto('./');
     await page.getByRole('link', { name: topic, exact: true }).click();

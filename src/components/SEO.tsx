@@ -81,7 +81,7 @@ export function SEO({
     <Helmet>
       {/* Standard metadata */}
       {googleVerification && <meta data-rh="true" name="google-site-verification" content={googleVerification} />}
-      {noindex && <meta data-rh="true" name="robots" content="noindex, nofollow" />}
+      {noindex && <meta data-rh="true" name="robots" content="noindex, follow" />}
       <title data-rh="true">{displayTitle}</title>
       <meta data-rh="true" name="description" content={displayDescription} />
       {keywords && <meta data-rh="true" name="keywords" content={keywords} />}

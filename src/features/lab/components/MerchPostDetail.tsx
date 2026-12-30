@@ -1,4 +1,4 @@
-import { ShoppingBag, ExternalLink, ArrowLeft, CheckCircle2, Ruler } from 'lucide-react';
+import { ShoppingBag, ExternalLink, CheckCircle2, Ruler } from 'lucide-react';
 import { Resource } from '@/lib/content';
 import { MarkdownRenderer } from '@/components/ui/MarkdownRenderer';
 import { VerdictCallout } from '@/components/layout/DetailElements';
@@ -10,11 +10,9 @@ import { MerchCollectionCrossLinks } from '@/components/products/MerchCollection
 interface MerchPostDetailProps {
   post: Resource;
   matchedMerch?: MerchProduct;
-  onBack: () => void;
-  backLabel: string;
 }
 
-export function MerchPostDetail({ post, matchedMerch, onBack, backLabel }: MerchPostDetailProps) {
+export function MerchPostDetail({ post, matchedMerch }: MerchPostDetailProps) {
   const priceDisplay = matchedMerch?.price
     ? `$${matchedMerch.price}`
     : (post as unknown as { price?: string }).price
@@ -45,26 +43,6 @@ export function MerchPostDetail({ post, matchedMerch, onBack, backLabel }: Merch
       className="max-w-7xl"
     >
       <Stack gap={8} width="full">
-        {/* Top Breadcrumb Navigation */}
-        <Box>
-          <Box
-            as="button"
-            type="button"
-            onClick={onBack}
-            display="inline-flex"
-            align="center"
-            gap={2}
-            paddingX={3}
-            paddingY={2}
-            radius="md"
-            className="min-h-11 cursor-pointer bg-surface/50 hover:bg-surface border border-line/20 hover:border-accent/40 text-text-dim hover:text-text-main transition-all font-mono text-xs font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
-            aria-label={backLabel}
-          >
-            <ArrowLeft className="w-4 h-4 text-accent" />
-            <span>{backLabel}</span>
-          </Box>
-        </Box>
-
         {/* Main 2-Column Product Detail Layout */}
         <Grid cols={{ base: 1, lg: 12 }} gap={{ base: 8, lg: 10 }} align="start">
           {/* Left Column: Interactive Visual Viewer */}
@@ -82,7 +60,7 @@ export function MerchPostDetail({ post, matchedMerch, onBack, backLabel }: Merch
             <Stack gap={6} className="lg:sticky lg:top-24">
               {/* Header Category & Roles */}
               <Stack gap={2}>
-                {(matchedMerch?.roles && matchedMerch.roles.length > 0) || (post.category && post.category !== 'Accessories' && post.category !== 'Apparel' && !post.title.includes(post.category)) ? (
+                {(matchedMerch?.roles && matchedMerch.roles.length > 0) || (post.category && post.category !== 'Merch' && !post.title.includes(post.category)) ? (
                   <Stack direction="row" align="center" gap={2} wrap>
                     {matchedMerch?.roles && matchedMerch.roles.length > 0 && (
                       <Stack direction="row" gap={1.5}>
@@ -91,7 +69,7 @@ export function MerchPostDetail({ post, matchedMerch, onBack, backLabel }: Merch
                         ))}
                       </Stack>
                     )}
-                    {post.category && post.category !== 'Accessories' && post.category !== 'Apparel' && !post.title.includes(post.category) && (
+                    {post.category && post.category !== 'Merch' && !post.title.includes(post.category) && (
                       <Text variant="mono" size="xs" color="dim">
                         {post.category}
                       </Text>

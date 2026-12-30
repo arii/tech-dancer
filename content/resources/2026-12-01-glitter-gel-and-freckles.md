@@ -2,7 +2,7 @@
 type: resource
 title: "Glitter Gel and Glitter Freckles"
 label: "Glitter"
-category: "Dance Gear"
+category: "Gear"
 author: "Ariel Anders"
 date: "2026-12-01"
 affiliateIds: ["glitter-gel", "glitter-freckles"]
@@ -15,12 +15,10 @@ description: "12-color chunky body glitter gel set, and silver glitter freckles 
 
 ## The two products
 
-12-color chunky body glitter gel set. Perfect for festival makeup and filling in temporary tattoo gaps.
+12-color chunky body glitter gel set, for festival makeup and filling in temporary tattoo gaps.
 
 Silver glitter freckles makeup patches (30-pack). Quick-apply faux glitter freckles, great paired with glitter gel to fill in tattoo gaps.
 
 ## Worth knowing before you fly
 
-Fyi Clear doesn't recognize your face if there is glitter or gold freckles on it
-
-_Affiliate disclosure: Links in this guide may earn a commission at no cost to you._
+FYI: Clear doesn't recognize your face if there is glitter or gold freckles on it.

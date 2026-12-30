@@ -1,12 +1,10 @@
-import { Check, Calendar, ShoppingBag, Sparkles, TrendingUp, Cpu, Server } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { Box, Stack, Text, Grid } from '@/layouts/Primitives';
 
 interface CapabilityCategory {
   id: string;
-  pillar: 'Connect' | 'Grow' | 'Automate';
   title: string;
   tagline: string;
-  icon: typeof Calendar;
   features: string[];
 }
 
@@ -21,10 +19,8 @@ const foundationFeatures = [
 const capabilityCategories: CapabilityCategory[] = [
   {
     id: 'booking-workflows',
-    pillar: 'Connect',
     title: 'Booking & Customer Workflows',
     tagline: 'Appointments, inquiries, calendars, and automated customer communication.',
-    icon: Calendar,
     features: [
       '24/7 calendar availability & sync',
       'Automated appointment scheduling',
@@ -34,10 +30,8 @@ const capabilityCategories: CapabilityCategory[] = [
   },
   {
     id: 'ecommerce',
-    pillar: 'Connect',
     title: 'Ecommerce & Digital Products',
     tagline: 'Sell products, digital downloads, and commissions directly from your site.',
-    icon: ShoppingBag,
     features: [
       'Merchandise & physical products',
       'Digital downloads & instant delivery',
@@ -47,10 +41,8 @@ const capabilityCategories: CapabilityCategory[] = [
   },
   {
     id: 'marketing',
-    pillar: 'Grow',
     title: 'Marketing & Discovery',
     tagline: 'Help local clients discover your work and convert into loyal customers.',
-    icon: TrendingUp,
     features: [
       'Local SEO & Google Business Profile',
       'Editorial content & portfolio strategy',
@@ -60,10 +52,8 @@ const capabilityCategories: CapabilityCategory[] = [
   },
   {
     id: 'events',
-    pillar: 'Grow',
     title: 'Events & Experiences',
     tagline: 'Run workshops, classes, and creative pop-ups with zero booking friction.',
-    icon: Sparkles,
     features: [
       'Workshop & class scheduling',
       'Online registration & ticketing',
@@ -73,10 +63,8 @@ const capabilityCategories: CapabilityCategory[] = [
   },
   {
     id: 'automation',
-    pillar: 'Automate',
     title: 'Business Automation',
     tagline: 'Connect your everyday tools and eliminate hours of repetitive admin work.',
-    icon: Cpu,
     features: [
       'Form-to-calendar automated workflows',
       'Lead routing & CRM/spreadsheet sync',
@@ -86,10 +74,8 @@ const capabilityCategories: CapabilityCategory[] = [
   },
   {
     id: 'architecture-devops',
-    pillar: 'Automate',
     title: 'DevOps & Systems Advisory',
     tagline: 'Cloud deployments, automated CI/CD pipelines, and senior software architecture.',
-    icon: Server,
     features: [
       'Automated CI/CD build pipelines & zero downtime',
       'Cloud hosting configuration & edge CDN',
@@ -114,20 +100,14 @@ export const ModularPackages = () => {
           {/* Header Row: Title on Left, Price at Top Right */}
           <Box display="flex" justify="between" align="start" wrap gap={4} paddingBottom={6} className="border-b border-line/30">
             <Stack gap={3}>
-              <Text as="h2" variant="headline" size="2xl" weight="font-bold" tracking="wordmark" className="text-main">
+              <Text as="h2" variant="headline" size="2xl" weight="font-bold" tracking="wordmark" className="text-text-main">
                 Build your digital foundation
               </Text>
             </Stack>
 
             <Box className="text-left sm:text-right shrink-0">
-              <Text variant="body" size="tiny" weight="font-semibold" marginBottom={1} className="text-dim/80 font-sans block">
-                Starting Setup
-              </Text>
-              <Text variant="headline" size="3xl" weight="font-bold" tracking="wordmark" className="text-main">
-                $1,500
-              </Text>
-              <Text variant="mono" size="xs" weight="font-bold" marginTop={1} className="text-dim/80 block">
-                CONSULTANT: ARIEL ANDERS
+              <Text variant="headline" size="3xl" weight="font-bold" tracking="wordmark" className="text-text-main">
+                From $1,500
               </Text>
             </Box>
           </Box>
@@ -154,14 +134,13 @@ export const ModularPackages = () => {
       {/* 2. Connect, Grow & Automate (Structured Capabilities) */}
       <Stack gap={6}>
         <Box>
-          <Text as="h2" variant="headline" size="2xl" weight="font-bold" tracking="wordmark" className="text-main">
-            Connect, grow & automate your business
+          <Text as="h2" variant="headline" size="2xl" weight="font-bold" tracking="wordmark" className="text-text-main">
+            What I can add
           </Text>
         </Box>
 
         <Grid cols={{ base: 1, md: 2, lg: 3 }} gap={6}>
           {capabilityCategories.map((cat) => {
-            const IconComp = cat.icon;
             return (
               <Stack
                 key={cat.id}
@@ -176,14 +155,7 @@ export const ModularPackages = () => {
                 <Stack gap={4}>
                   <Box display="flex" justify="between" align="center">
                     <Box display="flex" align="center" gap={3}>
-                      <Box
-                        padding={2}
-                        radius="lg"
-                        className="bg-accent/10 text-accent"
-                      >
-                        <IconComp className="w-5 h-5" />
-                      </Box>
-                      <Text as="h3" variant="headline" size="base" weight="font-bold" tracking="wordmark" className="text-main">
+                      <Text as="h3" variant="headline" size="base" weight="font-bold" tracking="wordmark" className="text-text-main">
                         {cat.title}
                       </Text>
                     </Box>

@@ -3,17 +3,14 @@ type: resource
 title: "Portable Bluetooth Speaker (UE Wonderboom 4)"
 date: "2024-01-01"
 author: "Ariel Anders"
-category: "Dance Gear"
-excerpt: "Rugged, waterproof, and surprisingly loud. Perfect for hotel practice sessions or outdoor social gatherings."
+category: "Gear"
+excerpt: "Small waterproof Bluetooth speaker for hotel-room practice and outdoor socials."
 image: "/images/gear/sketches/ue-wonderboom.webp"
 affiliateIds: ["portable-speaker"]
 tags: ["practice", "music", "travel"]
-verdict: "Best for Travel"
 updatedDate: "Jan 2024"
 affiliateProvider: "amazon"
 bestFor: ["Travel"]
 ---
 
-## Practice Anywhere
-
-The UE Wonderboom 4 is the gold standard for portable practice. It's loud enough for a small studio space and rugged enough to survive being tossed in a dance bag.
+The UE Wonderboom 4 is a small waterproof Bluetooth speaker. It is loud enough for a hotel room or a small studio, and it fits in a dance bag.

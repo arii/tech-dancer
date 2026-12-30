@@ -97,14 +97,6 @@ export function ContentCard(props: ContentCardProps) {
           <Text variant="mono" size="xs" color="dim" data-testid="content-date">
             {[date, readingTime].filter(Boolean).join(' • ') || category}
           </Text>
-          <Text
-            variant="body"
-            size="sm"
-            color="body"
-            className="group-hover:text-accent transition-colors duration-200"
-          >
-            Read article &rarr;
-          </Text>
         </Box>
       </Stack>
     </BaseCard>

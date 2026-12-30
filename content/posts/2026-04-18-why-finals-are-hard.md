@@ -74,7 +74,7 @@ graph LR
 
 ### Looking at the Big Picture
 
-See also: [WSDC Points Tier Calculation & Scoring Explained](/blog/2026-06-16-wsdc-points-tier-calculation).
+See also: [WSDC Points by Tier](/blog/2026-06-16-wsdc-points-tier-calculation).
 
 I'm building tools in the [DevAI Portfolio](/research) to normalize these results. By tracking whether you are consistently making Semis in Tier 4 or placing in Tier 3, we can see a much more reliable picture of your improvement than a single "No Recall" at a major event.
 

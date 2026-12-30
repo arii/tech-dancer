@@ -7,7 +7,7 @@ import { BLOG_METADATA } from '@/config/route-metadata';
 import { generateBlogCollectionSchema } from '@/utils/schema';
 
 export default function BlogFeed() {
-  const { posts, categories, activeCategory, view, setView } = useBlog();
+  const { posts, categories, activeCategory } = useBlog();
 
   return (
     <>
@@ -20,12 +20,9 @@ export default function BlogFeed() {
         items={posts}
         categoryTitle={BLOG_METADATA.heading}
         as="h1"
-        label="Insights"
-        description="A searchable, categorized folio of posts covering travel, lifestyle, practical tools, technical portfolio pieces, and everything about West Coast Swing."
+        description="West Coast Swing events, travel, gear and practice notes."
         basePath="/blog"
         searchPlaceholder="Search posts..."
-        view={view}
-        onViewChange={setView}
       >
         <Box marginTop={8}>
           <FilterBar
