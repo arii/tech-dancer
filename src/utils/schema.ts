@@ -635,39 +635,6 @@ export function extractFaqFromMarkdown(content: string): SchemaFAQPage | null {
   return generateFAQPageSchema(faqs);
 }
 
-export function generateMemeGallerySchema(memes: Array<{ id: string; title: string; imageSrc: string; altText: string }>) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "ImageGallery",
-    "name": "West Coast Swing Memes Gallery",
-    "description": "Curated collection of West Coast Swing partner dance memes.",
-    "itemListElement": memes.map((meme, idx) => ({
-      "@type": "ListItem",
-      "position": idx + 1,
-      "item": {
-        "@type": "ImageObject",
-        "name": meme.title,
-        "url": getImageUrl(meme.imageSrc),
-        "contentUrl": getImageUrl(meme.imageSrc),
-        "caption": meme.altText,
-        "description": meme.altText,
-        "creditText": "Ariel Anders",
-        "creator": {
-          "@type": "Person",
-          "name": "Ariel Anders"
-        },
-        "copyrightHolder": {
-          "@type": "Person",
-          "name": "Ariel Anders"
-        },
-        "copyrightNotice": `© ${new Date().getFullYear()} Ariel Anders. All rights reserved.`,
-        "license": `${BASE_URL}/terms`,
-        "acquireLicensePage": `${BASE_URL}/about`
-      }
-    }))
-  };
-}
-
 export function generateProfileGallerySchema(sections: Array<{
   id: string;
   title?: string;

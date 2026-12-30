@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T01:22:42.745Z",
+  "updatedAt": "2026-12-30T04:07:05.830Z",
   "note": "Ratchet baseline for scripts/check-types.mjs. Shrink-only: fix errors, then regenerate with node scripts/check-types.mjs --update-baseline. Do not add entries to absorb new errors.",
   "projects": {
     "tsconfig.app.json": [
@@ -154,7 +154,6 @@
       "src/main.tsx|TS2322|Type '{ router: Router$1; future: { v7_startTransition: boolean; }; fallbackElement: Element; }' is not assignable to type 'IntrinsicAttributes & RouterProviderProps'.",
       "src/main.tsx|TS2345|Argument of type '{ path: string; element: Element; HydrateFallback: () => Element; errorElement: Element; children: { path: string | undefined; label?: string | undefined; icon?: LucideIcon | undefined; ... 22 more ...; index?: boolean | undefined; }[]; }[]' is not assignable to parameter of type 'RouteObject[]'.",
       "src/main.tsx|TS7016|Could not find a declaration file for module 'react-dom/client'. 'node_modules/react-dom/client.js' implicitly has an 'any' type.",
-      "src/pages/Memes.tsx|TS7006|Parameter 'e' implicitly has an 'any' type.",
       "src/pages/NotFound.tsx|TS2322|Type '\"none\"' is not assignable to type 'boolean | \"t\" | \"b\" | \"l\" | \"r\" | \"x\" | \"y\" | undefined'.",
       "src/pages/RemovedPage.tsx|TS2322|Type '\"primary\"' is not assignable to type 'boolean | \"default\" | \"success\" | \"warning\" | \"muted\" | \"accent\" | \"alt\" | \"card\" | \"contrast\" | \"error\" | \"bg\" | undefined'.",
       "src/pages/RemovedPage.tsx|TS2322|Type '\"secondary\"' is not assignable to type 'boolean | \"default\" | \"success\" | \"warning\" | \"muted\" | \"accent\" | \"alt\" | \"card\" | \"contrast\" | \"error\" | \"bg\" | undefined'."
@@ -168,7 +167,6 @@
       "src/config/routes.ts|TS2307|Cannot find module '@/pages/BlogPost' or its corresponding type declarations.",
       "src/config/routes.ts|TS2307|Cannot find module '@/pages/Gear' or its corresponding type declarations.",
       "src/config/routes.ts|TS2307|Cannot find module '@/pages/Home' or its corresponding type declarations.",
-      "src/config/routes.ts|TS2307|Cannot find module '@/pages/Memes' or its corresponding type declarations.",
       "src/config/routes.ts|TS2307|Cannot find module '@/pages/Merch' or its corresponding type declarations.",
       "src/config/routes.ts|TS2307|Cannot find module '@/pages/NotFound' or its corresponding type declarations.",
       "src/config/routes.ts|TS2307|Cannot find module '@/pages/Privacy' or its corresponding type declarations.",
