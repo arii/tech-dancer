@@ -8,6 +8,7 @@ import { STATIC_SCHEMAS } from '@/config/constants';
 import { generateProfileGallerySchema } from '@/utils/schema';
 import { useProfile } from './useProfile';
 import ProfileStoryRow from './components/ProfileStoryRow';
+import ProfilePhotoInterlude from './components/ProfilePhotoInterlude';
 import ProfileLegalAndSocial from './components/ProfileLegalAndSocial';
 
 const ArielProfile = () => {
@@ -16,8 +17,8 @@ const ArielProfile = () => {
 
   const danceBackground = bio.sections.find(s => s.id === 'dance-background');
   const stylePillar = bio.sections.find(s => s.id === 'style-expression');
-  const timingPillar = bio.sections.find(s => s.id === 'timing-musicality');
   const whyBuilt = bio.sections.find(s => s.id === 'why-built');
+  const madjamPhoto = bio.sections.find(s => s.id === 'madjam-photo')?.gallery?.[0];
   const travelPillar = bio.sections.find(s => s.id === 'financial-strategies');
 
   const profileSchema = useMemo(() => {
@@ -66,7 +67,7 @@ const ArielProfile = () => {
       {/* 3. Interspersed Alternating Zigzag Story Sections with Unique Photography */}
       <Stack marginTop={{ base: 12, lg: 16 }}>
         <Reveal direction={hasHash ? 'none' : 'up'} delay={hasHash ? 0 : undefined}>
-          <Stack gap={16}>
+          <Stack gap={8}>
             {/* Section 1: Dance Background (Text Left, Image Right) */}
             {danceBackground && (
               <ProfileStoryRow
@@ -93,20 +94,7 @@ const ArielProfile = () => {
               />
             )}
 
-            {/* Section 3: Core Pillar - Timing & Musicality (Text Left, Image Right) */}
-            {timingPillar && (
-              <ProfileStoryRow
-                id={timingPillar.id}
-                title={timingPillar.title || 'Timing & Musicality'}
-                content={timingPillar.content}
-                imageSrc={timingPillar.gallery?.[0]?.src}
-                imageAlt={timingPillar.gallery?.[0]?.alt}
-                caption={timingPillar.gallery?.[0]?.caption}
-                reverse={false}
-              />
-            )}
-
-            {/* Section 4: Why I Built This Site (Image Left, Text Right) */}
+            {/* Section 3: Why I Built This Site (Text Left, Image Right) */}
             {whyBuilt && (
               <ProfileStoryRow
                 id={whyBuilt.id}
@@ -115,11 +103,13 @@ const ArielProfile = () => {
                 imageSrc={whyBuilt.gallery?.[0]?.src}
                 imageAlt={whyBuilt.gallery?.[0]?.alt}
                 caption={whyBuilt.gallery?.[0]?.caption}
-                reverse={true}
+                reverse={false}
               />
             )}
 
-            {/* Section 5: Core Pillar - Travel & Logistics (Text Left, Image Right) */}
+            <ProfilePhotoInterlude image={madjamPhoto} />
+
+            {/* Section 4: Core Pillar - Travel & Logistics (Text Left, Image Right) */}
             {travelPillar && (
               <ProfileStoryRow
                 id={travelPillar.id}

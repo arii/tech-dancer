@@ -18,7 +18,7 @@ export function RoboticsPortfolioCard() {
             Robotics portfolio
           </Text>
           <Text variant="body" size="sm" color="dim" leading="relaxed">
-            My robotics work: motion planning, state estimation and consulting.
+            When I'm not dancing, I consult on autonomy architecture and AI developer tooling. Previously, I built navigation and motion planning systems at Waymo and robotics startups.
           </Text>
         </Stack>
         <Box display="flex" justify={{ base: 'start', lg: 'center' }} position="relative" zIndex={10}>
