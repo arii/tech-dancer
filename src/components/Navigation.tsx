@@ -6,6 +6,7 @@ import { Box, Stack, Text } from '@/layouts/Primitives';
 import { Logo } from '@/components/ui/Logo';
 import { TOP_NAV_ROUTES } from '@/config/routes';
 import { useGlobalSearch } from '@/hooks/useGlobalSearch';
+import { useSearchShortcut } from '@/hooks/useSearchShortcut';
 import { MobileBottomNav } from './MobileBottomNav';
 import { MobileMenuOverlay } from './navigation/MobileMenuOverlay';
 import { cn } from '@/lib/utils';
@@ -13,6 +14,7 @@ import { cn } from '@/lib/utils';
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const { open: openSearch, close: closeSearch, isOpen: isSearchOpen } = useGlobalSearch();
+  const searchShortcut = useSearchShortcut();
 
   const handleSearchClick = () => {
     setIsOpen(false);
@@ -46,9 +48,28 @@ export default function Navigation() {
           </Stack>
 
           <Stack direction="row" align="center" gap={{ base: 2, lg: 6 }}>
-            <Box as="button" type="button" onClick={handleSearchClick} padding={3} display={{ base: 'none', lg: 'flex' }} align="center" gap={2} className="group text-text-dim transition-colors hover:text-accent" aria-label="Open search">
+            <Box
+              as="button"
+              type="button"
+              onClick={handleSearchClick}
+              paddingX={3}
+              paddingY={2}
+              display={{ base: 'none', lg: 'flex' }}
+              align="center"
+              gap={2}
+              radius="md"
+              border
+              className="group bg-surface text-text-dim transition-colors hover:border-accent hover:text-accent"
+              aria-label="Search"
+              aria-keyshortcuts={searchShortcut ? (searchShortcut === '⌘K' ? 'Meta+K' : 'Control+K') : undefined}
+            >
               <Search className="h-4 w-4" aria-hidden="true" />
-              <Text variant="label" size="xs" color="dim" display={{ base: 'none', xl: 'block' }}>CMD+K</Text>
+              <Text variant="label" size="sm" color="main" weight="font-bold">Search</Text>
+              {searchShortcut && (
+                <Text variant="label" size="xs" color="dim" paddingX={2} paddingY={1} radius="sm" border className="hidden xl:inline border-line">
+                  {searchShortcut}
+                </Text>
+              )}
             </Box>
 
 

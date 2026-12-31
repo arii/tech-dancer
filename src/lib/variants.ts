@@ -110,13 +110,13 @@ export const filterButtonVariants = createTransitionVariants(
   {
     variants: {
       variant: {
-        default: "px-4 py-3 min-h-11",
-        compact: "px-4 py-1.5",
-        quiet: "px-3.5 py-2 font-medium tracking-normal",
+        default: "px-4 py-3 min-h-12",
+        compact: "px-4 py-2 min-h-11",
+        quiet: "px-3.5 py-2 min-h-11 font-medium tracking-normal",
       },
       isActive: {
-        true: "border-text-main text-text-main",
-        false: "border-transparent text-text-dim hover:text-text-main",
+        true: "border-text-main bg-text-main text-bg underline underline-offset-4",
+        false: "border-transparent text-text-dim no-underline hover:text-text-main",
       },
     },
     defaultVariants: {

@@ -1,41 +1,37 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { X } from 'lucide-react';
 import { SEO } from '@/components/SEO';
-import { RoboticsPortfolioCard } from '@/components/ui/RoboticsPortfolioCard';
 import { BaseCard } from '@/components/ui/BaseCard';
-import { Icon } from '@/components/ui/Icon';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { Box, Button, Grid, Stack, Text } from '@/layouts/Primitives';
-import { useResearch } from './useResearch';
 import { generateCollectionPageSchema } from '@/utils/schema';
+import { LiveToolPreview } from './components/LiveToolPreview';
+import { useResearch } from './useResearch';
+
+const description = 'Live experiments and practical tools by Ariel Anders, including WCS Navigator for building a West Coast Swing itinerary on your device.';
 
 const ResearchAnalytics = () => {
   const { tools } = useResearch();
-  const baseUrl = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
-  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
-
-  const liveTools = tools.filter(t => t.id === 'wcs-navigator');
+  const liveTools = tools.filter(tool => tool.id === 'wcs-navigator');
 
   const collectionSchemas = generateCollectionPageSchema({
-    name: "Laboratory & Experiments",
-    description: "Experiments and live testing ground by Ariel Anders, PhD, featuring WCS Navigator, an AI convention schedule planner.",
-    url: "/research",
+    name: 'Experiments & Live Tools',
+    description,
+    url: '/research',
     breadcrumbs: [
-      { name: "Home", path: "/" },
-      { name: "Experiments", path: "/research" }
+      { name: 'Home', path: '/' },
+      { name: 'Experiments', path: '/research' }
     ]
   });
 
   const itemListSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "Live Experiments & AI Tools",
-    "itemListElement": tools.map((t, idx) => ({
-      "@type": "ListItem",
-      "position": idx + 1,
-      "name": t.title,
-      "url": t.canonicalPath ? `https://boomtick.blog${t.canonicalPath}` : `https://boomtick.blog/research/${t.id}`
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Live Experiments & AI Tools',
+    itemListElement: tools.map((tool, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: tool.title,
+      url: tool.canonicalPath ? `https://boomtick.blog${tool.canonicalPath}` : `https://boomtick.blog/research/${tool.id}`
     }))
   };
 
@@ -45,69 +41,52 @@ const ResearchAnalytics = () => {
   ];
 
   return (
-    <Box as="section" maxWidth="7xl" marginX="auto" width="full">
+    <Box as="section" width="full" minWidth={0}>
       <SEO
         title="Experiments"
-        description="Experiments and live testing ground by Ariel Anders, PhD, featuring WCS Navigator, an AI convention schedule planner."
+        description={description}
         keywords="DevAI, live testbeds, WCS Navigator, AI schedule planner"
         schema={researchSchema}
       />
-      <Stack gap={16} width="full">
-        {/* Full-width Hero Section */}
-        <Stack gap={4} width="full">
-          <PageHeader
-            title="Experiments"
-            description="WCS Navigator turns West Coast Swing convention schedules into a personal calendar."
-            as="h1"
-          />
+      <Stack gap={10} width="full" minWidth={0}>
+        <PageHeader title="Experiments" description={description} as="h1" />
 
-          {/* Main Portfolio & Projects Banner */}
-          <RoboticsPortfolioCard />
-        </Stack>
-
-        {/* LIVE TOOLS SECTION */}
-        <Stack gap={8} id="experiments" width="full">
-          <Box paddingBottom={2} display="flex" justify="between" align="center" border="b" width="full">
-            <Text as="h2" variant="headline" size="2xl" weight="font-black">Live Tools</Text>
+        <Stack gap={6} id="experiments" width="full" minWidth={0}>
+          <Box paddingBottom={3} border="b" width="full" minWidth={0}>
+            <Text as="h2" variant="headline" size="2xl" weight="font-black">Live tools</Text>
           </Box>
-          <Grid cols={1} gap={6} width="full">
-            {liveTools.map((tool) => (
-              <BaseCard key={tool.id} padding={0} gap={0} surface="surface" overflow="hidden">
-                <Grid cols={{ base: 1, lg: 12 }}>
-                  <Box
-                    span={{ base: 1, lg: 8 }}
-                    cursor="pointer"
-                    onClick={() => setLightboxImage(tool.image?.startsWith('/') ? `${baseUrl}${tool.image}` : tool.image || '')}
-                  >
-                    {tool.image && (
-                      <img
-                        src={tool.image.startsWith('/') ? `${baseUrl}${tool.image}` : tool.image}
-                        alt={tool.imageAlt || `Preview of ${tool.title}`}
-                        className="block w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-500"
-                      />
-                    )}
+          <Grid cols={1} gap={6} width="full" minWidth={0}>
+            {liveTools.map(tool => (
+              <BaseCard key={tool.id} padding={0} gap={0} surface="surface" overflow="hidden" minWidth={0}>
+                <Grid cols={{ base: 1, lg: 12 }} gap={0} width="full" minWidth={0} align="stretch">
+                  <Box span={{ base: 1, lg: 7 }} padding={{ base: 4, md: 6 }} minWidth={0}>
+                    <LiveToolPreview title={tool.title} />
                   </Box>
-                  <Box span={{ base: 1, lg: 4 }} padding={6}>
-                    <Stack gap={0} height="full">
-                      <Text as="h3" variant="display" size="2xl" weight="font-black" marginBottom={2}>
-                        {tool.title}
-                      </Text>
-                      {tool.subtitle && (
-                        <Text size="sm" color="accent" weight="font-semibold" tracking="tighter" marginBottom={2}>
-                          {tool.subtitle}
+                  <Box span={{ base: 1, lg: 5 }} padding={{ base: 5, md: 6 }} minWidth={0}>
+                    <Stack gap={4} height="full" minWidth={0}>
+                      <Stack gap={2} minWidth={0}>
+                        <Text as="h3" variant="display" size="xl" weight="font-black" className="break-words">
+                          {tool.title}
                         </Text>
-                      )}
-                      <Text variant="body" size="md" color="dim" leading="relaxed" marginBottom={3}>
+                        {tool.subtitle && (
+                          <Text size="sm" color="accent" weight="font-semibold">
+                            {tool.subtitle}
+                          </Text>
+                        )}
+                      </Stack>
+                      <Text variant="body" size="base" color="dim" leading="relaxed" className="break-words">
                         {tool.description}
                       </Text>
 
-                      <Box display="flex" wrap align="center" gap={1.5} marginBottom={5}>
+                      <Box display="flex" wrap align="center" gap={2} minWidth={0}>
                         {tool.tags.map(tag => (
-                          <Text key={tag} size="xs" color="dim">{tag}</Text>
+                          <Text key={tag} size="xs" color="dim" paddingX={2} paddingY={1} radius="md" border className="border-line">
+                            {tag}
+                          </Text>
                         ))}
                       </Box>
 
-                      <Stack gap={2.5} marginTop="auto" width="full">
+                      <Stack gap={2} marginTop="auto" width="full" minWidth={0}>
                         {tool.canonicalPath && (
                           <Button as={Link} to={tool.canonicalPath} variant="primary" fullWidth>
                             Open live tool
@@ -132,31 +111,6 @@ const ResearchAnalytics = () => {
           </Grid>
         </Stack>
       </Stack>
-
-      {/* Lightbox Modal */}
-      {lightboxImage && (
-        <Box
-          position="fixed"
-          inset
-          zIndex={100}
-          display="flex"
-          align="center"
-          justify="center"
-          cursor="pointer"
-          padding={4}
-          surface="black"
-          onClick={() => setLightboxImage(null)}
-        >
-          <Box position="absolute" top={4} right={4} padding={2} color="main" className="hover:text-accent">
-            <Icon icon={X} size="lg" />
-          </Box>
-          <img
-            src={lightboxImage}
-            alt="Enlarged screenshot preview"
-            className="max-w-full max-h-full object-contain radius-lg border border-line shadow-2xl"
-          />
-        </Box>
-      )}
     </Box>
   );
 };

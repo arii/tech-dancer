@@ -73,7 +73,7 @@ export function GearCard(props: GearCardProps) {
       padding={6}
       radius="lg"
       border
-      className="group relative bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40"
+      className="group relative min-w-0 bg-surface transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/40"
     >
       {/* Image zone - with explicit link for external affiliates */}
       <GearCardImage
@@ -105,7 +105,7 @@ export function GearCard(props: GearCardProps) {
                 weight="font-bold"
                 color="main"
                 leading="tight"
-                className="group-hover:text-accent transition-colors line-clamp-2"
+                className="group-hover:text-accent transition-colors break-words"
               >
                 {title}
               </Text>
@@ -124,7 +124,7 @@ export function GearCard(props: GearCardProps) {
                 weight="font-bold"
                 color="main"
                 leading="tight"
-                className="group-hover:text-accent transition-colors line-clamp-2"
+                className="group-hover:text-accent transition-colors break-words"
               >
                 {title}
               </Text>
@@ -132,7 +132,7 @@ export function GearCard(props: GearCardProps) {
           </Box>
         )}
 
-        <Text variant="body" size="sm" color="dim" leading="relaxed" className="line-clamp-3">
+        <Text variant="body" size="sm" color="dim" leading="relaxed" className="break-words">
            {excerpt}
         </Text>
       </Stack>

@@ -23,7 +23,7 @@ export function EditorialHeader({
   hero,
 }: EditorialHeaderProps) {
   return (
-    <Stack gap={4}>
+    <Stack gap={4} width="full" minWidth={0} textAlign="left">
       <Stack gap={3}>
         <Text
           as="h1"
@@ -31,7 +31,8 @@ export function EditorialHeader({
           weight="font-black"
           leading="tight"
           tracking="tight"
-          className="break-words font-fluid-h1"
+          align="left"
+          className="max-w-full break-words font-fluid-h1"
         >
           {title}
         </Text>

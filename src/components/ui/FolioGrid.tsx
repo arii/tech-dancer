@@ -51,19 +51,20 @@ export default function FolioGrid({
   const showListingAd = getAdUnit('listing') !== undefined && filteredItems.length > 4;
 
   return (
-    <Box as="section" height="full">
-      <Box as="header" marginBottom={12}>
+    <Box as="section" height="full" minWidth={0}>
+      <Box as="header" marginBottom={6} minWidth={0}>
         <PageHeader
           title={categoryTitle}
           description={description}
           as={as}
         />
         {children}
-        <Box marginTop={8}>
+        <Box marginTop={4} width="full" minWidth={0}>
           <SearchBox
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder={searchPlaceholder}
+            label={basePath.includes('gear') ? 'Search gear' : 'Search posts'}
           />
         </Box>
       </Box>
@@ -76,7 +77,7 @@ export default function FolioGrid({
             description={search ? `No matches for "${search}" in ${categoryTitle}.` : `No items found in ${categoryTitle}.`}
           />
         ) : (
-          <Grid cols={{ base: 1, md: 2, xl: 3 }} gap={5}>
+          <Grid cols={{ base: 1, md: 2, xl: 3 }} gap={5} width="full" minWidth={0}>
             {filteredItems.map((item) => (
               renderItem ? (
                 <Box key={item.slug} height="full">

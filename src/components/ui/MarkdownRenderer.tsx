@@ -89,26 +89,40 @@ export function MarkdownRenderer({ content }: MarkdownRendererProps) {
             </Box>
           ),
           table: ({node: _node, ...props}) => (
-            <Box width="full" overflowX="auto" marginY={6} radius="lg" border className="max-w-full min-w-0">
-              <Box as="table" width="full" className="border-collapse" {...props} />
+            <Box width="full" minWidth={0} marginY={6}>
+              <Box
+                role="region"
+                aria-label="Scrollable data table"
+                tabIndex={0}
+                width="full"
+                minWidth={0}
+                overflowX="auto"
+                radius="md"
+                border
+                className="max-w-full focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <Box as="table" width="full" className="min-w-full border-collapse" {...props} />
+              </Box>
+              <Text as="p" size="xs" color="dim" marginTop={2} className="sm:hidden">Swipe horizontally to see all columns.</Text>
             </Box>
           ),
           th: ({node: _node, ...props}) => (
             <Text
               as="th"
               variant="label"
-              size="xs"
-              color="dim"
+              size="sm"
+              color="main"
               weight="font-bold"
-              padding={4}
+              paddingX={4}
+              paddingY={3}
               textAlign="left"
-              surface="surface"
+              surface="alt"
               className="border-b border-line"
               {...props}
             />
           ),
           td: ({node: _node, ...props}) => (
-            <Box as="td" padding={4} className="border-b border-line/50" {...props} />
+            <Box as="td" paddingX={4} paddingY={3} className="border-b border-line/50 text-sm leading-relaxed" {...props} />
           ),
           img: ({node: _node, src, alt, ...props}) => {
             const normalizedSrc = normalizeAsset(src || '');

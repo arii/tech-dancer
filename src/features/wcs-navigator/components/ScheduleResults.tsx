@@ -1,7 +1,5 @@
 import { useState } from 'react';
-
-import { Box, Stack } from '@/layouts/Primitives';
-
+import { Box, Button, Stack, Text } from '@/layouts/Primitives';
 import type { ScheduleSession } from '../services/liveScheduleExtractor';
 
 export interface ScheduleResultsProps {
@@ -15,7 +13,7 @@ export interface ScheduleResultsProps {
 }
 
 const localTime = (time: string) => time.replace('T', ' · ');
-const fieldClass = 'min-h-11 rounded border border-line bg-surface px-3';
+const fieldClass = 'min-h-11 w-full min-w-0 rounded-md border border-line bg-surface px-3 py-2 text-sm text-text-main placeholder:text-text-dim focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:cursor-not-allowed disabled:opacity-60';
 
 export const ScheduleResults = ({ sessions, picks, buffer, onPick, onBuffer, onCalendar, onMarkdown }: ScheduleResultsProps) => {
   const [query, setQuery] = useState('');
@@ -24,52 +22,53 @@ export const ScheduleResults = ({ sessions, picks, buffer, onPick, onBuffer, onC
   const shown = sessions.filter(session => (!type || session.type === type) &&
     [session.title, session.room, session.division, session.start].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
   const arrival = picks[0] && new Date(Date.parse(picks[0].start + ':00Z') - buffer * 60_000).toISOString().slice(0, 16);
+
   return (
-    <Stack as="section" gap={4} aria-label="Extracted sessions">
-      <h2 className="text-xl font-semibold">Choose sessions</h2>
-      <Stack direction="row" wrap gap={3}>
-        <Stack as="label" gap={1}>
-          Search title, room, division or date
-          <input className={fieldClass} value={query} onChange={event => setQuery(event.target.value)} />
+    <Stack as="section" gap={4} minWidth={0} aria-label="Extracted sessions">
+      <Text as="h2" variant="headline" size="xl" weight="font-bold" color="main">Choose sessions</Text>
+      <Stack direction={{ base: 'col', sm: 'row' }} wrap gap={3} width="full" minWidth={0}>
+        <Stack as="label" gap={2} width="full" minWidth={0} className="sm:max-w-md">
+          <Text variant="label" size="sm" color="main" weight="font-bold">Search title, room, division or date</Text>
+          <input aria-label="Search title, room, division or date" className={fieldClass} value={query} onChange={event => setQuery(event.target.value)} />
         </Stack>
-        <Stack as="label" gap={1}>
-          Session type
-          <select className={fieldClass} value={type} onChange={event => setType(event.target.value)}>
+        <Stack as="label" gap={2} width="full" minWidth={0} className="sm:max-w-xs">
+          <Text variant="label" size="sm" color="main" weight="font-bold">Session type</Text>
+          <select aria-label="Session type" className={fieldClass} value={type} onChange={event => setType(event.target.value)}>
             <option value="">All types</option>
             {types.map(value => <option key={value}>{value}</option>)}
           </select>
         </Stack>
       </Stack>
-      {!shown.length && <p>No matching sessions.</p>}
-      <Stack as="ul" gap={2}>
+      {!shown.length && <Text as="p" size="sm" color="dim">No matching sessions.</Text>}
+      <Stack as="ul" gap={2} width="full" minWidth={0}>
         {shown.map(session => (
-          <li key={session.id}>
-            <Stack as="label" direction="row" align="start" gap={3} padding={3} className="min-h-11 cursor-pointer rounded border border-line">
-              <Box as="span" marginTop={1}>
-                <input type="checkbox" checked={picks.some(pick => pick.id === session.id)} onChange={() => onPick(session.id)} />
+          <Box as="li" key={session.id} minWidth={0}>
+            <Stack as="label" direction="row" align="start" gap={3} padding={3} width="full" minWidth={0} className="min-h-11 cursor-pointer rounded-md border border-line">
+              <Box as="span" marginTop={1} shrink={0}>
+                <input type="checkbox" className="h-4 w-4 accent-accent" checked={picks.some(pick => pick.id === session.id)} onChange={() => onPick(session.id)} />
               </Box>
-              <span className="min-w-0 break-words">
-                <strong>{session.title}</strong>
-                <span className="block text-sm text-text-dim">
+              <Box as="span" flex={1} minWidth={0} className="min-w-0 [overflow-wrap:anywhere]">
+                <Text as="strong" size="sm" color="main" weight="font-bold" className="block min-w-0 [overflow-wrap:anywhere]">{session.title}</Text>
+                <Text as="span" size="sm" color="dim" className="block min-w-0 [overflow-wrap:anywhere]">
                   {[localTime(session.start), session.end && 'to ' + localTime(session.end), session.room, session.division, session.type].filter(Boolean).join(' · ')}
-                </span>
-              </span>
+                </Text>
+              </Box>
             </Stack>
-          </li>
+          </Box>
         ))}
       </Stack>
-      <Stack as="section" gap={3} padding={4} className="rounded border border-line" aria-label="Your itinerary">
-        <h2 className="font-semibold">Your itinerary ({picks.length} picked)</h2>
-        <Stack as="label" width="fit" gap={1}>
-          Arrival buffer (minutes)
-          <input className={fieldClass + ' w-32'} type="number" min="0" max="1440" step="1" value={buffer}
+      <Stack as="section" gap={3} padding={4} radius="md" border width="full" minWidth={0} aria-label="Your itinerary">
+        <Text as="h2" variant="headline" size="base" weight="font-bold" color="main">Your itinerary ({picks.length} picked)</Text>
+        <Stack as="label" width="full" maxWidth={{ base: 'full', sm: 'xs' }} gap={2} minWidth={0}>
+          <Text variant="label" size="sm" color="main" weight="font-bold">Arrival buffer (minutes)</Text>
+          <input aria-label="Arrival buffer (minutes)" className={fieldClass} type="number" min="0" max="1440" step="1" value={buffer}
             onChange={event => onBuffer(Math.max(0, Math.min(1440, Math.trunc(Number(event.target.value) || 0))))} />
         </Stack>
-        <p>{arrival ? 'Arrive by ' + localTime(arrival) + ' (event local time)' : 'Pick a session to calculate when to arrive.'}</p>
-        <p className="text-sm text-text-dim">Calendar times use the event’s local clock without a time zone. Check your calendar’s time zone before importing.</p>
-        <Stack direction="row" wrap gap={3}>
-          <button type="button" className={fieldClass} disabled={!picks.length} onClick={onCalendar}>Download .ics</button>
-          <button type="button" className={fieldClass} disabled={!picks.length} onClick={onMarkdown}>Download Markdown</button>
+        <Text as="p" size="sm" color="dim" className="break-words">{arrival ? 'Arrive by ' + localTime(arrival) + ' (event local time)' : 'Pick a session to calculate when to arrive.'}</Text>
+        <Text as="p" size="sm" color="dim" leading="relaxed">Calendar times use the event’s local clock without a time zone. Check your calendar’s time zone before importing.</Text>
+        <Stack direction={{ base: 'col', sm: 'row' }} wrap gap={3} minWidth={0}>
+          <Button type="button" variant="primary" width={{ base: 'full', sm: 'auto' }} disabled={!picks.length} onClick={onCalendar}>Download .ics</Button>
+          <Button type="button" variant="outline" width={{ base: 'full', sm: 'auto' }} disabled={!picks.length} onClick={onMarkdown}>Download Markdown</Button>
         </Stack>
       </Stack>
     </Stack>

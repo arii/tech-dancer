@@ -27,16 +27,17 @@ const ProfileStoryRow = ({
       <Grid
         cols={{ default: 1, lg: 12 }}
         gap={{ default: 8, lg: 12 }}
-        align="center"
+        align="start"
         width="full"
+        minWidth={0}
       >
         {/* Text Column */}
         <Box
-          className={`lg:col-span-7 ${
+          className={`min-w-0 lg:col-span-7 ${
             reverse ? 'lg:order-2' : 'lg:order-1'
           }`}
         >
-          <Stack gap={4} className="max-w-2xl">
+          <Stack gap={4} width="full" minWidth={0} className="max-w-2xl">
             <Text
               as="h2"
               variant="headline"
@@ -66,7 +67,7 @@ const ProfileStoryRow = ({
         {/* Image Column */}
         {imageSrc && (
           <Box
-            className={`lg:col-span-5 flex justify-center ${
+            className={`min-w-0 lg:col-span-5 flex justify-center ${
               reverse ? 'lg:order-1 lg:justify-start' : 'lg:order-2 lg:justify-end'
             }`}
           >

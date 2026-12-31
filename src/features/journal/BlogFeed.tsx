@@ -24,7 +24,7 @@ export default function BlogFeed() {
         basePath="/blog"
         searchPlaceholder="Search posts..."
       >
-        <Box marginTop={8}>
+        <Box marginTop={4}>
           <FilterBar
             categories={categories}
             activeCategory={activeCategory}

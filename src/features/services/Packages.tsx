@@ -87,7 +87,7 @@ const capabilityCategories: CapabilityCategory[] = [
 
 export const ModularPackages = () => {
   return (
-    <Stack gap={16} width="full">
+    <Stack gap={10} width="full" minWidth={0}>
       {/* 1. Website setup */}
       <Box
         border
@@ -97,20 +97,19 @@ export const ModularPackages = () => {
         className="border-accent/40 bg-surface/60 shadow-lg shadow-accent/5"
       >
         <Stack gap={6}>
-          {/* Header Row: Title on Left, Price at Top Right */}
-          <Box display="flex" justify="between" align="start" wrap gap={4} paddingBottom={6} className="border-b border-line/30">
-            <Stack gap={3}>
-              <Text as="h2" variant="headline" size="2xl" weight="font-bold" tracking="wordmark" className="text-text-main">
+          <Grid cols={{ base: 1, sm: 2 }} gap={4} paddingBottom={6} align="start" width="full" minWidth={0} className="border-b border-line/30">
+            <Stack gap={3} minWidth={0}>
+              <Text as="h2" variant="headline" size="2xl" weight="font-bold" tracking="wordmark" className="text-text-main break-words">
                 Website setup
               </Text>
             </Stack>
 
-            <Box className="text-left sm:text-right shrink-0">
-              <Text variant="headline" size="3xl" weight="font-bold" tracking="wordmark" className="text-text-main">
+            <Box className="text-left sm:text-right min-w-0">
+              <Text variant="headline" size="3xl" weight="font-bold" tracking="wordmark" className="text-text-main break-words">
                 From $1,500
               </Text>
             </Box>
-          </Box>
+          </Grid>
 
           {/* Description & Feature Grid spanning across the card */}
           <Stack gap={6} width="full">
@@ -139,7 +138,7 @@ export const ModularPackages = () => {
           </Text>
         </Box>
 
-        <Grid cols={{ base: 1, md: 2, lg: 3 }} gap={6}>
+        <Grid cols={{ base: 1, md: 2, xl: 3 }} gap={6} width="full" minWidth={0}>
           {capabilityCategories.map((cat) => {
             return (
               <Stack
@@ -161,15 +160,15 @@ export const ModularPackages = () => {
                     </Box>
                   </Box>
 
-                  <Text variant="body" size="xs" color="dim" leading="relaxed" minHeight={9}>
+                  <Text variant="body" size="sm" color="dim" leading="relaxed">
                     {cat.tagline}
                   </Text>
 
                   <Stack gap={3} paddingTop={2} className="border-t border-line/20">
                     {cat.features.map((feature) => (
-                      <Box key={feature} display="flex" align="start" className="text-xs">
+                      <Box key={feature} display="flex" align="start" className="text-sm">
                         <Box as="span" width={1.5} height={1.5} marginRight={2.5} marginTop={1.5} shrink={0} className="rounded-sm bg-accent/60" />
-                        <Text variant="body" size="xs" color="main" leading="relaxed">
+                        <Text variant="body" size="sm" color="main" leading="relaxed">
                           {feature}
                         </Text>
                       </Box>

@@ -44,7 +44,7 @@ const ArielProfile = () => {
   }, [bio.name, bio.role, bio.sections]);
 
   return (
-    <Box as="section" height="full" paddingBottom={{ base: 32, lg: 48 }}>
+    <Box as="section" height="full" minWidth={0} paddingBottom={{ base: 8, lg: 12 }}>
       <SEO
         title="About Ariel Anders"
         description="Learn about Ariel Anders, PhD: West Coast Swing dancer, roboticist, and creator of BoomTick. Discover dance lifestyle insights and robotics projects."
@@ -64,9 +64,9 @@ const ArielProfile = () => {
       </Box>
 
       {/* 3. Interspersed Alternating Zigzag Story Sections with Unique Photography */}
-      <Stack marginTop={{ base: 12, lg: 16 }}>
+      <Stack marginTop={{ base: 8, lg: 12 }} minWidth={0}>
         <Reveal direction={hasHash ? 'none' : 'up'} delay={hasHash ? 0 : undefined}>
-          <Stack gap={16}>
+          <Stack gap={10} minWidth={0}>
             {/* Section 1: Dance Background (Text Left, Image Right) */}
             {danceBackground && (
               <ProfileStoryRow
