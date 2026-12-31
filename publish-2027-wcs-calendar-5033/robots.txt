@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /404.html
-
-Sitemap: https://arii.github.io/tech-dancer/publish-2027-wcs-calendar-5033/sitemap.xml
