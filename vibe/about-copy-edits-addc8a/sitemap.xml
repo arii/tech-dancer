@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://arii.github.io/tech-dancer/vibe/about-copy-edits-addc8a/</loc><lastmod>2026-12-29T22:56:20.000Z</lastmod>
+  <url><loc>https://arii.github.io/tech-dancer/vibe/about-copy-edits-addc8a/</loc><lastmod>2026-12-30T00:00:00.000Z</lastmod>
   </url>
-  <url><loc>https://arii.github.io/tech-dancer/vibe/about-copy-edits-addc8a/blog</loc><lastmod>2026-12-29T00:00:00.000Z</lastmod>
+  <url><loc>https://arii.github.io/tech-dancer/vibe/about-copy-edits-addc8a/blog</loc><lastmod>2026-12-30T00:00:00.000Z</lastmod>
   </url>
   <url><loc>https://arii.github.io/tech-dancer/vibe/about-copy-edits-addc8a/gear</loc><lastmod>2026-12-01T00:00:00.000Z</lastmod>
   </url>
@@ -278,6 +278,14 @@
       <image:loc>https://arii.github.io/tech-dancer/vibe/about-copy-edits-addc8a/images/gear/sketches/odor-blasters-laundry-scent-booster.svg</image:loc>
       <image:title>How I Make Dance Clothes Smell Good</image:title>
       <image:caption>I use ARM &amp; HAMMER Odor Blasters Laundry Scent Booster to make my dance clothes smell good when I wash them.</image:caption>
+      <image:license>https://arii.github.io/tech-dancer/vibe/about-copy-edits-addc8a/terms</image:license>
+    </image:image>
+  </url>
+  <url><loc>https://arii.github.io/tech-dancer/vibe/about-copy-edits-addc8a/blog/west-coast-wcs-event-calendar-2027</loc><lastmod>2026-12-30T00:00:00.000Z</lastmod>
+    <image:image>
+      <image:loc>https://arii.github.io/tech-dancer/vibe/about-copy-edits-addc8a/assets/home/wcs-travel-pack.webp</image:loc>
+      <image:title>My 2027 West Coast Swing Event Calendar</image:title>
+      <image:caption>The eight West Coast Swing events on my 2027 calendar, with dates, cities, and host hotels, from Monterey in January to Costa Mesa in October.</image:caption>
       <image:license>https://arii.github.io/tech-dancer/vibe/about-copy-edits-addc8a/terms</image:license>
     </image:image>
   </url>
