@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.12.2](https://github.com/arii/tech-dancer/compare/tech-dancer-v0.12.1...tech-dancer-v0.12.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **copy:** plain copy on Services, About and Merch, plain product blurbs ([#5126](https://github.com/arii/tech-dancer/issues/5126)) ([b40b2d1](https://github.com/arii/tech-dancer/commit/b40b2d174fb1a357fc71c00a7f54306f08f2a3b2))
+* **design:** bring About section spacing in line with the other pages ([#5061](https://github.com/arii/tech-dancer/issues/5061)) ([#5122](https://github.com/arii/tech-dancer/issues/5122)) ([c2675bc](https://github.com/arii/tech-dancer/commit/c2675bc95e076a19db6f47b852de4bf3bb9aaec4))
+* **design:** match the static Services page to the live label ([#5061](https://github.com/arii/tech-dancer/issues/5061)) ([#5121](https://github.com/arii/tech-dancer/issues/5121)) ([93a6bcb](https://github.com/arii/tech-dancer/commit/93a6bcb266618033d3c8af248ddeeb84fdad5fc9))
+* **design:** sentence-case the Services label, plain social links on About ([#5061](https://github.com/arii/tech-dancer/issues/5061)) ([#5120](https://github.com/arii/tech-dancer/issues/5120)) ([f69d5f7](https://github.com/arii/tech-dancer/commit/f69d5f7297f8a8516ecf0a736044b999e04b0be3))
+* remove the hidden contact form ([#4943](https://github.com/arii/tech-dancer/issues/4943)) ([#5115](https://github.com/arii/tech-dancer/issues/5115)) ([cbecfc3](https://github.com/arii/tech-dancer/commit/cbecfc379ffee8f5ce5924235d0d1f9009bcf4cd))
+* **seo:** let hidden product pages pass their links ([#5127](https://github.com/arii/tech-dancer/issues/5127)) ([463ec84](https://github.com/arii/tech-dancer/commit/463ec8444c9be00d0431249af9b111ac4ae0ccf8))
+* **seo:** merge five thin posts, index the two gear reviews, settle gear categories ([#5007](https://github.com/arii/tech-dancer/issues/5007)) ([#5124](https://github.com/arii/tech-dancer/issues/5124)) ([2a8eae2](https://github.com/arii/tech-dancer/commit/2a8eae2cd70a549dd98f7581b4ca5eaaaf4b95b4))
+* **seo:** start post sections at h2, drop generated section labels, give two posts a description ([#5007](https://github.com/arii/tech-dancer/issues/5007)) ([#5117](https://github.com/arii/tech-dancer/issues/5117)) ([d33ee2d](https://github.com/arii/tech-dancer/commit/d33ee2d4fc21dc6092434479c7eee36e6e87fe99))
+* **ui:** remove filler copy, decoration and dead layout classes ([#5123](https://github.com/arii/tech-dancer/issues/5123)) ([175f041](https://github.com/arii/tech-dancer/commit/175f041afc1c0397a9169a8bcba0dbf332da3ae0))
+* **ui:** remove kicker labels, icon badges and chips in shared components ([#5125](https://github.com/arii/tech-dancer/issues/5125)) ([7e9ac84](https://github.com/arii/tech-dancer/commit/7e9ac84cd9f516fdad9a3be0d9f6f2f38e7caa80))
+* **ui:** use one section gap on Home, Merch and Research ([#5128](https://github.com/arii/tech-dancer/issues/5128)) ([1dacf2b](https://github.com/arii/tech-dancer/commit/1dacf2b297c017037a7403e1f22c87571f1e2c15))
+* **wcs-navigator:** read schedules as events publish them ([#5118](https://github.com/arii/tech-dancer/issues/5118)) ([cf10332](https://github.com/arii/tech-dancer/commit/cf103323ea3f871c63832280d943fb73138725f8))
+
 ## [0.12.1](https://github.com/arii/tech-dancer/compare/tech-dancer-v0.12.0...tech-dancer-v0.12.1) (2026-12-29)
 
 
